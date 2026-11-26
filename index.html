@@ -3,91 +3,887 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Portfolio | Interaction &amp; Industrial Design</title>
-  <meta name="description" content="Interaction and Industrial Design Portfolio. Clean, systems-focused IxD case studies.">
+  <title>Diksha Shinde — Interaction &amp; Industrial Designer</title>
+  <meta name="description" content="Diksha Shinde designs guided workflows for complex industrial software and physical products.">
   
   <!-- Site Access Gate (Password: 8962) -->
   <script src="design-system/gate.js"></script>
   <!-- Portfolio Design System -->
   <link rel="stylesheet" href="design-system/design-system.css">
+
   <style>
-    /* Home canvas styling (Clean empty canvas state with project names only) */
-    .blank-canvas {
-      min-height: 80vh;
+    :root {
+      --hero-bg: #ffffff;
+      --section-bg: #fafaf8;
+      --ink: #0a0a0a;
+      --ink-secondary: #4a4e57;
+      --ink-muted: #717684;
+      --line: rgba(0, 0, 0, 0.09);
+      --line-strong: rgba(0, 0, 0, 0.18);
+      --accent: #ff4713;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body.home-body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans, "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+      background-color: var(--hero-bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Top Sticky Navigation Bar */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      padding: 14px clamp(20px, 4vw, 56px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 650;
+    }
+
+    .site-nav a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .site-nav a:hover {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    /* ==========================================================================
+       HERO SPREAD SECTION (Matching User Reference: Grid Systems 001 Spread)
+       ========================================================================== */
+    .hero-spread {
+      min-height: calc(100vh - 46px);
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      align-items: flex-start;
-      padding-top: clamp(48px, 10vw, 120px);
-      padding-bottom: clamp(48px, 10vw, 120px);
+      justify-content: space-between;
+      padding: clamp(28px, 4vw, 56px);
+      background: var(--hero-bg);
+      border-bottom: 1px solid var(--line);
+      position: relative;
     }
-    .status-pill {
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: clamp(32px, 5vw, 72px);
+      align-items: stretch;
+      max-width: 1400px;
+      margin: 0 auto;
+      width: 100%;
+      flex-grow: 1;
+    }
+
+    /* Left Column: Editorial About & Photo Cluster */
+    .hero-col-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-right: clamp(0px, 2vw, 32px);
+    }
+
+    .hero-top-tag {
+      font-size: 0.78rem;
+      font-weight: 750;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin: 0 0 20px;
+    }
+
+    .hero-lead {
+      font-size: clamp(1.45rem, 2.5vw, 2.25rem);
+      line-height: 1.22;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      margin: 0 0 20px;
+      color: var(--ink);
+    }
+
+    .hero-lead strong {
+      font-weight: 750;
+      color: var(--ink);
+    }
+
+    .hero-bio {
+      font-size: clamp(0.86rem, 1.05vw, 0.96rem);
+      line-height: 1.65;
+      color: var(--ink-secondary);
+      max-width: 52ch;
+      margin: 0 0 28px;
+    }
+
+    /* Technical Micro-Columns (Swiss metadata) */
+    .hero-meta-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      border-top: 1px solid var(--line);
+      padding-top: 16px;
+      margin-bottom: 32px;
+      font-size: 0.72rem;
+      line-height: 1.45;
+    }
+
+    .meta-col-header {
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .meta-col-desc {
+      color: var(--ink-muted);
+    }
+
+    /* Bottom Photo Cluster (Matching the 2 photo slots in user reference) */
+    .hero-photo-cluster {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: clamp(16px, 2vw, 28px);
+      align-items: start;
+      border-top: 1px solid var(--line);
+      padding-top: 24px;
+      margin-top: auto;
+    }
+
+    .photo-slot {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .photo-slot-img {
+      width: 100%;
+      background: #0f1013;
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .photo-slot-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .photo-slot:hover .photo-slot-img img {
+      transform: scale(1.04);
+    }
+
+    .photo-slot--tall .photo-slot-img {
+      aspect-ratio: 4 / 5;
+    }
+
+    .photo-slot--square .photo-slot-img {
+      aspect-ratio: 1 / 1;
+    }
+
+    .photo-caption {
+      font-size: 0.68rem;
+      line-height: 1.4;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .photo-caption strong {
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+    }
+
+    .photo-caption span {
+      color: var(--ink-muted);
+    }
+
+    /* Right Column: Full-Height Hero Visual */
+    .hero-col-right {
+      position: relative;
+      background: #0d0e11;
+      border: 1px solid var(--line);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 480px;
+    }
+
+    .hero-col-right img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      filter: contrast(1.04) grayscale(8%);
+    }
+
+    .hero-art-tag {
+      position: absolute;
+      bottom: 16px;
+      right: 18px;
+      background: rgba(10, 10, 10, 0.85);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      padding: 6px 12px;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    /* Hero Bottom Bar & Scroll Indicator */
+    .hero-bottom-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+      margin-top: 24px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .scroll-hint {
+      color: var(--ink);
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      background-color: var(--color-canvas-subtle);
-      border: 1px solid var(--color-border-hairline);
-      border-radius: var(--radius-full);
-      font-size: 11px;
-      color: var(--color-ink-muted);
-      margin-bottom: var(--space-4);
+      gap: 6px;
+      text-decoration: none;
+      transition: color 0.15s ease;
     }
-    .status-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background-color: var(--color-accent-primary);
+
+    .scroll-hint:hover {
+      color: var(--accent);
     }
-    .quick-nav {
-      margin-top: var(--space-6);
+
+    .scroll-arrow {
+      animation: bounce 2s infinite ease-in-out;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(3px); }
+    }
+
+
+    /* ==========================================================================
+       SCROLL & REVEAL: SELECTED PROJECTS SECTION
+       ========================================================================== */
+    .projects-section {
+      background: var(--section-bg);
+      padding: clamp(64px, 8vw, 112px) clamp(20px, 4vw, 56px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-wrap {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: end;
+      gap: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line-strong);
+      margin-bottom: clamp(36px, 5vw, 64px);
+    }
+
+    .section-num {
+      font-size: 0.75rem;
+      font-weight: 750;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3.2vw, 2.75rem);
+      line-height: 1.15;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .section-desc {
+      font-size: clamp(0.88rem, 1.1vw, 1rem);
+      line-height: 1.6;
+      color: var(--ink-secondary);
+      margin: 0;
+      max-width: 44ch;
+      justify-self: end;
+    }
+
+    /* Project Cards Grid */
+    .projects-grid {
       display: flex;
-      gap: var(--space-3);
+      flex-direction: column;
+      gap: clamp(48px, 6vw, 84px);
+    }
+
+    /* Individual Flagship Project Card */
+    .project-card {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: clamp(24px, 4vw, 56px);
+      align-items: center;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      padding: clamp(24px, 3.5vw, 44px);
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.08);
+      border-color: rgba(0, 0, 0, 0.2);
+    }
+
+    .project-info {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .project-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .project-index {
+      color: var(--accent);
+    }
+
+    .project-category {
+      color: var(--ink-muted);
+    }
+
+    .project-name {
+      font-size: clamp(1.6rem, 2.6vw, 2.3rem);
+      line-height: 1.15;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .project-summary {
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: var(--ink-secondary);
+      margin: 0;
+      max-width: 42ch;
+    }
+
+    .project-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-top: 10px;
+      transition: color 0.15s ease, transform 0.15s ease;
+    }
+
+    .project-card:hover .project-action {
+      color: var(--accent);
+      transform: translateX(4px);
+    }
+
+    .project-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: #111215;
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .project-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .project-card:hover .project-media img {
+      transform: scale(1.035);
+    }
+
+    /* Software interface containment */
+    .project-media--software img {
+      object-fit: contain;
+      background: #0d0f12;
+    }
+
+    /* Secondary Projects Matrix */
+    .secondary-projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(16px, 2.5vw, 32px);
+      margin-top: clamp(48px, 6vw, 72px);
+      border-top: 1px solid var(--line-strong);
+      padding-top: clamp(36px, 5vw, 56px);
+    }
+
+    .secondary-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      padding: clamp(20px, 2.5vw, 32px);
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.2s ease;
+    }
+
+    .secondary-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.06);
+      border-color: rgba(0, 0, 0, 0.2);
+    }
+
+    .secondary-card-thumb {
+      aspect-ratio: 16 / 10;
+      background: #111;
+      border: 1px solid var(--line);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .secondary-card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .secondary-card:hover .secondary-card-thumb img {
+      transform: scale(1.04);
+    }
+
+    .secondary-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0 0 6px;
+      color: var(--ink);
+    }
+
+    .secondary-desc {
+      font-size: 0.8rem;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+      margin: 0 0 16px;
+    }
+
+
+    /* ==========================================================================
+       SITE FOOTER
+       ========================================================================== */
+    .site-footer {
+      background: #ffffff;
+      border-top: 1px solid var(--line);
+      padding: clamp(36px, 5vw, 56px) clamp(20px, 4vw, 56px);
+    }
+
+    .footer-wrap {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 650;
+      color: var(--ink-secondary);
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .footer-links a {
+      color: var(--ink);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 992px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-col-left {
+        padding-right: 0;
+      }
+
+      .hero-col-right {
+        min-height: 380px;
+        order: -1; /* Place portrait visual on top on tablet */
+      }
+
+      .section-header {
+        grid-template-columns: 1fr;
+      }
+
+      .section-desc {
+        justify-self: start;
+      }
+
+      .project-card {
+        grid-template-columns: 1fr;
+      }
+
+      .secondary-projects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero-spread {
+        padding: 24px 16px;
+      }
+
+      .hero-meta-columns {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-photo-cluster {
+        grid-template-columns: 1fr;
+      }
+
+      .site-nav {
+        padding: 12px 16px;
+      }
+
+      .nav-links {
+        gap: 16px;
+      }
     }
   </style>
 </head>
-<body>
 
-  <!-- Blank Home Canvas (Kept clean with projects only) -->
-  <main class="wrap blank-canvas" id="main-content">
-    <div class="status-pill">
-      <span class="status-dot"></span>
-      <span>Home Page · Clean State</span>
-    </div>
-    
-    <h1 style="font-size: var(--font-size-display); max-width: 800px; color: var(--color-ink-primary);">
-      Portfolio
-    </h1>
-    
-    <p class="subtitle" style="margin-top: 14px; max-width: 580px;">
-      Home page kept clean. Case studies and design system library are active and linked below.
-    </p>
+<body class="home-body">
 
-    <div class="quick-nav">
-      <a href="aera.html" class="btn btn-accent btn-md">
-        Case Study 01: AERA <span class="arrow">↗</span>
-      </a>
-      <a href="glide.html" class="btn btn-accent btn-md">
-        Case Study 02: GLIDE <span class="arrow">↗</span>
-      </a>
-      <a href="nordic.html" class="btn btn-accent btn-md">
-        Case Study 03: Nordic ONE <span class="arrow">↗</span>
-      </a>
-      <a href="nordicos.html" class="btn btn-accent btn-md">
-        Case Study 04: Nordic OS <span class="arrow">↗</span>
-      </a>
-      <a href="vms.html" class="btn btn-accent btn-md">
-        Case Study 05: Nordic Visitor (VMS) <span class="arrow">↗</span>
-      </a>
-      <a href="extra-work.html" class="btn btn-accent btn-md">
-        Case Study 06: Extra Work &amp; Lab <span class="arrow">↗</span>
-      </a>
-      <a href="design-system/index.html" class="btn btn-secondary btn-md">
-        Design System Specimen <span class="arrow">↗</span>
-      </a>
+  <!-- Top Sticky Bar -->
+  <header class="site-nav">
+    <div class="nav-brand">
+      <a href="#top">Diksha Shinde</a>
     </div>
-  </main>
+    <div class="nav-tag" style="color: var(--ink-muted); font-weight: 500;">
+      Interaction &amp; Industrial Designer
+    </div>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="#about">About</a>
+      <a href="#work">Work (06)</a>
+      <a href="mailto:dikshashinde1104@gmail.com">Contact</a>
+    </nav>
+  </header>
+
+  <!-- ========================================================================
+       HERO SPREAD SECTION (Editorial Monograph: User Reference Direction)
+       ======================================================================== -->
+  <section class="hero-spread" id="about" aria-label="Designer monograph and introduction">
+    
+    <div class="hero-grid">
+      
+      <!-- Left Column: Editorial Statement & Photo Cluster -->
+      <div class="hero-col-left">
+        <div>
+          <div class="hero-top-tag">Grid Systems 001 · Diksha Shinde</div>
+          
+          <h1 class="hero-lead">
+            Turning engineering controls into <strong>guided workflows</strong>.
+          </h1>
+
+          <p class="hero-bio">
+            I am an interaction and industrial designer from the National Institute of Design (NID). 
+            I design for complex systems — transforming multi-parameter computer vision calibration, 
+            industrial metrology, and physical product architectures into calm, human-scale digital workflows.
+          </p>
+
+          <!-- Swiss Micro-Columns -->
+          <div class="hero-meta-columns">
+            <div>
+              <div class="meta-col-header">Industrial Software</div>
+              <div class="meta-col-desc">Guided vision inspection, calibration steps &amp; metrology UI</div>
+            </div>
+            <div>
+              <div class="meta-col-header">Physical Systems</div>
+              <div class="meta-col-desc">Hardware ergonomics, mobility platforms &amp; airflow enclosures</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom 2-Photo Cluster (Slots for photos from user reference) -->
+        <div class="hero-photo-cluster">
+          
+          <!-- Photo Slot 1 (Tall / Portrait) -->
+          <div class="photo-slot photo-slot--tall">
+            <div class="photo-slot-img">
+              <img src="assets/images/hero/hero-sub-photo-1.png" alt="Field observations on factory floor" loading="eager" decoding="async">
+            </div>
+            <div class="photo-caption">
+              <strong>01 · Field Observations</strong>
+              <span>Operator workflows &amp; factory context</span>
+            </div>
+          </div>
+
+          <!-- Photo Slot 2 (Square) -->
+          <div class="photo-slot photo-slot--square">
+            <div class="photo-slot-img">
+              <img src="assets/images/hero/hero-sub-photo-2.png" alt="Hardware ergonomics and tactile scale study" loading="eager" decoding="async">
+            </div>
+            <div class="photo-caption">
+              <strong>02 · Modular Ergonomics</strong>
+              <span>Hardware prototyping &amp; scale</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Right Column: Massive Full-Height Hero Visual -->
+      <div class="hero-col-right" aria-label="Hero portrait visual">
+        <img src="assets/images/hero/hero-portrait-main.png" alt="Diksha Shinde editorial visual study" loading="eager" decoding="async">
+        <div class="hero-art-tag">Fig 01. / Systems &amp; Motion / 2026 Archive</div>
+      </div>
+
+    </div>
+
+    <!-- Hero Bottom Bar & Scroll Hint -->
+    <footer class="hero-bottom-bar">
+      <div>Industrial Software &amp; Physical Products</div>
+      <a href="#work" class="scroll-hint" aria-label="Scroll to projects">
+        Scroll to explore projects <span class="scroll-arrow" aria-hidden="true">↓</span>
+      </a>
+      <div>Selected Archive (2026)</div>
+    </footer>
+
+  </section>
+
+
+  <!-- ========================================================================
+       SCROLL & REVEAL: SELECTED PROJECTS SECTION
+       ======================================================================== -->
+  <section class="projects-section" id="work" aria-label="Selected interaction design projects">
+    
+    <div class="section-wrap">
+      
+      <!-- Section Header -->
+      <header class="section-header">
+        <div>
+          <div class="section-num">02 / Selected Work</div>
+          <h2 class="section-title">Case Studies &amp; Systems</h2>
+        </div>
+        <p class="section-desc">
+          Guided workflows built for industrial computer vision, commercial airflow architectures, and modular mobility.
+        </p>
+      </header>
+
+      <!-- Flagship Case Studies -->
+      <div class="projects-grid">
+        
+        <!-- Project 01: Nordic ONE -->
+        <article>
+          <a href="nordic.html" class="project-card" aria-labelledby="nordic-title">
+            <div class="project-info">
+              <div class="project-meta-row">
+                <span class="project-index">01</span>
+                <span class="project-category">Industrial Software · Computer Vision</span>
+              </div>
+              <h3 class="project-name" id="nordic-title">Nordic ONE</h3>
+              <p class="project-summary">
+                Guiding factory operators through multi-step camera calibration, geometric metrology, 
+                and live defect inspection without exposing raw engineering parameters.
+              </p>
+              <span class="project-action">Read Case Study <span aria-hidden="true">↗</span></span>
+            </div>
+            <div class="project-media project-media--software">
+              <img src="assets/projects/nordic/nordic-vision-live-inspection.jpg" alt="Nordic ONE industrial inspection interface" loading="lazy" decoding="async">
+            </div>
+          </a>
+        </article>
+
+        <!-- Project 02: AERA -->
+        <article>
+          <a href="aera.html" class="project-card" aria-labelledby="aera-title">
+            <div class="project-info">
+              <div class="project-meta-row">
+                <span class="project-index">02</span>
+                <span class="project-category">Industrial Design · Airflow Architecture</span>
+              </div>
+              <h3 class="project-name" id="aera-title">AERA</h3>
+              <p class="project-summary">
+                Designing how clean air flows through modern commercial spaces — balancing discrete ceiling integration 
+                with tactile filter serviceability.
+              </p>
+              <span class="project-action">Read Case Study <span aria-hidden="true">↗</span></span>
+            </div>
+            <div class="project-media">
+              <img src="assets/projects/aera/aera-hero.png" alt="AERA air purifier hardware rendering" loading="lazy" decoding="async">
+            </div>
+          </a>
+        </article>
+
+        <!-- Project 03: Tata GLIDE -->
+        <article>
+          <a href="glide.html" class="project-card" aria-labelledby="glide-title">
+            <div class="project-info">
+              <div class="project-meta-row">
+                <span class="project-index">03</span>
+                <span class="project-category">Mobility Concept · Modular Vehicle Platform</span>
+              </div>
+              <h3 class="project-name" id="glide-title">Tata GLIDE</h3>
+              <p class="project-summary">
+                Designing an adaptable electric vehicle platform that empowers local vendors to shift effortlessly 
+                between city delivery transit and open street retail.
+              </p>
+              <span class="project-action">Read Case Study <span aria-hidden="true">↗</span></span>
+            </div>
+            <div class="project-media">
+              <img src="assets/projects/glide/glide-hero.jpg" alt="Tata GLIDE electric vehicle concept" loading="lazy" decoding="async">
+            </div>
+          </a>
+        </article>
+
+      </div>
+
+      <!-- Secondary Projects Matrix (Nordic OS, Nordic Visitor, Extra Work) -->
+      <div class="secondary-projects-grid">
+        
+        <!-- 04: Nordic OS -->
+        <a href="nordicos.html" class="secondary-card" aria-labelledby="nordicos-title">
+          <div>
+            <div class="secondary-card-thumb">
+              <img src="assets/projects/nordic/nordic-vision-files-standards.jpg" alt="Nordic OS design system standards" loading="lazy" decoding="async">
+            </div>
+            <div class="project-meta-row" style="margin-bottom: 6px;">
+              <span class="project-index">04</span>
+              <span class="project-category">Design System</span>
+            </div>
+            <h4 class="secondary-title" id="nordicos-title">Nordic OS</h4>
+            <p class="secondary-desc">
+              Unified design tokens and component standards engineered specifically for industrial vision apps.
+            </p>
+          </div>
+          <span class="project-action">Explore System <span aria-hidden="true">↗</span></span>
+        </a>
+
+        <!-- 05: Nordic Visitor (VMS) -->
+        <a href="vms.html" class="secondary-card" aria-labelledby="vms-title">
+          <div>
+            <div class="secondary-card-thumb">
+              <img src="assets/projects/nordic/nordic-vision-part-setup-step1.jpg" alt="Nordic Visitor management kiosk" loading="lazy" decoding="async">
+            </div>
+            <div class="project-meta-row" style="margin-bottom: 6px;">
+              <span class="project-index">05</span>
+              <span class="project-category">Kiosk UX</span>
+            </div>
+            <h4 class="secondary-title" id="vms-title">Nordic Visitor</h4>
+            <p class="secondary-desc">
+              Self-service industrial kiosk interface balancing strict plant security with rapid check-in flows.
+            </p>
+          </div>
+          <span class="project-action">View Case Study <span aria-hidden="true">↗</span></span>
+        </a>
+
+        <!-- 06: Extra Work & Lab -->
+        <a href="extra-work.html" class="secondary-card" aria-labelledby="extra-title">
+          <div>
+            <div class="secondary-card-thumb">
+              <img src="assets/projects/glide/glide-details.jpg" alt="Hardware CAD and exploratory design work" loading="lazy" decoding="async">
+            </div>
+            <div class="project-meta-row" style="margin-bottom: 6px;">
+              <span class="project-index">06</span>
+              <span class="project-category">Explorations</span>
+            </div>
+            <h4 class="secondary-title" id="extra-title">Extra Work &amp; Lab</h4>
+            <p class="secondary-desc">
+              Automotive form studies, physical CAD modeling, and tactile prototype experiments.
+            </p>
+          </div>
+          <span class="project-action">Browse Lab <span aria-hidden="true">↗</span></span>
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="site-footer" id="contact">
+    <div class="footer-wrap">
+      <div>Diksha Shinde · Interaction &amp; Industrial Designer</div>
+      <div class="footer-links">
+        <a href="mailto:dikshashinde1104@gmail.com">dikshashinde1104@gmail.com ↗</a>
+        <a href="design-system/index.html">Design System ↗</a>
+        <a href="#about">Back to Top ↑</a>
+      </div>
+    </div>
+  </footer>
 
 </body>
 </html>
