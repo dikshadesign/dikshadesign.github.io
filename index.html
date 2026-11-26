@@ -37,63 +37,32 @@
       -moz-osx-font-smoothing: grayscale;
     }
 
-    /* Top Sticky Navigation Bar */
-    .site-nav {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--line);
-      padding: 14px clamp(20px, 4vw, 56px);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.75rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      font-weight: 650;
-    }
-
-    .site-nav a {
-      color: inherit;
-      text-decoration: none;
-      transition: color 0.15s ease;
-    }
-
-    .site-nav a:hover {
-      color: var(--accent);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
-
     /* ==========================================================================
-       HERO SPREAD SECTION (Matching User Reference: Grid Systems 001 Spread)
+       HERO SPREAD SECTION (Fits 100vh in One View — No Header)
        ========================================================================== */
     .hero-spread {
-      min-height: calc(100vh - 46px);
+      height: 100vh;
+      max-height: 100vh;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: clamp(28px, 4vw, 56px);
+      padding: clamp(20px, 3.2vh, 44px) clamp(24px, 4vw, 56px);
       background: var(--hero-bg);
       border-bottom: 1px solid var(--line);
       position: relative;
+      overflow: hidden;
     }
 
     .hero-grid {
       display: grid;
       grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-      gap: clamp(32px, 5vw, 72px);
+      gap: clamp(24px, 4.5vw, 64px);
       align-items: stretch;
       max-width: 1400px;
       margin: 0 auto;
       width: 100%;
-      flex-grow: 1;
+      flex: 1;
+      min-height: 0;
     }
 
     /* Left Column: Editorial About & Photo Cluster */
@@ -101,24 +70,25 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding-right: clamp(0px, 2vw, 32px);
+      padding-right: clamp(0px, 2vw, 24px);
+      min-height: 0;
     }
 
     .hero-top-tag {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 750;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--ink);
-      margin: 0 0 20px;
+      margin: 0 0 clamp(10px, 1.8vh, 18px);
     }
 
     .hero-lead {
-      font-size: clamp(1.45rem, 2.5vw, 2.25rem);
-      line-height: 1.22;
+      font-size: clamp(1.35rem, 2.3vw, 2.15rem);
+      line-height: 1.2;
       font-weight: 600;
       letter-spacing: -0.03em;
-      margin: 0 0 20px;
+      margin: 0 0 clamp(10px, 1.8vh, 16px);
       color: var(--ink);
     }
 
@@ -128,23 +98,23 @@
     }
 
     .hero-bio {
-      font-size: clamp(0.86rem, 1.05vw, 0.96rem);
-      line-height: 1.65;
+      font-size: clamp(0.84rem, 1vw, 0.94rem);
+      line-height: 1.58;
       color: var(--ink-secondary);
       max-width: 52ch;
-      margin: 0 0 28px;
+      margin: 0 0 clamp(14px, 2.2vh, 24px);
     }
 
     /* Technical Micro-Columns (Swiss metadata) */
     .hero-meta-columns {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 20px;
+      gap: 18px;
       border-top: 1px solid var(--line);
-      padding-top: 16px;
-      margin-bottom: 32px;
+      padding-top: clamp(10px, 1.5vh, 14px);
+      margin-bottom: clamp(12px, 2vh, 22px);
       font-size: 0.72rem;
-      line-height: 1.45;
+      line-height: 1.4;
     }
 
     .meta-col-header {
@@ -159,25 +129,28 @@
       color: var(--ink-muted);
     }
 
-    /* Bottom Photo Cluster (Matching the 2 photo slots in user reference) */
+    /* Bottom Photo Cluster (2 personal photos fitting within 100vh) */
     .hero-photo-cluster {
       display: grid;
-      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-      gap: clamp(16px, 2vw, 28px);
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: clamp(14px, 1.8vw, 24px);
       align-items: start;
       border-top: 1px solid var(--line);
-      padding-top: 24px;
+      padding-top: clamp(12px, 2vh, 20px);
       margin-top: auto;
+      min-height: 0;
     }
 
     .photo-slot {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
+      min-height: 0;
     }
 
     .photo-slot-img {
       width: 100%;
+      height: clamp(120px, 25vh, 250px);
       background: #0f1013;
       border: 1px solid var(--line);
       overflow: hidden;
@@ -187,25 +160,23 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 20%;
       display: block;
       transition: transform 0.3s ease;
+    }
+
+    .photo-slot--sketch img {
+      object-position: center center;
+      filter: grayscale(100%) contrast(1.06);
     }
 
     .photo-slot:hover .photo-slot-img img {
       transform: scale(1.04);
     }
 
-    .photo-slot--tall .photo-slot-img {
-      aspect-ratio: 4 / 5;
-    }
-
-    .photo-slot--square .photo-slot-img {
-      aspect-ratio: 1 / 1;
-    }
-
     .photo-caption {
       font-size: 0.68rem;
-      line-height: 1.4;
+      line-height: 1.35;
       display: flex;
       flex-direction: column;
       gap: 2px;
@@ -231,27 +202,28 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 480px;
+      height: 100%;
+      min-height: 0;
     }
 
     .hero-col-right img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center;
+      object-position: center 25%;
       display: block;
-      filter: contrast(1.04) grayscale(8%);
+      filter: contrast(1.04) grayscale(100%);
     }
 
     .hero-art-tag {
       position: absolute;
-      bottom: 16px;
-      right: 18px;
+      bottom: 14px;
+      right: 16px;
       background: rgba(10, 10, 10, 0.85);
       backdrop-filter: blur(8px);
       color: #ffffff;
-      padding: 6px 12px;
-      font-size: 0.65rem;
+      padding: 5px 10px;
+      font-size: 0.64rem;
       font-weight: 600;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -264,13 +236,17 @@
       align-items: center;
       justify-content: space-between;
       border-top: 1px solid var(--line);
-      padding-top: 18px;
-      margin-top: 24px;
-      font-size: 0.72rem;
+      padding-top: clamp(10px, 1.5vh, 16px);
+      margin-top: clamp(12px, 2vh, 20px);
+      font-size: 0.7rem;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--ink-muted);
+      flex-shrink: 0;
+      max-width: 1400px;
+      width: 100%;
+      margin-inline: auto;
     }
 
     .scroll-hint {
@@ -568,6 +544,12 @@
        RESPONSIVE BREAKPOINTS
        ========================================================================== */
     @media (max-width: 992px) {
+      .hero-spread {
+        height: auto;
+        max-height: none;
+        overflow: visible;
+      }
+
       .hero-grid {
         grid-template-columns: 1fr;
       }
@@ -577,7 +559,7 @@
       }
 
       .hero-col-right {
-        min-height: 380px;
+        height: 420px;
         order: -1; /* Place portrait visual on top on tablet */
       }
 
@@ -610,113 +592,89 @@
       .hero-photo-cluster {
         grid-template-columns: 1fr;
       }
-
-      .site-nav {
-        padding: 12px 16px;
-      }
-
-      .nav-links {
-        gap: 16px;
-      }
     }
   </style>
 </head>
 
 <body class="home-body">
 
-  <!-- Top Sticky Bar -->
-  <header class="site-nav">
-    <div class="nav-brand">
-      <a href="#top">Diksha Shinde</a>
-    </div>
-    <div class="nav-tag" style="color: var(--ink-muted); font-weight: 500;">
-      Interaction &amp; Industrial Designer
-    </div>
-    <nav class="nav-links" aria-label="Primary navigation">
-      <a href="#about">About</a>
-      <a href="#work">Work (06)</a>
-      <a href="mailto:dikshashinde1104@gmail.com">Contact</a>
-    </nav>
-  </header>
-
   <!-- ========================================================================
-       HERO SPREAD SECTION (Editorial Monograph: User Reference Direction)
+       HERO SPREAD SECTION (One-View Cover — No Header, All Personal Photos)
        ======================================================================== -->
-  <section class="hero-spread" id="about" aria-label="Designer monograph and introduction">
+  <section class="hero-spread" id="about" aria-label="Diksha Shinde introduction">
     
     <div class="hero-grid">
       
-      <!-- Left Column: Editorial Statement & Photo Cluster -->
+      <!-- Left Column: Personal Intro & 2 Personal Photo Slots -->
       <div class="hero-col-left">
         <div>
-          <div class="hero-top-tag">Grid Systems 001 · Diksha Shinde</div>
+          <div class="hero-top-tag">Diksha Shinde · 01</div>
           
           <h1 class="hero-lead">
-            Turning engineering controls into <strong>guided workflows</strong>.
+            Hey, I’m <strong>Diksha</strong> — Interaction &amp; Industrial Designer.
           </h1>
 
           <p class="hero-bio">
-            I am an interaction and industrial designer from the National Institute of Design (NID). 
-            I design for complex systems — transforming multi-parameter computer vision calibration, 
-            industrial metrology, and physical product architectures into calm, human-scale digital workflows.
+            A National Institute of Design (NID) graduate working across industrial software, physical products, and mobility. 
+            Naturally curious and collaborative, I design calm, inclusive systems that make complex technology feel effortless and accessible to everyone.
           </p>
 
-          <!-- Swiss Micro-Columns -->
+          <!-- Swiss Micro-Columns (About Me) -->
           <div class="hero-meta-columns">
             <div>
-              <div class="meta-col-header">Industrial Software</div>
-              <div class="meta-col-desc">Guided vision inspection, calibration steps &amp; metrology UI</div>
+              <div class="meta-col-header">Background</div>
+              <div class="meta-col-desc">B.Des Industrial Design, NID · Tata Motors, Futuring Design, Lune Living &amp; Nordic</div>
             </div>
             <div>
-              <div class="meta-col-header">Physical Systems</div>
-              <div class="meta-col-desc">Hardware ergonomics, mobility platforms &amp; airflow enclosures</div>
+              <div class="meta-col-header">Practice</div>
+              <div class="meta-col-desc">Guided software workflows, physical prototyping &amp; inclusive human-centered systems</div>
             </div>
           </div>
         </div>
 
-        <!-- Bottom 2-Photo Cluster (Slots for photos from user reference) -->
+        <!-- Bottom 2-Photo Cluster (Personal Photos) -->
         <div class="hero-photo-cluster">
           
-          <!-- Photo Slot 1 (Tall / Portrait) -->
-          <div class="photo-slot photo-slot--tall">
+          <!-- Photo Slot 1 (Sketchbook candid) -->
+          <div class="photo-slot photo-slot--sketch">
             <div class="photo-slot-img">
-              <img src="assets/images/hero/hero-sub-photo-1.png" alt="Field observations on factory floor" loading="eager" decoding="async">
+              <img src="assets/images/hero/hero-sub-photo-1.jpg" alt="Diksha sketching vehicle concepts on the move" loading="eager" decoding="async">
             </div>
             <div class="photo-caption">
-              <strong>01 · Field Observations</strong>
-              <span>Operator workflows &amp; factory context</span>
+              <strong>01 · Process</strong>
+              <span>Sketching ideas on the move</span>
             </div>
           </div>
 
-          <!-- Photo Slot 2 (Square) -->
-          <div class="photo-slot photo-slot--square">
+          <!-- Photo Slot 2 (Portrait) -->
+          <div class="photo-slot">
             <div class="photo-slot-img">
-              <img src="assets/images/hero/hero-sub-photo-2.png" alt="Hardware ergonomics and tactile scale study" loading="eager" decoding="async">
+              <img src="assets/images/hero/hero-sub-photo-2.png" alt="Portrait of Diksha Shinde" loading="eager" decoding="async">
             </div>
             <div class="photo-caption">
-              <strong>02 · Modular Ergonomics</strong>
-              <span>Hardware prototyping &amp; scale</span>
+              <strong>02 · Diksha Shinde</strong>
+              <span>Mumbai · Bangalore</span>
             </div>
           </div>
 
         </div>
       </div>
 
-      <!-- Right Column: Massive Full-Height Hero Visual -->
-      <div class="hero-col-right" aria-label="Hero portrait visual">
-        <img src="assets/images/hero/hero-portrait-main.png" alt="Diksha Shinde editorial visual study" loading="eager" decoding="async">
-        <div class="hero-art-tag">Fig 01. / Systems &amp; Motion / 2026 Archive</div>
+      <!-- Right Column: Full-Height Personal Portrait -->
+      <div class="hero-col-right" aria-label="Portrait of Diksha Shinde">
+        <img src="assets/images/hero/hero-portrait-main.png" alt="Monochrome portrait of Diksha Shinde" loading="eager" decoding="async">
+        <div class="hero-art-tag">Fig 01. / Diksha Shinde</div>
       </div>
 
     </div>
 
     <!-- Hero Bottom Bar & Scroll Hint -->
     <footer class="hero-bottom-bar">
-      <div>Industrial Software &amp; Physical Products</div>
+      <div>Interaction &amp; Industrial Design</div>
       <a href="#work" class="scroll-hint" aria-label="Scroll to projects">
         Scroll to explore projects <span class="scroll-arrow" aria-hidden="true">↓</span>
       </a>
-      <div>Selected Archive (2026)</div>
+      <div>Portfolio (2026)</div>
     </footer>
 
   </section>
