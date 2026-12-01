@@ -3863,6 +3863,11 @@
       align-items: start;
     }
 
+    .rbac-editorial-list--2col {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
     .rbac-figure {
       margin: 0;
       padding-top: 14px;
@@ -5835,16 +5840,28 @@
           hierarchy, information density, and touch target size to suit each context, while keeping a consistent visual
           language across the independently developed apps.</p>
 
-        <!-- [ASSET: NORDIC-IMG-05] Cross-Application Screen Comparison -->
-        <figure class="fig" id="slot-nordic-img-05" style="margin-top: 24px;">
-          <img id="nordic-img-05" data-asset-id="NORDIC-IMG-05" src="assets/projects/nordic/nordic-cross-app.svg?v=2"
-            alt="Side-by-side application screens annotating differences in purpose, information density, and primary actions"
-            loading="lazy">
-          <figcaption class="fig-cap">
-            <span>Application density comparison</span>
-            <span>Different priorities and levels of detail, organized around each role’s primary tasks.</span>
-          </figcaption>
-        </figure>
+        <!-- HARDWARE SETUP & MODEL TRAINER (Work Environments · Shipped Context Screens) -->
+        <div class="rbac-editorial-list rbac-editorial-list--2col" id="slot-nordic-img-05" style="margin-top: 28px;" role="region" aria-label="Hardware Setup and Model Trainer screens">
+          <figure class="rbac-figure">
+            <div class="rbac-figure-meta">
+              <span class="rbac-figure-role">Hardware Setup · Stations &amp; Cameras</span>
+              <span class="rbac-figure-note">Links cameras, lighting wavelength, strobe triggers, and station calibration in two guided steps.</span>
+            </div>
+            <button type="button" class="rbac-shot-btn" data-rbac-img="assets/projects/nordic/nordic-hardware-setup.png" data-rbac-title="Hardware Setup · Stations &amp; Cameras" aria-label="Inspect Hardware Setup screenshot">
+              <img src="assets/projects/nordic/nordic-hardware-setup.png" alt="Nordic ONE Hardware Setup interface for Stations and Cameras" loading="lazy" decoding="async">
+            </button>
+          </figure>
+
+          <figure class="rbac-figure">
+            <div class="rbac-figure-meta">
+              <span class="rbac-figure-role">Model Trainer · Inference Sandbox</span>
+              <span class="rbac-figure-note">Validates trained defect models side-by-side with heatmaps, anomaly scores, and verdict thresholds.</span>
+            </div>
+            <button type="button" class="rbac-shot-btn" data-rbac-img="assets/projects/nordic/nordic-model-trainer.png" data-rbac-title="Model Trainer · Inference Sandbox" aria-label="Inspect Model Trainer Inference Sandbox screenshot">
+              <img src="assets/projects/nordic/nordic-model-trainer.png" alt="Nordic ONE Model Trainer Inference Sandbox interface" loading="lazy" decoding="async">
+            </button>
+          </figure>
+        </div>
       </div>
     </section>
 
