@@ -5055,8 +5055,10 @@
             <span class="nav-connector" aria-hidden="true"><span class="nav-connector-fill" data-seg="2"></span></span>
             <a href="#challenge" class="journey-pill" data-step="3">Floor UX</a>
             <span class="nav-connector" aria-hidden="true"><span class="nav-connector-fill" data-seg="3"></span></span>
+            <!-- COMMENTED OUT: Journey
             <a href="#factory-flow" class="journey-pill" data-step="4">Journey</a>
             <span class="nav-connector" aria-hidden="true"><span class="nav-connector-fill" data-seg="4"></span></span>
+            -->
             <!-- COMMENTED OUT: Shared UI
             <a href="#platform-design" class="journey-pill" data-step="5">Shared UI</a>
             <span class="nav-connector" aria-hidden="true"><span class="nav-connector-fill" data-seg="5"></span></span>
@@ -5761,23 +5763,31 @@
         </figure>
 
         <!-- OUTCOME CALLOUT -->
-        <div class="key-callout" style="margin-top: 48px; margin-bottom: 48px;">
+        <div class="key-callout" style="margin-top: 48px; margin-bottom: 0;">
           <span>CALIBRATION BENCHMARK · OUTCOME</span>
           <p>In end-to-end calibration walkthroughs with engineering, the guided flow took around <strong>30
               minutes</strong>, compared with more than <strong>3.5 hours</strong> in the previous developer-assisted
             process.</p>
         </div>
+      </div>
+    </section>
 
-        <!-- OVERSIZED EDITORIAL DISPLAY STATEMENT (ROLE-BASED VIEWS) -->
-        <div class="ixd-statement" style="margin-top: 64px;">
-          <span class="ixd-statement-eyebrow">Interaction Design · Role-Based Views</span>
-          <div>The same product, <strong>shaped around different roles.</strong></div>
+    <section class="section wrap" id="challenge">
+      <div class="sec-label">
+        <span class="sec-num">03</span>
+        <span class="sec-title">Floor UX</span>
+      </div>
+      <div class="sec-content">
+        <div class="ixd-statement" style="margin-top: 0;">
+          <span class="ixd-statement-eyebrow">Interaction Design · Roles &amp; Work Environments</span>
+          <div>One system, <strong>shaped around different roles and work settings.</strong></div>
         </div>
 
-        <p>I adapted the interface to the needs of shop-floor operators, QA engineers, and plant managers. Operators see
-          larger, simpler controls for use on the floor. QA engineers get access to detailed inspection tools. Managers
-          see a higher-level view for monitoring work.</p>
+        <p>Shop-floor operators, optical QA engineers, and plant managers work in very different conditions. I adjusted
+          screen hierarchy, information density, and control size to fit each role—from gloved line monitoring and
+          hardware commissioning to precision metrology, model validation, and executive quality oversight.</p>
 
+        <!-- Row 1: Role-Based Views (3 columns) -->
         <div class="rbac-editorial-list" id="slot-nordic-img-02a" style="margin-top: 32px;" role="region" aria-label="Role-based interface screens">
           <!-- 01: Shop-Floor Operator -->
           <figure class="rbac-figure">
@@ -5813,6 +5823,29 @@
           </figure>
         </div>
 
+        <!-- Row 2: Hardware Setup & Model Trainer (2 columns) -->
+        <div class="rbac-editorial-list rbac-editorial-list--2col" id="slot-nordic-img-05" style="margin-top: 28px;" role="region" aria-label="Hardware Setup and Model Trainer screens">
+          <figure class="rbac-figure">
+            <div class="rbac-figure-meta">
+              <span class="rbac-figure-role">04 · Hardware Setup — Stations &amp; Cameras</span>
+              <span class="rbac-figure-note">Links cameras, lighting wavelength, strobe triggers, and station calibration in two guided steps.</span>
+            </div>
+            <button type="button" class="rbac-shot-btn" data-rbac-img="assets/projects/nordic/nordic-hardware-setup.png" data-rbac-title="04 · Hardware Setup — Stations &amp; Cameras" aria-label="Inspect Hardware Setup screenshot">
+              <img src="assets/projects/nordic/nordic-hardware-setup.png" alt="Nordic ONE Hardware Setup interface for Stations and Cameras" loading="lazy" decoding="async">
+            </button>
+          </figure>
+
+          <figure class="rbac-figure">
+            <div class="rbac-figure-meta">
+              <span class="rbac-figure-role">05 · Model Trainer — Inference Sandbox</span>
+              <span class="rbac-figure-note">Validates trained defect models side-by-side with heatmaps, anomaly scores, and verdict thresholds.</span>
+            </div>
+            <button type="button" class="rbac-shot-btn" data-rbac-img="assets/projects/nordic/nordic-model-trainer.png" data-rbac-title="05 · Model Trainer — Inference Sandbox" aria-label="Inspect Model Trainer Inference Sandbox screenshot">
+              <img src="assets/projects/nordic/nordic-model-trainer.png" alt="Nordic ONE Model Trainer Inference Sandbox interface" loading="lazy" decoding="async">
+            </button>
+          </figure>
+        </div>
+
         <div class="rbac-lightbox" id="rbac-lightbox" role="dialog" aria-modal="true" aria-labelledby="rbac-lightbox-title">
           <div class="rbac-lightbox-dialog">
             <div class="rbac-lightbox-bar">
@@ -5825,47 +5858,8 @@
       </div>
     </section>
 
-    <section class="section wrap" id="challenge">
-      <div class="sec-label">
-        <span class="sec-num">03</span>
-        <span class="sec-title">Floor UX</span>
-      </div>
-      <div class="sec-content">
-        <div class="ixd-statement" style="margin-top: 0;">
-          <span class="ixd-statement-eyebrow">Work Environments</span>
-          <div>Designing for <strong>different work settings.</strong></div>
-        </div>
-
-        <p>Shop-floor operators and desk-based QA teams use the software in different conditions. I adjusted screen
-          hierarchy, information density, and touch target size to suit each context, while keeping a consistent visual
-          language across the independently developed apps.</p>
-
-        <!-- HARDWARE SETUP & MODEL TRAINER (Work Environments · Shipped Context Screens) -->
-        <div class="rbac-editorial-list rbac-editorial-list--2col" id="slot-nordic-img-05" style="margin-top: 28px;" role="region" aria-label="Hardware Setup and Model Trainer screens">
-          <figure class="rbac-figure">
-            <div class="rbac-figure-meta">
-              <span class="rbac-figure-role">Hardware Setup · Stations &amp; Cameras</span>
-              <span class="rbac-figure-note">Links cameras, lighting wavelength, strobe triggers, and station calibration in two guided steps.</span>
-            </div>
-            <button type="button" class="rbac-shot-btn" data-rbac-img="assets/projects/nordic/nordic-hardware-setup.png" data-rbac-title="Hardware Setup · Stations &amp; Cameras" aria-label="Inspect Hardware Setup screenshot">
-              <img src="assets/projects/nordic/nordic-hardware-setup.png" alt="Nordic ONE Hardware Setup interface for Stations and Cameras" loading="lazy" decoding="async">
-            </button>
-          </figure>
-
-          <figure class="rbac-figure">
-            <div class="rbac-figure-meta">
-              <span class="rbac-figure-role">Model Trainer · Inference Sandbox</span>
-              <span class="rbac-figure-note">Validates trained defect models side-by-side with heatmaps, anomaly scores, and verdict thresholds.</span>
-            </div>
-            <button type="button" class="rbac-shot-btn" data-rbac-img="assets/projects/nordic/nordic-model-trainer.png" data-rbac-title="Model Trainer · Inference Sandbox" aria-label="Inspect Model Trainer Inference Sandbox screenshot">
-              <img src="assets/projects/nordic/nordic-model-trainer.png" alt="Nordic ONE Model Trainer Inference Sandbox interface" loading="lazy" decoding="async">
-            </button>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 04: Connecting Production, Inspection & Quality -->
+    <!-- COMMENTED OUT: SECTION 04 (Journey / Defect Workflow)
+    [!-- SECTION 04: Connecting Production, Inspection & Quality --]
     <section class="section wrap" id="factory-flow">
       <div class="sec-label">
         <span class="sec-num">04</span>
@@ -5883,10 +5877,10 @@
           (Planning → Execution → Inspection)</strong> with a <strong>quality exception branch (Non-Conformance &amp;
           Interlock)</strong> to show how systems relate in a factory.</p>
 
-        <!-- [ASSET: NORDIC-IMG-06] Native 4-Card End-to-End Industrial Flow -->
+        [!-- [ASSET: NORDIC-IMG-06] Native 4-Card End-to-End Industrial Flow --]
         <div class="flow-showcase" id="slot-nordic-img-06" role="region" aria-label="End-to-end defect workflow across ERP, MES, Vision, and EQMS">
           <div class="flow-cards-grid">
-            <!-- Step 01: ERP -->
+            [!-- Step 01: ERP --]
             <article class="flow-step-card">
               <div class="flow-step-head flow-step-head--erp">01 / Plan the Work — ERP</div>
               <div class="flow-step-body">
@@ -5900,7 +5894,7 @@
               <div class="flow-step-foot">✓ Handshake: ERP ↔ MES API</div>
             </article>
 
-            <!-- Step 02: MES -->
+            [!-- Step 02: MES --]
             <article class="flow-step-card">
               <div class="flow-step-head flow-step-head--mes">02 / Execute the Work — MES</div>
               <div class="flow-step-body">
@@ -5914,7 +5908,7 @@
               <div class="flow-step-foot flow-step-foot--mes">✓ Part routed to Inspection Cell</div>
             </article>
 
-            <!-- Step 03: Vision -->
+            [!-- Step 03: Vision --]
             <article class="flow-step-card">
               <div class="flow-step-head flow-step-head--vision">03 / Inspect Result — Vision</div>
               <div class="flow-step-body">
@@ -5933,7 +5927,7 @@
               </div>
             </article>
 
-            <!-- Step 04: EQMS -->
+            [!-- Step 04: EQMS --]
             <article class="flow-step-card flow-step-card--eqms">
               <div class="flow-step-head flow-step-head--eqms">04 / Quality Issue — EQMS</div>
               <div class="flow-step-body">
@@ -5947,13 +5941,9 @@
               <div class="flow-step-foot flow-step-foot--eqms">⚡ Interlock: MES Line Halted</div>
             </article>
           </div>
-
-          <div class="flow-interlock-bar">
-            Automated Safety Interlock: EQMS halts Line 03 CNC until quality sign-off
-          </div>
         </div>
 
-        <!-- Architecture Reality: Implemented Vision Work vs Prototype Downstream Handoffs -->
+        [!-- Architecture Reality: Implemented Vision Work vs Prototype Downstream Handoffs --]
         <div class="challenge-dual-grid" style="margin-top: 36px; margin-bottom: 48px;">
           <div class="challenge-panel">
             <div class="principle-num" style="margin-bottom: 6px;">Nordic Vision · Implemented work
@@ -5971,7 +5961,7 @@
           </div>
         </div>
 
-        <!-- Floor UX · Design exploration -->
+        [!-- Floor UX · Design exploration --]
         <div class="floor-ux-panel" style="margin-top: 48px; border-top: 1px solid #e6e9ef; padding-top: 36px;">
           <div class="principle-num" style="color: #64748b; margin-bottom: 8px;">Floor UX · Design exploration</div>
           <h3 class="sec-subhead" style="margin-top: 0; margin-bottom: 12px;">Reducing distractions on the shop floor
@@ -6001,6 +5991,8 @@
         </div>
       </div>
     </section>
+
+    -->
 
     <!-- COMMENTED OUT: SECTION 05 (Shared Workspace Navigation & Findability)
     <section class="section wrap" id="platform-design">
@@ -6703,7 +6695,7 @@
 
       // Sticky Nav Horizontal Progress Spine (Real-Time Per-Chapter Connector Fill)
       (function initNavStepper() {
-        var anchorIds = ['hero-heading', /* 'scope-ia', */ 'role', 'challenge', 'factory-flow', /* 'platform-design', */ 'outcome'];
+        var anchorIds = ['hero-heading', /* 'scope-ia', */ 'role', 'challenge', /* 'factory-flow', */ /* 'platform-design', */ 'outcome'];
         var navPills = document.querySelectorAll('#top-nav .journey-pill');
         var segFills = document.querySelectorAll('#top-nav .nav-connector-fill');
         if (!navPills.length) return;
@@ -6837,6 +6829,7 @@
             mood: 'focused',
             text: "Same design system, two physical worlds — gloved hands on a loud line need large 48px touch targets, while office desks need high data density."
           },
+          /*
           {
             id: 'factory-flow',
             code: '04',
@@ -6844,6 +6837,7 @@
             mood: 'confident',
             text: "A single micro-crack shouldn't wait for paper sheets or emails — one detection now pauses the line and logs the ticket."
           },
+          */
           /*
           {
             id: 'platform-design',
