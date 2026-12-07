@@ -14,7 +14,7 @@
   <style>
     :root {
       --hero-bg: #ffffff;
-      --section-bg: #fafaf8;
+      --section-bg: #ffffff;
       --ink: #0a0a0a;
       --ink-secondary: #4a4e57;
       --ink-muted: #717684;
@@ -23,8 +23,10 @@
       --accent: #ff4713;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+      font-variant-numeric: tabular-nums;
     }
 
     body.home-body {
@@ -312,36 +314,42 @@
       gap: clamp(48px, 6vw, 84px);
     }
 
-    /* Individual Flagship Project Card */
+    /* Individual Flagship Project Card (Top 2-Col Info + Full-Width Banner, No Outer Box) */
     .project-card {
-      display: grid;
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      gap: clamp(24px, 4vw, 56px);
-      align-items: center;
-      background: #ffffff;
-      border: 1px solid var(--line);
-      padding: clamp(24px, 3.5vw, 44px);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(20px, 2.8vw, 32px);
+      background: transparent;
+      border: none;
+      padding: 0;
       text-decoration: none;
       color: inherit;
-      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.2s ease;
-    }
-
-    .project-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.08);
-      border-color: rgba(0, 0, 0, 0.2);
     }
 
     .project-info {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 16px 48px;
+      align-items: start;
+    }
+
+    .project-title-col {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 6px;
+    }
+
+    .project-desc-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
     }
 
     .project-meta-row {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.08em;
@@ -354,10 +362,12 @@
 
     .project-category {
       color: var(--ink-muted);
+      font-size: 0.85rem;
+      font-weight: 500;
     }
 
     .project-name {
-      font-size: clamp(1.6rem, 2.6vw, 2.3rem);
+      font-size: clamp(1.5rem, 2.4vw, 2.1rem);
       line-height: 1.15;
       font-weight: 700;
       letter-spacing: -0.03em;
@@ -366,11 +376,29 @@
     }
 
     .project-summary {
-      font-size: 0.88rem;
-      line-height: 1.65;
+      font-size: 0.92rem;
+      line-height: 1.6;
       color: var(--ink-secondary);
       margin: 0;
-      max-width: 42ch;
+      max-width: 56ch;
+    }
+
+    .project-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 18px;
+      background: #111111;
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .project-card:hover .project-btn {
+      background: var(--accent);
+      transform: translateX(3px);
     }
 
     .project-action {
@@ -386,14 +414,15 @@
       transition: color 0.15s ease, transform 0.15s ease;
     }
 
-    .project-card:hover .project-action {
+    .secondary-card:hover .project-action {
       color: var(--accent);
       transform: translateX(4px);
     }
 
     .project-media {
       position: relative;
-      aspect-ratio: 16 / 10;
+      width: 100%;
+      aspect-ratio: 21 / 9;
       background: #111215;
       border: 1px solid var(--line);
       overflow: hidden;
@@ -408,13 +437,18 @@
     }
 
     .project-card:hover .project-media img {
-      transform: scale(1.035);
+      transform: scale(1.02);
     }
 
     /* Software interface containment */
     .project-media--software img {
       object-fit: contain;
       background: #0d0f12;
+    }
+
+    .project-media--banner {
+      aspect-ratio: 1401 / 550;
+      background: #ffffff;
     }
 
     /* Secondary Projects Matrix */
@@ -428,21 +462,14 @@
     }
 
     .secondary-card {
-      background: #ffffff;
-      border: 1px solid var(--line);
-      padding: clamp(20px, 2.5vw, 32px);
+      background: transparent;
+      border: none;
+      padding: 0;
       text-decoration: none;
       color: inherit;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.2s ease;
-    }
-
-    .secondary-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.06);
-      border-color: rgba(0, 0, 0, 0.2);
     }
 
     .secondary-card-thumb {
@@ -574,6 +601,11 @@
         grid-template-columns: 1fr;
       }
 
+      .project-info {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
       .secondary-projects-grid {
         grid-template-columns: 1fr;
       }
@@ -588,10 +620,264 @@
         grid-template-columns: 1fr;
       }
     }
+
+    /* ==========================================================================
+       NON-HOVER MICRO-INTERACTIONS (Scroll, Entrance, Click Detent, Clipboard)
+       ========================================================================== */
+    .scroll-progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: #111111;
+      transform-origin: left center;
+      transform: scaleX(0);
+      z-index: 9999;
+      pointer-events: none;
+    }
+
+    /* Hero Entrance Choreography */
+    @keyframes heroRevealUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes heroRevealClip {
+      from {
+        opacity: 0;
+        clip-path: inset(6% 0 0 0);
+      }
+      to {
+        opacity: 1;
+        clip-path: inset(0 0 0 0);
+      }
+    }
+
+    .hero-top-tag {
+      animation: heroRevealUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .hero-intro-row {
+      animation: heroRevealUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+    }
+
+    .photo-main-sub {
+      animation: heroRevealClip 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+    }
+
+    .photo-side-sub {
+      animation: heroRevealClip 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+    }
+
+    .photo-side-captions {
+      animation: heroRevealUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+    }
+
+    .hero-col-right {
+      animation: heroRevealClip 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+    }
+
+    /* Scroll-Revealed Elements */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-item.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Tactile Click Detent (Active Press Feedback — Zero Hover) */
+    .project-btn:active,
+    .side-caption-link:active,
+    .footer-copy-btn:active {
+      transform: scale(0.975);
+    }
+
+    .footer-copy-btn {
+      appearance: none;
+      background: #F2F3F5;
+      border: 1px solid #E2E4E8;
+      color: #111111;
+      padding: 5px 10px;
+      font-size: 0.72rem;
+      font-weight: 650;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.12s ease;
+    }
+
+    .footer-copy-btn.is-copied {
+      background: #111111;
+      color: #FFFFFF;
+      border-color: #111111;
+    }
+
+    /* Interactive Work Filter Bar */
+    .work-filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: clamp(28px, 4vw, 44px);
+    }
+
+    .work-filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .work-filter-btn {
+      appearance: none;
+      background: #FFFFFF;
+      border: 1px solid #E2E4E8;
+      color: #595E68;
+      padding: 7px 14px;
+      font-size: 0.72rem;
+      font-weight: 650;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.12s ease;
+    }
+
+    .work-filter-btn:active {
+      transform: scale(0.975);
+    }
+
+    .work-filter-btn.is-active {
+      background: #111111;
+      color: #FFFFFF;
+      border-color: #111111;
+    }
+
+    .work-filter-count {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #595E68;
+    }
+
+    .is-filtered-out {
+      display: none !important;
+    }
+
+    /* Hero Photo Click-to-Inspect Trigger & Modal */
+    .hero-photo-trigger {
+      cursor: zoom-in;
+    }
+
+    .hero-photo-trigger:active {
+      transform: scale(0.99);
+    }
+
+    .home-photo-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(17, 17, 17, 0.88);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .home-photo-modal.is-open {
+      display: flex;
+    }
+
+    .home-photo-dialog {
+      max-width: min(920px, 92vw);
+      max-height: 90vh;
+      background: #FFFFFF;
+      border: 1px solid #E2E4E8;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transform: scale(0.96);
+      opacity: 0;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    .home-photo-modal.is-open .home-photo-dialog {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .home-photo-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.75rem;
+      font-weight: 650;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #111111;
+    }
+
+    .home-photo-controls {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .home-modal-btn {
+      appearance: none;
+      border: 1px solid #E2E4E8;
+      background: #FFFFFF;
+      color: #111111;
+      font-size: 0.72rem;
+      font-weight: 650;
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+
+    .home-modal-btn:active {
+      transform: scale(0.96);
+    }
+
+    .home-photo-img {
+      max-width: 100%;
+      max-height: calc(90vh - 82px);
+      object-fit: contain;
+      display: block;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-top-tag,
+      .hero-intro-row,
+      .photo-main-sub,
+      .photo-side-sub,
+      .photo-side-captions,
+      .hero-col-right {
+        animation: none !important;
+      }
+      .reveal-item {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
   </style>
 </head>
 
 <body class="home-body">
+  <div class="scroll-progress-bar" id="home-scroll-progress" aria-hidden="true"></div>
 
   <!-- ========================================================================
        HERO SPREAD SECTION (Exact Proportions of Grid Systems 001 Reference)
@@ -627,13 +913,13 @@
         <div class="hero-photo-cluster">
           
           <!-- Photo 1: Large Vertical/Square Left Image -->
-          <div class="photo-main-sub">
+          <div class="photo-main-sub hero-photo-trigger" data-photo-idx="0" role="button" tabindex="0" aria-label="Inspect sketching photo">
             <img src="assets/images/hero/hero-sub-photo-1.jpg" alt="Diksha sketching concepts on the move" loading="eager" decoding="async">
           </div>
 
           <!-- Photo 2 + Stacked Micro-Captions Below -->
           <div class="photo-side-col">
-            <div class="photo-side-sub">
+            <div class="photo-side-sub hero-photo-trigger" data-photo-idx="1" role="button" tabindex="0" aria-label="Inspect portrait photo">
               <img src="assets/images/hero/hero-sub-photo-2.png" alt="Portrait of Diksha Shinde" loading="eager" decoding="async">
             </div>
 
@@ -653,7 +939,7 @@
       </div>
 
       <!-- Right Column: Clean Full-Height Portrait -->
-      <div class="hero-col-right" aria-label="Portrait of Diksha Shinde">
+      <div class="hero-col-right hero-photo-trigger" data-photo-idx="2" role="button" tabindex="0" aria-label="Inspect main portrait of Diksha Shinde">
         <img src="assets/images/hero/hero-portrait-main.png" alt="Monochrome portrait of Diksha Shinde" loading="eager" decoding="async">
       </div>
 
@@ -680,44 +966,63 @@
         </p>
       </header>
 
+      <!-- Filter Bar -->
+      <div class="work-filter-bar" role="group" aria-label="Filter projects by discipline">
+        <div class="work-filter-pills">
+          <button type="button" class="work-filter-btn is-active" data-filter="all">All (06)</button>
+          <button type="button" class="work-filter-btn" data-filter="software">Software (03)</button>
+          <button type="button" class="work-filter-btn" data-filter="industrial">Industrial (02)</button>
+          <button type="button" class="work-filter-btn" data-filter="mobility">Mobility (01)</button>
+        </div>
+        <span class="work-filter-count" id="work-filter-count">Showing 6 of 6 projects · Press 1–6 to open</span>
+      </div>
+
       <!-- Flagship Case Studies -->
       <div class="projects-grid">
         
         <!-- Project 01: Nordic ONE -->
-        <article>
+        <article data-cat="software">
           <a href="nordic.html" class="project-card" aria-labelledby="nordic-title">
             <div class="project-info">
-              <div class="project-meta-row">
-                <span class="project-index">01</span>
+              <div class="project-title-col">
+                <div class="project-meta-row">
+                  <span class="project-index">01</span>
+                </div>
+                <h3 class="project-name" id="nordic-title">Nordic ONE</h3>
                 <span class="project-category">Industrial Software · Computer Vision</span>
               </div>
-              <h3 class="project-name" id="nordic-title">Nordic ONE</h3>
-              <p class="project-summary">
-                Guiding factory operators through multi-step camera calibration, geometric metrology, 
-                and live defect inspection without exposing raw engineering parameters.
-              </p>
-              <span class="project-action">Read Case Study <span aria-hidden="true">↗</span></span>
+              <div class="project-desc-col">
+                <p class="project-summary">
+                  Guiding factory operators through multi-step camera calibration, geometric metrology, 
+                  and live defect inspection without exposing raw engineering parameters.
+                </p>
+                <span class="project-btn">Read Case Study <span aria-hidden="true">→</span></span>
+              </div>
             </div>
-            <div class="project-media project-media--software">
-              <img src="assets/projects/nordic/nordic-vision-live-inspection.jpg" alt="Nordic ONE industrial inspection interface" loading="lazy" decoding="async">
+            <div class="project-media project-media--banner">
+              <img src="assets/projects/nordic/nordic-one-banner.png" alt="Nordic ONE industrial software ecosystem banner" loading="lazy" decoding="async">
             </div>
           </a>
         </article>
 
         <!-- Project 02: AERA -->
-        <article>
+        <article data-cat="industrial">
           <a href="aera.html" class="project-card" aria-labelledby="aera-title">
             <div class="project-info">
-              <div class="project-meta-row">
-                <span class="project-index">02</span>
+              <div class="project-title-col">
+                <div class="project-meta-row">
+                  <span class="project-index">02</span>
+                </div>
+                <h3 class="project-name" id="aera-title">AERA</h3>
                 <span class="project-category">Industrial Design · Airflow Architecture</span>
               </div>
-              <h3 class="project-name" id="aera-title">AERA</h3>
-              <p class="project-summary">
-                Designing how clean air flows through modern commercial spaces — balancing discrete ceiling integration 
-                with tactile filter serviceability.
-              </p>
-              <span class="project-action">Read Case Study <span aria-hidden="true">↗</span></span>
+              <div class="project-desc-col">
+                <p class="project-summary">
+                  Designing how clean air flows through modern commercial spaces — balancing discrete ceiling integration 
+                  with tactile filter serviceability.
+                </p>
+                <span class="project-btn">Read Case Study <span aria-hidden="true">→</span></span>
+              </div>
             </div>
             <div class="project-media">
               <img src="assets/projects/aera/aera-hero.png" alt="AERA air purifier hardware rendering" loading="lazy" decoding="async">
@@ -726,19 +1031,23 @@
         </article>
 
         <!-- Project 03: Tata GLIDE -->
-        <article>
+        <article data-cat="mobility">
           <a href="glide.html" class="project-card" aria-labelledby="glide-title">
             <div class="project-info">
-              <div class="project-meta-row">
-                <span class="project-index">03</span>
+              <div class="project-title-col">
+                <div class="project-meta-row">
+                  <span class="project-index">03</span>
+                </div>
+                <h3 class="project-name" id="glide-title">Tata GLIDE</h3>
                 <span class="project-category">Mobility Concept · Modular Vehicle Platform</span>
               </div>
-              <h3 class="project-name" id="glide-title">Tata GLIDE</h3>
-              <p class="project-summary">
-                Designing an adaptable electric vehicle platform that empowers local vendors to shift effortlessly 
-                between city delivery transit and open street retail.
-              </p>
-              <span class="project-action">Read Case Study <span aria-hidden="true">↗</span></span>
+              <div class="project-desc-col">
+                <p class="project-summary">
+                  Designing an adaptable electric vehicle platform that empowers local vendors to shift effortlessly 
+                  between city delivery transit and open street retail.
+                </p>
+                <span class="project-btn">Read Case Study <span aria-hidden="true">→</span></span>
+              </div>
             </div>
             <div class="project-media">
               <img src="assets/projects/glide/glide-hero.jpg" alt="Tata GLIDE electric vehicle concept" loading="lazy" decoding="async">
@@ -752,7 +1061,7 @@
       <div class="secondary-projects-grid">
         
         <!-- 04: Nordic OS -->
-        <a href="nordicos.html" class="secondary-card" aria-labelledby="nordicos-title">
+        <a href="nordicos.html" class="secondary-card" data-cat="software" aria-labelledby="nordicos-title">
           <div>
             <div class="secondary-card-thumb">
               <img src="assets/projects/nordic/nordic-vision-files-standards.jpg" alt="Nordic OS design system standards" loading="lazy" decoding="async">
@@ -770,7 +1079,7 @@
         </a>
 
         <!-- 05: Nordic Visitor (VMS) -->
-        <a href="vms.html" class="secondary-card" aria-labelledby="vms-title">
+        <a href="vms.html" class="secondary-card" data-cat="software" aria-labelledby="vms-title">
           <div>
             <div class="secondary-card-thumb">
               <img src="assets/projects/nordic/nordic-vision-part-setup-step1.jpg" alt="Nordic Visitor management kiosk" loading="lazy" decoding="async">
@@ -788,7 +1097,7 @@
         </a>
 
         <!-- 06: Extra Work & Lab -->
-        <a href="extra-work.html" class="secondary-card" aria-labelledby="extra-title">
+        <a href="extra-work.html" class="secondary-card" data-cat="industrial" aria-labelledby="extra-title">
           <div>
             <div class="secondary-card-thumb">
               <img src="assets/projects/glide/glide-details.jpg" alt="Hardware CAD and exploratory design work" loading="lazy" decoding="async">
@@ -819,11 +1128,208 @@
       <div>Diksha Shinde · Interaction &amp; Industrial Designer</div>
       <div class="footer-links">
         <a href="mailto:dikshashinde1104@gmail.com">dikshashinde1104@gmail.com ↗</a>
+        <button type="button" class="footer-copy-btn" id="copy-email-btn" data-email="dikshashinde1104@gmail.com">Copy Email</button>
         <a href="design-system/index.html">Design System ↗</a>
-        <a href="#about">Back to Top ↑</a>
+        <a href="#about" id="back-to-top-link">Back to Top ↑</a>
       </div>
     </div>
   </footer>
+
+  <!-- Hero Photo Inspector Modal -->
+  <div class="home-photo-modal" id="home-photo-modal" role="dialog" aria-modal="true" aria-labelledby="home-photo-title">
+    <div class="home-photo-dialog">
+      <div class="home-photo-bar">
+        <span id="home-photo-title">01 / 03 — Sketching on the move</span>
+        <div class="home-photo-controls">
+          <button type="button" class="home-modal-btn" id="home-photo-prev" aria-label="Previous photo">← Prev</button>
+          <button type="button" class="home-modal-btn" id="home-photo-next" aria-label="Next photo">Next →</button>
+          <button type="button" class="home-modal-btn" id="home-photo-close" aria-label="Close photo inspector">Close ×</button>
+        </div>
+      </div>
+      <img class="home-photo-img" id="home-photo-img" src="" alt="">
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 1. Scroll-Linked Progress Bar & Hero Parallax
+      var progressBar = document.getElementById('home-scroll-progress');
+      var heroImg = document.querySelector('.hero-col-right img');
+      var ticking = false;
+
+      function onScroll() {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(function () {
+          var y = window.scrollY || document.documentElement.scrollTop || 0;
+          var maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          if (progressBar) {
+            progressBar.style.transform = 'scaleX(' + Math.min(1, Math.max(0, y / maxScroll)).toFixed(4) + ')';
+          }
+          if (heroImg && !prefersReduced && window.innerWidth > 992) {
+            var shift = Math.min(48, y * 0.08);
+            heroImg.style.transform = 'translateY(' + shift.toFixed(1) + 'px) scale(1.04)';
+          }
+          ticking = false;
+        });
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      // 2. Staggered Scroll-Reveal Choreography
+      var revealTargets = document.querySelectorAll('.section-header, .project-card, .secondary-card');
+      revealTargets.forEach(function (el, idx) {
+        el.classList.add('reveal-item');
+        if (el.classList.contains('secondary-card')) {
+          el.style.transitionDelay = ((idx % 3) * 80) + 'ms';
+        }
+      });
+
+      if ('IntersectionObserver' in window && !prefersReduced) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-revealed');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+        revealTargets.forEach(function (el) { io.observe(el); });
+      } else {
+        revealTargets.forEach(function (el) { el.classList.add('is-revealed'); });
+      }
+
+      // 3. Smooth Anchor Scroll
+      document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          var id = link.getAttribute('href').slice(1);
+          var target = id ? document.getElementById(id) : null;
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      // 4. Click-to-Copy Email Micro-Interaction
+      var copyBtn = document.getElementById('copy-email-btn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          var email = copyBtn.getAttribute('data-email');
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(showCopied);
+          } else {
+            showCopied();
+          }
+          function showCopied() {
+            copyBtn.textContent = 'Copied ✓';
+            copyBtn.classList.add('is-copied');
+            setTimeout(function () {
+              copyBtn.textContent = 'Copy Email';
+              copyBtn.classList.remove('is-copied');
+            }, 2000);
+          }
+        });
+      }
+
+      // 5. Interactive Discipline Filter Bar
+      var filterBtns = document.querySelectorAll('.work-filter-btn[data-filter]');
+      var filterItems = document.querySelectorAll('[data-cat]');
+      var countEl = document.getElementById('work-filter-count');
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var cat = btn.getAttribute('data-filter');
+          filterBtns.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+          var shown = 0;
+          filterItems.forEach(function (item) {
+            var match = (cat === 'all' || item.getAttribute('data-cat') === cat);
+            item.classList.toggle('is-filtered-out', !match);
+            if (match) {
+              shown++;
+              var card = item.classList.contains('reveal-item') ? item : item.querySelector('.reveal-item');
+              if (card) {
+                card.classList.remove('is-revealed');
+                void card.offsetWidth;
+                card.classList.add('is-revealed');
+              }
+            }
+          });
+          if (countEl) {
+            countEl.textContent = 'Showing ' + shown + ' of ' + filterItems.length + ' projects · Press 1–6 to open';
+          }
+        });
+      });
+
+      // 6. Hero Photo Inspector Modal (Click / Arrow Keys)
+      var photos = [
+        { src: 'assets/images/hero/hero-sub-photo-1.jpg', title: '01 / 03 — Sketching concepts on the move' },
+        { src: 'assets/images/hero/hero-sub-photo-2.png', title: '02 / 03 — Diksha Shinde' },
+        { src: 'assets/images/hero/hero-portrait-main.png', title: '03 / 03 — Diksha Shinde · Portrait' }
+      ];
+      var modal = document.getElementById('home-photo-modal');
+      var modalImg = document.getElementById('home-photo-img');
+      var modalTitle = document.getElementById('home-photo-title');
+      var activePhoto = 0;
+
+      function showPhoto(idx) {
+        activePhoto = (idx + photos.length) % photos.length;
+        modalImg.src = photos[activePhoto].src;
+        modalImg.alt = photos[activePhoto].title;
+        modalTitle.textContent = photos[activePhoto].title;
+        modal.classList.add('is-open');
+      }
+
+      document.querySelectorAll('.hero-photo-trigger').forEach(function (el) {
+        el.addEventListener('click', function () {
+          showPhoto(parseInt(el.getAttribute('data-photo-idx') || '0', 10));
+        });
+        el.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            showPhoto(parseInt(el.getAttribute('data-photo-idx') || '0', 10));
+          }
+        });
+      });
+
+      var prevBtn = document.getElementById('home-photo-prev');
+      var nextBtn = document.getElementById('home-photo-next');
+      var closeBtn = document.getElementById('home-photo-close');
+      if (prevBtn) prevBtn.addEventListener('click', function () { showPhoto(activePhoto - 1); });
+      if (nextBtn) nextBtn.addEventListener('click', function () { showPhoto(activePhoto + 1); });
+      if (closeBtn) closeBtn.addEventListener('click', function () { modal.classList.remove('is-open'); });
+      if (modal) {
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) modal.classList.remove('is-open');
+        });
+      }
+
+      // 7. Global Keyboard Navigation (W = Work, T = Top, 1–6 = Projects, Arrows in Modal)
+      var projectUrls = ['nordic.html', 'aera.html', 'glide.html', 'nordicos.html', 'vms.html', 'extra-work.html'];
+      window.addEventListener('keydown', function (e) {
+        if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+        if (modal && modal.classList.contains('is-open')) {
+          if (e.key === 'Escape') modal.classList.remove('is-open');
+          if (e.key === 'ArrowLeft') showPhoto(activePhoto - 1);
+          if (e.key === 'ArrowRight') showPhoto(activePhoto + 1);
+          return;
+        }
+        if (e.key === 'w' || e.key === 'W') {
+          var workEl = document.getElementById('work');
+          if (workEl) workEl.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
+        } else if (e.key === 't' || e.key === 'T') {
+          window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+        } else if (/^[1-6]$/.test(e.key)) {
+          window.location.href = projectUrls[parseInt(e.key, 10) - 1];
+        }
+      });
+    })();
+  </script>
 
 </body>
 </html>

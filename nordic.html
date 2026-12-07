@@ -413,9 +413,9 @@
 
     .hero-sticky-pin .hero-visual {
       margin-top: 0;
-      border: 1px solid var(--color-border-hairline, #e6e9ef);
-      background: var(--color-canvas-wash, #f8f9fb);
-      height: clamp(340px, 48vw, 560px);
+      border: 1px solid #E2E4E8;
+      background: #FFFFFF;
+      height: auto;
     }
 
     .hero-sliding-drawer {
@@ -424,8 +424,8 @@
       background: #ffffff;
       margin-top: 28px;
       padding-top: 28px;
-      border-top: 1px solid #e6e9ef;
-      box-shadow: 0 -24px 48px -12px rgba(0, 0, 0, 0.08);
+      border-top: 1px solid #E2E4E8;
+      box-shadow: none !important;
       border-radius: 0;
       box-sizing: border-box;
       width: 100%;
@@ -433,6 +433,7 @@
 
     .hero-sliding-drawer .caption {
       margin-bottom: 24px;
+      color: #B87A00 !important;
     }
 
     @media (max-width: 768px) {
@@ -455,8 +456,8 @@
        ========================================================================== */
     .ux-scroll-slideshow {
       position: relative;
-      height: 240vh;
-      /* Smooth, natural scroll pacing across 4 items */
+      height: 380vh;
+      /* Intentional scroll runway across 4 gap items */
       margin: 0;
     }
 
@@ -1387,13 +1388,41 @@
 
     /* Minimalist Project Spec Sheet (Inspired by modern enterprise standards) */
     .project-spec-sheet {
-      border-top: 1px solid var(--color-border-hairline);
-      border-bottom: 1px solid var(--color-border-hairline);
+      border-top: 1px solid #E2E4E8;
+      border-bottom: 1px solid #E2E4E8;
       margin-top: var(--space-6);
       margin-bottom: var(--space-7);
-      padding: var(--space-3) 0 var(--space-4);
+      padding: 0;
       display: flex;
       flex-direction: column;
+    }
+
+    .spec-meta-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px 28px;
+      padding: 24px 0;
+      border-bottom: 1px solid #E2E4E8;
+    }
+
+    .spec-meta-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .spec-anchor-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 24px 48px;
+      padding: 26px 0;
+      align-items: start;
+    }
+
+    .spec-anchor-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
     .spec-row {
@@ -1402,6 +1431,62 @@
       align-items: baseline;
       padding: 14px 0;
       border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+    }
+
+    @media (max-width: 960px) {
+      .spec-meta-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .spec-anchor-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .spec-meta-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Impact Scannable Metrics Strip */
+    .impact-metrics-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding: 16px 0;
+      border-top: 1px solid #E2E4E8;
+      border-bottom: 1px solid #E2E4E8;
+      margin: 4px 0 4px;
+    }
+
+    .impact-stat {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .impact-stat-num {
+      font-size: clamp(20px, 2vw, 24px) !important;
+      font-weight: 700 !important;
+      line-height: 1.15 !important;
+      letter-spacing: -0.03em !important;
+      color: #111111 !important;
+    }
+
+    .impact-stat-label {
+      font-size: 12.5px !important;
+      font-weight: 500 !important;
+      color: #595E68 !important;
+      line-height: 1.35 !important;
+    }
+
+    @media (max-width: 540px) {
+      .impact-metrics-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
     }
 
     .spec-row:last-child {
@@ -1443,10 +1528,10 @@
 
     .spec-goal-bar {
       width: 44px;
-      height: 3px;
-      border-radius: 2px;
-      background: linear-gradient(90deg, #0284c7 0%, #455ea9 50%, #7c3aed 100%);
-      margin-top: 9px;
+      height: 2px;
+      border-radius: 0;
+      background: #111111;
+      margin-top: 10px;
       flex-shrink: 0;
     }
 
@@ -1508,8 +1593,12 @@
       gap: 14px;
     }
 
+    .impact-card,
+    .impact-card:first-child,
     .impact-card:last-child {
-      background: #f8fafc;
+      background: #ffffff;
+      border: 1px solid #e2e4e8;
+      border-top: 2px solid #111111;
     }
 
     .impact-connector {
@@ -1557,7 +1646,7 @@
     }
 
     .badge-result .impact-badge-dot {
-      background: #059669;
+      background: #111111;
     }
 
     .impact-heading {
@@ -3816,9 +3905,17 @@
       padding: 20px;
     }
 
-    .rbac-card--op { border-top-color: #10b981; }
-    .rbac-card--qa { border-top-color: #0284c7; }
-    .rbac-card--mg { border-top-color: #d97706; }
+    .rbac-card--op {
+      border-top-color: #10b981;
+    }
+
+    .rbac-card--qa {
+      border-top-color: #0284c7;
+    }
+
+    .rbac-card--mg {
+      border-top-color: #d97706;
+    }
 
     .rbac-role-head {
       display: flex;
@@ -3839,9 +3936,23 @@
       border: 1px solid;
     }
 
-    .rbac-card--op .rbac-badge { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
-    .rbac-card--qa .rbac-badge { background: #eff6ff; border-color: #bfdbfe; color: #0369a1; }
-    .rbac-card--mg .rbac-badge { background: #fffbeb; border-color: #fde68a; color: #b45309; }
+    .rbac-card--op .rbac-badge {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #047857;
+    }
+
+    .rbac-card--qa .rbac-badge {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      color: #0369a1;
+    }
+
+    .rbac-card--mg .rbac-badge {
+      background: #fffbeb;
+      border-color: #fde68a;
+      color: #b45309;
+    }
 
     .rbac-role-name {
       margin: 0 0 2px;
@@ -3971,9 +4082,23 @@
       border: 1px solid;
     }
 
-    .rbac-card--op .rbac-tag { background: #f0fdf4; border-color: #bbf7d0; color: #047857; }
-    .rbac-card--qa .rbac-tag { background: #f0f9ff; border-color: #bae6fd; color: #0369a1; }
-    .rbac-card--mg .rbac-tag { background: #fffbeb; border-color: #fde68a; color: #b45309; }
+    .rbac-card--op .rbac-tag {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+      color: #047857;
+    }
+
+    .rbac-card--qa .rbac-tag {
+      background: #f0f9ff;
+      border-color: #bae6fd;
+      color: #0369a1;
+    }
+
+    .rbac-card--mg .rbac-tag {
+      background: #fffbeb;
+      border-color: #fde68a;
+      color: #b45309;
+    }
 
     .rbac-principles-grid {
       display: grid;
@@ -3995,9 +4120,17 @@
       margin-bottom: 6px;
     }
 
-    .rbac-principle--01 .rbac-principle-eyebrow { color: #047857; }
-    .rbac-principle--02 .rbac-principle-eyebrow { color: #0369a1; }
-    .rbac-principle--03 .rbac-principle-eyebrow { color: #b45309; }
+    .rbac-principle--01 .rbac-principle-eyebrow {
+      color: #047857;
+    }
+
+    .rbac-principle--02 .rbac-principle-eyebrow {
+      color: #0369a1;
+    }
+
+    .rbac-principle--03 .rbac-principle-eyebrow {
+      color: #b45309;
+    }
 
     .rbac-principle h4 {
       margin: 0 0 6px;
@@ -4077,6 +4210,7 @@
     }
 
     @media (max-width: 960px) {
+
       .rbac-grid,
       .rbac-principles-grid {
         grid-template-columns: 1fr;
@@ -4129,8 +4263,13 @@
       flex-shrink: 0;
     }
 
-    .flow-swatch--main { background: #0284c7; }
-    .flow-swatch--branch { background: #e11d48; }
+    .flow-swatch--main {
+      background: #0284c7;
+    }
+
+    .flow-swatch--branch {
+      background: #e11d48;
+    }
 
     .flow-cards-grid {
       display: grid;
@@ -4156,10 +4295,21 @@
       color: #ffffff;
     }
 
-    .flow-step-head--erp { background: #4f46e5; }
-    .flow-step-head--mes { background: #059669; }
-    .flow-step-head--vision { background: #0284c7; }
-    .flow-step-head--eqms { background: #d97706; }
+    .flow-step-head--erp {
+      background: #4f46e5;
+    }
+
+    .flow-step-head--mes {
+      background: #059669;
+    }
+
+    .flow-step-head--vision {
+      background: #0284c7;
+    }
+
+    .flow-step-head--eqms {
+      background: #d97706;
+    }
 
     .flow-step-body {
       padding: 16px 14px;
@@ -4213,24 +4363,39 @@
       border-color: #bbf7d0;
     }
 
-    .flow-payload-box--mes strong { color: #166534; }
-    .flow-payload-box--mes span { color: #15803d; }
+    .flow-payload-box--mes strong {
+      color: #166534;
+    }
+
+    .flow-payload-box--mes span {
+      color: #15803d;
+    }
 
     .flow-payload-box--vision {
       background: #0b1120;
       border-color: #1e293b;
     }
 
-    .flow-payload-box--vision strong { color: #38bdf8; }
-    .flow-payload-box--vision span { color: #fb7185; }
+    .flow-payload-box--vision strong {
+      color: #38bdf8;
+    }
+
+    .flow-payload-box--vision span {
+      color: #fb7185;
+    }
 
     .flow-payload-box--eqms {
       background: #fef2f2;
       border-color: #fecaca;
     }
 
-    .flow-payload-box--eqms strong { color: #991b1b; }
-    .flow-payload-box--eqms span { color: #dc2626; }
+    .flow-payload-box--eqms strong {
+      color: #991b1b;
+    }
+
+    .flow-payload-box--eqms span {
+      color: #dc2626;
+    }
 
     .flow-branch-rules {
       font-size: 11px;
@@ -4240,8 +4405,13 @@
       gap: 3px;
     }
 
-    .flow-branch-pass strong { color: #059669; }
-    .flow-branch-fail strong { color: #e11d48; }
+    .flow-branch-pass strong {
+      color: #059669;
+    }
+
+    .flow-branch-fail strong {
+      color: #e11d48;
+    }
 
     .flow-step-foot {
       margin: 0 14px 14px;
@@ -4253,7 +4423,10 @@
       color: #1d4ed8;
     }
 
-    .flow-step-foot--mes { color: #047857; }
+    .flow-step-foot--mes {
+      color: #047857;
+    }
+
     .flow-step-foot--eqms {
       background: #fef2f2;
       border-color: #fecaca;
@@ -4305,46 +4478,372 @@
       --color-border-strong: #D0D4DC;
     }
 
+    /* Mandatory Inter Everywhere + Unified Sizing & Numbering Hierarchy */
+    *,
+    *::before,
+    *::after,
+    html,
+    body,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    p,
+    li,
+    a,
+    span,
+    div,
+    code,
+    kbd,
+    pre,
+    samp,
+    button,
+    input,
+    select,
+    textarea {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+      font-variant-numeric: tabular-nums;
+    }
+
     html,
     body {
       background-color: #FFFFFF !important;
       color: #111111 !important;
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+      font-size: 17px;
+      line-height: 1.65;
+      overflow-x: clip;
     }
 
-    /* Editorial Typography & Readable Contrast */
-    h1, h2, h3, h4, h5, h6 {
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    /* Editorial Typography & Consistent Hierarchy (Inspired by Framer Case Study Scale) */
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
       color: #111111;
       letter-spacing: -0.025em;
     }
 
-    p, li {
+    h1,
+    #hero-heading {
+      font-size: clamp(36px, 4.5vw, 52px) !important;
+      line-height: 1.1 !important;
+      font-weight: 600 !important;
+      letter-spacing: -0.035em !important;
+    }
+
+    p,
+    li,
+    .spec-goal-text,
+    .spec-primary {
       color: #2E3238;
-      line-height: 1.65;
+      font-size: 17px !important;
+      font-weight: 400;
+      line-height: 1.65 !important;
+    }
+
+    p strong,
+    li strong,
+    .spec-primary {
+      font-weight: 600 !important;
+      color: #111111 !important;
     }
 
     .sec-label .sec-num,
     .sec-label .sec-title,
     .ixd-statement-eyebrow,
     .principle-num,
-    .idx {
+    .idx,
+    .spec-label {
       color: #595E68 !important;
-      letter-spacing: 0.08em;
+      font-size: 13.5px !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.06em !important;
+      text-transform: uppercase;
+    }
+
+    .sec-label .sec-num {
+      font-weight: 700 !important;
     }
 
     .ixd-statement {
       color: #595E68;
-      letter-spacing: -0.03em;
+      font-size: clamp(30px, 3.6vw, 44px) !important;
+      line-height: 1.15 !important;
+      font-weight: 500 !important;
+      letter-spacing: -0.03em !important;
     }
 
     .ixd-statement strong {
       color: #111111;
+      font-weight: 700 !important;
     }
 
-    /* Subtle Cool Dividers & Restrained Borders */
+    .sec-subhead,
+    .deepdive-header-row h3,
+    .credits-box h3 {
+      font-size: clamp(22px, 2.4vw, 28px) !important;
+      line-height: 1.25 !important;
+      font-weight: 600 !important;
+      letter-spacing: -0.025em !important;
+      color: #111111 !important;
+    }
+
+    .impact-heading {
+      font-size: 21px !important;
+      font-weight: 600 !important;
+      line-height: 1.3 !important;
+      letter-spacing: -0.02em !important;
+    }
+
+    .rbac-figure-role {
+      font-size: 15px !important;
+      font-weight: 600 !important;
+      letter-spacing: -0.01em !important;
+    }
+
+    .change-ledger li,
+    .ux-slideshow-ledger li,
+    .rbac-figure-note,
+    .fig-cap,
+    .spec-secondary,
+    .impact-list li {
+      font-size: 15px !important;
+      line-height: 1.55 !important;
+    }
+
+    /* Selection & Increased Gapping Across Sections and Blocks */
+    ::selection {
+      background: #111111;
+      color: #FFFFFF;
+    }
+
     .section {
-      border-top-color: #E2E4E8 !important;
+      border-top: 1px solid #E2E4E8 !important;
+      padding-top: clamp(96px, 12vw, 168px) !important;
+      padding-bottom: clamp(96px, 12vw, 168px) !important;
+    }
+
+    #role {
+      padding-top: clamp(80px, 10vw, 136px) !important;
+    }
+
+    .hero-sliding-drawer {
+      padding-top: 56px !important;
+      padding-bottom: 96px !important;
+    }
+
+    .hero-sliding-drawer .caption,
+    .hero-sliding-drawer .caption span {
+      color: #B87A00 !important;
+    }
+
+    .hero-sliding-drawer .caption {
+      margin-bottom: 36px !important;
+    }
+
+    .impact-duo-wrapper {
+      margin: 72px 0 36px !important;
+      gap: 28px !important;
+    }
+
+    .deepdive-header-row {
+      margin-top: 88px !important;
+      margin-bottom: 36px !important;
+      gap: 20px !important;
+    }
+
+    .part-setup-ledger-grid.top-grid {
+      margin-bottom: 28px !important;
+    }
+
+    .part-setup-ledger-grid.bottom-grid {
+      margin-top: 28px !important;
+    }
+
+    #slot-nordic-vision-part-setup,
+    #slot-nordic-vision-metrology {
+      margin-top: 40px !important;
+      margin-bottom: 96px !important;
+    }
+
+    .key-callout {
+      margin-top: 72px !important;
+    }
+
+    .rbac-editorial-list {
+      gap: 32px !important;
+      margin-top: 40px !important;
+    }
+
+    .rbac-editorial-list--2col {
+      margin-top: 56px !important;
+    }
+
+    /* Non-Hover Micro-Interactions (Scroll Hairline, Reveal, Click Detent, Smooth Drawer/Lightbox) */
+    .nordic-scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: #111111;
+      transform-origin: left center;
+      transform: scaleX(0);
+      z-index: 9999;
+      pointer-events: none;
+    }
+
+    .nordic-reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nordic-reveal.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .ba-stage.is-animating .ba-before-layer,
+    .ba-stage.is-animating .ba-divider {
+      transition: clip-path 0.45s cubic-bezier(0.22, 1, 0.36, 1), left 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .rbac-lightbox-dialog {
+      transform: scale(0.96);
+      opacity: 0;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    .rbac-lightbox.is-open .rbac-lightbox-dialog {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .ba-btn:active,
+    .rbac-shot-btn:active,
+    .rbac-lightbox-close:active,
+    .journey-pill:active,
+    .journey-back-btn:active {
+      transform: scale(0.975);
+    }
+
+    /* Intentional Scroll Pacing & Proximity Snap */
+    html {
+      scroll-behavior: smooth;
+      scroll-snap-type: y proximity;
+    }
+
+    .hero-drawer-stage,
+    .section,
+    #before-vision-slideshow {
+      scroll-snap-align: start;
+      scroll-margin-top: 64px;
+    }
+
+    #slot-nordic-vision-files,
+    #slot-nordic-vision-metrology {
+      scroll-snap-align: center;
+    }
+
+    /* Floating Chapter Pager Dock (Bottom Right) */
+    .chapter-pager-dock {
+      position: fixed;
+      bottom: 20px;
+      right: 24px;
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border: 1px solid #E2E4E8;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #111111;
+    }
+
+    .chapter-pager-label {
+      color: #595E68;
+      padding-right: 6px;
+      border-right: 1px solid #E2E4E8;
+      white-space: nowrap;
+    }
+
+    .chapter-pager-btn {
+      appearance: none;
+      border: 1px solid #E2E4E8;
+      background: #FFFFFF;
+      color: #111111;
+      font-size: 11px;
+      font-weight: 650;
+      padding: 4px 8px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease;
+    }
+
+    .chapter-pager-btn:active {
+      transform: scale(0.96);
+    }
+
+    .chapter-pager-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    @media (max-width: 768px) {
+      html {
+        scroll-snap-type: none;
+      }
+
+      .chapter-pager-dock {
+        bottom: 12px;
+        right: 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+        scroll-snap-type: none;
+      }
+
+      .nordic-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+
+    .impact-duo-wrapper {
+      margin: 48px 0 24px !important;
+    }
+
+    .impact-card,
+    .impact-card:first-child,
+    .impact-card:last-child {
+      background: #FFFFFF !important;
+      border: 1px solid #E2E4E8 !important;
+      border-top: 2px solid #111111 !important;
+    }
+
+    #slot-nordic-vision-part-setup,
+    #slot-nordic-vision-metrology {
+      margin-top: 48px !important;
+      margin-bottom: 72px !important;
+    }
+
+    .rbac-editorial-list {
+      gap: 28px !important;
+    }
+
+    .rbac-editorial-list--2col {
+      margin-top: 48px !important;
     }
 
     .journey-top-bar {
@@ -4483,8 +4982,13 @@
       color: #111111 !important;
     }
 
-    .flow-swatch--main { background: #111111 !important; }
-    .flow-swatch--branch { background: #595E68 !important; }
+    .flow-swatch--main {
+      background: #111111 !important;
+    }
+
+    .flow-swatch--branch {
+      background: #595E68 !important;
+    }
 
     .flow-payload-box,
     .flow-payload-box--mes,
@@ -4510,8 +5014,13 @@
       border-color: #111111 !important;
     }
 
-    .flow-payload-box--vision strong { color: #FFFFFF !important; }
-    .flow-payload-box--vision span { color: #D0D4DC !important; }
+    .flow-payload-box--vision strong {
+      color: #FFFFFF !important;
+    }
+
+    .flow-payload-box--vision span {
+      color: #D0D4DC !important;
+    }
 
     .flow-branch-pass strong,
     .flow-branch-fail strong {
@@ -4548,6 +5057,160 @@
 
     .ux-slide-item {
       color: #595E68 !important;
+    }
+
+    /* ==========================================================================
+       DARK SECTION EXPERIMENT (#role & #outcome) — Easily reversible block
+       ========================================================================== */
+    #role,
+    #outcome {
+      background-color: #111111 !important;
+      color: #FFFFFF !important;
+      border-top-color: rgba(255, 255, 255, 0.14) !important;
+      max-width: none !important;
+      width: 100% !important;
+      padding-left: max(24px, calc((100vw - 1200px) / 2)) !important;
+      padding-right: max(24px, calc((100vw - 1200px) / 2)) !important;
+    }
+
+    #role .ux-slideshow-sticky {
+      background: #111111 !important;
+    }
+
+    #role .sec-label .sec-num,
+    #role .sec-label .sec-title,
+    #role .ixd-statement-eyebrow,
+    #outcome .sec-label .sec-num,
+    #outcome .sec-label .sec-title,
+    #outcome .ixd-statement-eyebrow {
+      color: #9AA0AA !important;
+    }
+
+    #role .ixd-statement,
+    #outcome .ixd-statement {
+      color: #9AA0AA !important;
+    }
+
+    #role .ixd-statement strong,
+    #outcome .ixd-statement strong,
+    #role h2,
+    #role h3,
+    #role h4,
+    #outcome h2,
+    #outcome h3,
+    #outcome h4,
+    #role p strong,
+    #role li strong,
+    #outcome p strong,
+    #outcome li strong {
+      color: #FFFFFF !important;
+    }
+
+    #role p,
+    #role li,
+    #outcome p,
+    #outcome li,
+    #role .change-ledger li,
+    #role .ux-slideshow-ledger li,
+    #role .fig-cap,
+    #outcome .fig-cap {
+      color: #D0D4DC !important;
+    }
+
+    #role .change-ledger li,
+    #role .ux-slideshow-ledger li {
+      border-color: rgba(255, 255, 255, 0.14) !important;
+    }
+
+    #role .ux-slide-item.is-active,
+    #role .ux-ledger-item.is-active {
+      border-left-color: #FFFFFF !important;
+    }
+
+    #role .ux-ledger-item {
+      color: #8E95A2 !important;
+    }
+
+    #role .ux-ledger-item.is-active,
+    #role .ux-ledger-item.is-active strong {
+      color: #FFFFFF !important;
+    }
+
+    #role .ba-toolbar {
+      background: #1A1B1E !important;
+      border-color: rgba(255, 255, 255, 0.16) !important;
+      color: #D0D4DC !important;
+    }
+
+    #role .ba-btn {
+      background: #111111 !important;
+      color: #FFFFFF !important;
+      border-color: rgba(255, 255, 255, 0.28) !important;
+    }
+
+    #role .ba-btn.is-active {
+      background: #FFFFFF !important;
+      color: #111111 !important;
+      border-color: #FFFFFF !important;
+    }
+
+    #role .key-callout {
+      background: #1A1B1E !important;
+      border: 1px solid rgba(255, 255, 255, 0.16) !important;
+      border-left: 3px solid #FFFFFF !important;
+    }
+
+    #role .key-callout span,
+    #role .key-callout p,
+    #role .key-callout strong {
+      color: #FFFFFF !important;
+    }
+
+    #role .pinpoint-pill {
+      background: #1A1B1E !important;
+      color: #FFFFFF !important;
+      border-color: rgba(255, 255, 255, 0.35) !important;
+    }
+
+    #role .pinpoint-line {
+      background: rgba(255, 255, 255, 0.55) !important;
+    }
+
+    #role .pinpoint-target-dot {
+      border-color: #FFFFFF !important;
+      background: #111111 !important;
+    }
+
+    #role .pinpoint-target-dot::after {
+      background: #FFFFFF !important;
+    }
+
+    #role .fig,
+    #role .fig img,
+    #role .ux-slideshow-media,
+    #role .part-setup-media-frame,
+    #outcome .fig,
+    #outcome .fig img {
+      border-color: rgba(255, 255, 255, 0.16) !important;
+    }
+
+    #outcome .credits-box {
+      background: #1A1B1E !important;
+      border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    }
+
+    #outcome .credits-box h3 {
+      color: #FFFFFF !important;
+    }
+
+    #outcome .credits-box p {
+      color: #B6BBC4 !important;
+    }
+
+    #role ::selection,
+    #outcome ::selection {
+      background: #FFFFFF;
+      color: #111111;
     }
 
     /* ==========================================================================
@@ -4848,7 +5511,138 @@
       border-top: 1px solid #E2E4E8;
     }
 
+    /* ==========================================================================
+       METROLOGY BEFORE / AFTER INTERACTIVE DRAWER (Section 02)
+       ========================================================================== */
+    .ba-stage {
+      position: relative;
+      user-select: none;
+      touch-action: pan-y;
+      overflow: hidden;
+      aspect-ratio: 1313 / 811;
+      --ba-pos: 50%;
+    }
+
+    .ba-stage>img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top left;
+      display: block;
+    }
+
+    .ba-before-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      clip-path: inset(0 calc(100% - var(--ba-pos)) 0 0);
+      background: #000000;
+      pointer-events: none;
+    }
+
+    .ba-before-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top left;
+      display: block;
+    }
+
+    .ba-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--ba-pos);
+      width: 2px;
+      background: #ffffff;
+      z-index: 15;
+      transform: translateX(-50%);
+      cursor: ew-resize;
+      box-shadow: 0 0 0 1px rgba(17, 17, 17, 0.35);
+    }
+
+    .ba-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 38px;
+      height: 38px;
+      background: #111111;
+      color: #ffffff;
+      border: 1.5px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -1px;
+      cursor: ew-resize;
+    }
+
+    .ba-tag {
+      position: absolute;
+      top: 14px;
+      z-index: 14;
+      background: rgba(17, 17, 17, 0.85);
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      pointer-events: none;
+    }
+
+    .ba-tag--before {
+      left: 14px;
+    }
+
+    .ba-tag--after {
+      right: 14px;
+    }
+
+    .ba-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      padding: 10px 14px;
+      background: #FFFFFF;
+      border: 1px solid #E2E4E8;
+      border-bottom: none;
+      font-size: 11.5px;
+      color: #595E68;
+    }
+
+    .ba-toolbar-btns {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .ba-btn {
+      appearance: none;
+      border: 1px solid #D0D4DC;
+      background: #FFFFFF;
+      color: #111111;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .ba-btn:hover,
+    .ba-btn.is-active {
+      background: #111111;
+      color: #FFFFFF;
+      border-color: #111111;
+    }
+
     @media (max-width: 1024px) {
+
       .eco-row-top,
       .eco-row-bottom {
         grid-template-columns: 1fr;
@@ -4878,9 +5672,7 @@
       </nav>
       <div class="hero-compact-content">
         <h1 id="hero-heading" class="hero-compact-h1">Designed a Connected Industrial software ecosystem</h1>
-        <p class="hero-compact-subtitle">Nordic ONE · I led interaction design and vibe coded implementation for
-          Nordic's flagship machine vision platform. Bringing four standalone manufacturing applications together
-          through a consistent, intuitive experience</p>
+        <p class="hero-compact-subtitle">Nordic ONE · I led interaction design and shipped UI implementation for Nordic's flagship machine vision platform. Bringing four standalone inspection applications together through a consistent, intuitive experience</p>
         <div class="hero-compact-disciplines">Industrial Interaction Design · Enterprise UX · Systems Thinking ·
           Prototyping &amp; Implementation</div>
       </div>
@@ -4892,83 +5684,63 @@
       <!-- Sticky Pinned Hero Visual -->
       <div class="hero-sticky-pin">
         <div class="hero-visual" id="slot-nordic-img-01">
-          <img id="nordic-img-01" data-asset-id="NORDIC-IMG-01" src="assets/projects/nordic/nordic-hero.svg?v=2"
-            alt="Nordic ONE full-width platform overview screenshot showing central application launcher and connected ecosystem"
-            loading="eager">
+          <img id="nordic-img-01" data-asset-id="NORDIC-IMG-01" src="assets/projects/nordic/nordic-one-banner.png"
+            alt="Nordic ONE platform hero banner showing Quality Intelligence, Metrology Setup, and precision hardware"
+            loading="eager" style="width: 100%; height: auto; display: block;">
         </div>
       </div>
 
       <!-- Sliding Drawer Sheet (Slides up over hero visual like a classic UX drawer) -->
       <div class="hero-sliding-drawer">
         <div class="caption">
-          <span>Nordic ONE · Connected Industrial Experience</span>
-          <span>Four standalone manufacturing applications unified under one shared design language: Vision (Flagship),
-            ERP, MES &amp; EQMS</span>
+          <span>Nordic ONE · Industrial Vision Platform</span>
+          <span>Guided setup, optical metrology, model training, and live shop-floor inspection</span>
         </div>
 
-        <!-- Project Spec Sheet (Clean, Concise Key-Value Summary) -->
+        <!-- Project Spec Sheet (4-Col Metadata Strip + Scope/Goal Anchor) -->
         <div class="project-spec-sheet" aria-label="Project Specifications">
-          <div class="spec-row">
-            <div class="spec-label">Industry</div>
-            <div class="spec-value">
-              <span class="spec-primary">Industrial technology and precision manufacturing</span>
-              <span class="spec-secondary">Optical inspection, automotive, and high throughput shop floors</span>
+          <div class="spec-meta-strip">
+            <div class="spec-meta-cell">
+              <div class="spec-label">Industry</div>
+              <span class="spec-primary">Precision Manufacturing</span>
+              <span class="spec-secondary">Optical inspection &amp; automotive lines</span>
+            </div>
+
+            <div class="spec-meta-cell">
+              <div class="spec-label">Timeline</div>
+              <span class="spec-primary">6 Months</span>
+              <span class="spec-secondary">Prototype review through hardware deployment</span>
+            </div>
+
+            <div class="spec-meta-cell">
+              <div class="spec-label">Role</div>
+              <span class="spec-primary">Lead Interaction Designer</span>
+              <span class="spec-secondary">UX, usability testing &amp; frontend code</span>
+            </div>
+
+            <div class="spec-meta-cell">
+              <div class="spec-label">Team</div>
+              <span class="spec-primary">Me · 1 Developer · CEO</span>
+              <span class="spec-secondary">Direct collaboration through factory runs</span>
             </div>
           </div>
 
-          <div class="spec-row">
-            <div class="spec-label">Timeline</div>
-            <div class="spec-value">
-              <span class="spec-primary">6 months on Nordic Vision</span>
-              <span class="spec-secondary">2 weeks each on ERP, MES, and EQMS alignment</span>
+          <div class="spec-anchor-grid">
+            <div class="spec-anchor-cell">
+              <div class="spec-label">Scope</div>
+              <p class="spec-goal-text">
+                <strong>5 Core Workflows:</strong> Hardware Setup, 8-step Part Calibration, Metrology, Model Trainer,
+                and Live Inspection.
+              </p>
             </div>
-          </div>
 
-          <div class="spec-row">
-            <div class="spec-label">Scope</div>
-            <div class="spec-value">
-              <div class="spec-scope-block" style="display: flex; flex-direction: column; gap: 8px;">
-                <div class="spec-scope-item"
-                  style="font-size: 13px; line-height: 1.5; color: var(--color-ink-secondary);">
-                  <strong style="color: var(--color-ink-primary); font-weight: 600;">Nordic Vision · Flagship:</strong>
-                  Led interaction design and usability walkthroughs, and built frontend and backend features for the
-                  machine vision product.
-                </div>
-                <div class="spec-scope-item"
-                  style="font-size: 13px; line-height: 1.5; color: var(--color-ink-secondary);">
-                  <strong style="color: var(--color-ink-primary); font-weight: 600;">Nordic ERP, MES, and EQMS:</strong>
-                  Aligned navigation, table hierarchy, and shared interaction patterns across developer prototypes.
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="spec-row">
-            <div class="spec-label">Role</div>
-            <div class="spec-value">
-              <span class="spec-primary">Lead Industrial Interaction Designer</span>
-              <span class="spec-secondary">Interaction design · Usability testing · Frontend and backend
-                implementation</span>
-            </div>
-          </div>
-
-          <div class="spec-row">
-            <div class="spec-label">Team</div>
-            <div class="spec-value">
-              <span class="spec-primary">Lead Designer (Me) · 1 software developer · CEO</span>
-              <span class="spec-secondary">Worked directly with the team from prototype review through factory hardware
-                use.</span>
-            </div>
-          </div>
-
-          <div class="spec-row">
-            <div class="spec-label">Goal</div>
-            <div class="spec-value">
+            <div class="spec-anchor-cell">
+              <div class="spec-label">Goal</div>
               <div class="spec-goal-container">
                 <div class="spec-goal-bar" aria-hidden="true"></div>
                 <p class="spec-goal-text">
-                  Make specialist manufacturing tools easier to set up and operate, while creating a consistent
-                  experience across four standalone applications.
+                  Replace fragmented engineering parameters with guided, error-proof workflows operators can run
+                  confidently on the factory floor.
                 </p>
               </div>
             </div>
@@ -4985,12 +5757,12 @@
             <h3 class="impact-heading">From Prototype to Working Code</h3>
             <div class="impact-body">
               <ul class="impact-list">
-                <li><strong>Audit &amp; Testing:</strong> Pinpointed workflow dead ends across raw engineering software.
-                </li>
-                <li><strong>Interaction Architecture:</strong> Designed the 8-step guided wizard, Dual Sidebar, and
-                  gloved touch targets.</li>
-                <li><strong>Frontend Code:</strong> Built production UI and calibration math directly alongside 1
-                  developer.</li>
+                <li><strong>Field Workflow Audit:</strong> Mapped calibration dead ends and visual noise across raw
+                  engineering builds.</li>
+                <li><strong>Guided Architecture:</strong> Designed the 8-step setup wizard, Dual Sidebar tools, and
+                  role-based density rules.</li>
+                <li><strong>Production Code:</strong> Built shipping UI components and calibration logic directly
+                  alongside engineering.</li>
               </ul>
             </div>
           </div>
@@ -5009,15 +5781,28 @@
               <span>02 · Result &amp; Impact</span>
             </div>
             <h3 class="impact-heading">Predictable Setup &amp; Protected Shifts</h3>
+
+            <div class="impact-metrics-row" aria-label="Key outcome metrics">
+              <div class="impact-stat">
+                <span class="impact-stat-num">3.5 hrs → 30 min</span>
+                <span class="impact-stat-label">End-to-end calibration</span>
+              </div>
+              <div class="impact-stat">
+                <span class="impact-stat-num">0 edits</span>
+                <span class="impact-stat-label">Specs locked mid-shift</span>
+              </div>
+              <div class="impact-stat">
+                <span class="impact-stat-num">5 modules</span>
+                <span class="impact-stat-label">Role-tailored workspaces</span>
+              </div>
+            </div>
+
             <div class="impact-body">
               <ul class="impact-list">
-                <li><strong>15-Minute Part Calibration:</strong> Cut new part onboarding from 3.5+ hours of
-                  developer-assisted trial-and-error down to 15 minutes (measured in end-to-end calibration walkthroughs
-                  alongside engineering).</li>
-                <li><strong>Approved Tolerances Locked:</strong> Validated part profiles freeze automatically so floor
-                  operators cannot alter calibration specs during live runs.</li>
-                <li><strong>Unified Suite Navigation:</strong> One consistent top shell, persistent breadcrumbs, and
-                  search foundation across Vision, ERP, MES, and EQMS.</li>
+                <li><strong>Guided Part Setup &amp; Calibration:</strong> Cut onboarding from 3.5+ hrs of
+                  trial-and-error to ~15 min for part setup and ~30 min end-to-end calibration.</li>
+                <li><strong>Protected Live Production:</strong> Approved profiles freeze tolerances automatically so
+                  floor operators cannot alter calibration mid-shift.</li>
               </ul>
             </div>
           </div>
@@ -5563,7 +6348,7 @@
             <!-- Section Heading (Centered together with slideshow) -->
             <div class="ux-slideshow-heading-group">
               <div class="sec-label" style="margin-bottom: 8px;">
-                <span class="sec-num">02</span>
+                <span class="sec-num">01</span>
                 <span class="sec-title">Identified Gaps</span>
               </div>
               <div class="ixd-statement" style="margin-top: 0; margin-bottom: 24px;">
@@ -5710,38 +6495,36 @@
               </ul>
             </div>
 
-            <!-- Hero Media Stage: High-Resolution Industrial Display Stage -->
-            <div class="part-setup-media-frame">
-              <img id="nordic-vision-metrology" src="assets/projects/nordic/nordic-vision-metrology.png"
-                alt="Nordic Vision Metrology Setup on industrial display showing calibration steps, measurement tools, inspection canvas, and saved results"
+            <!-- Hero Media Stage: Interactive Before / After Metrology Drawer -->
+            <div class="ba-toolbar" role="group" aria-label="Metrology Before and After comparison controls">
+              <span>Drag the divider or switch views to compare the legacy console against the redesigned Metrology
+                Setup.</span>
+              <div class="ba-toolbar-btns">
+                <button type="button" class="ba-btn" data-ba-jump="100">Before</button>
+                <button type="button" class="ba-btn is-active" data-ba-jump="50">50 / 50</button>
+                <button type="button" class="ba-btn" data-ba-jump="0">After</button>
+              </div>
+            </div>
+            <div class="part-setup-media-frame ba-stage" id="metrology-ba-stage" style="--ba-pos: 50%;">
+              <!-- AFTER Layer (Base) -->
+              <img id="nordic-vision-metrology" src="assets/projects/nordic/nordic-role-qa-metrology.png?v=2"
+                alt="Nordic Vision Metrology Setup direct interface showing calibration steps, measurement tools, inspection canvas, and saved results"
                 loading="lazy">
 
-              <!-- 1. Fixed calibration steps (Inside top black area, pointing down to Rail 1) -->
-              <div class="pinpoint-callout pointer-top pin-metrology-steps" title="Fixed calibration steps">
-                <div class="pinpoint-target-dot"></div>
-                <div class="pinpoint-line"></div>
-                <div class="pinpoint-pill">Fixed calibration steps</div>
+              <!-- BEFORE Layer (Clipped Overlay) -->
+              <div class="ba-before-layer" aria-hidden="true">
+                <img src="assets/projects/nordic/nordic-vision-metrology-before.png"
+                  alt="Legacy Industrial Metrology Console before redesign" loading="lazy">
               </div>
 
-              <!-- 2. Measurement results (Inside top black area, pointing down to Stored Dimensions) -->
-              <div class="pinpoint-callout pointer-top pin-metrology-results" title="Measurement results">
-                <div class="pinpoint-target-dot"></div>
-                <div class="pinpoint-line"></div>
-                <div class="pinpoint-pill">Measurement results</div>
-              </div>
+              <span class="ba-tag ba-tag--before">Before · Legacy Console</span>
+              <span class="ba-tag ba-tag--after">After · Nordic ONE</span>
 
-              <!-- 3. Grouped measurement tools (Inside bottom black area, pushed far to the left) -->
-              <div class="pinpoint-callout pointer-bottom pin-metrology-tools" title="Grouped measurement tools">
-                <div class="pinpoint-target-dot"></div>
-                <div class="pinpoint-line"></div>
-                <div class="pinpoint-pill">Grouped measurement tools</div>
-              </div>
-
-              <!-- 4. On-screen measurement overlay (Inside bottom black area, pushed far to the right) -->
-              <div class="pinpoint-callout pointer-bottom pin-metrology-overlay" title="On-screen measurement overlay">
-                <div class="pinpoint-target-dot"></div>
-                <div class="pinpoint-line"></div>
-                <div class="pinpoint-pill">On-screen measurement overlay</div>
+              <!-- Draggable Divider Handle -->
+              <div class="ba-divider" id="metrology-ba-divider" role="slider" tabindex="0"
+                aria-label="Before and After comparison slider" aria-valuemin="0" aria-valuemax="100"
+                aria-valuenow="50">
+                <div class="ba-handle" aria-hidden="true">⇄</div>
               </div>
             </div>
 
@@ -5774,7 +6557,7 @@
 
     <section class="section wrap" id="challenge">
       <div class="sec-label">
-        <span class="sec-num">03</span>
+        <span class="sec-num">02</span>
         <span class="sec-title">Floor UX</span>
       </div>
       <div class="sec-content">
@@ -5788,15 +6571,21 @@
           hardware commissioning to precision metrology, model validation, and executive quality oversight.</p>
 
         <!-- Row 1: Role-Based Views (3 columns) -->
-        <div class="rbac-editorial-list" id="slot-nordic-img-02a" style="margin-top: 32px;" role="region" aria-label="Role-based interface screens">
+        <div class="rbac-editorial-list" id="slot-nordic-img-02a" style="margin-top: 32px;" role="region"
+          aria-label="Role-based interface screens">
           <!-- 01: Shop-Floor Operator -->
           <figure class="rbac-figure">
             <div class="rbac-figure-meta">
               <span class="rbac-figure-role">01 · Shop-Floor Operator</span>
               <span class="rbac-figure-note">Live station feeds and one-tap OK/NG review — setup controls hidden.</span>
             </div>
-            <button type="button" class="rbac-shot-btn" data-rbac-img="assets/projects/nordic/nordic-role-operator-live.png?v=2" data-rbac-title="01 · Shop-Floor Operator — Live Inspection" aria-label="Inspect Shop-Floor Operator Live Inspection screenshot">
-              <img src="assets/projects/nordic/nordic-role-operator-live.png?v=2" alt="Nordic ONE Live Inspection final interface for Shop-Floor Operators" loading="lazy" decoding="async">
+            <button type="button" class="rbac-shot-btn"
+              data-rbac-img="assets/projects/nordic/nordic-role-operator-live.png?v=2"
+              data-rbac-title="01 · Shop-Floor Operator — Live Inspection"
+              aria-label="Inspect Shop-Floor Operator Live Inspection screenshot">
+              <img src="assets/projects/nordic/nordic-role-operator-live.png?v=2"
+                alt="Nordic ONE Live Inspection final interface for Shop-Floor Operators" loading="lazy"
+                decoding="async">
             </button>
           </figure>
 
@@ -5804,10 +6593,16 @@
           <figure class="rbac-figure">
             <div class="rbac-figure-meta">
               <span class="rbac-figure-role">02 · Optical QA Engineer</span>
-              <span class="rbac-figure-note">Dual-sidebar calibration, geometric calipers, and tolerance publishing.</span>
+              <span class="rbac-figure-note">Dual-sidebar calibration, geometric calipers, and tolerance
+                publishing.</span>
             </div>
-            <button type="button" class="rbac-shot-btn" data-rbac-img="assets/projects/nordic/nordic-role-qa-metrology.png?v=2" data-rbac-title="02 · Optical QA Engineer — Metrology Setup" aria-label="Inspect Optical QA Engineer Metrology Setup screenshot">
-              <img src="assets/projects/nordic/nordic-role-qa-metrology.png?v=2" alt="Nordic ONE Metrology Setup final interface for Optical QA Engineers" loading="lazy" decoding="async">
+            <button type="button" class="rbac-shot-btn"
+              data-rbac-img="assets/projects/nordic/nordic-role-qa-metrology.png?v=2"
+              data-rbac-title="02 · Optical QA Engineer — Metrology Setup"
+              aria-label="Inspect Optical QA Engineer Metrology Setup screenshot">
+              <img src="assets/projects/nordic/nordic-role-qa-metrology.png?v=2"
+                alt="Nordic ONE Metrology Setup final interface for Optical QA Engineers" loading="lazy"
+                decoding="async">
             </button>
           </figure>
 
@@ -5815,42 +6610,67 @@
           <figure class="rbac-figure">
             <div class="rbac-figure-meta">
               <span class="rbac-figure-role">03 · Plant Manager &amp; Auditor</span>
-              <span class="rbac-figure-note">Read-safe Pareto defect trends, Cpk capability, and inspection evidence.</span>
+              <span class="rbac-figure-note">Read-safe Pareto defect trends, Cpk capability, and inspection
+                evidence.</span>
             </div>
-            <button type="button" class="rbac-shot-btn" data-rbac-img="assets/projects/nordic/nordic-role-manager-quality.png?v=2" data-rbac-title="03 · Plant Manager &amp; Auditor — Quality Intelligence" aria-label="Inspect Plant Manager Quality Intelligence screenshot">
-              <img src="assets/projects/nordic/nordic-role-manager-quality.png?v=2" alt="Nordic ONE Quality Intelligence final interface for Plant Managers and Auditors" loading="lazy" decoding="async">
+            <button type="button" class="rbac-shot-btn"
+              data-rbac-img="assets/projects/nordic/nordic-role-manager-quality.png?v=2"
+              data-rbac-title="03 · Plant Manager &amp; Auditor — Quality Intelligence"
+              aria-label="Inspect Plant Manager Quality Intelligence screenshot">
+              <img src="assets/projects/nordic/nordic-role-manager-quality.png?v=2"
+                alt="Nordic ONE Quality Intelligence final interface for Plant Managers and Auditors" loading="lazy"
+                decoding="async">
             </button>
           </figure>
         </div>
 
         <!-- Row 2: Hardware Setup & Model Trainer (2 columns) -->
-        <div class="rbac-editorial-list rbac-editorial-list--2col" id="slot-nordic-img-05" style="margin-top: 28px;" role="region" aria-label="Hardware Setup and Model Trainer screens">
+        <div class="rbac-editorial-list rbac-editorial-list--2col" id="slot-nordic-img-05" style="margin-top: 28px;"
+          role="region" aria-label="Hardware Setup and Model Trainer screens">
           <figure class="rbac-figure">
             <div class="rbac-figure-meta">
               <span class="rbac-figure-role">04 · Hardware Setup — Stations &amp; Cameras</span>
-              <span class="rbac-figure-note">Links cameras, lighting wavelength, strobe triggers, and station calibration in two guided steps.</span>
+              <span class="rbac-figure-note">Links cameras, lighting wavelength, strobe triggers, and station
+                calibration in two guided steps.</span>
             </div>
-            <button type="button" class="rbac-shot-btn" data-rbac-img="assets/projects/nordic/nordic-hardware-setup.png" data-rbac-title="04 · Hardware Setup — Stations &amp; Cameras" aria-label="Inspect Hardware Setup screenshot">
-              <img src="assets/projects/nordic/nordic-hardware-setup.png" alt="Nordic ONE Hardware Setup interface for Stations and Cameras" loading="lazy" decoding="async">
+            <button type="button" class="rbac-shot-btn" data-rbac-img="assets/projects/nordic/nordic-hardware-setup.png"
+              data-rbac-title="04 · Hardware Setup — Stations &amp; Cameras"
+              aria-label="Inspect Hardware Setup screenshot">
+              <img src="assets/projects/nordic/nordic-hardware-setup.png"
+                alt="Nordic ONE Hardware Setup interface for Stations and Cameras" loading="lazy" decoding="async">
             </button>
           </figure>
 
           <figure class="rbac-figure">
             <div class="rbac-figure-meta">
               <span class="rbac-figure-role">05 · Model Trainer — Inference Sandbox</span>
-              <span class="rbac-figure-note">Validates trained defect models side-by-side with heatmaps, anomaly scores, and verdict thresholds.</span>
+              <span class="rbac-figure-note">Validates trained defect models side-by-side with heatmaps, anomaly scores,
+                and verdict thresholds.</span>
             </div>
-            <button type="button" class="rbac-shot-btn" data-rbac-img="assets/projects/nordic/nordic-model-trainer.png" data-rbac-title="05 · Model Trainer — Inference Sandbox" aria-label="Inspect Model Trainer Inference Sandbox screenshot">
-              <img src="assets/projects/nordic/nordic-model-trainer.png" alt="Nordic ONE Model Trainer Inference Sandbox interface" loading="lazy" decoding="async">
+            <button type="button" class="rbac-shot-btn" data-rbac-img="assets/projects/nordic/nordic-model-trainer.png"
+              data-rbac-title="05 · Model Trainer — Inference Sandbox"
+              aria-label="Inspect Model Trainer Inference Sandbox screenshot">
+              <img src="assets/projects/nordic/nordic-model-trainer.png"
+                alt="Nordic ONE Model Trainer Inference Sandbox interface" loading="lazy" decoding="async">
             </button>
           </figure>
         </div>
 
-        <div class="rbac-lightbox" id="rbac-lightbox" role="dialog" aria-modal="true" aria-labelledby="rbac-lightbox-title">
+        <div class="rbac-lightbox" id="rbac-lightbox" role="dialog" aria-modal="true"
+          aria-labelledby="rbac-lightbox-title">
           <div class="rbac-lightbox-dialog">
             <div class="rbac-lightbox-bar">
               <span id="rbac-lightbox-title">Screen Preview</span>
-              <button type="button" class="rbac-lightbox-close" id="rbac-lightbox-close" aria-label="Close screen preview">Close ×</button>
+              <div style="display: inline-flex; align-items: center; gap: 6px;">
+                <span id="rbac-lightbox-count" style="font-size: 11px; color: #595E68; margin-right: 6px;">01 /
+                  05</span>
+                <button type="button" class="rbac-lightbox-close" id="rbac-lightbox-prev" aria-label="Previous screen">←
+                  Prev</button>
+                <button type="button" class="rbac-lightbox-close" id="rbac-lightbox-next" aria-label="Next screen">Next
+                  →</button>
+                <button type="button" class="rbac-lightbox-close" id="rbac-lightbox-close"
+                  aria-label="Close screen preview">Close ×</button>
+              </div>
             </div>
             <img class="rbac-lightbox-img" id="rbac-lightbox-img" src="" alt="">
           </div>
@@ -6047,10 +6867,10 @@
     </section>
     -->
 
-    <!-- SECTION 06: Outcome & Closing Reflection -->
+    <!-- SECTION 03: Outcome & Closing Reflection -->
     <section class="section wrap" id="outcome">
       <div class="sec-label">
-        <span class="sec-num">06</span>
+        <span class="sec-num">03</span>
         <span class="sec-title">Outcome</span>
       </div>
       <div class="sec-content">
@@ -6060,174 +6880,23 @@
         </div>
 
         <p style="max-width: 860px; margin-bottom: 32px;">I worked across interaction design, walkthroughs, and frontend
-          implementation for Nordic Vision, while defining shared patterns for the wider suite. The work turned
-          fragmented engineering interfaces into clearer setup, inspection, and measurement workflows, and explored how
-          the four apps could support a more connected factory process.</p>
+          implementation for Nordic ONE. The work turned fragmented engineering interfaces into clearer hardware setup,
+          calibration, model training, and live inspection workflows for factory teams.</p>
 
-        <!-- [ASSET: NORDIC-IMG-09] Unified Industrial Software Ecosystem (Nordic ONE UI Guide) -->
-        <div class="eco-showcase" id="slot-nordic-img-09" role="region" aria-label="Nordic One unified industrial software ecosystem">
-          <div class="eco-shell">
-            <div class="eco-topbar">
-              <div class="eco-brand-group">
-                <span class="eco-wordmark">Nordic<span>ONE</span></span>
-                <span class="eco-sub">Connected Industrial Operations Platform</span>
-              </div>
-              <div class="eco-status-pills">
-                <span class="eco-pill"><span class="eco-pill-dot"></span> 5 Micro-Apps Synced</span>
-                <span class="eco-pill">Tenant: Global Mfg Corp</span>
-              </div>
-            </div>
-
-            <div class="eco-body">
-              <div class="eco-row-top">
-                <!-- 01: Nordic Vision -->
-                <article class="eco-module">
-                  <div class="eco-module-head eco-module-head--active">
-                    <span>01 · Nordic Vision (Optical AI)</span>
-                    <span class="eco-module-meta">60 FPS Feed</span>
-                  </div>
-                  <div class="eco-module-content">
-                    <div class="eco-vision-frame">
-                      <div class="eco-vision-reticle">
-                        <span class="eco-defect-box">Defect 98.4%</span>
-                      </div>
-                      <div class="eco-vision-info">
-                        <strong>Station 04 Camera</strong>
-                        <span>Batch: Lot B-881</span>
-                        <span>Part: Turbine Blade</span>
-                        <span class="eco-vision-badge">Auto-Hold Sent</span>
-                      </div>
-                    </div>
-                    <div class="eco-shell-foot">Latency: 14ms · ISO Compliance: Level A</div>
-                  </div>
-                </article>
-
-                <!-- 02: Nordic MES -->
-                <article class="eco-module">
-                  <div class="eco-module-head">
-                    <span>02 · Nordic MES (Shop Floor)</span>
-                    <span class="eco-module-meta">OEE: 91.8%</span>
-                  </div>
-                  <div class="eco-module-content">
-                    <div class="eco-alert-box">
-                      <strong>Work Order WO-8912 Paused</strong>
-                      <span>Interlock received from Station 04 Vision</span>
-                    </div>
-                    <div class="eco-mini-grid">
-                      <div class="eco-mini-cell">
-                        <small>Shift Progress</small>
-                        <strong>412 / 500</strong>
-                        <span>Batch 01 · Line 03</span>
-                      </div>
-                      <div class="eco-mini-cell">
-                        <small>Cycle Time</small>
-                        <strong>4.2 sec</strong>
-                        <span>Nominal Target</span>
-                      </div>
-                    </div>
-                  </div>
-                </article>
-
-                <!-- 03: Nordic ERP -->
-                <article class="eco-module">
-                  <div class="eco-module-head">
-                    <span>03 · Nordic ERP (Supply Chain)</span>
-                    <span class="eco-module-meta">Dispatch Ledger</span>
-                  </div>
-                  <div class="eco-module-content">
-                    <table class="eco-table">
-                      <thead>
-                        <tr>
-                          <th>Lot ID</th>
-                          <th>Material</th>
-                          <th>Allocation</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr>
-                          <td><strong>Lot B-881</strong></td>
-                          <td>Ti-6Al-4V</td>
-                          <td><span class="eco-tag-status eco-tag-status--alert">Quarantined</span></td>
-                        </tr>
-                        <tr>
-                          <td><strong>Lot B-882</strong></td>
-                          <td>Inconel 718</td>
-                          <td><span class="eco-tag-status">Ready Ship</span></td>
-                        </tr>
-                        <tr>
-                          <td><strong>Lot B-883</strong></td>
-                          <td>Al-7075-T6</td>
-                          <td><span class="eco-tag-status">Processing</span></td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
-                </article>
-              </div>
-
-              <div class="eco-row-bottom">
-                <!-- 04: Nordic EQMS -->
-                <article class="eco-module">
-                  <div class="eco-module-head">
-                    <span>04 · Nordic EQMS (Quality Management &amp; Audit)</span>
-                    <span class="eco-module-meta">ISO-9001 / AS9100</span>
-                  </div>
-                  <div class="eco-module-content">
-                    <div class="eco-alert-box">
-                      <strong>Non-Conformance Report: #NC-4402</strong>
-                      <span>Auto-generated via Nordic Vision defect classification hook</span>
-                    </div>
-                    <div class="eco-mini-grid">
-                      <div class="eco-mini-cell">
-                        <small>Auditor Assigned</small>
-                        <strong>Dr. Karin Lind</strong>
-                      </div>
-                      <div class="eco-mini-cell">
-                        <small>CAPA Root Cause Status</small>
-                        <strong>Investigation Active</strong>
-                      </div>
-                    </div>
-                    <div class="eco-shell-foot">Digital signature verified by Nordic One Security Certificate #Sh-9014</div>
-                  </div>
-                </article>
-
-                <!-- 05: Unified Platform Shell -->
-                <article class="eco-module">
-                  <div class="eco-module-head">
-                    <span>05 · Unified Platform Shell (Shared Navigation &amp; ⌘K)</span>
-                    <span class="eco-module-meta">Design System</span>
-                  </div>
-                  <div class="eco-module-content">
-                    <div class="eco-mini-cell" style="background: #FFFFFF;">
-                      <small>Cross-Application Design System</small>
-                      <strong>Scope: Vision · ERP · MES · EQMS</strong>
-                      <span style="margin-top: 4px;">Context: Persistent Facility → Line → Station</span>
-                    </div>
-                    <div class="eco-mini-grid">
-                      <div class="eco-mini-cell">
-                        <small>Tokens &amp; Tables</small>
-                        <span>✓ Shared status tokens &amp; tabular rules</span>
-                      </div>
-                      <div class="eco-mini-cell">
-                        <small>Global Search</small>
-                        <span>✓ Universal ⌘K search across suites</span>
-                      </div>
-                    </div>
-                    <div class="eco-shell-foot">Governance: Role-Adaptive Interface Engine</div>
-                  </div>
-                </article>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="fig-cap" style="margin-top: 12px;">
-          <span>The Nordic ONE experience · Design direction</span>
-          <span>Shared interaction patterns across Vision, MES, ERP, and EQMS.</span>
-        </div>
+        <!-- [ASSET: NORDIC-IMG-09] Final Nordic ONE Banner -->
+        <figure class="fig" id="slot-nordic-img-09" style="margin: 0;">
+          <img id="nordic-img-09" data-asset-id="NORDIC-IMG-09" src="assets/projects/nordic/nordic-one-banner.png"
+            alt="Nordic ONE platform overview showing Metrology Setup and Quality Intelligence" loading="lazy"
+            decoding="async" style="width: 100%; height: auto; display: block;">
+          <figcaption class="fig-cap">
+            <span>The Nordic ONE experience · Design direction</span>
+            <span>Guided setup, optical metrology, and quality intelligence in one workspace.</span>
+          </figcaption>
+        </figure>
 
         <!-- Project Credits Box -->
         <div class="credits-box" style="margin-top: 48px;">
-          <h3>Nordic ONE — Connected Industrial Software Ecosystem</h3>
+          <h3>Nordic ONE — Industrial Vision &amp; Metrology Platform</h3>
           <p>Lead Industrial Interaction Designer · Interaction Design, Design Systems &amp; Hands-On Implementation</p>
         </div>
       </div>
@@ -6303,46 +6972,6 @@
     </section>
 
   </main>
-
-  <!-- Swiss Designer Field-Note Companion (Scroll-Aware First-Person Narrator) -->
-  <aside class="narrator-dock" id="designer-narrator" aria-label="Designer Walkthrough Note">
-    <div class="narrator-card" id="narrator-card">
-      <div class="narrator-top">
-        <span class="narrator-meta">
-          <span class="narrator-dot" id="narrator-dot" aria-hidden="true"></span>
-          <span id="narrator-chapter">Designer Note · 00</span>
-        </span>
-        <button type="button" class="narrator-close" id="narrator-close" title="Hide note"
-          aria-label="Hide designer note">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-            stroke-linecap="round" aria-hidden="true">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
-      </div>
-      <p class="narrator-line" id="narrator-line">Hi — I'm Shyam. I'll walk you through how I turned Nordic ONE's raw
-        vision prototypes into usable factory software.</p>
-    </div>
-
-    <button type="button" class="narrator-avatar-btn" id="narrator-avatar-btn" title="Toggle designer walkthrough note"
-      aria-label="Toggle designer walkthrough note" aria-expanded="true">
-      <svg viewBox="0 0 32 32" aria-hidden="true">
-        <!-- Minimal Swiss Monochrome Line Portrait (Glasses + Subtle Mood Mouth) -->
-        <circle cx="16" cy="16" r="11.5" stroke-opacity="0.35"></circle>
-        <!-- Glasses -->
-        <rect x="8.5" y="12" width="6" height="4.2" rx="1"></rect>
-        <rect x="17.5" y="12" width="6" height="4.2" rx="1"></rect>
-        <line x1="14.5" y1="14" x2="17.5" y2="14"></line>
-        <!-- Eyes -->
-        <circle cx="11.5" cy="14.1" r="0.7" fill="#ffffff" stroke="none"></circle>
-        <circle cx="20.5" cy="14.1" r="0.7" fill="#ffffff" stroke="none"></circle>
-        <!-- Dynamic Expression Path (Warm / Focused / Concerned / Confident) -->
-        <path id="narrator-mouth" d="M12.5 21 C14 22.8, 18 22.8, 19.5 21"></path>
-      </svg>
-      <span class="narrator-badge-pill" id="narrator-step-badge">00</span>
-    </button>
-  </aside>
 
   <!-- Safe Intersection Observer Scroll Reveal Script -->
   <script>
@@ -7179,35 +7808,246 @@
       updateOnScroll();
     })();
 
-    // Role-Adaptive Screenshot Lightbox
+    // Role-Based Screenshot Lightbox Gallery (Prev / Next / Arrow Keys)
     (function () {
       var lb = document.getElementById('rbac-lightbox');
       var lbImg = document.getElementById('rbac-lightbox-img');
       var lbTitle = document.getElementById('rbac-lightbox-title');
+      var lbCount = document.getElementById('rbac-lightbox-count');
+      var lbPrev = document.getElementById('rbac-lightbox-prev');
+      var lbNext = document.getElementById('rbac-lightbox-next');
       var lbClose = document.getElementById('rbac-lightbox-close');
-      if (!lb || !lbImg) return;
+      var btns = Array.prototype.slice.call(document.querySelectorAll('.rbac-shot-btn'));
+      if (!lb || !lbImg || !btns.length) return;
+
+      var activeIdx = 0;
+
+      function openAt(idx) {
+        activeIdx = (idx + btns.length) % btns.length;
+        var btn = btns[activeIdx];
+        lbImg.src = btn.getAttribute('data-rbac-img') || '';
+        lbImg.alt = btn.getAttribute('data-rbac-title') || '';
+        if (lbTitle) lbTitle.textContent = btn.getAttribute('data-rbac-title') || 'Screen Preview';
+        if (lbCount) lbCount.textContent = '0' + (activeIdx + 1) + ' / 0' + btns.length;
+        lb.classList.add('is-open');
+      }
 
       function closeLb() {
         lb.classList.remove('is-open');
         lbImg.src = '';
       }
 
-      document.querySelectorAll('.rbac-shot-btn').forEach(function (btn) {
+      btns.forEach(function (btn, idx) {
         btn.addEventListener('click', function () {
-          lbImg.src = btn.getAttribute('data-rbac-img') || '';
-          lbImg.alt = btn.getAttribute('data-rbac-title') || '';
-          if (lbTitle) lbTitle.textContent = btn.getAttribute('data-rbac-title') || 'Screen Preview';
-          lb.classList.add('is-open');
+          openAt(idx);
         });
       });
 
+      if (lbPrev) lbPrev.addEventListener('click', function () { openAt(activeIdx - 1); });
+      if (lbNext) lbNext.addEventListener('click', function () { openAt(activeIdx + 1); });
       if (lbClose) lbClose.addEventListener('click', closeLb);
       lb.addEventListener('click', function (e) {
         if (e.target === lb) closeLb();
       });
       window.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && lb.classList.contains('is-open')) closeLb();
+        if (!lb.classList.contains('is-open')) return;
+        if (e.key === 'Escape') closeLb();
+        if (e.key === 'ArrowLeft') openAt(activeIdx - 1);
+        if (e.key === 'ArrowRight') openAt(activeIdx + 1);
       });
+    })();
+
+    // Metrology Before / After Interactive Comparison Drawer
+    (function () {
+      var stage = document.getElementById('metrology-ba-stage');
+      var divider = document.getElementById('metrology-ba-divider');
+      if (!stage || !divider) return;
+
+      var jumpBtns = document.querySelectorAll('.ba-btn[data-ba-jump]');
+      var currentPos = 50;
+      var dragging = false;
+
+      function setPos(pct) {
+        currentPos = Math.max(0, Math.min(100, pct));
+        stage.style.setProperty('--ba-pos', currentPos + '%');
+        divider.setAttribute('aria-valuenow', Math.round(currentPos));
+        jumpBtns.forEach(function (btn) {
+          var target = parseFloat(btn.getAttribute('data-ba-jump'));
+          btn.classList.toggle('is-active', Math.abs(currentPos - target) < 2);
+        });
+      }
+
+      function updateFromClientX(clientX) {
+        var rect = stage.getBoundingClientRect();
+        if (!rect.width) return;
+        setPos(((clientX - rect.left) / rect.width) * 100);
+      }
+
+      stage.addEventListener('pointerdown', function (e) {
+        if (e.target.closest('.pinpoint-callout')) return;
+        dragging = true;
+        stage.setPointerCapture && stage.setPointerCapture(e.pointerId);
+        updateFromClientX(e.clientX);
+      });
+
+      window.addEventListener('pointermove', function (e) {
+        if (!dragging) return;
+        updateFromClientX(e.clientX);
+      });
+
+      window.addEventListener('pointerup', function () {
+        dragging = false;
+      });
+
+      divider.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); setPos(currentPos - 5); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); setPos(currentPos + 5); }
+      });
+
+      jumpBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          stage.classList.add('is-animating');
+          setPos(parseFloat(btn.getAttribute('data-ba-jump')));
+          setTimeout(function () { stage.classList.remove('is-animating'); }, 480);
+        });
+      });
+    })();
+
+    // Scroll Progress Hairline & Staggered Reveal Micro-Interactions
+    (function () {
+      var bar = document.createElement('div');
+      bar.className = 'nordic-scroll-progress';
+      bar.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(bar);
+
+      var ticking = false;
+      function updateBar() {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(function () {
+          var y = window.scrollY || document.documentElement.scrollTop || 0;
+          var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          bar.style.transform = 'scaleX(' + Math.min(1, Math.max(0, y / max)).toFixed(4) + ')';
+          ticking = false;
+        });
+      }
+      window.addEventListener('scroll', updateBar, { passive: true });
+      updateBar();
+
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var targets = document.querySelectorAll('.spec-row, .impact-card, .deepdive-header-row, .rbac-figure, .credits-box');
+      targets.forEach(function (el, idx) {
+        el.classList.add('nordic-reveal');
+        if (el.classList.contains('rbac-figure')) {
+          el.style.transitionDelay = ((idx % 3) * 70) + 'ms';
+        }
+      });
+
+      if ('IntersectionObserver' in window && !prefersReduced) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-revealed');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
+        targets.forEach(function (el) { io.observe(el); });
+      } else {
+        targets.forEach(function (el) { el.classList.add('is-revealed'); });
+      }
+
+      // Interactive Pinpoint Callouts -> Highlight Matching Ledger Bullet on Click
+      var partSetupEl = document.getElementById('slot-nordic-vision-files');
+      if (partSetupEl) {
+        var pins = partSetupEl.querySelectorAll('.pinpoint-callout[title]');
+        var ledgerItems = partSetupEl.querySelectorAll('.change-ledger li');
+        pins.forEach(function (pin) {
+          pin.style.cursor = 'pointer';
+          pin.addEventListener('click', function () {
+            var label = (pin.getAttribute('title') || '').toLowerCase();
+            ledgerItems.forEach(function (li) {
+              var text = (li.textContent || '').toLowerCase();
+              if (label && text.indexOf(label) !== -1) {
+                li.style.background = '#F2F3F5';
+                li.style.borderLeft = '2px solid #111111';
+                li.style.paddingLeft = '12px';
+                li.style.transition = 'background 0.25s ease, padding 0.25s ease';
+                li.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                setTimeout(function () {
+                  li.style.background = '';
+                  li.style.borderLeft = '';
+                  li.style.paddingLeft = '';
+                }, 1800);
+              }
+            });
+          });
+        });
+      }
+
+      // Interactive Slideshow Click-to-Step on Section 02 Ledger Items
+      var slideBox = document.getElementById('before-vision-slideshow');
+      if (slideBox) {
+        var slideImgs = slideBox.querySelectorAll('.ux-slide-img');
+        var slideItems = slideBox.querySelectorAll('.ux-ledger-item');
+        slideItems.forEach(function (item) {
+          item.style.cursor = 'pointer';
+          item.addEventListener('click', function () {
+            var idx = parseInt(item.getAttribute('data-index') || '0', 10);
+            var imgIdx = Math.min(idx, slideImgs.length - 1);
+            slideImgs.forEach(function (img, i) { img.classList.toggle('is-active', i === imgIdx); });
+            slideItems.forEach(function (li, i) { li.classList.toggle('is-active', i === idx); });
+          });
+        });
+      }
+
+      // Floating Chapter Pager Dock (Intentional Chapter-by-Chapter Stepping)
+      var chapters = [
+        { id: 'hero-heading', label: '01 / 04 · Overview' },
+        { id: 'role', label: '02 / 04 · Identified Gaps' },
+        { id: 'challenge', label: '03 / 04 · Floor UX' },
+        { id: 'outcome', label: '04 / 04 · Outcome' }
+      ];
+      var dock = document.createElement('div');
+      dock.className = 'chapter-pager-dock';
+      dock.innerHTML =
+        '<span class="chapter-pager-label" id="pager-label">01 / 04 · Overview</span>' +
+        '<button type="button" class="chapter-pager-btn" id="pager-prev" aria-label="Previous chapter">↑</button>' +
+        '<button type="button" class="chapter-pager-btn" id="pager-next" aria-label="Next chapter">↓</button>';
+      document.body.appendChild(dock);
+
+      var pagerLabel = document.getElementById('pager-label');
+      var pagerPrev = document.getElementById('pager-prev');
+      var pagerNext = document.getElementById('pager-next');
+      var currentChap = 0;
+
+      function syncPager() {
+        var y = (window.scrollY || document.documentElement.scrollTop || 0) + 140;
+        var idx = 0;
+        for (var i = 0; i < chapters.length; i++) {
+          var el = document.getElementById(chapters[i].id);
+          if (el && (el.getBoundingClientRect().top + (window.scrollY || 0)) <= y) {
+            idx = i;
+          }
+        }
+        currentChap = idx;
+        if (pagerLabel) pagerLabel.textContent = chapters[idx].label;
+        if (pagerPrev) pagerPrev.disabled = idx === 0;
+        if (pagerNext) pagerNext.disabled = idx === chapters.length - 1;
+      }
+
+      function jumpChapter(targetIdx) {
+        var clamped = Math.max(0, Math.min(chapters.length - 1, targetIdx));
+        var el = document.getElementById(chapters[clamped].id);
+        if (!el) return;
+        var top = clamped === 0 ? 0 : (el.getBoundingClientRect().top + (window.scrollY || 0) - 64);
+        window.scrollTo({ top: top, behavior: prefersReduced ? 'auto' : 'smooth' });
+      }
+
+      if (pagerPrev) pagerPrev.addEventListener('click', function () { jumpChapter(currentChap - 1); });
+      if (pagerNext) pagerNext.addEventListener('click', function () { jumpChapter(currentChap + 1); });
+      window.addEventListener('scroll', syncPager, { passive: true });
+      syncPager();
     })();
   </script>
 
