@@ -9,6 +9,7 @@
   <!-- Site Access Gate (Password: 8962) -->
   <script src="design-system/gate.js"></script>
   <!-- Portfolio Design System -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&display=swap">
   <link rel="stylesheet" href="design-system/design-system.css">
 
   <style>
@@ -873,7 +874,145 @@
         transition: none !important;
       }
     }
-  </style>
+  
+    /* ==========================================================================
+       NORDIC ONE SOFT-UI MONOCHROME THEME (matches nordic.html)
+       ========================================================================== */
+    :root {
+      --accent: #262c36 !important;
+      --soft-panel: #f6f7f9;
+      --soft-panel-2: #eef1f5;
+      --soft-radius: 20px;
+      --soft-radius-sm: 12px;
+    }
+
+    *, *::before, *::after {
+      font-family: "Google Sans Flex", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    }
+
+    h1, h2, h3, h4, strong, b,
+    .hero-top-tag, .section-title, .project-title, .secondary-title,
+    .work-filter-btn.is-active, .project-action {
+      font-weight: 500 !important;
+    }
+
+    .scroll-progress-bar {
+      background: #262c36 !important;
+    }
+
+    /* Remove harsh horizontal section lines */
+    .hero-spread,
+    .section-header,
+    .site-footer {
+      border-top: none !important;
+      border-bottom: none !important;
+    }
+
+    /* Hero portrait & sub-photos: soft rounded frames */
+    .hero-col-right,
+    .photo-main-sub,
+    .photo-side-sub {
+      border: none !important;
+      border-radius: var(--soft-radius) !important;
+      overflow: hidden;
+      background: var(--soft-panel) !important;
+    }
+
+    /* Section eyebrow */
+    .section-num {
+      color: #64748b !important;
+      font-weight: 500 !important;
+    }
+
+    /* Filter pills (999px rounded, graphite active) */
+    .work-filter-btn {
+      border: none !important;
+      background: var(--soft-panel) !important;
+      color: #64748b !important;
+      border-radius: 999px !important;
+      padding: 8px 18px !important;
+      font-weight: 500 !important;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .work-filter-btn:hover {
+      background: var(--soft-panel-2) !important;
+      color: #0a0a0a !important;
+    }
+
+    .work-filter-btn.is-active {
+      background: #262c36 !important;
+      color: #ffffff !important;
+    }
+
+    /* Primary & Secondary Project Cards: soft #F6F7F9 panels, 20px radius, zero harsh borders */
+    .project-card,
+    .secondary-card {
+      background: var(--soft-panel) !important;
+      border: none !important;
+      border-radius: var(--soft-radius) !important;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, box-shadow 0.25s ease !important;
+    }
+
+    .project-card:hover,
+    .secondary-card:hover {
+      background: var(--soft-panel-2) !important;
+      transform: translateY(-3px) !important;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.06) !important;
+    }
+
+    .project-thumb,
+    .secondary-card-thumb {
+      border: none !important;
+      border-radius: 14px !important;
+      overflow: hidden;
+      background: #ffffff !important;
+    }
+
+    .project-index {
+      color: #64748b !important;
+      font-weight: 500 !important;
+    }
+
+    .project-category {
+      color: #64748b !important;
+    }
+
+    .project-action {
+      color: #0a0a0a !important;
+    }
+
+    /* Footer: soft graphite CTA & clean pills */
+    .footer-links a[href^="mailto:"] {
+      display: inline-flex;
+      align-items: center;
+      background: #262c36;
+      color: #ffffff !important;
+      padding: 10px 18px;
+      border-radius: var(--soft-radius-sm);
+      text-decoration: none !important;
+      font-weight: 500 !important;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .footer-links a[href^="mailto:"]:hover {
+      background: #0a0a0a;
+      transform: translateY(-2px);
+    }
+
+    .footer-copy-btn {
+      background: var(--soft-panel) !important;
+      border: none !important;
+      border-radius: var(--soft-radius-sm) !important;
+      padding: 10px 16px !important;
+      color: #0a0a0a !important;
+      font-weight: 500 !important;
+    }
+
+    .footer-copy-btn:hover {
+      background: var(--soft-panel-2) !important;
+    }
+</style>
 </head>
 
 <body class="home-body">
@@ -1005,13 +1144,38 @@
           </a>
         </article>
 
-        <!-- Project 02: AERA -->
+        <!-- Project 02: Nordic Visitor (VMS) -->
+        <article data-cat="software">
+          <a href="vms.html" class="project-card" aria-labelledby="vms-title">
+            <div class="project-info">
+              <div class="project-title-col">
+                <div class="project-meta-row">
+                  <span class="project-index">02</span>
+                </div>
+                <h3 class="project-name" id="vms-title">Nordic Visitor</h3>
+                <span class="project-category">Enterprise Software · Role-Based Access &amp; Kiosk UX</span>
+              </div>
+              <div class="project-desc-col">
+                <p class="project-summary">
+                  Role-tailored visitor management and gate security platform uniting pre-registration, 
+                  guard QR verification, and live room operations across factory sites.
+                </p>
+                <span class="project-btn">Read Case Study <span aria-hidden="true">→</span></span>
+              </div>
+            </div>
+            <div class="project-media">
+              <img src="assets/projects/nordic/nordic-vision-part-setup-step1.jpg" alt="Nordic Visitor management platform" loading="lazy" decoding="async">
+            </div>
+          </a>
+        </article>
+
+        <!-- Project 03: AERA -->
         <article data-cat="industrial">
           <a href="aera.html" class="project-card" aria-labelledby="aera-title">
             <div class="project-info">
               <div class="project-title-col">
                 <div class="project-meta-row">
-                  <span class="project-index">02</span>
+                  <span class="project-index">03</span>
                 </div>
                 <h3 class="project-name" id="aera-title">AERA</h3>
                 <span class="project-category">Industrial Design · Airflow Architecture</span>
@@ -1030,44 +1194,37 @@
           </a>
         </article>
 
-        <!-- Project 03: Tata GLIDE -->
-        <article data-cat="mobility">
-          <a href="glide.html" class="project-card" aria-labelledby="glide-title">
-            <div class="project-info">
-              <div class="project-title-col">
-                <div class="project-meta-row">
-                  <span class="project-index">03</span>
-                </div>
-                <h3 class="project-name" id="glide-title">Tata GLIDE</h3>
-                <span class="project-category">Mobility Concept · Modular Vehicle Platform</span>
-              </div>
-              <div class="project-desc-col">
-                <p class="project-summary">
-                  Designing an adaptable electric vehicle platform that empowers local vendors to shift effortlessly 
-                  between city delivery transit and open street retail.
-                </p>
-                <span class="project-btn">Read Case Study <span aria-hidden="true">→</span></span>
-              </div>
-            </div>
-            <div class="project-media">
-              <img src="assets/projects/glide/glide-hero.jpg" alt="Tata GLIDE electric vehicle concept" loading="lazy" decoding="async">
-            </div>
-          </a>
-        </article>
-
       </div>
 
-      <!-- Secondary Projects Matrix (Nordic OS, Nordic Visitor, Extra Work) -->
+      <!-- Secondary Projects Matrix (Tata GLIDE, Nordic OS, Extra Work) -->
       <div class="secondary-projects-grid">
+
+        <!-- 04: Tata GLIDE -->
+        <a href="glide.html" class="secondary-card" data-cat="mobility" aria-labelledby="glide-title">
+          <div>
+            <div class="secondary-card-thumb">
+              <img src="assets/projects/glide/glide-hero.jpg" alt="Tata GLIDE electric vehicle concept" loading="lazy" decoding="async">
+            </div>
+            <div class="project-meta-row" style="margin-bottom: 6px;">
+              <span class="project-index">04</span>
+              <span class="project-category">Mobility Concept</span>
+            </div>
+            <h4 class="secondary-title" id="glide-title">Tata GLIDE</h4>
+            <p class="secondary-desc">
+              Adaptable electric vehicle platform empowering local vendors to shift between delivery transit and street retail.
+            </p>
+          </div>
+          <span class="project-action">Read Case Study <span aria-hidden="true">↗</span></span>
+        </a>
         
-        <!-- 04: Nordic OS -->
+        <!-- 05: Nordic OS -->
         <a href="nordicos.html" class="secondary-card" data-cat="software" aria-labelledby="nordicos-title">
           <div>
             <div class="secondary-card-thumb">
               <img src="assets/projects/nordic/nordic-vision-files-standards.jpg" alt="Nordic OS design system standards" loading="lazy" decoding="async">
             </div>
             <div class="project-meta-row" style="margin-bottom: 6px;">
-              <span class="project-index">04</span>
+              <span class="project-index">05</span>
               <span class="project-category">Design System</span>
             </div>
             <h4 class="secondary-title" id="nordicos-title">Nordic OS</h4>
@@ -1076,24 +1233,6 @@
             </p>
           </div>
           <span class="project-action">Explore System <span aria-hidden="true">↗</span></span>
-        </a>
-
-        <!-- 05: Nordic Visitor (VMS) -->
-        <a href="vms.html" class="secondary-card" data-cat="software" aria-labelledby="vms-title">
-          <div>
-            <div class="secondary-card-thumb">
-              <img src="assets/projects/nordic/nordic-vision-part-setup-step1.jpg" alt="Nordic Visitor management kiosk" loading="lazy" decoding="async">
-            </div>
-            <div class="project-meta-row" style="margin-bottom: 6px;">
-              <span class="project-index">05</span>
-              <span class="project-category">Kiosk UX</span>
-            </div>
-            <h4 class="secondary-title" id="vms-title">Nordic Visitor</h4>
-            <p class="secondary-desc">
-              Self-service industrial kiosk interface balancing strict plant security with rapid check-in flows.
-            </p>
-          </div>
-          <span class="project-action">View Case Study <span aria-hidden="true">↗</span></span>
         </a>
 
         <!-- 06: Extra Work & Lab -->
@@ -1119,6 +1258,7 @@
     </div>
 
   </section>
+
 
   <!-- ========================================================================
        FOOTER

@@ -4,487 +4,180 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nordic Visitor — Managing Factory Visits from Request to Checkout | Case Study</title>
+  <title>Nordic Visitor — Managing Factory Visits from Request to Checkout | Industrial IxD Case Study</title>
   <meta name="description"
-    content="Interaction Design case study for Nordic Visitor (VMS): four connected workspaces for employees, guests, facility admins (Room & Space Ops), and gate security from visit request to checkout reconciliation.">
+    content="Industrial Interaction Design case study for Nordic Visitor: connecting employee invitations, room approvals, visitor passes, and gate checks across multiple manufacturing plants.">
 
   <!-- Site Access Gate (Password: 8962) -->
   <script src="design-system/gate.js"></script>
-  <!-- Portfolio Design System (1200px max-width, Inter font, 0px radiuses + pill controls) -->
+  <!-- Shared Portfolio Family Typography: Google Sans Flex + Material Symbols Outlined -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,300,0,0">
+  <!-- Portfolio Design System -->
   <link rel="stylesheet" href="design-system/design-system.css">
   <!-- Project Journey Navigator -->
   <script src="design-system/journey-nav.js" defer></script>
+
   <style>
-    /* ===================================================================== */
-    /* JOURNEY BUILDER STYLE HORIZONTAL PROGRESS NAV BAR (Light Swiss Theme) */
-    /* ===================================================================== */
+    /* ==========================================================================
+       NORDIC VISITOR (VMS) — NORDIC SOFT-UI FAMILY WITH BESPOKE CASE STRUCTURE
+       Pre-sticky-nav common sections match Nordic ONE; chapters below follow
+       Nordic Visitor's own authority, verification, and exception architecture.
+       ========================================================================== */
+    :root {
+      --vms-canvas: #FFFFFF;
+      --vms-panel: #f6f7f9;
+      --vms-panel-2: #eef1f5;
+      --vms-ink: #0a0a0a;
+      --vms-ink-body: #525866;
+      --vms-ink-muted: #64748b;
+      --vms-line: #e6e9ef;
+      --vms-line-strong: #d5dae3;
+      --vms-dark-stage: #0b1120;
+      --vms-dark-band: #111622;
+      --vms-dark-surface: #182032;
+      --vms-dark-line: rgba(148, 163, 184, 0.16);
+      --vms-radius: 20px;
+      --vms-radius-sm: 12px;
+      --vms-accent-ink: #262c36;
+    }
+
+    *,
+    *::before,
+    *::after,
+    html,
+    body,
+    h1, h2, h3, h4, h5, h6,
+    p, li, a, span, div, button, input {
+      font-family: "Google Sans Flex", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+      font-variant-numeric: tabular-nums;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-optical-sizing: auto;
+      font-weight: 400;
+      text-rendering: optimizeLegibility;
+      background-color: var(--vms-canvas) !important;
+      color: var(--vms-ink) !important;
+    }
+
+    body {
+      background-color: var(--vms-canvas) !important;
+      color: var(--vms-ink) !important;
+      font-size: 17px;
+      line-height: 1.62;
+      overflow-x: clip;
+      margin: 0;
+    }
+
+    ::selection {
+      background: #111111;
+      color: #FFFFFF;
+    }
+
+    /* Fluid full-width container shared across Nordic family */
+    .wrap {
+      width: calc(100vw - clamp(32px, 6vw, 120px)) !important;
+      max-width: none !important;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .material-symbols-outlined.ms-icon {
+      font-family: 'Material Symbols Outlined' !important;
+      font-weight: 300;
+      font-style: normal;
+      font-size: 17px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      vertical-align: -3px;
+      color: #64748b;
+      user-select: none;
+    }
+
+    /* Typography Weight Ceiling: Medium 500 max (family rule) */
+    h1, h2, h3, h4, strong, b,
+    .hero-compact-h1,
+    .spec-primary,
+    .spec-label,
+    .sec-title,
+    .ixd-statement strong,
+    .vms-state-btn,
+    .vms-lens-btn,
+    .journey-project-tag,
+    .journey-pill {
+      font-weight: 500 !important;
+      text-wrap: balance;
+    }
+
+    p {
+      font-weight: 400 !important;
+      text-wrap: pretty;
+    }
+
+    /* Top Scroll Hairline Progress */
+    .vms-scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: #111111;
+      transform-origin: left center;
+      transform: scaleX(0);
+      z-index: 9999;
+      pointer-events: none;
+    }
+
     .journey-progress-bar {
       display: none !important;
     }
 
-    .journey-top-bar {
-      background: rgba(255, 255, 255, 0.96) !important;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-top: 1px solid #e6e9ef !important;
-      border-bottom: 1px solid #e6e9ef !important;
-      box-shadow: none !important;
-      padding: 0 !important;
-      height: 60px;
-      display: flex;
-      align-items: center;
-    }
-
-    .journey-top-bar.is-stuck {
-      border-top-color: transparent !important;
-      box-shadow: 0 1px 0 #e6e9ef !important;
-    }
-
-    .journey-top-inner {
-      display: flex !important;
-      align-items: center !important;
-      justify-content: space-between !important;
-      gap: 32px !important;
-      width: min(1200px, calc(100vw - 48px)) !important;
-      margin: 0 auto !important;
-      height: 100%;
-      padding: 0 !important;
-    }
-
-    .journey-top-brand {
-      display: flex !important;
-      align-items: center !important;
-      gap: 14px !important;
-      flex-shrink: 0;
-    }
-
-    .journey-back-btn {
-      width: 34px !important;
-      height: 34px !important;
-      padding: 0 !important;
-      border-radius: 0 !important;
-      border: 1px solid #d5dce6 !important;
-      background: #ffffff !important;
-      color: #0a0a0a !important;
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease !important;
-    }
-
-    .journey-back-btn svg {
-      width: 15px !important;
-      height: 15px !important;
-    }
-
-    .journey-back-btn:hover {
-      background: #0a0a0a !important;
-      border-color: #0a0a0a !important;
-      color: #ffffff !important;
-    }
-
-    .journey-project-tag {
-      text-transform: none !important;
-      letter-spacing: -0.01em !important;
-      font-size: 14px !important;
-      font-weight: 600 !important;
-      color: #0a0a0a !important;
-      border-left: none !important;
-      padding-left: 0 !important;
-      white-space: nowrap;
-    }
-
-    .journey-track-wrapper {
-      flex: 1 !important;
-      min-width: 0;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-
-    .journey-track-wrapper::-webkit-scrollbar {
-      display: none;
-    }
-
-    .journey-track {
-      display: flex !important;
-      align-items: center !important;
-      width: 100% !important;
-      gap: 0 !important;
-      padding: 0 !important;
-    }
-
-    .journey-pill {
-      text-transform: none !important;
-      letter-spacing: 0.01em !important;
-      background: transparent !important;
-      border: none !important;
-      border-radius: 0 !important;
-      box-shadow: none !important;
-      padding: 6px 2px !important;
-      font-size: 12.5px !important;
-      font-weight: 500 !important;
-      color: #9aa2b1 !important;
-      white-space: nowrap;
-      flex-shrink: 0;
-      transition: color 0.2s ease !important;
-    }
-
-    .journey-pill:hover {
-      color: #0a0a0a !important;
-      background: transparent !important;
-    }
-
-    .journey-pill.active {
-      color: #0a0a0a !important;
-      font-weight: 600 !important;
-      background: transparent !important;
-    }
-
-    .nav-connector {
-      display: inline-flex !important;
-      align-items: center !important;
-      flex: 1 1 24px !important;
-      min-width: 16px !important;
-      max-width: 56px !important;
-      height: 1.5px !important;
-      background: #e2e8f0 !important;
-      margin: 0 8px !important;
-      position: relative !important;
-    }
-
-    .nav-connector-fill {
-      position: absolute !important;
-      left: 0 !important;
-      top: 0 !important;
-      height: 100% !important;
-      width: 0% !important;
-      background: #0a0a0a !important;
-      transition: width 0.15s ease-out !important;
-    }
-
-    /* Container & Typography Setup */
+    /* ==========================================================================
+       COMMON PRE-STICKY-NAV SECTIONS (Exact Match with Nordic ONE)
+       ========================================================================== */
     .hero-compact-header {
       padding-top: 40px;
-      padding-bottom: 32px;
-      border-bottom: 1px solid #e6e9ef;
+      padding-bottom: 24px;
+      border-bottom: none;
     }
 
-    .hero-compact-h1 {
-      font-size: clamp(30px, 3.6vw, 46px);
-      line-height: 1.15;
-      letter-spacing: -0.035em;
-      font-weight: 600;
+    .hero-compact-h1,
+    #hero-heading {
+      font-size: clamp(36px, 4.5vw, 56px) !important;
+      line-height: 1.08 !important;
+      letter-spacing: -0.035em !important;
       color: #0a0a0a;
-      margin: 0 0 12px 0;
+      margin: 0 0 18px 0;
+      max-width: 24ch;
     }
 
     .hero-compact-subtitle {
-      font-size: clamp(15px, 1.4vw, 17px);
-      line-height: 1.6;
-      color: #525866;
-      max-width: 900px;
-      margin: 0 0 16px 0;
+      font-size: clamp(17px, 1.45vw, 20px) !important;
+      line-height: 1.55 !important;
+      color: #525866 !important;
+      max-width: 68ch !important;
+      margin: 0 0 28px 0 !important;
     }
 
     .hero-compact-disciplines {
-      font-size: 12.5px;
+      font-size: 13.5px;
       font-weight: 500;
       letter-spacing: -0.01em;
       color: #64748b;
     }
 
-    .hero-body {
-      padding-top: 36px;
-      padding-bottom: 64px;
-    }
-
-    .hero-visual img,
-    .fig img {
-      width: 100%;
-      height: auto;
-      display: block;
-      border: 1px solid #e2e8f0;
-      background: #ffffff;
-    }
-
-    /* Clean Editorial Spec Strip */
-    .spec-table {
-      display: flex;
-      flex-direction: column;
-      border-top: 1px solid #e2e8f0;
-      margin-top: 44px;
-    }
-
-    .spec-row {
-      display: grid;
-      grid-template-columns: 220px 1fr;
-      padding: 16px 0;
-      border-bottom: 1px solid #e6e9ef;
-      font-size: 13.5px;
-      line-height: 1.55;
-    }
-
-    .spec-label {
-      color: #64748b;
-      font-weight: 500;
-    }
-
-    .spec-value {
-      color: #0a0a0a;
-    }
-
-    .spec-value strong {
-      font-weight: 600;
-    }
-
-    /* Contribution & Impact Split */
-    .impact-duo-wrapper {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: stretch;
-      gap: 20px;
-      margin: 48px 0;
-    }
-
-    .impact-card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-top: 2px solid #0a0a0a;
-      padding: 30px 32px;
-      color: #0a0a0a;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .impact-card:last-child {
-      background: #f8fafc;
-    }
-
-    .impact-connector {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      align-self: center;
-      width: 40px;
-      height: 40px;
-      border: 1px solid #d5dce6;
-      background: #ffffff;
-      color: #0a0a0a;
-      flex-shrink: 0;
-    }
-
-    .impact-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      font-weight: 600;
-      color: #64748b;
-    }
-
-    .impact-badge-dot {
-      width: 6px;
-      height: 6px;
-      background: #0a0a0a;
-    }
-
-    .badge-result .impact-badge-dot {
-      background: #059669;
-    }
-
-    .impact-heading {
-      font-size: 20px;
-      font-weight: 600;
-      color: #0a0a0a;
-      margin: 0;
-      line-height: 1.3;
-      letter-spacing: -0.025em;
-    }
-
-    .impact-list {
-      list-style: none;
-      padding: 0;
-      margin: 6px 0 0;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .impact-list li {
-      font-size: 13.5px;
-      line-height: 1.58;
-      color: #525866;
-      position: relative;
-      padding: 11px 0 11px 16px;
-      border-top: 1px solid #e6e9ef;
-    }
-
-    .impact-list li:last-child {
-      padding-bottom: 0;
-    }
-
-    .impact-list li::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 19px;
-      width: 5px;
-      height: 5px;
-      background: #94a3b8;
-    }
-
-    .impact-card:last-child .impact-list li::before {
-      background: #0a0a0a;
-    }
-
-    .impact-list li strong {
-      color: #0a0a0a;
-      font-weight: 600;
-    }
-
-    /* Section & Editorial Heading Styles */
-    .section {
-      padding-top: 96px;
-      padding-bottom: 96px;
-      border-top: 1px solid #e6e9ef;
-    }
-
-    .sec-label {
-      display: flex;
-      align-items: baseline;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
-    .sec-num {
-      font-size: 11px;
-      font-weight: 600;
-      color: #94a3b8;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .sec-title {
-      font-size: 13px;
-      font-weight: 600;
-      color: #0a0a0a;
-      letter-spacing: -0.01em;
-    }
-
-    .ixd-statement {
-      font-size: clamp(24px, 3.2vw, 38px);
-      line-height: 1.2;
-      letter-spacing: -0.03em;
-      font-weight: 500;
-      color: #9ca3af;
-      margin: 0 0 36px;
-      max-width: 100%;
-    }
-
-    .ixd-statement strong {
-      color: #0a0a0a;
-      font-weight: 600;
-    }
-
-    .ixd-statement-eyebrow {
-      display: block;
-      font-size: 13px;
-      font-weight: 500;
-      color: #64748b;
-      margin-bottom: 12px;
-    }
-
-    /* 2x2 Swiss Hairline Ledger */
-    .process-hairline-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 32px;
-      border-top: 2px solid #0a0a0a;
-      padding-top: 24px;
-      margin: 40px 0;
-    }
-
-    .process-hairline-item .idx {
-      font-size: 11px;
-      font-weight: 600;
-      color: #94a3b8;
-      display: block;
-      margin-bottom: 6px;
-    }
-
-    .process-hairline-item strong {
-      font-size: 16px;
-      font-weight: 600;
-      color: #0a0a0a;
-      display: block;
-      margin-bottom: 12px;
-    }
-
-    .process-hairline-item p {
-      font-size: 13.5px;
-      line-height: 1.6;
-      color: #525866;
-      margin: 0;
-    }
-
-    /* Clean Stacked Figure Captions */
-    figure {
-      margin: 0;
-    }
-
-    .fig {
-      margin: 48px 0 0 0;
-      width: 100%;
-    }
-
-    .fig-cap {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      margin-top: 14px;
-    }
-
-    .fig-cap span:first-child {
-      font-weight: 600;
-      font-size: 13px;
-      letter-spacing: -0.01em;
-      color: #0a0a0a;
-    }
-
-    .fig-cap span:last-child {
-      font-size: 12.5px;
-      line-height: 1.5;
-      color: #6b7280;
-      max-width: 80ch;
-    }
-
-    @media (max-width: 860px) {
-      .spec-row {
-        grid-template-columns: 1fr;
-        gap: 6px;
-      }
-      .impact-duo-wrapper {
-        grid-template-columns: 1fr;
-        gap: 14px;
-      }
-      .impact-connector {
-        justify-self: center;
-        transform: rotate(90deg);
-      }
-      .process-hairline-grid {
-        grid-template-columns: 1fr;
-        gap: 24px;
-      }
-      .part-setup-ledger-grid {
-        grid-template-columns: 1fr;
-        gap: 18px;
-      }
-    }
-
-    /* Hero Sticky Pin + Sliding Drawer Sheet (Matching Nordic ONE) */
     .hero-drawer-stage {
       position: relative;
-      width: min(1200px, calc(100vw - 48px));
-      margin: 0 auto;
+      width: calc(100vw - clamp(32px, 6vw, 120px));
+      margin: 0 auto 44px !important;
+      padding-top: 12px;
+      padding-bottom: 16px;
     }
 
     .hero-sticky-pin {
@@ -496,63 +189,2311 @@
 
     .hero-sticky-pin .hero-visual {
       margin-top: 0;
-      border: 1px solid #E2E4E8;
-      background: #FFFFFF;
+      border: none !important;
+      border-radius: var(--vms-radius);
+      overflow: hidden;
+      background: var(--vms-dark-stage);
+    }
+
+    .hero-sticky-pin .hero-visual img {
+      width: 100%;
       height: auto;
+      display: block;
     }
 
     .hero-sliding-drawer {
       position: relative;
       z-index: 10;
       background: #ffffff;
-      margin-top: 28px;
-      padding-top: 28px;
-      border-top: 1px solid #E2E4E8;
-      box-sizing: border-box;
+      margin-top: 20px !important;
+      padding-top: 0 !important;
+      padding-bottom: 8px !important;
+      border-top: none !important;
       width: 100%;
     }
 
-    .hero-sliding-drawer .caption {
-      margin-bottom: 24px;
-      color: #B87A00 !important;
+    .hero-sliding-drawer .project-spec-sheet {
+      background: var(--vms-panel);
+      border: none !important;
+      border-radius: var(--vms-radius);
+      padding: 4px 36px;
+      margin: 0 0 36px 0 !important;
     }
 
-    @media (max-width: 768px) {
-      .hero-sticky-pin {
-        position: relative;
-        top: 0;
-      }
-      .hero-sliding-drawer {
-        border-top: none;
-        margin-top: 16px;
-        padding-top: 0;
-      }
-    }
-
-    .part-setup-ledger-grid {
+    .hero-sliding-drawer .spec-meta-strip {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 36px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px 28px !important;
+      padding: 26px 0 !important;
+      margin: 0 !important;
+      border: none !important;
     }
 
-    .part-setup-ledger-grid.top-grid {
+    .hero-sliding-drawer .spec-meta-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 4px !important;
+      border: none !important;
+      padding: 0 !important;
+    }
+
+    .spec-label {
+      font-size: 13px !important;
+      letter-spacing: 0.04em !important;
+      text-transform: uppercase;
+      color: #64748b !important;
+      margin-bottom: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .spec-primary {
+      font-size: 17px !important;
+      color: #0a0a0a !important;
+      line-height: 1.4;
+    }
+
+    .spec-secondary {
+      font-size: 14.5px !important;
+      color: #525866 !important;
+      line-height: 1.45;
+    }
+
+    .sec-label {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .sec-label .sec-num {
+      font-size: 13.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #0a0a0a;
+      font-weight: 500;
+    }
+
+    .sec-label .sec-title {
+      font-size: 13.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #64748b;
+    }
+
+    .vms-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      background: #14171f;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+
+    .vms-btn-primary:hover {
+      background: #2b3240;
+      transform: translateY(-1px);
+    }
+
+    .vms-media-trigger {
+      display: block;
+      width: 100%;
+      padding: 0;
+      margin: 0;
+      border: none;
+      background: transparent;
+      cursor: zoom-in;
+      text-align: left;
+      position: relative;
+    }
+
+    .vms-zoom-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--vms-ink-muted);
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       STICKY JOURNEY NAVIGATION BAR (Shared Family Growing Dark Pill)
+       ========================================================================== */
+    .journey-top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92) !important;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--vms-line) !important;
+      border-bottom: 1px solid var(--vms-line) !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      height: 60px;
+      display: flex;
+      align-items: center;
+    }
+
+    .journey-top-inner {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 28px !important;
+      width: calc(100vw - clamp(32px, 6vw, 120px)) !important;
+      max-width: none !important;
+      margin: 0 auto !important;
+      height: 100%;
+      padding: 0 !important;
+    }
+
+    .journey-top-brand {
+      display: flex !important;
+      align-items: center !important;
+      gap: 12px !important;
+      flex-shrink: 0;
+    }
+
+    .journey-back-btn {
+      width: 34px !important;
+      height: 34px !important;
+      padding: 0 !important;
+      border-radius: 10px !important;
+      background: var(--vms-panel) !important;
+      border: none !important;
+      color: var(--vms-ink) !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      text-decoration: none;
+      transition: background 0.18s ease !important;
+    }
+
+    .journey-back-btn svg {
+      width: 15px !important;
+      height: 15px !important;
+    }
+
+    .journey-back-btn:hover {
+      background: var(--vms-panel-2) !important;
+    }
+
+    .journey-project-tag {
+      font-size: 14.5px !important;
+      color: var(--vms-ink) !important;
+      letter-spacing: -0.015em !important;
+      white-space: nowrap;
+      border: none !important;
+      padding: 0 !important;
+    }
+
+    .journey-track-wrapper {
+      flex: 1 !important;
+      display: flex !important;
+      min-width: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .journey-track-wrapper::-webkit-scrollbar {
+      display: none;
+    }
+
+    .journey-track {
+      position: relative;
+      display: flex !important;
+      width: 100% !important;
+      flex: 1 !important;
+      align-items: center;
+      justify-content: space-between !important;
+      gap: 4px;
+      background: var(--vms-panel);
+      border-radius: 999px;
+      padding: 4px;
+    }
+
+    .journey-growing-pill {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      width: 0px;
+      border-radius: 999px;
+      background: var(--vms-accent-ink);
+      z-index: 0;
+      pointer-events: none;
+      transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .journey-pill {
+      position: relative;
+      z-index: 1;
+      text-transform: none !important;
+      letter-spacing: -0.01em !important;
+      color: var(--vms-ink-muted) !important;
+      padding: 6px 13px !important;
+      border-radius: 999px !important;
+      border: none !important;
+      font-size: 13px !important;
+      background: transparent !important;
+      white-space: nowrap;
+      flex-shrink: 0;
+      text-decoration: none;
+      transition: color 0.2s ease !important;
+    }
+
+    .journey-pill:hover {
+      color: var(--vms-ink) !important;
+    }
+
+    .journey-pill.is-done,
+    .journey-pill.active,
+    .journey-pill.is-done:hover,
+    .journey-pill.active:hover {
+      color: #ffffff !important;
+    }
+
+    /* ==========================================================================
+       SHARED EDITORIAL SECTION RHYTHM
+       ========================================================================== */
+    .vms-section {
+      padding: clamp(56px, 6.2vw, 92px) 0;
+      scroll-margin-top: 68px;
+    }
+
+    .vms-section--divided {
+      border-top: 1px solid var(--vms-line);
+    }
+
+    .vms-sec-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: 16px 48px;
+      align-items: end;
+      margin-bottom: clamp(28px, 3.4vw, 44px);
+    }
+
+    .vms-sec-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--vms-ink-muted);
+      margin-bottom: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .vms-sec-num {
+      color: var(--vms-ink);
+      font-weight: 500;
+    }
+
+    .ixd-statement {
+      font-size: clamp(28px, 3.2vw, 44px);
+      line-height: 1.14;
+      letter-spacing: -0.03em;
+      color: #8a94a6;
+      font-weight: 400 !important;
+      margin: 0;
+    }
+
+    .ixd-statement strong {
+      color: var(--vms-ink);
+    }
+
+    .vms-sec-aside {
+      font-size: 15.5px;
+      line-height: 1.62;
+      color: var(--vms-ink-body);
+      margin: 0;
+      max-width: 48ch;
+      justify-self: end;
+    }
+
+    /* ==========================================================================
+       02. WHERE THE HANDOFFS BROKE DOWN + VISIBLE 4-ROLE AUTHORITY MATRIX
+       ========================================================================== */
+    .vms-shift-ledger {
+      border-top: 1px solid var(--vms-line);
+      margin-bottom: clamp(32px, 4vw, 48px);
+    }
+
+    .vms-shift-row {
+      display: grid;
+      grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr);
+      gap: 14px 36px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--vms-line);
+      align-items: start;
+    }
+
+    .vms-shift-row--head {
+      padding: 12px 0;
+      font-size: 12.5px;
+      color: var(--vms-ink-muted);
+    }
+
+    .vms-shift-topic {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--vms-ink);
+      letter-spacing: -0.015em;
+    }
+
+    .vms-shift-old {
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--vms-ink-body);
+      margin: 0;
+    }
+
+    .vms-shift-new {
+      font-size: 14.5px;
+      line-height: 1.58;
+      color: var(--vms-ink);
+      margin: 0;
+    }
+
+    /* Visible-by-default 4-Actor Authority Matrix (Zero hidden tabs) */
+    .vms-authority-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .vms-authority-card {
+      background: var(--vms-panel);
+      border-radius: var(--vms-radius);
+      padding: 24px 24px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .vms-authority-role {
+      font-size: 12.5px;
+      color: var(--vms-ink-muted);
+    }
+
+    .vms-authority-title {
+      font-size: 18px;
+      color: var(--vms-ink);
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .vms-authority-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--vms-line);
+      font-size: 14px;
+      line-height: 1.52;
+      color: var(--vms-ink-body);
+    }
+
+    .vms-authority-list span {
+      display: block;
+    }
+
+    .vms-authority-list strong {
+      color: var(--vms-ink);
+    }
+
+    /* ==========================================================================
+       03. THREE CORE DESIGN DECISIONS (With Interactive NV-2403 State Lens)
+       ========================================================================== */
+    .vms-decisions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .vms-decision-card {
+      background: var(--vms-panel);
+      border-radius: var(--vms-radius);
+      padding: clamp(24px, 3vw, 38px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 24px 44px;
+      align-items: start;
+    }
+
+    .vms-decision-num {
+      font-size: 12.5px;
+      color: var(--vms-ink-muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .vms-decision-title {
+      font-size: clamp(21px, 2vw, 27px);
+      line-height: 1.22;
+      letter-spacing: -0.025em;
+      color: var(--vms-ink);
+      margin: 0 0 12px 0;
+    }
+
+    .vms-decision-body {
+      font-size: 15.5px;
+      line-height: 1.62;
+      color: var(--vms-ink-body);
+      margin: 0;
+      max-width: 54ch;
+    }
+
+    /* Interactive Record Proof Panel inside each Decision */
+    .vms-proof-panel {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .vms-proof-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--vms-ink-muted);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--vms-line);
+    }
+
+    .vms-proof-id {
+      color: var(--vms-ink);
+      font-weight: 500;
+    }
+
+    .vms-lens-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      background: var(--vms-panel);
+      padding: 4px;
+      border-radius: 10px;
+    }
+
+    .vms-lens-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--vms-ink-muted);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .vms-lens-btn.is-active {
+      background: var(--vms-accent-ink);
+      color: #ffffff;
+    }
+
+    .vms-proof-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .vms-proof-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--vms-line);
+    }
+
+    .vms-proof-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .vms-proof-row span:first-child {
+      color: var(--vms-ink-muted);
+      flex-shrink: 0;
+    }
+
+    .vms-proof-row strong {
+      color: var(--vms-ink);
+      text-align: right;
+    }
+
+    .vms-split-checks {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .vms-check-col {
+      background: var(--vms-panel);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .vms-check-col-label {
+      font-size: 12px;
+      color: var(--vms-ink-muted);
+    }
+
+    .vms-check-col-title {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--vms-ink);
+    }
+
+    .vms-check-col ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 13.5px;
+      color: var(--vms-ink-body);
+      line-height: 1.48;
+    }
+
+    /* ==========================================================================
+       04. HOW A VISIT MOVES THROUGH THE PLANT (2 Entry Points + vms-flow.svg)
+       ========================================================================== */
+    .vms-entry-points {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
       margin-bottom: 24px;
     }
 
-    .part-setup-ledger-grid.bottom-grid {
+    .vms-entry-card {
+      background: var(--vms-panel);
+      border-radius: var(--vms-radius);
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .vms-entry-kicker {
+      font-size: 12.5px;
+      color: var(--vms-ink-muted);
+    }
+
+    .vms-entry-card h3 {
+      font-size: 18px;
+      color: var(--vms-ink);
+      margin: 0;
+      letter-spacing: -0.015em;
+    }
+
+    .vms-entry-card p {
+      font-size: 14.5px;
+      line-height: 1.58;
+      color: var(--vms-ink-body);
+      margin: 0;
+    }
+
+    .vms-figure-frame {
+      border-radius: var(--vms-radius);
+      overflow: hidden;
+      background: var(--vms-dark-stage);
+      border: 1px solid #1e293b;
+      margin-bottom: 24px;
+    }
+
+    .vms-figure-frame--bezel {
+      border: 4px solid #141416;
+      border-radius: 16px;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 14px 36px rgba(15, 23, 42, 0.08);
+    }
+
+    .vms-figure-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .vms-figure-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      padding: 13px 22px;
+      background: var(--vms-panel);
+      border-top: 1px solid var(--vms-line);
+      font-size: 13px;
+      color: var(--vms-ink-muted);
+    }
+
+    .vms-figure-caption strong {
+      color: var(--vms-ink);
+    }
+
+    /* Scheduled Visit Path 5-State Interactive Stepper */
+    .vms-state-machine {
+      background: var(--vms-panel);
+      border-radius: var(--vms-radius);
+      padding: clamp(20px, 2.6vw, 32px);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .vms-state-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+    }
+
+    .vms-state-heading {
+      font-size: 15.5px;
+      font-weight: 500;
+      color: var(--vms-ink);
+    }
+
+    .vms-state-branch-note {
+      font-size: 13px;
+      color: var(--vms-ink-muted);
+    }
+
+    .vms-state-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .vms-state-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 13px 14px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      color: var(--vms-ink-muted);
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .vms-state-btn:hover {
+      border-color: var(--vms-line-strong);
+      color: var(--vms-ink);
+    }
+
+    .vms-state-btn.is-active {
+      background: var(--vms-accent-ink);
+      color: #ffffff;
+    }
+
+    .vms-state-code {
+      font-size: 11.5px;
+      opacity: 0.72;
+    }
+
+    .vms-state-label {
+      font-size: 14px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .vms-state-readout {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 20px 24px;
+    }
+
+    .vms-state-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .vms-state-cell-label {
+      font-size: 12px;
+      color: var(--vms-ink-muted);
+    }
+
+    .vms-state-cell-val {
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: var(--vms-ink);
+      font-weight: 500;
+    }
+
+    .vms-state-cell-val.is-body {
+      font-weight: 400 !important;
+      color: var(--vms-ink-body);
+    }
+
+    /* ==========================================================================
+       05. PRE-ARRIVAL SURFACES (vms-roles.svg + One Visit Across Two Surfaces)
+       ========================================================================== */
+    .vms-dual-surface {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
       margin-top: 24px;
     }
-  </style>
+
+    .vms-surface-col {
+      background: var(--vms-panel);
+      border-radius: var(--vms-radius);
+      padding: 28px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .vms-surface-col--alt {
+      background: var(--vms-panel-2);
+    }
+
+    .vms-surface-kicker {
+      font-size: 12.5px;
+      color: var(--vms-ink-muted);
+    }
+
+    .vms-surface-title {
+      font-size: 20px;
+      letter-spacing: -0.02em;
+      color: var(--vms-ink);
+      margin: 0;
+    }
+
+    .vms-surface-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .vms-surface-list li {
+      padding: 12px 0;
+      border-top: 1px solid rgba(15, 23, 42, 0.08);
+      font-size: 14.5px;
+      line-height: 1.58;
+      color: var(--vms-ink-body);
+    }
+
+    .vms-surface-list li strong {
+      color: var(--vms-ink);
+    }
+
+    /* ==========================================================================
+       06. GATE SECURITY CONSOLE — CENTREPIECE (vms-guard-console.svg)
+       ========================================================================== */
+    .vms-console-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .vms-console-card {
+      background: var(--vms-panel);
+      border-radius: var(--vms-radius);
+      padding: 26px 26px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .vms-console-num {
+      font-size: 12.5px;
+      color: var(--vms-ink-muted);
+    }
+
+    .vms-console-title {
+      font-size: 17.5px;
+      color: var(--vms-ink);
+      margin: 0;
+      letter-spacing: -0.015em;
+    }
+
+    .vms-console-desc {
+      font-size: 14.5px;
+      line-height: 1.58;
+      color: var(--vms-ink-body);
+      margin: 0;
+    }
+
+    /* ==========================================================================
+       07. TWO OPERATIONAL EXCEPTIONS (Signature Dark Contrast Band)
+       ========================================================================== */
+    .vms-dark-band {
+      background: var(--vms-dark-band);
+      color: #f8fafc;
+      border-radius: 24px;
+      padding: clamp(32px, 4.4vw, 60px);
+    }
+
+    .vms-dark-band .vms-sec-kicker {
+      color: #94a3b8;
+    }
+
+    .vms-dark-band .vms-sec-num {
+      color: #f8fafc;
+    }
+
+    .vms-dark-band .ixd-statement {
+      color: #94a3b8;
+    }
+
+    .vms-dark-band .ixd-statement strong {
+      color: #ffffff;
+    }
+
+    .vms-dark-band .vms-sec-aside {
+      color: #cbd5e1;
+    }
+
+    .vms-exception-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .vms-exception-card {
+      background: var(--vms-dark-surface);
+      border: 1px solid var(--vms-dark-line);
+      border-radius: 16px;
+      padding: 28px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .vms-exception-meta {
+      font-size: 12.5px;
+      color: #94a3b8;
+    }
+
+    .vms-exception-title {
+      font-size: 20px;
+      color: #ffffff;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .vms-exception-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--vms-dark-line);
+    }
+
+    .vms-exception-line {
+      font-size: 14.5px;
+      line-height: 1.58;
+      color: #cbd5e1;
+      margin: 0;
+    }
+
+    .vms-exception-line strong {
+      color: #ffffff;
+    }
+
+    .vms-exception-quote {
+      background: rgba(11, 17, 32, 0.72);
+      border: 1px solid var(--vms-dark-line);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 13.5px;
+      color: #e2e8f0;
+    }
+
+    /* ==========================================================================
+       08. PROTOTYPE EVALUATION, DELIVERY & REFLECTIONS
+       ========================================================================== */
+    .vms-eval-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: 24px 32px;
+      align-items: start;
+    }
+
+    .vms-eval-card {
+      background: var(--vms-panel);
+      border-radius: var(--vms-radius);
+      padding: 28px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .vms-eval-kicker {
+      font-size: 12.5px;
+      color: var(--vms-ink-muted);
+    }
+
+    .vms-eval-title {
+      font-size: 20px;
+      color: var(--vms-ink);
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .vms-eval-body {
+      font-size: 15px;
+      line-height: 1.62;
+      color: var(--vms-ink-body);
+      margin: 0;
+    }
+
+    .vms-diff-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .vms-diff-box {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .vms-diff-label {
+      font-size: 12px;
+      color: var(--vms-ink-muted);
+    }
+
+    .vms-diff-msg {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--vms-ink);
+      line-height: 1.45;
+    }
+
+    .vms-diff-note {
+      font-size: 13px;
+      color: var(--vms-ink-body);
+      line-height: 1.48;
+    }
+
+    .vms-delivery-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .vms-takeaway-list {
+      border-top: 1px solid var(--vms-line);
+    }
+
+    .vms-takeaway-item {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--vms-line);
+    }
+
+    .vms-takeaway-item h3 {
+      font-size: 16.5px;
+      color: var(--vms-ink);
+      margin: 0 0 6px;
+      letter-spacing: -0.015em;
+    }
+
+    .vms-takeaway-item p {
+      font-size: 14.5px;
+      line-height: 1.58;
+      color: var(--vms-ink-body);
+      margin: 0;
+    }
+
+    .vms-proto-cta-card {
+      background: var(--vms-panel);
+      border-radius: var(--vms-radius);
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .vms-proto-cta-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .vms-proto-cta-card h3 {
+      font-size: 18px;
+      color: var(--vms-ink);
+      margin: 0 0 4px;
+    }
+
+    .vms-proto-cta-card p {
+      font-size: 14px;
+      color: var(--vms-ink-body);
+      margin: 0;
+      max-width: 48ch;
+    }
+
+    .vms-proto-prompts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--vms-line);
+      font-size: 13px;
+      color: var(--vms-ink-muted);
+    }
+
+    /* Sibling Case Study Pagination */
+    .vms-sibling-nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: clamp(40px, 5vw, 64px);
+    }
+
+    .vms-sibling-card {
+      background: var(--vms-panel);
+      border-radius: var(--vms-radius);
+      padding: 24px 28px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+
+    .vms-sibling-card:hover {
+      background: var(--vms-panel-2);
+      transform: translateY(-2px);
+    }
+
+    .vms-sibling-card--next {
+      text-align: right;
+      align-items: flex-end;
+    }
+
+    .vms-sibling-dir {
+      font-size: 12.5px;
+      color: var(--vms-ink-muted);
+    }
+
+    .vms-sibling-name {
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--vms-ink);
+      letter-spacing: -0.02em;
+    }
+
+    .vms-sibling-sub {
+      font-size: 13.5px;
+      color: var(--vms-ink-body);
+    }
+
+    /* ==========================================================================
+       SHARED PORTFOLIO FOOTER (Let's Connect)
+       ========================================================================== */
+    .vms-footer {
+      border-top: 1px solid var(--vms-line);
+      padding: clamp(56px, 6vw, 84px) 0 clamp(44px, 5vw, 64px);
+    }
+
+    .vms-footer-inner {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 28px;
+    }
+
+    .vms-footer-kicker {
+      font-size: 13px;
+      color: var(--vms-ink-muted);
+      margin-bottom: 10px;
+    }
+
+    .vms-footer-heading {
+      font-size: clamp(28px, 3.2vw, 42px);
+      line-height: 1.14;
+      letter-spacing: -0.03em;
+      color: var(--vms-ink);
+      margin: 0;
+      max-width: 24ch;
+    }
+
+    .vms-footer-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px 22px;
+    }
+
+    .vms-footer-link {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--vms-ink);
+      text-decoration: none;
+      padding-bottom: 2px;
+      border-bottom: 1px solid var(--vms-line-strong);
+      transition: border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .vms-footer-link:hover {
+      border-bottom-color: var(--vms-ink);
+    }
+
+    .vms-copy-btn {
+      appearance: none;
+      border: 1px solid var(--vms-line-strong);
+      background: var(--vms-panel);
+      color: var(--vms-ink);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .vms-copy-btn.is-copied {
+      background: #14171f;
+      color: #ffffff;
+      border-color: #14171f;
+    }
+
+    /* ==========================================================================
+       FULLSCREEN LIGHTBOX
+       ========================================================================== */
+    .vms-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(11, 17, 32, 0.90);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .vms-lightbox.is-open {
+      display: flex;
+    }
+
+    .vms-lightbox-dialog {
+      width: min(1240px, 95vw);
+      max-height: 92vh;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .vms-lightbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--vms-ink);
+    }
+
+    .vms-lightbox-controls {
+      display: inline-flex;
+      gap: 8px;
+    }
+
+    .vms-lightbox-btn {
+      appearance: none;
+      border: 1px solid var(--vms-line-strong);
+      background: #ffffff;
+      color: var(--vms-ink);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .vms-lightbox-btn:hover {
+      background: #14171f;
+      color: #ffffff;
+      border-color: #14171f;
+    }
+
+    .vms-lightbox-stage {
+      background: var(--vms-dark-stage);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .vms-lightbox-stage img {
+      max-width: 100%;
+      max-height: calc(92vh - 96px);
+      width: auto;
+      height: auto;
+      display: block;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1080px) {
+      .hero-sliding-drawer .spec-meta-strip,
+      .vms-authority-grid,
+      .vms-state-strip,
+      .vms-state-readout {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .vms-sec-head,
+      .vms-decision-card,
+      .vms-eval-grid,
+      .vms-console-steps {
+        grid-template-columns: 1fr;
+      }
+
+      .vms-sec-aside {
+        justify-self: start;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .hero-sticky-pin {
+        position: static;
+      }
+
+      .hero-sliding-drawer .project-spec-sheet {
+        padding: 4px 20px;
+      }
+
+      .hero-sliding-drawer .spec-meta-strip,
+      .vms-authority-grid,
+      .vms-entry-points,
+      .vms-dual-surface,
+      .vms-exception-grid,
+      .vms-diff-pair,
+      .vms-split-checks,
+      .vms-sibling-nav,
+      .vms-state-strip,
+      .vms-state-readout {
+        grid-template-columns: 1fr;
+      }
+
+      .vms-shift-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .vms-shift-row--head {
+        display: none;
+      }
+
+      .journey-project-tag {
+        display: none;
+      }
+
+      .vms-sibling-card--next {
+        text-align: left;
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      * {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  
+    /* ==========================================================================
+       EMBEDDED LIVE PROTOTYPE MINI-COMPONENT (Decision 01 · Platinum UI)
+       ========================================================================== */
+    .vms-live-widget {
+      background: #f6f8fb;
+      border: 1px solid rgba(20, 24, 31, 0.08);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.05);
+    }
+
+    .vms-lw-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .vms-lw-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .vms-lw-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #eef1f6;
+      color: #545d6b;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .vms-lw-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: #14181f;
+      display: block;
+      line-height: 1.2;
+    }
+
+    .vms-lw-sub {
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    .vms-lw-id {
+      background: #ffffff;
+      border: 1px solid rgba(20, 24, 31, 0.08);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #14181f;
+    }
+
+    .vms-lw-stepper {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px 10px;
+      background: #eef1f5;
+      border-radius: 12px;
+      font-size: 12px;
+    }
+
+    .vms-lw-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      color: #14181f;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 500;
+      border: 1px solid rgba(20, 24, 31, 0.06);
+    }
+
+    .vms-lw-pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #cbd5e1;
+    }
+
+    .vms-lw-pill.is-ok::before { background: #34d399; }
+    .vms-lw-pill.is-wait::before { background: #f5b041; }
+    .vms-lw-pill.is-bad { color: #64748b; background: #f8fafc; }
+    .vms-lw-pill.is-bad::before { background: #f27474; }
+    .vms-lw-arr { color: #94a3b8; font-size: 11px; }
+
+    .vms-lw-tabs {
+      display: inline-flex;
+      background: #e9edf3;
+      padding: 3px;
+      border-radius: 999px;
+      gap: 2px;
+      align-self: flex-start;
+    }
+
+    .vms-lw-tab {
+      border: none;
+      background: transparent;
+      color: #545d6b;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .vms-lw-tab.is-active {
+      background: #ffffff;
+      color: #14181f;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    .vms-lw-surface {
+      background: #ffffff;
+      border: 1px solid rgba(20, 24, 31, 0.06);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.035);
+    }
+
+    .vms-lw-surface-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #14181f;
+    }
+
+    .vms-lw-surface p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #545d6b;
+    }
+
+    .vms-lw-pass-mini {
+      background: linear-gradient(155deg, #f3f6fa 0%, #e5ecf4 100%);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .vms-lw-gate-num {
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      color: #14181f;
+      line-height: 1;
+    }
+
+    .vms-lw-gate-num span {
+      font-size: 11px;
+      color: #64748b;
+      margin-left: 4px;
+      letter-spacing: 0.04em;
+    }
+
+    .vms-lw-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .vms-lw-badge.is-ok { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .vms-lw-badge.is-wait { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+    .vms-lw-badge.is-bad { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+
+    .vms-lw-btn {
+      align-self: flex-start;
+      border: none;
+      background: #1c222b;
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+
+    .vms-lw-btn:hover { background: #0f1318; }
+    .vms-lw-btn.is-secondary {
+      background: #f1f5f9;
+      color: #14181f;
+    }
+
+    .vms-live-widget {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .vms-demo-cursor {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 20px;
+      height: 20px;
+      pointer-events: none;
+      z-index: 20;
+      transform: translate3d(260px, 160px, 0);
+      transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+      filter: drop-shadow(0 3px 6px rgba(15, 23, 42, 0.24));
+    }
+
+    .vms-demo-cursor.is-clicking {
+      transform-origin: top left;
+    }
+
+    .vms-demo-cursor.is-clicking svg {
+      transform: scale(0.84);
+      transition: transform 0.12s ease;
+    }
+
+    .vms-demo-cursor svg {
+      transition: transform 0.16s ease;
+    }
+
+    .vms-cursor-ripple {
+      position: absolute;
+      top: -6px;
+      left: -6px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid #1c222b;
+      opacity: 0;
+      transform: scale(0.4);
+      pointer-events: none;
+    }
+
+    .vms-demo-cursor.is-clicking .vms-cursor-ripple {
+      animation: d1Ripple 0.42s ease-out forwards;
+    }
+
+    @keyframes d1Ripple {
+      0%   { opacity: 0.65; transform: scale(0.4); }
+      100% { opacity: 0; transform: scale(2.1); }
+    }
+
+    .vms-lw-btn.is-pressed {
+      transform: scale(0.95);
+    }
+
+    .vms-lw-btn.is-approved {
+      background: #10b981 !important;
+      color: #ffffff !important;
+      transition: background 0.25s ease, transform 0.15s ease;
+    }
+
+    .vms-lw-cascade-item {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      margin-top: 0;
+      transition: grid-template-rows 1.15s cubic-bezier(0.16, 1, 0.3, 1),
+                  opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                  margin-top 1.15s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .vms-lw-cascade-item > .vms-lw-surface {
+      min-height: 0;
+      overflow: hidden;
+      padding-top: 0;
+      padding-bottom: 0;
+      border-color: transparent;
+      transform: translateY(-6px);
+      transition: padding 1.15s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 1.15s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.45s ease;
+    }
+
+    .vms-lw-cascade-item.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 10px;
+    }
+
+    .vms-lw-cascade-item.is-open > .vms-lw-surface {
+      padding-top: 16px;
+      padding-bottom: 16px;
+      border-color: rgba(20, 24, 31, 0.06);
+      transform: translateY(0);
+    }
+
+    .vms-lw-step-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    /* Attached Slide-From-Behind Deck Physics (Decision 01) */
+    #d1-ops-card {
+      position: relative;
+      z-index: 3;
+    }
+
+    #d1-cascade-guest {
+      position: relative;
+      z-index: 2;
+    }
+
+    #d1-cascade-guard {
+      position: relative;
+      z-index: 1;
+    }
+
+    .vms-lw-cascade-item {
+      margin-top: -24px !important;
+      overflow: hidden;
+    }
+
+    .vms-lw-cascade-item.is-open {
+      margin-top: -24px !important;
+    }
+
+    .vms-lw-cascade-item > .vms-lw-surface {
+      border-radius: 0 0 14px 14px !important;
+      border-top: none !important;
+      transform: translateY(-48px);
+      background: #fafbfd;
+      box-shadow: inset 0 8px 14px -10px rgba(15, 23, 42, 0.10), 0 4px 14px rgba(15, 23, 42, 0.035) !important;
+    }
+
+    .vms-lw-cascade-item.is-open > .vms-lw-surface {
+      padding-top: 28px !important;
+      padding-bottom: 16px !important;
+      transform: translateY(0);
+    }
+
+    #d1-cascade-guard > .vms-lw-surface {
+      background: #f4f7fb;
+    }
+
+    .vms-lw-alert-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid rgba(20, 24, 31, 0.07);
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: #14181f;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.035);
+      transition: border-color 0.45s ease, background 0.45s ease;
+    }
+
+    .vms-lw-alert-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #dc2626;
+      color: #ffffff;
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: background 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .vms-lw-alert-row.is-cleared .vms-lw-alert-icon {
+      background: #10b981;
+      transform: scale(1.06);
+    }
+
+    .vms-lw-alert-text {
+      transition: opacity 0.3s ease;
+    }
+
+    /* ==========================================================================
+       DECISION 02 · CONNECTED VERIFICATION TIMELINE (Before Arrival -> At Gate)
+       ========================================================================== */
+    .vms-vtimeline {
+      background: #f6f8fb;
+      border: 1px solid rgba(20, 24, 31, 0.08);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.05);
+    }
+
+    .vms-vt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #64748b;
+    }
+
+    .vms-vt-badge {
+      background: #ffffff;
+      border: 1px solid rgba(20, 24, 31, 0.08);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 12px;
+      color: #14181f;
+    }
+
+    .vms-vt-rail {
+      position: relative;
+      padding-left: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .vms-vt-rail::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 14px;
+      bottom: 14px;
+      width: 2px;
+      background: linear-gradient(180deg, #93c5fd 0%, #cbd5e1 50%, #1c222b 100%);
+      border-radius: 999px;
+    }
+
+    .vms-vt-node {
+      position: relative;
+      background: #ffffff;
+      border: 1px solid rgba(20, 24, 31, 0.06);
+      border-radius: 14px;
+      padding: 15px 16px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.035);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .vms-vt-dot {
+      position: absolute;
+      left: -23px;
+      top: 18px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid #60a5fa;
+      box-shadow: 0 0 0 3px #f6f8fb;
+    }
+
+    .vms-vt-node.is-gate .vms-vt-dot {
+      border-color: #1c222b;
+    }
+
+    .vms-vt-node-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .vms-vt-stage {
+      font-size: 14px;
+      font-weight: 500;
+      color: #14181f;
+    }
+
+    .vms-vt-where {
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    .vms-vt-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .vms-vt-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f5f7fa;
+      border: 1px solid rgba(20, 24, 31, 0.05);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12.5px;
+      color: #374151;
+    }
+
+    .vms-vt-chip::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #60a5fa;
+      flex-shrink: 0;
+    }
+
+    .vms-vt-node.is-gate .vms-vt-chip::before {
+      background: #1c222b;
+    }
+
+    .vms-vt-bridge {
+      position: relative;
+      align-self: flex-start;
+      background: #eef1f5;
+      color: #545d6b;
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    /* Decision 02: Full-width Horizontal 2-Role Segmented Bar (Customer/Teller Reference Style) */
+    .vms-decision-card.is-full-bar {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 20px !important;
+    }
+
+    .vms-hbar-card {
+      background: #f6f7f9;
+      border-radius: 20px;
+      padding: 32px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .vms-hbar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .vms-hbar-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .vms-hbar-name { font-size: 17px; font-weight: 500; color: #0a0a0a; }
+    .vms-hbar-sub { font-size: 15.5px; font-weight: 400; color: #6b7280; margin-left: 8px; }
+    .vms-hbar-total { font-size: 22px; font-weight: 400; color: #0a0a0a; font-variant-numeric: tabular-nums; }
+
+    .vms-hbar-track {
+      display: flex;
+      gap: 5px;
+      width: 100%;
+      height: 54px;
+    }
+
+    .vms-hbar-seg {
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .vms-hbar-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      padding-top: 2px;
+    }
+
+    .vms-hbar-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      color: #374151;
+    }
+
+    .vms-hbar-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 720px) {
+      .vms-hbar-card { padding: 22px 20px; gap: 24px; }
+      .vms-hbar-track { height: 44px; }
+      .vms-hbar-seg { padding: 0 10px; font-size: 12px; }
+    }
+
+    /* Compact proportions for Decision 02 Horizontal Bar */
+    .vms-hbar-card {
+      padding: 20px 24px !important;
+      gap: 20px !important;
+      border-radius: 16px !important;
+      max-width: 860px;
+    }
+
+    .vms-hbar-row { gap: 8px !important; }
+    .vms-hbar-name { font-size: 14.5px !important; }
+    .vms-hbar-sub { font-size: 13.5px !important; }
+    .vms-hbar-total { font-size: 15px !important; color: #64748b !important; }
+    .vms-hbar-track { height: 38px !important; gap: 4px !important; }
+    .vms-hbar-seg { padding: 0 12px !important; font-size: 12px !important; border-radius: 8px !important; }
+    .vms-hbar-legend { gap: 6px 16px !important; }
+    .vms-hbar-legend-item { font-size: 12px !important; gap: 6px !important; }
+    .vms-hbar-dot { width: 7px !important; height: 7px !important; }
+
+    /* Real Mini-UI Controls inside Decision 01 Cascade */
+    .vms-mini-field {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #f6f8fb;
+      border: 1px solid rgba(20, 24, 31, 0.10);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #14181f;
+    }
+
+    .vms-mini-field-sub {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #047857;
+      font-weight: 500;
+    }
+
+    .vms-mini-field-sub::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #34d399;
+    }
+
+    .vms-mini-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .vms-mini-decline {
+      border: 1px solid #fecaca;
+      background: #ffffff;
+      color: #b91c1c;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    .vms-mini-qr {
+      width: 56px;
+      height: 56px;
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 6px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.07);
+      flex-shrink: 0;
+    }
+
+    .vms-mini-gate-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid rgba(20, 24, 31, 0.08);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .vms-mini-gate-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .vms-mini-chip {
+      background: #f4f6f9;
+      border: 1px solid rgba(20, 24, 31, 0.06);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #374151;
+    }
+
+    .vms-mini-checkin-btn {
+      background: #1c222b;
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    /* Decision 03: Shift Continuity Mini-UI Cascade */
+    #d3-entry-card { position: relative; z-index: 2; }
+    #d3-checkout-slot { position: relative; z-index: 1; }
+
+    .vms-d3-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #f6f8fb;
+      border: 1px solid rgba(20, 24, 31, 0.08);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13px;
+      color: #14181f;
+      font-weight: 500;
+    }
+
+    .vms-d3-serial {
+      background: #ffffff;
+      border: 1px solid rgba(20, 24, 31, 0.08);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      color: #545d6b;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .vms-d3-choice-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .vms-d3-choice {
+      border: 1px solid rgba(20, 24, 31, 0.12);
+      background: #ffffff;
+      color: #374151;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.15s ease;
+    }
+
+    .vms-d3-choice.is-flagged {
+      background: #fff7ed;
+      border-color: #fdba74;
+      color: #9a3412;
+    }
+
+    .vms-d3-note-box {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease, margin-top 0.8s ease;
+      margin-top: 0;
+    }
+
+    .vms-d3-note-box.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 8px;
+    }
+
+    .vms-d3-note-inner {
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .vms-d3-note-field {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: #78350f;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .vms-d3-note-field strong {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #92400e;
+    }
+
+
+    /* Fixed-Height Static Card with Smooth Inner UI Scroll (Decision 01) */
+    .vms-lw-viewport {
+      position: relative;
+      height: 214px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      border-radius: 14px;
+      padding-right: 4px;
+      scrollbar-width: thin;
+      scrollbar-color: #cbd5e1 transparent;
+    }
+
+    .vms-lw-viewport::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .vms-lw-viewport::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .vms-lw-viewport::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+
+    .vms-lw-reel {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 1px 1px 6px;
+    }
+
+    .vms-lw-reel .vms-lw-surface {
+      transition: opacity 0.45s ease, filter 0.45s ease;
+    }
+
+    .vms-lw-reel.is-locked .vms-lw-downstream {
+      opacity: 0.48;
+      filter: grayscale(0.25);
+    }
+
+    /* Keep Decision text openly outside the UI box (no grey outer wrapper card) */
+    #decisions .vms-decisions-stack {
+      gap: 48px !important;
+    }
+
+    #decisions .vms-decision-card {
+      background: transparent !important;
+      padding: 0 !important;
+      border-radius: 0 !important;
+      align-items: center !important;
+    }
+
+    #decisions .vms-decision-card.is-full-bar {
+      align-items: flex-start !important;
+    }
+
+    @keyframes passReadyPop {
+      0%   { transform: scale(0.92); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45); }
+      55%  { transform: scale(1.06); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .vms-lw-badge.is-popping {
+      animation: passReadyPop 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .vms-mini-checkin-btn {
+      border: none;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.15s ease;
+    }
+
+    .vms-mini-checkin-btn.is-pressed {
+      transform: scale(0.94);
+    }
+
+    .vms-mini-checkin-btn.is-granted {
+      background: #10b981 !important;
+      color: #ffffff !important;
+    }
+
+    .vms-mini-chip.is-verified {
+      background: #ecfdf5 !important;
+      border-color: #a7f3d0 !important;
+      color: #047857 !important;
+    }
+
+    /* Decision 02: Visual on Left (1.05fr), Open Text on Right (0.95fr) */
+    #decisions .vms-decision-card.is-d2-split {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr) !important;
+      gap: 24px 44px !important;
+      align-items: center !important;
+    }
+
+    #decisions .vms-decision-card.is-d2-split .vms-hbar-card {
+      max-width: none !important;
+    }
+
+    @media (max-width: 1080px) {
+      #decisions .vms-decision-card.is-d2-split {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+    /* No shadows behind any cards */
+    .vms-live-widget, .vms-lw-surface, .vms-hbar-card, .vms-lw-alert-row, .vms-lw-pill,
+    .vms-lw-tab.is-active, .vms-mini-qr, .vms-decision-card, .vms-authority-card,
+    .vms-vtimeline, .vms-vt-node, .vms-proof-panel, .vms-lw-btn {
+      box-shadow: none !important;
+    }
+</style>
 </head>
 
-<body>
-
-  <!-- Global Reading Progress Bar -->
-  <div class="journey-progress-bar" id="journey-progress" aria-hidden="true"></div>
+<body class="soft-ui">
+  <div class="vms-scroll-progress" id="vms-scroll-progress" aria-hidden="true"></div>
 
   <main id="main-content">
 
-    <!-- Compact Top Header -->
+    <!-- ======================================================================
+         COMMON PRE-STICKY-NAV SECTIONS (Matching Nordic ONE Structure)
+         ====================================================================== -->
     <div class="hero-compact-header wrap">
       <nav class="back-nav" aria-label="Breadcrumbs">
         <a href="index.html" class="back-link">
@@ -565,505 +2506,1244 @@
         </a>
       </nav>
       <div class="hero-compact-content">
-        <h1 id="hero-heading" class="hero-compact-h1">Managing factory visits from request to checkout</h1>
-        <p class="hero-compact-subtitle">Nordic Visitor · I designed three connected workspaces for facility admins,
-          employees, and gate security, paired with an email &amp; mobile pass flow for guests. A visit starts with an
-          employee invitation or guest request—Room &amp; Space Ops clears the location, the guest confirms arrival by
-          email to receive their QR pass, and security verifies entry and checkout at the assigned gate.</p>
-        <div class="hero-compact-disciplines">Industrial Interaction Design · Four-Role Enterprise UX · Room &amp; Space
-          Ops Workflows · Gate Access &amp; Reconciliation</div>
+        <h1 id="hero-heading" class="hero-compact-h1">Managing Factory Visits from Request to Checkout</h1>
+        <p class="hero-compact-subtitle">I led interaction design for Nordic Visitor, connecting employee invitations,
+          room approvals, visitor passes and gate checks across multiple plants. The challenge was making it clear who
+          could approve each step and what still needed checking when someone arrived.</p>
+        <div class="hero-compact-disciplines">Industrial Interaction Design · Multi-Role UX · Systems Thinking ·
+          Interactive Prototyping</div>
       </div>
     </div>
 
-    <!-- Hero Sticky Pin + Sliding Project Brief (Matching Nordic ONE) -->
     <section class="hero-body wrap hero-drawer-stage" aria-label="Nordic Visitor Hero Presentation">
+      <!-- Sticky Pinned Hero Visual (Preserves vms-hero.svg) -->
       <div class="hero-sticky-pin">
-        <div class="hero-visual" id="slot-vms-hero">
-          <img id="vms-hero-img" src="assets/projects/vms/vms-hero.svg"
-            alt="Nordic Visitor four-role workspace overview showing employee invitation, Room and Space Ops clearance, guest mobile pass, and gate security terminal"
-            loading="eager">
+        <div class="hero-visual" id="slot-vms-img-01">
+          <button type="button" class="vms-media-trigger" data-lightbox-idx="0" aria-label="Expand Nordic Visitor platform overview">
+            <img id="vms-img-01" data-asset-id="VMS-IMG-01" src="assets/projects/vms/vms-hero.svg"
+              alt="Nordic Visitor platform overview pairing the desktop host and gate workspace with the mobile visitor pass"
+              loading="eager">
+          </button>
         </div>
       </div>
 
+      <!-- Sliding Drawer Sheet (Metadata Strip + Section 01 · Project Brief) -->
       <div class="hero-sliding-drawer" id="project-brief">
+        <div class="project-spec-sheet" aria-label="Project Specifications"
+          style="margin-top: 0; margin-bottom: 32px; border-top: none !important;">
+          <div class="spec-meta-strip" style="border-top: none;">
+            <div class="spec-meta-cell">
+              <div class="spec-label"><span class="material-symbols-outlined ms-icon" aria-hidden="true">precision_manufacturing</span>Industry</div>
+              <span class="spec-primary">Industrial Manufacturing</span>
+              <span class="spec-secondary">Multi-plant facility access &amp; gate operations</span>
+            </div>
+
+            <div class="spec-meta-cell">
+              <div class="spec-label"><span class="material-symbols-outlined ms-icon" aria-hidden="true">schedule</span>Timeline</div>
+              <span class="spec-primary">4 Months</span>
+              <span class="spec-secondary">Workflow architecture &amp; interactive prototype</span>
+            </div>
+
+            <div class="spec-meta-cell">
+              <div class="spec-label"><span class="material-symbols-outlined ms-icon" aria-hidden="true">person</span>Role</div>
+              <span class="spec-primary">Lead Interaction Designer</span>
+              <span class="spec-secondary">End-to-end UX &amp; multi-role HTML prototype</span>
+            </div>
+
+            <div class="spec-meta-cell">
+              <div class="spec-label"><span class="material-symbols-outlined ms-icon" aria-hidden="true">groups</span>Scope</div>
+              <span class="spec-primary">4 Connected Roles</span>
+              <span class="spec-secondary">Host, Room &amp; Space Ops, visitor pass &amp; gate console</span>
+            </div>
+          </div>
+        </div>
+
         <div class="sec-label" style="margin-bottom: 14px;">
           <span class="sec-num">01</span>
           <span class="sec-title">Project Brief</span>
         </div>
 
-        <div class="caption">
-          <span>Nordic Visitor · Multi-Plant Access &amp; Clearance Platform</span>
-          <span>Visit requests, Room &amp; Space Ops approval, guest hold-to-pass, and gate checkout reconciliation</span>
-        </div>
-
-        <div class="project-spec-sheet" aria-label="Project Specifications" style="margin-bottom: 0;">
-          <div class="spec-meta-strip">
-            <div class="spec-meta-cell">
-              <div class="spec-label">Industry</div>
-              <span class="spec-primary">Industrial Manufacturing</span>
-              <span class="spec-secondary">Multi-plant &amp; multi-gate facilities</span>
-            </div>
-
-            <div class="spec-meta-cell">
-              <div class="spec-label">Timeline</div>
-              <span class="spec-primary">3 Months</span>
-              <span class="spec-secondary">Research, 4-role architecture &amp; interactive prototype</span>
-            </div>
-
-            <div class="spec-meta-cell">
-              <div class="spec-label">Role</div>
-              <span class="spec-primary">Lead Interaction Designer</span>
-              <span class="spec-secondary">4-role architecture &amp; interactive prototype</span>
-            </div>
-
-            <div class="spec-meta-cell">
-              <div class="spec-label">Workspaces</div>
-              <span class="spec-primary">3 Role Logins + Guest Email</span>
-              <span class="spec-secondary">Admin (Room Ops) · Employee · Guard</span>
-            </div>
-          </div>
-
-          <div class="spec-anchor-grid">
-            <div class="spec-anchor-cell">
-              <div class="spec-label">Scope</div>
-              <p class="spec-goal-text">
-                <strong>End-to-End Visit Flow:</strong> Employee Invites &amp; Guest Requests, Room &amp; Space Ops
-                Approval, Mobile Pre-Check-In, Gate Entry, and Carry-Out Reconciliation.
-              </p>
-            </div>
-
-            <div class="spec-anchor-cell">
-              <div class="spec-label">The Design Challenge</div>
-              <div class="spec-goal-container">
-                <div class="spec-goal-bar" aria-hidden="true"></div>
-                <p class="spec-goal-text">
-                  An employee could agree to meet a supplier before anyone confirmed where the meeting could happen. The
-                  guest needed to know whether they could travel, and the guard needed to know whether they could enter.
-                  I designed the flow so every person sees what is approved, what is pending, and who acts next.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
+        <h2
+          style="font-size: clamp(22px, 2vw, 28px); font-weight: 500; letter-spacing: -0.025em; color: #0a0a0a; margin: 0 0 10px 0;">
+          One shared visit record across multiple plants
+        </h2>
+        <p style="font-size: 18px; line-height: 1.55; color: #525866; max-width: 74ch; margin: 0;">
+          Design a visitor management workflow for multiple manufacturing plants. Employees need to invite guests and
+          respond to appointment requests. Facility teams need to approve rooms and access zones. Visitors need to know
+          when and where to arrive, and guards need a reliable record of who entered, what they brought and when they
+          left.
+        </p>
       </div>
     </section>
 
-    <!-- Sticky Project Journey Navigation Bar -->
-    <nav class="journey-top-bar" id="top-nav" aria-label="Project Journey Navigation">
+    <!-- ======================================================================
+         STICKY JOURNEY NAVIGATION (Shared Family Growing Dark Pill)
+         ====================================================================== -->
+    <nav class="journey-top-bar" id="top-nav" aria-label="Case study chapter navigation">
       <div class="wrap journey-top-inner">
         <div class="journey-top-brand">
-          <a href="index.html" class="journey-back-btn" title="Return to portfolio homepage"
-            aria-label="Back to homepage">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"
-              stroke-linejoin="miter" aria-hidden="true">
+          <a href="index.html" class="journey-back-btn" title="Back to portfolio homepage" aria-label="Back to portfolio homepage">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="19" y1="12" x2="5" y2="12"></line>
-              <polyline points="11 6 5 12 11 18"></polyline>
+              <polyline points="12 19 5 12 12 5"></polyline>
             </svg>
           </a>
           <span class="journey-project-tag">Nordic Visitor</span>
         </div>
 
-        <nav class="journey-track-wrapper" aria-label="Project Chapters">
-          <div class="journey-track">
-            <a href="#hero-heading" class="journey-pill is-done" data-step="0">Overview</a>
-            <span class="nav-connector" aria-hidden="true"><span class="nav-connector-fill" data-seg="0"></span></span>
-            <a href="#impact" class="journey-pill" data-step="1">Impact</a>
-            <span class="nav-connector" aria-hidden="true"><span class="nav-connector-fill" data-seg="1"></span></span>
-            <a href="#context" class="journey-pill" data-step="2">UX Audit</a>
-            <span class="nav-connector" aria-hidden="true"><span class="nav-connector-fill" data-seg="2"></span></span>
-            <a href="#architecture" class="journey-pill" data-step="3">4-Role Flow</a>
-            <span class="nav-connector" aria-hidden="true"><span class="nav-connector-fill" data-seg="3"></span></span>
-            <a href="#visitor-flow" class="journey-pill" data-step="4">Request → Pass</a>
-            <span class="nav-connector" aria-hidden="true"><span class="nav-connector-fill" data-seg="4"></span></span>
-            <a href="#guard-console" class="journey-pill" data-step="5">Entry &amp; Checkout</a>
-            <span class="nav-connector" aria-hidden="true"><span class="nav-connector-fill" data-seg="5"></span></span>
-            <a href="#outcome" class="journey-pill" data-step="6">Outcome</a>
+        <div class="journey-track-wrapper">
+          <div class="journey-track" id="vms-journey-track">
+            <div class="journey-growing-pill" id="vms-growing-pill" aria-hidden="true"></div>
+            <a href="#hero-heading" class="journey-pill active" data-sec="hero-heading">Overview</a>
+            <a href="#handoffs" class="journey-pill" data-sec="handoffs">Handoff Gaps</a>
+            <a href="#decisions" class="journey-pill" data-sec="decisions">Core Decisions</a>
+            <a href="#visit-path" class="journey-pill" data-sec="visit-path">Visit Path</a>
+            <a href="#pre-arrival" class="journey-pill" data-sec="pre-arrival">Pre-Arrival</a>
+            <a href="#gate-console" class="journey-pill" data-sec="gate-console">Gate Console</a>
+            <a href="#exceptions" class="journey-pill" data-sec="exceptions">Exceptions</a>
+            <a href="#outcome" class="journey-pill" data-sec="outcome">Outcome</a>
           </div>
-        </nav>
+        </div>
       </div>
     </nav>
 
-    <!-- SECTION 02: Contribution & Impact (Matching Nordic ONE) -->
-    <section class="section wrap" id="impact">
-      <div class="sec-label">
-        <span class="sec-num">02</span>
-        <span class="sec-title">Impact</span>
-      </div>
-      <div class="sec-content">
-        <div class="impact-duo-wrapper" aria-label="Contribution and Result Highlights" style="margin: 0;">
-          <div class="impact-card">
-            <div class="impact-badge badge-contribution">
-              <span class="impact-badge-dot" aria-hidden="true"></span>
-              <span>01 · My Contribution</span>
-            </div>
-            <h3 class="impact-heading">Four-Role Product Built from Scratch</h3>
-            <div class="impact-body">
-              <ul class="impact-list">
-                <li><strong>Four Connected Workspaces:</strong> Separated permissions across Admin (analytics, Room
-                  &amp; Space Ops, org setup), Employee, Guest, and Security Guard.</li>
-                <li><strong>Room Ops Clearance Gate:</strong> Replaced unilateral host zone permits with explicit room
-                  requests that Admin / Room Ops approves, reassigns, or declines.</li>
-                <li><strong>Entry &amp; Checkout Controls:</strong> Built plant/gate pass verification, gate-tablet
-                  compliance fallback, and carried-item exit reconciliation.</li>
-              </ul>
-            </div>
+    <!-- ======================================================================
+         02. WHERE THE HANDOFFS BROKE DOWN (+ VISIBLE 4-ROLE AUTHORITY MAP)
+         ====================================================================== -->
+    <section class="vms-section wrap" id="handoffs">
+      <div class="vms-sec-head">
+        <div>
+          <div class="vms-sec-kicker">
+            <span class="vms-sec-num">02</span>
+            <span>Where the Handoffs Broke Down</span>
           </div>
-
-          <div class="impact-connector" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="square" stroke-linejoin="miter">
-              <line x1="4" y1="12" x2="19" y2="12"></line>
-              <polyline points="13 6 19 12 13 18"></polyline>
-            </svg>
-          </div>
-
-          <div class="impact-card">
-            <div class="impact-badge badge-result">
-              <span class="impact-badge-dot" aria-hidden="true"></span>
-              <span>02 · Pilot Learnings &amp; Results</span>
-            </div>
-            <h3 class="impact-heading">Faster Gate Lookup &amp; Closed Handoff Gaps</h3>
-
-            <div class="impact-metrics-row" aria-label="Key outcome metrics">
-              <div class="impact-stat">
-                <span class="impact-stat-num">6+ min → ~24 s</span>
-                <span class="impact-stat-label">Gate check-in (pre-registered)</span>
-              </div>
-              <div class="impact-stat">
-                <span class="impact-stat-num">3 workspaces</span>
-                <span class="impact-stat-label">Admin · Employee · Guard</span>
-              </div>
-              <div class="impact-stat">
-                <span class="impact-stat-num">Entry → Exit</span>
-                <span class="impact-stat-label">Carried-item reconciliation</span>
-              </div>
-            </div>
-
-            <div class="impact-body">
-              <ul class="impact-list">
-                <li><strong>Faster Gate Check-In (~93% reduction):</strong> Moving pre-registration ahead of arrival
-                  cut pre-registered gate check-in time from 6+ minutes (360s) to ~24 seconds.</li>
-                <li><strong>Closed Operational Gaps:</strong> Addressed room double-bookings, unclear guest hold
-                  states, walk-in exceptions, and unverified equipment carry-out from day one.</li>
-              </ul>
-            </div>
-          </div>
+          <h2 class="ixd-statement">
+            The breakdowns weren’t caused by missing forms—they happened whenever <strong>authority and information split across people and shifts.</strong>
+          </h2>
         </div>
+        <p class="vms-sec-aside">
+          A single plant visit touches four people who rarely share the same workspace. Designing the system meant
+          mapping exactly who holds authority at each step and what the next person still has to verify in person.
+        </p>
       </div>
-    </section>
-
-    <!-- SECTION 03: UX Audit / Problem by Role -->
-    <section class="section wrap" id="context">
-      <div class="sec-label">
-        <span class="sec-num">03</span>
-        <span class="sec-title">UX Audit</span>
-      </div>
-      <div class="sec-content">
-        <div class="ixd-statement" style="margin-top: 0;">
-          <span class="ixd-statement-eyebrow">Problem by Role</span>
-          <div>An invitation is not an entry clearance. <strong>Breakdowns happen when each role acts without shared state.</strong></div>
-        </div>
-
-        <!-- 2x2 Swiss Hairline Ledger -->
-        <div class="process-hairline-grid" style="margin-bottom: 0;">
-          <div class="process-hairline-item">
-            <span class="idx">01 · Employee Host</span>
-            <strong>Invites Without Room Confirmation</strong>
-            <p>Employees invited suppliers without checking whether a lab or meeting room was free, and couldn't see if
-              room clearance or NDA checks were still holding up the visit.</p>
-          </div>
-
-          <div class="process-hairline-item">
-            <span class="idx">02 · Admin (Room &amp; Space Ops)</span>
-            <strong>Double-Booked Rooms &amp; Late Conflicts</strong>
-            <p>Without an operational approval step, Room &amp; Space Ops only caught overlapping cleanroom or lab
-              bookings after a contractor had already arrived at the plant.</p>
-          </div>
-
-          <div class="process-hairline-item">
-            <span class="idx">03 · External Guest</span>
-            <strong>No Clear Signal to Travel</strong>
-            <p>Guests couldn't tell if a visit was pending or confirmed, arrived at the wrong gate without NDA checks,
-              and saw previous suppliers' names on paper reception binders.</p>
-          </div>
-
-          <div class="process-hairline-item">
-            <span class="idx">04 · Security Guard</span>
-            <strong>Unverified Entry &amp; Blind Checkout</strong>
-            <p>Guards phoned hosts for unannounced arrivals, handled walk-ins ad hoc, and had no structured record of
-              laptops or test equipment leaving the plant at checkout.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 04: 4-Role Flow Architecture (Matching Nordic ONE Guided Flows) -->
-    <section class="section wrap" id="architecture">
-      <div class="sec-label">
-        <span class="sec-num">04</span>
-        <span class="sec-title">4-Role Flow</span>
-      </div>
-      <div class="sec-content">
-        <div class="ixd-statement" style="margin-top: 0;">
-          <span class="ixd-statement-eyebrow">Design Response · State Machine</span>
-          <div>Four connected workspaces, one shared state. <strong>Every role sees what is approved, what is pending, and what blocks entry.</strong></div>
-        </div>
-
-        <figure class="fig" id="slot-vms-flow" style="margin: 0;">
-          <div class="part-setup-ledger-grid top-grid">
-            <ul class="change-ledger" style="max-width: none; margin: 0;">
-              <li>
-                <strong>Two scheduled entry points</strong> — Visits start with an Employee invitation or a Guest
-                appointment request (reviewed by the host before routing to Room Ops).
-              </li>
-            </ul>
-            <ul class="change-ledger" style="max-width: none; margin: 0;">
-              <li>
-                <strong>Room &amp; Space Ops inside Admin</strong> — Operated inside the Admin workspace rather than a
-                fifth login; checks facility bookings to approve, reassign, or decline.
-              </li>
-            </ul>
-          </div>
-
-          <div class="part-setup-media-frame" style="margin: 24px 0;">
-            <img src="assets/projects/vms/vms-flow.svg"
-              alt="Four-role clearance flow showing Employee invite or Guest request, Room and Space Ops decision, Guest pre-check-in hold and pass unlock, Security Guard entry and carried-item check, and exit reconciliation"
-              loading="lazy">
-          </div>
-
-          <div class="part-setup-ledger-grid bottom-grid">
-            <ul class="change-ledger" style="max-width: none; margin: 0;">
-              <li>
-                <strong>Guest hold → cleared pass</strong> — Guests see a clear hold state until Room Ops approves;
-                gate-tablet fallback handles incomplete NDAs on arrival.
-              </li>
-            </ul>
-            <ul class="change-ledger" style="max-width: none; margin: 0;">
-              <li>
-                <strong>Walk-in gate exception</strong> — Unscheduled arrivals register directly at the guard terminal
-                with photo ID, tablet NDA/safety verification, and host notification.
-              </li>
-            </ul>
-          </div>
-        </figure>
-      </div>
-    </section>
-
-    <!-- SECTION 05: One Supplier Visit — Request → Room → Pass (Matching Nordic ONE Deep Dive) -->
-    <section class="section wrap" id="visitor-flow">
-      <div class="sec-label">
-        <span class="sec-num">05</span>
-        <span class="sec-title">Request → Pass</span>
-      </div>
-      <div class="sec-content">
-        <div class="deepdive-header-row" style="margin-top: 0; margin-bottom: 24px;">
-          <h3 class="sec-subhead">One supplier visit</h3>
-          <p>Following <strong>Anika Rao (Kern Precision)</strong> visiting Plant 01 · Gate 01 for a Metrology Lab
-            calibration review—from host room request to Room Ops clearance to unlocked QR pass.</p>
-        </div>
-
-        <figure class="fig" id="slot-vms-roles" style="margin: 0;">
-          <div class="part-setup-ledger-grid top-grid">
-            <ul class="change-ledger" style="max-width: none; margin: 0;">
-              <li>
-                <strong>01. Request → room decision</strong> — The host requests the Metrology Lab (with saved-visitor
-                autofill); Room Ops reviews same-day bookings and approves or reassigns if booked.
-              </li>
-            </ul>
-            <ul class="change-ledger" style="max-width: none; margin: 0;">
-              <li>
-                <strong>02. Guest hold → gate pass</strong> — Anika’s mobile portal holds on <em>Pending room
-                  clearance</em> (QR locked) until Room Ops approves, then unlocks her gate-specific QR pass.
-              </li>
-            </ul>
-          </div>
-
-          <div class="part-setup-media-frame" style="margin: 24px 0 0;">
-            <img src="assets/projects/vms/vms-roles.svg"
-              alt="Host invitation and Room Ops request state paired with Guest mobile hold-to-pass onboarding"
-              loading="lazy">
-          </div>
-        </figure>
-      </div>
-    </section>
-
-    <!-- SECTION 06: Gate Entry & Checkout Reconciliation -->
-    <section class="section wrap" id="guard-console">
-      <div class="sec-label">
-        <span class="sec-num">06</span>
-        <span class="sec-title">Entry &amp; Checkout</span>
-      </div>
-      <div class="sec-content">
-        <div class="ixd-statement" style="margin-top: 0;">
-          <span class="ixd-statement-eyebrow">Gate Decision &amp; Carry-Out Control</span>
-          <div>Scanning finds the record. <strong>Granting entry updates the live register—and checkout reconciles what leaves.</strong></div>
-        </div>
-
-        <figure class="fig" id="slot-vms-guard-console" style="margin: 0;">
-          <div class="part-setup-ledger-grid top-grid">
-            <ul class="change-ledger" style="max-width: none; margin: 0;">
-              <li>
-                <strong>Plant &amp; gate enforcement</strong> — Guard terminal blocks passes issued for another plant or
-                gate, or visits still awaiting Room &amp; Space Ops clearance.
-              </li>
-            </ul>
-            <ul class="change-ledger" style="max-width: none; margin: 0;">
-              <li>
-                <strong>Entry declaration → exit reconciliation</strong> — Guard logs carried items (e.g., laptop
-                serial number) on entry, then compares outgoing items at checkout and flags mismatches.
-              </li>
-            </ul>
-          </div>
-
-          <div class="part-setup-media-frame" style="margin: 24px 0 0;">
-            <img src="assets/projects/vms/vms-guard-console.svg"
-              alt="Security guard gate terminal showing plant and gate lookup, entry carried-item declaration, Grant Entry control, and checkout reconciliation"
-              loading="lazy">
-          </div>
-        </figure>
-
-        <!-- Micro-UX Decision Blocks: Setback, UX Reasoning & Solution -->
-        <div class="process-hairline-grid" style="margin-top: 48px; margin-bottom: 0;">
-          <div class="process-hairline-item">
-            <span class="idx">Decision 01 · Room Ops Hold vs. Pass</span>
-            <strong>Why the QR Stays Locked Until Room Clearance</strong>
-            <p><strong>Setback:</strong> Employees invited suppliers before checking if a lab was free, causing last-minute room conflicts at the gate. <strong>Solution:</strong> The Guest Portal holds on <em>Pending room clearance</em> with the QR disabled until Room &amp; Space Ops confirms or reassigns the room.</p>
-          </div>
-
-          <div class="process-hairline-item">
-            <span class="idx">Decision 02 · Saved Visitor Autofill</span>
-            <strong>Why Returning Suppliers Autofill in 1 Click</strong>
-            <p><strong>Setback:</strong> Repeat supplier visits forced hosts to re-type company, plant, gate, and compliance flags every time, introducing typos. <strong>Solution:</strong> Saved visitors appear as 1-click chips and email/name autocomplete in the Invite modal.</p>
-          </div>
-
-          <div class="process-hairline-item">
-            <span class="idx">Decision 03 · Scan → Declare → Grant</span>
-            <strong>Why Scanning Only Finds the Record</strong>
-            <p><strong>Setback:</strong> Treating a QR scan as automatic entry bypassed plant/gate checks and left vehicle and equipment logs unwritten. <strong>Solution:</strong> Scanning surfaces the record; the guard must verify plant/gate, log vehicle number and carried-item serials, check photo ID, and click <em>Grant final access</em>.</p>
-          </div>
-
-          <div class="process-hairline-item">
-            <span class="idx">Decision 04 · Entry → Exit Reconciliation</span>
-            <strong>Why Checkout Compares Outgoing Items</strong>
-            <p><strong>Setback:</strong> Guards had no structured way to verify whether laptops or test gear brought into a plant actually left with the visitor. <strong>Solution:</strong> Checkout lists entry declarations and vehicle notes side by side, requiring a discrepancy note on any mismatch.</p>
-          </div>
-        </div>
-
-        <div class="key-callout" style="margin-top: 40px; margin-bottom: 0;">
-          <span>GATE CHECK-IN &amp; ACCOUNTABILITY · BENCHMARK</span>
-          <p>Moving pre-registration ahead of arrival cut pre-registered gate check-in time from <strong>6+ minutes to
-              ~24 seconds</strong>, while <strong>Room &amp; Space Ops conflict checks</strong>, explicit guest hold
-            states, walk-in tablet verification, and carried-item exit reconciliation close the operational gaps around
-            the gate.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 07: Outcome & Closing Reflection (Matching Nordic ONE) -->
-    <section class="section wrap" id="outcome">
-      <div class="sec-label">
-        <span class="sec-num">07</span>
-        <span class="sec-title">Design Outcome</span>
-      </div>
-      <div class="sec-content">
-        <div class="ixd-statement" style="margin-top: 0; margin-bottom: 24px;">
-          <span class="ixd-statement-eyebrow">Closing Reflection</span>
-          <div>Making multi-role clearances <strong>easier to follow.</strong></div>
-        </div>
-
-        <p style="max-width: 860px; margin-bottom: 32px;">Designed from scratch, Nordic Visitor gives employees, facility
-          admins, guests, and security guards one clear chain of accountability—from the initial room request to the
-          final checkout inspection.</p>
-
-        <div class="process-hairline-grid" style="margin-top: 0; margin-bottom: 32px;">
-          <div class="process-hairline-item">
-            <span class="idx">Reflection · 01</span>
-            <strong>What I’d Repeat</strong>
-            <p>Designing around real handoff failures—room conflicts, walk-in exceptions, and carry-out reconciliation—instead of treating visitor management as a simple QR sign-in.</p>
-          </div>
-
-          <div class="process-hairline-item">
-            <span class="idx">Reflection · 02</span>
-            <strong>What I’d Evolve</strong>
-            <p>Testing gate-tablet fallback flows and multi-plant scoping earlier with perimeter guards before locking the initial pilot scope.</p>
-          </div>
-        </div>
-
-        <div class="credits-box"
-          style="margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+      <!-- Compact 4-Role Authority Boundary Cards -->
+      <div class="vms-authority-grid" aria-label="Authority boundaries across all four roles">
+        <article class="vms-authority-card">
           <div>
-            <h3>Nordic Visitor (VMS) — Four-Role Visitor Management System</h3>
-            <p>Lead Industrial Interaction Designer · Admin &amp; Room Ops, Employee Portal, Guest Portal &amp; Gate Security Terminal</p>
+            <span class="vms-authority-role">Role 01 · Internal</span>
+            <h3 class="vms-authority-title">Employee Host</h3>
           </div>
-          <a href="nordic-visitor-manager.html"
-            style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border: 1px solid #0a0a0a; border-radius: 999px; font-size: 13px; font-weight: 600; color: #0a0a0a; text-decoration: none;">Open
-            interactive prototype →</a>
+          <div class="vms-authority-list">
+            <span><strong>Decides:</strong> Invites guests or reviews requests and sets NDA / safety needs.</span>
+            <span><strong>Boundary:</strong> Cannot issue a pass before Space Ops clears the room.</span>
+          </div>
+        </article>
+
+        <article class="vms-authority-card">
+          <div>
+            <span class="vms-authority-role">Role 02 · Facility</span>
+            <h3 class="vms-authority-title">Room &amp; Space Ops</h3>
+          </div>
+          <div class="vms-authority-list">
+            <span><strong>Decides:</strong> Approves or reassigns rooms and restricted plant zones.</span>
+            <span><strong>Handoff:</strong> Unlocks the visitor pass for pre-arrival check-in.</span>
+          </div>
+        </article>
+
+        <article class="vms-authority-card">
+          <div>
+            <span class="vms-authority-role">Role 03 · External</span>
+            <h3 class="vms-authority-title">Visitor</h3>
+          </div>
+          <div class="vms-authority-list">
+            <span><strong>Decides:</strong> Confirms attendance and signs NDA / safety notices remotely.</span>
+            <span><strong>Handoff:</strong> Presents pass ID and photo ID at the assigned gate.</span>
+          </div>
+        </article>
+
+        <article class="vms-authority-card">
+          <div>
+            <span class="vms-authority-role">Role 04 · Perimeter</span>
+            <h3 class="vms-authority-title">Gate Guard</h3>
+          </div>
+          <div class="vms-authority-list">
+            <span><strong>Decides:</strong> Verifies photo ID in person and logs vehicle &amp; carried items.</span>
+            <span><strong>Handoff:</strong> Reconciles returned or retained items across shifts.</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         03. THREE CORE DESIGN DECISIONS
+         ====================================================================== -->
+    <section class="vms-section vms-section--divided wrap" id="decisions">
+      <div class="vms-sec-head">
+        <div>
+          <div class="vms-sec-kicker">
+            <span class="vms-sec-num">03</span>
+            <span>Three Core Design Decisions</span>
+          </div>
+          <h2 class="ixd-statement">
+            The architecture rests on <strong>three rules about approval, verification, and exit accountability.</strong>
+          </h2>
+        </div>
+      </div>
+
+      <div class="vms-decisions-stack">
+
+        <!-- Decision 1 -->
+        <article class="vms-decision-card">
+          <div>
+            <span class="vms-decision-num">Decision 01 · Host → Space Ops</span>
+            <h3 class="vms-decision-title">Keep room approval separate from permission to enter</h3>
+            <p class="vms-decision-body">Earlier, hosts confirmed times before facility staff had cleared the room, leaving conflicts to surface at reception. I gave room clearance, pass release, and gate entry separate states so nothing unlocks until Space Ops approves the space.</p>
+          </div>
+
+          <div class="vms-live-widget" id="d1-live-widget" aria-label="Animated prototype cascade showing room approval unlocking Visitor Pass and Gate Console">
+            <div class="vms-lw-top">
+              <div class="vms-lw-user">
+                <span class="vms-lw-avatar">KS</span>
+                <div>
+                  <span class="vms-lw-name">Kabir Sethi</span>
+                  <span class="vms-lw-sub">Vertex Systems · Conference Room A</span>
+                </div>
+              </div>
+              <span class="vms-lw-id">NV-2404</span>
+            </div>
+
+            <div class="vms-lw-stepper" id="d1-stepper"></div>
+
+            <div class="vms-lw-alert-row" id="d1-alert-row" role="status">
+              <span class="vms-lw-alert-icon" id="d1-alert-icon" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </span>
+              <span class="vms-lw-alert-text" id="d1-alert-text">Entry blocked · Awaiting room approval</span>
+            </div>
+
+            <div class="vms-lw-viewport" id="d1-viewport" aria-label="Scrollable role surfaces inside NV-2404">
+              <div class="vms-lw-reel is-locked" id="d1-reel">
+                <!-- Surface 1: Room & Space Ops Mini-UI -->
+                <div class="vms-lw-surface" id="d1-ops-card">
+                  <div class="vms-lw-surface-head">
+                    <span>Room &amp; Space Ops · 11:00 IST</span>
+                    <span class="vms-lw-badge is-wait" id="d1-ops-badge">Pending</span>
+                  </div>
+                  <div class="vms-mini-field" aria-label="Requested room selector">
+                    <span>Conference Room A ▾</span>
+                    <span class="vms-mini-field-sub">No conflict</span>
+                  </div>
+                  <div class="vms-mini-actions">
+                    <button type="button" class="vms-lw-btn" id="d1-approve-btn">Approve room booking</button>
+                    <span class="vms-mini-decline" aria-hidden="true">Decline</span>
+                  </div>
+                </div>
+
+                <!-- Surface 2: Visitor Mobile Pass Mini-UI -->
+                <div class="vms-lw-surface vms-lw-downstream" id="d1-guest-card">
+                  <span class="vms-lw-step-label">Visitor Mobile Pass</span>
+                  <div class="vms-lw-pass-mini">
+                    <div>
+                      <div class="vms-lw-gate-num">01<span>GATE</span></div>
+                      <div style="font-size:12px;color:#545d6b;margin:4px 0 8px;">Gate 01 · North Entry · NV-2404</div>
+                      <span class="vms-lw-badge is-wait" id="d1-pass-badge">Held for room</span>
+                    </div>
+                    <div class="vms-mini-qr" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="44" height="44" fill="#14181f"><rect x="2" y="2" width="7" height="7" rx="1"/><rect x="4" y="4" width="3" height="3" fill="#fff"/><rect x="15" y="2" width="7" height="7" rx="1"/><rect x="17" y="4" width="3" height="3" fill="#fff"/><rect x="2" y="15" width="7" height="7" rx="1"/><rect x="4" y="17" width="3" height="3" fill="#fff"/><rect x="11" y="11" width="3" height="3"/><rect x="15" y="15" width="3" height="3"/><rect x="19" y="15" width="3" height="3"/><rect x="15" y="19" width="3" height="3"/><rect x="19" y="19" width="3" height="3"/><rect x="11" y="4" width="2" height="4"/><rect x="11" y="16" width="2" height="5"/></svg>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Surface 3: Gate 01 Security Console Mini-UI -->
+                <div class="vms-lw-surface vms-lw-downstream" id="d1-guard-card">
+                  <span class="vms-lw-step-label">Gate 01 Security Console</span>
+                  <div class="vms-lw-surface-head">
+                    <span>NV-2404 · Kabir Sethi</span>
+                    <span class="vms-lw-badge is-bad" id="d1-gate-badge">Entry blocked</span>
+                  </div>
+                  <div class="vms-mini-gate-bar">
+                    <div class="vms-mini-gate-chips">
+                      <span class="vms-mini-chip" id="d1-id-chip">Photo ID match</span>
+                      <span class="vms-mini-chip">+ Carried items</span>
+                    </div>
+                    <button type="button" class="vms-mini-checkin-btn" id="d1-grant-btn">Grant access</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="vms-demo-cursor" id="d1-cursor" aria-hidden="true"><span class="vms-cursor-ripple"></span><svg width="20" height="20" viewBox="0 0 24 24" fill="#14181f" stroke="#ffffff" stroke-width="1.6"><path d="M5 3l14 9.5-6.2 1.2L9.2 20 5 3z"/></svg></div>
+          </div>
+        </article>
+
+        <!-- Decision 2 -->
+        <article class="vms-decision-card is-d2-split">
+          <div class="vms-hbar-card" aria-label="Verification split: Visitor on mobile vs Guard at Gate 01">
+            <div class="vms-hbar-row">
+              <div class="vms-hbar-head">
+                <div>
+                  <span class="vms-hbar-name">Visitor</span>
+                  <span class="vms-hbar-sub">mobile</span>
+                </div>
+                <span class="vms-hbar-total">Before arrival</span>
+              </div>
+              <div class="vms-hbar-track">
+                <div class="vms-hbar-seg" style="flex: 1.2; background: #e2e8f0; color: #1e293b;">RSVP</div>
+                <div class="vms-hbar-seg" style="flex: 1.7; background: #94a3b8; color: #ffffff;">NDA</div>
+                <div class="vms-hbar-seg" style="flex: 1.7; background: #64748b; color: #ffffff;">Safety</div>
+                <div class="vms-hbar-seg" style="flex: 1.5; background: #cbd5e1; color: #1e293b;">Pass &amp; gate</div>
+              </div>
+              <div class="vms-hbar-legend">
+                <span class="vms-hbar-legend-item"><span class="vms-hbar-dot" style="background: #e2e8f0;"></span>Accept invite</span>
+                <span class="vms-hbar-legend-item"><span class="vms-hbar-dot" style="background: #94a3b8;"></span>Confidentiality</span>
+                <span class="vms-hbar-legend-item"><span class="vms-hbar-dot" style="background: #64748b;"></span>PPE notice</span>
+                <span class="vms-hbar-legend-item"><span class="vms-hbar-dot" style="background: #cbd5e1;"></span>Gate &amp; QR</span>
+              </div>
+            </div>
+
+            <div class="vms-hbar-row">
+              <div class="vms-hbar-head">
+                <div>
+                  <span class="vms-hbar-name">Guard</span>
+                  <span class="vms-hbar-sub">Gate 01</span>
+                </div>
+                <span class="vms-hbar-total">In-person</span>
+              </div>
+              <div class="vms-hbar-track">
+                <div class="vms-hbar-seg" style="flex: 1.9; background: #1c222b; color: #ffffff;">Photo ID</div>
+                <div class="vms-hbar-seg" style="flex: 2.1; background: #475569; color: #ffffff;">Carried items</div>
+                <div class="vms-hbar-seg" style="flex: 1.3; background: #94a3b8; color: #ffffff;">Vehicle</div>
+                <div class="vms-hbar-seg" style="flex: 1.2; background: #dce2ec; color: #1e293b;">Fallback</div>
+              </div>
+              <div class="vms-hbar-legend">
+                <span class="vms-hbar-legend-item"><span class="vms-hbar-dot" style="background: #1c222b;"></span>ID match</span>
+                <span class="vms-hbar-legend-item"><span class="vms-hbar-dot" style="background: #475569;"></span>Qty &amp; serial</span>
+                <span class="vms-hbar-legend-item"><span class="vms-hbar-dot" style="background: #94a3b8;"></span>Plate no.</span>
+                <span class="vms-hbar-legend-item"><span class="vms-hbar-dot" style="background: #dce2ec;"></span>Tablet pre-check</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <span class="vms-decision-num">Decision 02 · Visitor → Gate Entry</span>
+            <h3 class="vms-decision-title">Put each check where someone can actually verify it</h3>
+            <p class="vms-decision-body">
+              Earlier, guests arrived unsure of their gate or safety rules while guards handled both paperwork and ID checks at the counter. Moving NDA and safety notices to the visitor’s phone leaves the gate focused on photo ID and carried items.
+            </p>
+          </div>
+        </article>
+
+        <!-- Decision 3 -->
+        <article class="vms-decision-card">
+          <div>
+            <span class="vms-decision-num">Decision 03 · Entry Shift → Exit Shift</span>
+            <h3 class="vms-decision-title">Carry the entry record through to checkout</h3>
+            <p class="vms-decision-body">Earlier, carried equipment sat in isolated entry logs with no structured way to reconcile items hours later. Attaching logged items directly to the pass brings them back at checkout so the next shift can confirm return or record a discrepancy.</p>
+          </div>
+
+          <div class="vms-live-widget" id="d3-live-widget" aria-label="Entry-to-checkout carried item reconciliation on NV-2403">
+            <div class="vms-lw-top">
+              <div class="vms-lw-user">
+                <span class="vms-lw-avatar">AR</span>
+                <div>
+                  <span class="vms-lw-name">Anika Rao</span>
+                  <span class="vms-lw-sub">Kern Precision · Metrology lab</span>
+                </div>
+              </div>
+              <span class="vms-lw-id">NV-2403</span>
+            </div>
+
+            <!-- Entry Record (Shift A) -->
+            <div class="vms-lw-surface">
+              <div class="vms-lw-surface-head">
+                <span>Gate 01 Entry · Shift A (10:30)</span>
+                <span class="vms-lw-badge is-ok">1 item logged</span>
+              </div>
+              <div class="vms-d3-item-row">
+                <span>Calibration laptop × 1</span>
+                <span class="vms-d3-serial">SN-4482</span>
+              </div>
+            </div>
+
+            <!-- Checkout Reconciliation (Static · Shift B) -->
+            <div class="vms-lw-surface">
+              <span class="vms-lw-step-label">Gate 01 Checkout · Shift B (17:15)</span>
+              <div class="vms-lw-surface-head">
+                <span>Reconcile carried item</span>
+                <span class="vms-lw-badge is-bad">Item retained on site</span>
+              </div>
+              <div class="vms-d3-item-row">
+                <span>Calibration laptop × 1</span>
+                <span class="vms-d3-serial">SN-4482</span>
+              </div>
+              <div class="vms-d3-choice-row">
+                <span class="vms-d3-choice" style="cursor:default;opacity:0.65;">Returned with visitor</span>
+                <span class="vms-d3-choice is-flagged" style="cursor:default;">✓ Discrepancy logged</span>
+              </div>
+              <div class="vms-d3-note-field" style="margin-top:4px;">
+                <strong>Stored in gate history · Discrepancy logged</strong>
+                <span>“Calibration laptop (SN-4482) retained in Metrology lab for overnight test.”</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         04. HOW A VISIT MOVES THROUGH THE PLANT (2 Entry Points + vms-flow.svg)
+         ====================================================================== -->
+    <section class="vms-section vms-section--divided wrap" id="visit-path">
+      <div class="vms-sec-head">
+        <div>
+          <div class="vms-sec-kicker">
+            <span class="vms-sec-num">04</span>
+            <span>How a Visit Moves Through the Plant</span>
+          </div>
+          <h2 class="ixd-statement">
+            Two distinct starting points converge into <strong>one trackable scheduled visit path.</strong>
+          </h2>
+        </div>
+        <p class="vms-sec-aside">
+          Both internal invitations and external appointment requests pass through the same Space Ops approval gate so
+          guards only ever reconcile one visit structure at the perimeter.
+        </p>
+      </div>
+
+      <!-- Two Starting Points -->
+      <div class="vms-entry-points">
+        <div class="vms-entry-card">
+          <span class="vms-entry-kicker">Starting Point A · Internal Host</span>
+          <h3>Host Invitation</h3>
+          <p>An employee completes the scrolling invitation form—choosing the guest, plant, entry gate, destination zone, and selectable requirements (confidentiality acknowledgment and PPE notice)—then forwards it to Room &amp; Space Ops.</p>
+        </div>
+        <div class="vms-entry-card">
+          <span class="vms-entry-kicker">Starting Point B · External Guest</span>
+          <h3>Guest Appointment Request</h3>
+          <p>An external guest (such as Riya Menon in RQ-101) requests a time with a host for a specific purpose. The host can approve, decline, or propose a new time before the request moves into Room &amp; Space Ops review.</p>
+        </div>
+      </div>
+
+      <!-- Preserved Reference Image 02: vms-flow.svg -->
+      <figure class="vms-figure-frame" style="margin: 0 0 24px 0;">
+        <button type="button" class="vms-media-trigger" data-lightbox-idx="1" aria-label="Expand end-to-end visit flow diagram">
+          <img src="assets/projects/vms/vms-flow.svg" alt="Multi-role visit flow showing host invitation, visitor pre-check, security gate verification, and facility record sync" loading="lazy">
+        </button>
+        <figcaption class="vms-figure-caption">
+          <span><strong>End-to-End Multi-Role Flow</strong> — Host initiation, Space Ops approval, visitor pass, and gate check-in</span>
+          <span class="vms-zoom-hint">
+            <span class="material-symbols-outlined ms-icon" aria-hidden="true">open_in_full</span>
+            <span>Click to inspect</span>
+          </span>
+        </figcaption>
+      </figure>
+
+      <!-- Scheduled Visit Path 5-Stage Stepper -->
+      <div class="vms-state-machine" aria-label="Scheduled visit path states">
+        <div class="vms-state-header">
+          <span class="vms-state-heading">Scheduled Visit Path (5 Stages)</span>
+          <span class="vms-state-branch-note">Walk-ins, wrong-gate arrivals, and declined room requests follow separate branch paths.</span>
+        </div>
+
+        <div class="vms-state-strip" role="tablist" aria-label="Inspect each stage of the scheduled visit path">
+          <button type="button" class="vms-state-btn is-active" role="tab" aria-selected="true" data-state="0">
+            <span class="vms-state-code">Stage 01</span>
+            <span class="vms-state-label">Invited / Requested</span>
+          </button>
+          <button type="button" class="vms-state-btn" role="tab" aria-selected="false" data-state="1">
+            <span class="vms-state-code">Stage 02</span>
+            <span class="vms-state-label">Room Approved</span>
+          </button>
+          <button type="button" class="vms-state-btn" role="tab" aria-selected="false" data-state="2">
+            <span class="vms-state-code">Stage 03</span>
+            <span class="vms-state-label">Pre-Checked</span>
+          </button>
+          <button type="button" class="vms-state-btn" role="tab" aria-selected="false" data-state="3">
+            <span class="vms-state-code">Stage 04</span>
+            <span class="vms-state-label">On Site</span>
+          </button>
+          <button type="button" class="vms-state-btn" role="tab" aria-selected="false" data-state="4">
+            <span class="vms-state-code">Stage 05</span>
+            <span class="vms-state-label">Checked Out</span>
+          </button>
+        </div>
+
+        <div class="vms-state-readout" id="vms-state-readout">
+          <div class="vms-state-cell">
+            <span class="vms-state-cell-label">Active Owner</span>
+            <span class="vms-state-cell-val" id="st-owner">Employee Host</span>
+          </div>
+          <div class="vms-state-cell">
+            <span class="vms-state-cell-label">Pass Availability</span>
+            <span class="vms-state-cell-val" id="st-qr">Pending Space Ops approval</span>
+          </div>
+          <div class="vms-state-cell">
+            <span class="vms-state-cell-label">What Is Recorded</span>
+            <span class="vms-state-cell-val is-body" id="st-guardrail">Visitor details, plant, assigned gate, zone, date window, and selected NDA/safety requirements.</span>
+          </div>
+          <div class="vms-state-cell">
+            <span class="vms-state-cell-label">Handoff Trigger</span>
+            <span class="vms-state-cell-val is-body" id="st-trigger">Forwarded to Room &amp; Space Ops for room and access-zone confirmation.</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Bottom Selected Work / Explore Other Projects Navigation -->
-    <section class="section wrap" id="selected-work"
-      style="border-top: 1px solid #e6e9ef; padding-top: 56px; margin-top: 56px;">
-      <div class="sec-label">
-        <span class="sec-num">Explore</span>
-        <span class="sec-title">More Projects</span>
+    <!-- ======================================================================
+         05. PRE-ARRIVAL SURFACES (Preserves vms-roles.svg)
+         ====================================================================== -->
+    <section class="vms-section vms-section--divided wrap" id="pre-arrival">
+      <div class="vms-sec-head">
+        <div>
+          <div class="vms-sec-kicker">
+            <span class="vms-sec-num">05</span>
+            <span>Pre-Arrival Surfaces</span>
+          </div>
+          <h2 class="ixd-statement">
+            One visit record, <strong>two pre-arrival views aligned around approval status and arrival instructions.</strong>
+          </h2>
+        </div>
+        <p class="vms-sec-aside">
+          Following Anika Rao (NV-2403 · Kern Precision) from host setup to issued pass keeps both sides looking at the
+          exact same date, zone, and gate assignment before anyone reaches North Entry.
+        </p>
       </div>
-      <div class="sec-content">
-        <h2 style="font-size: 22px; font-weight: 600; color: #0a0a0a; margin: 0 0 24px 0;">Explore other case studies</h2>
-        <div class="more-projects-grid"
-          style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;">
 
-          <!-- Project 1: Nordic ONE -->
-          <a href="nordic.html" class="more-project-card"
-            style="text-decoration: none; color: inherit; display: block; border: 1px solid #e2e8f0; background: #ffffff; padding: 20px;">
-            <div style="font-size: 11px; font-weight: 600; color: #64748b; margin-bottom: 6px;">Case Study 03</div>
-            <h3 style="font-size: 16px; margin: 0 0 6px; color: #0a0a0a;">Nordic ONE</h3>
-            <p style="font-size: 12.5px; color: #525866; margin: 0 0 14px; line-height: 1.55;">
-              Industrial software platform unifying Vision (Flagship), MES, ERP &amp; EQMS.
-            </p>
-            <span style="font-size: 12px; font-weight: 600; color: #0a0a0a;">View case study →</span>
-          </a>
+      <!-- Preserved Reference Image 03: vms-roles.svg -->
+      <figure class="vms-figure-frame vms-figure-frame--bezel" style="margin: 0;">
+        <button type="button" class="vms-media-trigger" data-lightbox-idx="2" aria-label="Expand Host Portal and Visitor Pass pre-arrival views">
+          <img src="assets/projects/vms/vms-roles.svg" alt="Pre-arrival views comparing the employee host portal with the visitor mobile pass screen" loading="lazy">
+        </button>
+        <figcaption class="vms-figure-caption">
+          <span><strong>Pre-Arrival Surfaces</strong> — Host invitation &amp; room-approval state paired with the visitor pass screen</span>
+          <span class="vms-zoom-hint">
+            <span class="material-symbols-outlined ms-icon" aria-hidden="true">open_in_full</span>
+            <span>Click to inspect</span>
+          </span>
+        </figcaption>
+      </figure>
 
-          <!-- Project 2: Nordic OS -->
-          <a href="nordicos.html" class="more-project-card"
-            style="text-decoration: none; color: inherit; display: block; border: 1px solid #e2e8f0; background: #ffffff; padding: 20px;">
-            <div style="font-size: 11px; font-weight: 600; color: #64748b; margin-bottom: 6px;">Case Study 04</div>
-            <h3 style="font-size: 16px; margin: 0 0 6px; color: #0a0a0a;">Nordic OS</h3>
-            <p style="font-size: 12.5px; color: #525866; margin: 0 0 14px; line-height: 1.55;">
-              Internal engineering workspace connecting optical discovery, 3D CAD, and role access.
-            </p>
-            <span style="font-size: 12px; font-weight: 600; color: #0a0a0a;">View case study →</span>
-          </a>
+      <!-- Tracing One Visitor Across Both Surfaces -->
+      <div class="vms-dual-surface">
+        <div class="vms-surface-col">
+          <span class="vms-surface-kicker">Employee &amp; Room Ops Workspace</span>
+          <h3 class="vms-surface-title">Tracking approval before the guest arrives</h3>
+          <ul class="vms-surface-list">
+            <li><strong>Selectable visit requirements:</strong> Inside the scrolling invitation form, the host toggles confidentiality acknowledgment and PPE/safety requirements based on the destination zone (such as Metrology lab).</li>
+            <li><strong>Explicit Space Ops status:</strong> Each visit displays its room-clearance state separately from the host’s invitation—so Diksha Shinde sees Anika Rao’s NV-2403 approved while Vikram Nair sees Kabir Sethi’s NV-2404 still awaiting Room &amp; Space Ops.</li>
+            <li><strong>Consistent pass identifier:</strong> Both the host list and Space Ops review queue carry the exact same visit ID (NV-2403) that will later be scanned at Gate 01.</li>
+          </ul>
+        </div>
 
-          <!-- Project 3: AERA -->
-          <a href="aera.html" class="more-project-card"
-            style="text-decoration: none; color: inherit; display: block; border: 1px solid #e2e8f0; background: #ffffff; padding: 20px;">
-            <div style="font-size: 11px; font-weight: 600; color: #64748b; margin-bottom: 6px;">Case Study 01</div>
-            <h3 style="font-size: 16px; margin: 0 0 6px; color: #0a0a0a;">AERA</h3>
-            <p style="font-size: 12.5px; color: #525866; margin: 0 0 14px; line-height: 1.55;">
-              Modular architectural air purification system for modern commercial environments.
-            </p>
-            <span style="font-size: 12px; font-weight: 600; color: #0a0a0a;">View case study →</span>
-          </a>
-
-          <!-- Project 4: GLIDE -->
-          <a href="glide.html" class="more-project-card"
-            style="text-decoration: none; color: inherit; display: block; border: 1px solid #e2e8f0; background: #ffffff; padding: 20px;">
-            <div style="font-size: 11px; font-weight: 600; color: #64748b; margin-bottom: 6px;">Case Study 02</div>
-            <h3 style="font-size: 16px; margin: 0 0 6px; color: #0a0a0a;">GLIDE</h3>
-            <p style="font-size: 12.5px; color: #525866; margin: 0 0 14px; line-height: 1.55;">
-              Transformable electric micro-mobility vehicle and pop-up retail system.
-            </p>
-            <span style="font-size: 12px; font-weight: 600; color: #0a0a0a;">View case study →</span>
-          </a>
-
+        <div class="vms-surface-col vms-surface-col--alt">
+          <span class="vms-surface-kicker">Visitor Pass View · NV-2403</span>
+          <h3 class="vms-surface-title">Pending notice until room clearance, then clear pass</h3>
+          <ul class="vms-surface-list">
+            <li><strong>Pending state honesty:</strong> While Space Ops approval is outstanding, the visitor sees that room confirmation is still pending instead of receiving an unusable pass.</li>
+            <li><strong>Applicable acknowledgments:</strong> Once approved, Anika Rao can respond to the invitation and complete confidentiality and safety acknowledgments ahead of time on her phone.</li>
+            <li><strong>Exact arrival instructions:</strong> The issued pass displays the matching pass code (NV-2403), scheduled time (10:30), host name, Metrology lab zone, and Gate 01 · North Entry.</li>
+          </ul>
         </div>
       </div>
+    </section>
+
+    <!-- ======================================================================
+         06. GATE SECURITY CONSOLE — CENTREPIECE (Preserves vms-guard-console.svg)
+         ====================================================================== -->
+    <section class="vms-section vms-section--divided wrap" id="gate-console">
+      <div class="vms-sec-head">
+        <div>
+          <div class="vms-sec-kicker">
+            <span class="vms-sec-num">06</span>
+            <span>Gate Security Console</span>
+          </div>
+          <h2 class="ixd-statement">
+            A queue-and-record workspace built for <strong>verifying identity, logging carried items, and closing the loop at exit.</strong>
+          </h2>
+        </div>
+        <p class="vms-sec-aside">
+          The gate console uses a light workspace framed by dark navigation, keeping the arrival queue pinned beside
+          the selected visitor record so guards verify NV-2403 without losing sight of who is next in line.
+        </p>
+      </div>
+
+      <!-- Preserved Reference Image 04: vms-guard-console.svg -->
+      <figure class="vms-figure-frame vms-figure-frame--bezel" style="margin: 0;">
+        <button type="button" class="vms-media-trigger" data-lightbox-idx="3" aria-label="Expand Gate Security Console screen">
+          <img src="assets/projects/vms/vms-guard-console.svg" alt="Nordic Security Console showing perimeter gate queue, selected visitor clearance record, and active headcount" loading="lazy">
+        </button>
+        <figcaption class="vms-figure-caption">
+          <span><strong>Gate Security Console</strong> — Queue-and-record layout pairing pass lookup, entry checks, and exit reconciliation</span>
+          <span class="vms-zoom-hint">
+            <span class="material-symbols-outlined ms-icon" aria-hidden="true">open_in_full</span>
+            <span>Click to inspect</span>
+          </span>
+        </figcaption>
+      </figure>
+
+      <!-- 3-Column Console Architecture (Grounded strictly in prototype behavior) -->
+      <div class="vms-console-steps">
+        <div class="vms-console-card">
+          <span class="vms-console-num">01 · Queue &amp; Lookup</span>
+          <h3 class="vms-console-title">Selected arrival beside the live queue</h3>
+          <p class="vms-console-desc">Guards filter between Arrivals, On site, and Checked out—or scan/type a pass ID like NV-2403—while the active visitor record stays open on the right with 44px minimum touch controls for common actions.</p>
+        </div>
+        <div class="vms-console-card">
+          <span class="vms-console-num">02 · Entry Check Dialog</span>
+          <h3 class="vms-console-title">Photo ID and carried items logged in person</h3>
+          <p class="vms-console-desc">Before granting entry, the guard confirms photo ID matches the visitor, optionally enters a vehicle number, and records carried items with description, quantity, and optional serial or asset ID. Gate-side acknowledgment handles visitors who didn’t finish pre-check.</p>
+        </div>
+        <div class="vms-console-card">
+          <span class="vms-console-num">03 · On-Site Record &amp; Exit</span>
+          <h3 class="vms-console-title">Same items brought forward at checkout</h3>
+          <p class="vms-console-desc">Once checked in, NV-2403 moves to On site with its timestamped entry log. At checkout, each declared item reappears for per-item reconciliation so the departing record matches what entered the gate.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         07. TWO OPERATIONAL EXCEPTIONS (Signature Dark Contrast Band)
+         ====================================================================== -->
+    <section class="vms-section wrap" id="exceptions">
+      <div class="vms-dark-band">
+        <div class="vms-sec-head">
+          <div>
+            <div class="vms-sec-kicker">
+              <span class="vms-sec-num">07</span>
+              <span>Two Operational Exceptions</span>
+            </div>
+            <h2 class="ixd-statement">
+              The real test of a plant gate workflow is <strong>how it handles a wrong-gate arrival and equipment left behind at exit.</strong>
+            </h2>
+          </div>
+          <p class="vms-sec-aside">
+            Both edge cases are built directly into the interactive prototype. Each requires a different design
+            response—blocking entry with a clear redirect at arrival, versus allowing checkout while capturing a
+            structured audit trail at departure.
+          </p>
+        </div>
+
+        <div class="vms-exception-grid">
+          <article class="vms-exception-card">
+            <span class="vms-exception-meta">Exception 01 · Perimeter Mismatch</span>
+            <h3 class="vms-exception-title">Wrong-Gate Arrival</h3>
+            <div class="vms-exception-rows">
+              <p class="vms-exception-line"><strong>What happens:</strong> A visitor whose pass is assigned to Gate 02 · Material Bay (such as Rohan Das, NV-2402) arrives at Gate 01 · North Entry and presents their pass ID.</p>
+              <p class="vms-exception-line"><strong>How the console resolves it:</strong> Because the console is scoped to the active gate, lookup refuses check-in and tells the guard the exact assigned gate—preventing unauthorized entry through the wrong perimeter while giving clear redirect instructions.</p>
+              <div class="vms-exception-quote">
+                System response: “Wrong gate: pass issued for Gate 02 · Material Bay.”
+              </div>
+            </div>
+          </article>
+
+          <article class="vms-exception-card">
+            <span class="vms-exception-meta">Exception 02 · Checkout Discrepancy</span>
+            <h3 class="vms-exception-title">Equipment Retained at Exit</h3>
+            <div class="vms-exception-rows">
+              <p class="vms-exception-line"><strong>What happens:</strong> A calibration laptop logged at entry stays behind inside the Metrology lab for overnight testing when the visitor checks out.</p>
+              <p class="vms-exception-line"><strong>How the console resolves it:</strong> The guard selects “Record discrepancy” for that item. Checkout stays blocked until the guard enters a disposition note (item, quantity, and reason), which is stored permanently in the visit’s gate history for the next shift.</p>
+              <div class="vms-exception-quote">
+                Validation prompt: “Describe the items and quantity retained or missing.”
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         08. PROTOTYPE EVALUATION, DELIVERY & REFLECTIONS
+         ====================================================================== -->
+    <section class="vms-section vms-section--divided wrap" id="outcome">
+      <div class="vms-sec-head">
+        <div>
+          <div class="vms-sec-kicker">
+            <span class="vms-sec-num">08</span>
+            <span>Prototype Evaluation &amp; Delivery</span>
+          </div>
+          <h2 class="ixd-statement">
+            Building the working HTML prototype exposed <strong>a confirmation mismatch that static screens never showed.</strong>
+          </h2>
+        </div>
+        <p class="vms-sec-aside">
+          Evaluating real state transitions—not just static mockups—caught edge-case feedback bugs before handoff and
+          let reviewers test every role directly in the browser.
+        </p>
+      </div>
+
+      <div class="vms-eval-grid">
+        <!-- Concrete Prototype Evaluation Finding (Fixed in nordic-visitor-manager.html) -->
+        <div class="vms-eval-card">
+          <span class="vms-eval-kicker">Prototype Evaluation Finding · Checkout Discrepancy</span>
+          <h3 class="vms-eval-title">Aligning exit confirmation with the item history</h3>
+          <p class="vms-eval-body">
+            A walkthrough of the checkout flow surfaced a mismatch. When a guard recorded that a laptop remained on
+            site, the gate history preserved the discrepancy and exit note, but the confirmation banner still said the
+            visitor had “checked out cleanly.” The confirmation needed to reflect the item outcome as well as the
+            visitor’s departure.
+          </p>
+
+          <div class="vms-diff-pair">
+            <div class="vms-diff-box">
+              <span class="vms-diff-label">Before (Walkthrough Catch)</span>
+              <span class="vms-diff-msg">“Anika Rao checked out cleanly.”</span>
+              <span class="vms-diff-note">Contradicted the gate history when an item discrepancy was logged.</span>
+            </div>
+            <div class="vms-diff-box">
+              <span class="vms-diff-label">After (Updated in Prototype)</span>
+              <span class="vms-diff-msg">“Anika Rao checked out with an item discrepancy logged.”</span>
+              <span class="vms-diff-note">Status banner and confirmation now agree with the reconciled item record.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Delivery Summary, One Reflection & Live Prototype Launcher -->
+        <div class="vms-delivery-stack">
+          <div class="vms-takeaway-list">
+            <div class="vms-takeaway-item">
+              <h3>What I delivered</h3>
+              <p>A multi-plant visitor workflow specification and a working 4-role HTML prototype covering employee invitations, guest appointment requests, Room &amp; Space Ops approvals, visitor passes, and gate check-in/checkout reconciliation.</p>
+            </div>
+            <div class="vms-takeaway-item">
+              <h3>What this project taught me</h3>
+              <p>In industrial software, interaction design is mostly about authority boundaries—deciding who actually has the context to approve a room, who can legally acknowledge a notice, and who must verify physical reality at the gate.</p>
+            </div>
+          </div>
+
+          <div class="vms-proto-cta-card">
+            <div class="vms-proto-cta-top">
+              <div>
+                <h3>Try the Interactive 4-Role Prototype</h3>
+                <p>Open the live HTML prototype to test approval dependencies, gate entry checks, and both exceptions.</p>
+              </div>
+              <a href="nordic-visitor-manager.html" class="vms-btn-primary">
+                <span>Open Live Prototype</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+            <div class="vms-proto-prompts">
+              <span>Suggested checks:</span>
+              <span>· Open NV-2403 (Anika Rao)</span>
+              <span>· Approve NV-2404 in Space Ops</span>
+              <span>· Log a laptop at entry &amp; test discrepancy checkout</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sibling Case Study Pagination -->
+      <nav class="vms-sibling-nav" aria-label="Navigate adjacent case studies">
+        <a href="nordic.html" class="vms-sibling-card">
+          <span class="vms-sibling-dir">← Previous · Project 01</span>
+          <span class="vms-sibling-name">Nordic ONE</span>
+          <span class="vms-sibling-sub">Guided computer-vision calibration &amp; factory metrology</span>
+        </a>
+        <a href="aera.html" class="vms-sibling-card vms-sibling-card--next">
+          <span class="vms-sibling-dir">Next · Project 03 →</span>
+          <span class="vms-sibling-name">AERA</span>
+          <span class="vms-sibling-sub">Ceiling-integrated commercial airflow architecture</span>
+        </a>
+      </nav>
     </section>
 
   </main>
 
+  <!-- ========================================================================
+       SHARED PORTFOLIO FOOTER (Let's Connect)
+       ======================================================================== -->
+  <footer class="vms-footer wrap" id="contact">
+    <div class="vms-footer-inner">
+      <div>
+        <div class="vms-footer-kicker">Let’s Connect · Diksha Shinde</div>
+        <h2 class="vms-footer-heading">Designing clear, grounded workflows for complex industrial systems.</h2>
+      </div>
+      <div class="vms-footer-links">
+        <a href="mailto:dikshashinde1104@gmail.com" class="vms-footer-link">dikshashinde1104@gmail.com ↗</a>
+        <button type="button" class="vms-copy-btn" id="vms-copy-email" data-email="dikshashinde1104@gmail.com">Copy Email</button>
+        <a href="index.html" class="vms-footer-link">All Projects</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       FULLSCREEN LIGHTBOX MODAL (Inspect all 4 preserved VMS visuals)
+       ======================================================================== -->
+  <div class="vms-lightbox" id="vms-lightbox" role="dialog" aria-modal="true" aria-labelledby="vms-lightbox-title">
+    <div class="vms-lightbox-dialog">
+      <div class="vms-lightbox-bar">
+        <span id="vms-lightbox-title">01 / 04 — Nordic Visitor Multi-Role Platform</span>
+        <div class="vms-lightbox-controls">
+          <button type="button" class="vms-lightbox-btn" id="vms-lb-prev" aria-label="Previous visual">← Prev</button>
+          <button type="button" class="vms-lightbox-btn" id="vms-lb-next" aria-label="Next visual">Next →</button>
+          <button type="button" class="vms-lightbox-btn" id="vms-lb-close" aria-label="Close viewer">Close ×</button>
+        </div>
+      </div>
+      <div class="vms-lightbox-stage">
+        <img id="vms-lightbox-img" src="" alt="">
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // 1. Top Scroll Progress Bar + Growing Dark Pill Journey Nav
+      var progressBar = document.getElementById('vms-scroll-progress');
+      var track = document.getElementById('vms-journey-track');
+      var growingPill = document.getElementById('vms-growing-pill');
+      var navPills = Array.prototype.slice.call(document.querySelectorAll('#vms-journey-track .journey-pill'));
+      var sectionEls = navPills.map(function (p) {
+        return document.getElementById(p.getAttribute('data-sec'));
+      });
+
+      function updateNavPill(activeIdx) {
+        if (!track || !growingPill || !navPills.length) return;
+        navPills.forEach(function (pill, i) {
+          pill.classList.toggle('is-done', i < activeIdx);
+          pill.classList.toggle('active', i === activeIdx);
+        });
+        var activePill = navPills[activeIdx];
+        if (activePill) {
+          var targetWidth = activePill.offsetLeft + activePill.offsetWidth - 4;
+          growingPill.style.width = Math.max(0, targetWidth) + 'px';
+        }
+      }
+
+      var scrollTicking = false;
+      function handleScroll() {
+        if (scrollTicking) return;
+        scrollTicking = true;
+        window.requestAnimationFrame(function () {
+          var y = window.scrollY || document.documentElement.scrollTop || 0;
+          var maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          if (progressBar) {
+            progressBar.style.transform = 'scaleX(' + Math.min(1, Math.max(0, y / maxScroll)).toFixed(4) + ')';
+          }
+          var activeIdx = 0;
+          var anchorY = y + 160;
+          for (var i = 0; i < sectionEls.length; i++) {
+            if (sectionEls[i] && sectionEls[i].offsetTop <= anchorY) {
+              activeIdx = i;
+            }
+          }
+          updateNavPill(activeIdx);
+          scrollTicking = false;
+        });
+      }
+
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      window.addEventListener('resize', handleScroll);
+      window.addEventListener('load', handleScroll);
+      handleScroll();
+
+      // 2. Decision 01 Interactive Record Lens (Host Pending -> Visitor Pass -> Guard On Site)
+      var lensData = {
+        host: {
+          id: 'NV-2404 · Kabir Sethi',
+          ops: 'Pending approval · Conference Room A',
+          pass: 'Held until Space Ops clears room',
+          gate: 'Blocked if scanned before approval'
+        },
+        guest: {
+          id: 'NV-2403 · Anika Rao',
+          ops: 'Approved · Metrology lab',
+          pass: 'Issued · Pass ID NV-2403 (Gate 01)',
+          gate: 'Ready for arrival · 10:30 window'
+        },
+        guard: {
+          id: 'NV-2403 · Anika Rao',
+          ops: 'Approved · Metrology lab',
+          pass: 'Verified at Gate 01 · Photo ID checked',
+          gate: 'On site · Carried items attached to record'
+        }
+      };
+
+      var lensBtns = document.querySelectorAll('.vms-lens-btn[data-lens]');
+      var elLensId = document.getElementById('lens-record-id');
+      var elLensOps = document.getElementById('lens-ops');
+      var elLensPass = document.getElementById('lens-pass');
+      var elLensGate = document.getElementById('lens-gate');
+
+      lensBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-lens');
+          var d = lensData[key];
+          if (!d) return;
+          lensBtns.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          if (elLensId) elLensId.textContent = d.id;
+          if (elLensOps) elLensOps.textContent = d.ops;
+          if (elLensPass) elLensPass.textContent = d.pass;
+          if (elLensGate) elLensGate.textContent = d.gate;
+        });
+      });
+
+      // 3. Scheduled Visit Path 5-Stage Stepper
+      var stateData = [
+        {
+          owner: 'Employee Host',
+          qr: 'Pending Space Ops approval',
+          guardrail: 'Visitor details, plant, assigned gate, zone, date window, and selected NDA/safety requirements.',
+          trigger: 'Forwarded to Room & Space Ops for room and access-zone confirmation.'
+        },
+        {
+          owner: 'Room & Space Ops',
+          qr: 'Approved · Pass unlocked for guest',
+          guardrail: 'Confirms room or lab booking before the visit can be accepted at the gate.',
+          trigger: 'Visitor receives arrival details, assigned gate, and applicable acknowledgments.'
+        },
+        {
+          owner: 'Visitor (or Gate Fallback)',
+          qr: 'Ready for arrival · Pass ID active',
+          guardrail: 'Visitor accepts the visit and completes applicable confidentiality and safety acknowledgments.',
+          trigger: 'Visitor presents pass ID (such as NV-2403) at the assigned entry gate.'
+        },
+        {
+          owner: 'Gate Guard (Entry Shift)',
+          qr: 'On site · Active gate entry log',
+          guardrail: 'Guard verifies photo ID in person, logs optional vehicle number, and records carried items with quantity and serial.',
+          trigger: 'Visit moves from Arrivals to On site with entry timestamp recorded.'
+        },
+        {
+          owner: 'Gate Guard (Exit Shift)',
+          qr: 'Checked out · History archived',
+          guardrail: 'Entry items reappear for reconciliation; any retained item requires a discrepancy note before checkout finishes.',
+          trigger: 'Exit confirmation reflects clean return or logged discrepancy, matching the gate history.'
+        }
+      ];
+
+      var stateBtns = document.querySelectorAll('.vms-state-btn[data-state]');
+      var stOwner = document.getElementById('st-owner');
+      var stQr = document.getElementById('st-qr');
+      var stGuardrail = document.getElementById('st-guardrail');
+      var stTrigger = document.getElementById('st-trigger');
+
+      stateBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var idx = parseInt(btn.getAttribute('data-state') || '0', 10);
+          var s = stateData[idx];
+          if (!s) return;
+          stateBtns.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          if (stOwner) stOwner.textContent = s.owner;
+          if (stQr) stQr.textContent = s.qr;
+          if (stGuardrail) stGuardrail.textContent = s.guardrail;
+          if (stTrigger) stTrigger.textContent = s.trigger;
+        });
+      });
+
+      // 4. Fullscreen Lightbox for all 4 Preserved VMS Visuals
+      var galleryItems = [
+        {
+          src: 'assets/projects/vms/vms-hero.svg',
+          title: '01 / 04 — Nordic Visitor Multi-Role Platform Overview'
+        },
+        {
+          src: 'assets/projects/vms/vms-flow.svg',
+          title: '02 / 04 — Multi-Role Visit Flow Across Host, Guest, and Gate'
+        },
+        {
+          src: 'assets/projects/vms/vms-roles.svg',
+          title: '03 / 04 — Pre-Arrival Surfaces: Employee Host Portal & Visitor Pass'
+        },
+        {
+          src: 'assets/projects/vms/vms-guard-console.svg',
+          title: '04 / 04 — Gate Security Console: Queue, Verification & Active Record'
+        }
+      ];
+
+      var lb = document.getElementById('vms-lightbox');
+      var lbImg = document.getElementById('vms-lightbox-img');
+      var lbTitle = document.getElementById('vms-lightbox-title');
+      var activeLb = 0;
+
+      function openLightbox(idx) {
+        activeLb = (idx + galleryItems.length) % galleryItems.length;
+        var item = galleryItems[activeLb];
+        if (lbImg) {
+          lbImg.src = item.src;
+          lbImg.alt = item.title;
+        }
+        if (lbTitle) lbTitle.textContent = item.title;
+        if (lb) lb.classList.add('is-open');
+      }
+
+      function closeLightbox() {
+        if (lb) lb.classList.remove('is-open');
+      }
+
+      document.querySelectorAll('[data-lightbox-idx]').forEach(function (trigger) {
+        trigger.addEventListener('click', function () {
+          openLightbox(parseInt(trigger.getAttribute('data-lightbox-idx') || '0', 10));
+        });
+      });
+
+      var btnPrev = document.getElementById('vms-lb-prev');
+      var btnNext = document.getElementById('vms-lb-next');
+      var btnClose = document.getElementById('vms-lb-close');
+      if (btnPrev) btnPrev.addEventListener('click', function () { openLightbox(activeLb - 1); });
+      if (btnNext) btnNext.addEventListener('click', function () { openLightbox(activeLb + 1); });
+      if (btnClose) btnClose.addEventListener('click', closeLightbox);
+      if (lb) {
+        lb.addEventListener('click', function (e) {
+          if (e.target === lb) closeLightbox();
+        });
+      }
+
+      window.addEventListener('keydown', function (e) {
+        if (!lb || !lb.classList.contains('is-open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') openLightbox(activeLb - 1);
+        if (e.key === 'ArrowRight') openLightbox(activeLb + 1);
+      });
+
+      // 5. Click-to-Copy Email
+      var copyBtn = document.getElementById('vms-copy-email');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          var email = copyBtn.getAttribute('data-email');
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(markCopied);
+          } else {
+            markCopied();
+          }
+          function markCopied() {
+            copyBtn.textContent = 'Copied ✓';
+            copyBtn.classList.add('is-copied');
+            setTimeout(function () {
+              copyBtn.textContent = 'Copy Email';
+              copyBtn.classList.remove('is-copied');
+            }, 2000);
+          }
+        });
+      }
+    })();
+  </script>
+
+  <!-- Embedded Live Prototype Mini-Component (Decision 01 · Approve -> Pass Ready Feedback -> Grant Access Tick) -->
+  <script>
+    (function () {
+      var root = document.getElementById('d1-live-widget');
+      var viewport = document.getElementById('d1-viewport');
+      var reel = document.getElementById('d1-reel');
+      var cursor = document.getElementById('d1-cursor');
+      var stepperEl = document.getElementById('d1-stepper');
+      var opsBadge = document.getElementById('d1-ops-badge');
+      var passBadge = document.getElementById('d1-pass-badge');
+      var gateBadge = document.getElementById('d1-gate-badge');
+      var approveBtn = document.getElementById('d1-approve-btn');
+      var grantBtn = document.getElementById('d1-grant-btn');
+      var idChip = document.getElementById('d1-id-chip');
+      var guestCard = document.getElementById('d1-guest-card');
+      var alertRow = document.getElementById('d1-alert-row');
+      var alertIcon = document.getElementById('d1-alert-icon');
+      var alertText = document.getElementById('d1-alert-text');
+      if (!root || !viewport || !cursor || !approveBtn) return;
+
+      var started = false;
+      var approved = false;
+      var granted = false;
+      var userScrolled = false;
+
+      viewport.addEventListener('wheel', function () { userScrolled = true; }, { passive: true });
+      viewport.addEventListener('touchstart', function () { userScrolled = true; }, { passive: true });
+
+      function smoothScrollTo(targetTop, duration, done) {
+        if (userScrolled) { if (done) done(); return; }
+        var startTop = viewport.scrollTop;
+        var dist = targetTop - startTop;
+        if (Math.abs(dist) < 1) { if (done) done(); return; }
+        var startTime = null;
+        function easeInOutCubic(t) {
+          return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        }
+        function step(ts) {
+          if (userScrolled) { if (done) done(); return; }
+          if (!startTime) startTime = ts;
+          var p = Math.min(1, (ts - startTime) / duration);
+          viewport.scrollTop = startTop + dist * easeInOutCubic(p);
+          if (p < 1) requestAnimationFrame(step);
+          else if (done) done();
+        }
+        requestAnimationFrame(step);
+      }
+
+      function setStepper(stage) {
+        // stage: 0 = pending, 1 = room approved, 2 = gate access granted
+        var ok = stage >= 1;
+        var onSite = stage >= 2;
+        stepperEl.innerHTML =
+          '<span class="vms-lw-pill is-ok">Host</span>' +
+          '<span class="vms-lw-arr">›</span>' +
+          '<span class="vms-lw-pill ' + (ok ? 'is-ok' : 'is-wait') + '">' + (ok ? 'Space Ops' : 'Space Ops · Pending') + '</span>' +
+          '<span class="vms-lw-arr">›</span>' +
+          '<span class="vms-lw-pill ' + (onSite ? 'is-ok' : ok ? 'is-wait' : 'is-bad') + '">' + (onSite ? 'On site' : ok ? 'Gate ready' : 'Gate blocked') + '</span>';
+      }
+
+      function renderInitial() {
+        setStepper(0);
+        if (reel) reel.classList.add('is-locked');
+        opsBadge.className = 'vms-lw-badge is-wait';
+        opsBadge.textContent = 'Pending';
+        if (passBadge) {
+          passBadge.className = 'vms-lw-badge is-wait';
+          passBadge.textContent = 'Held for room';
+        }
+        if (gateBadge) {
+          gateBadge.className = 'vms-lw-badge is-bad';
+          gateBadge.textContent = 'Entry blocked';
+        }
+        approveBtn.classList.remove('is-approved');
+        approveBtn.textContent = 'Approve room booking';
+      }
+
+      function moveCursorTo(el) {
+        if (!el) return;
+        var rr = root.getBoundingClientRect();
+        var er = el.getBoundingClientRect();
+        var x = (er.left - rr.left) + er.width * 0.55;
+        var y = (er.top - rr.top) + er.height * 0.55;
+        cursor.style.opacity = '1';
+        cursor.style.transform = 'translate3d(' + Math.round(x) + 'px,' + Math.round(y) + 'px,0)';
+      }
+
+      function clickButton(el, onPress) {
+        cursor.classList.remove('is-clicking');
+        void cursor.offsetWidth;
+        cursor.classList.add('is-clicking');
+        if (el) el.classList.add('is-pressed');
+        setTimeout(function () {
+          if (el) el.classList.remove('is-pressed');
+          if (onPress) onPress();
+        }, 180);
+        setTimeout(function () {
+          cursor.classList.remove('is-clicking');
+        }, 480);
+      }
+
+      function applyGrantAccess() {
+        if (granted) return;
+        granted = true;
+        setStepper(2);
+        if (grantBtn) {
+          grantBtn.classList.add('is-granted');
+          grantBtn.textContent = '✓ Access granted';
+        }
+        if (idChip) {
+          idChip.classList.add('is-verified');
+          idChip.textContent = '✓ Photo ID match';
+        }
+        if (gateBadge) {
+          gateBadge.className = 'vms-lw-badge is-ok is-popping';
+          gateBadge.textContent = 'Checked in · On site';
+        }
+        if (alertText) alertText.textContent = 'Checked in · Kabir Sethi on site at Gate 01';
+      }
+
+      function triggerApproveAndScroll() {
+        if (approved) return;
+        approved = true;
+        setStepper(1);
+        if (reel) reel.classList.remove('is-locked');
+        opsBadge.className = 'vms-lw-badge is-ok';
+        opsBadge.textContent = 'Room cleared';
+        approveBtn.classList.add('is-approved');
+        approveBtn.textContent = '✓ Approved';
+
+        if (alertRow && alertIcon && alertText) {
+          alertRow.classList.add('is-cleared');
+          alertIcon.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+          alertText.textContent = 'Entry cleared · Room approved';
+        }
+
+        if (gateBadge) {
+          gateBadge.className = 'vms-lw-badge is-wait';
+          gateBadge.textContent = 'Ready for check-in';
+        }
+
+        cursor.style.opacity = '0';
+
+        // 1. Scroll down to Visitor Mobile Pass & pop "✓ Pass ready" feedback once visible
+        setTimeout(function () {
+          if (!guestCard) return;
+          smoothScrollTo(guestCard.offsetTop - 8, 1100, function () {
+            if (passBadge) {
+              passBadge.className = 'vms-lw-badge is-ok is-popping';
+              passBadge.textContent = '✓ Pass ready';
+            }
+          });
+        }, 420);
+
+        // 2. Scroll down to Gate 01 Security Console, glide cursor to "Grant access", click -> green tick!
+        setTimeout(function () {
+          var maxScroll = viewport.scrollHeight - viewport.clientHeight;
+          smoothScrollTo(maxScroll, 1150, function () {
+            if (granted || !grantBtn) return;
+            setTimeout(function () {
+              moveCursorTo(grantBtn);
+              setTimeout(function () {
+                clickButton(grantBtn, applyGrantAccess);
+                setTimeout(function () { cursor.style.opacity = '0'; }, 620);
+              }, 780);
+            }, 260);
+          });
+        }, 2650);
+      }
+
+      function playOnce() {
+        if (started || approved) return;
+        started = true;
+        viewport.scrollTop = 0;
+        cursor.style.opacity = '0';
+        cursor.style.transform = 'translate3d(260px, 110px, 0)';
+
+        setTimeout(function () {
+          if (approved) return;
+          moveCursorTo(approveBtn);
+          setTimeout(function () {
+            if (approved) return;
+            clickButton(approveBtn, triggerApproveAndScroll);
+          }, 880);
+        }, 700);
+      }
+
+      approveBtn.addEventListener('click', function () {
+        cursor.style.opacity = '0';
+        triggerApproveAndScroll();
+      });
+
+      if (grantBtn) {
+        grantBtn.addEventListener('click', function () {
+          cursor.style.opacity = '0';
+          applyGrantAccess();
+        });
+      }
+
+      renderInitial();
+
+      if ('IntersectionObserver' in window) {
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              playOnce();
+              obs.unobserve(root);
+            }
+          });
+        }, { threshold: 0.45 });
+        obs.observe(root);
+      } else {
+        playOnce();
+      }
+    })();
+  </script>
 </body>
 
 </html>

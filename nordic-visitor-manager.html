@@ -9,22 +9,23 @@
   <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/lufga">
   <link rel="preconnect" href="https://rsms.me/">
   <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&display=swap">
   <style>
     :root {
-      --studio-bg: radial-gradient(circle at 18% 82%, #f1dad0 0%, #eae5e1 44%, #f4f2f0 100%);
-      --frame-bg: radial-gradient(420px 360px at 8% 100%, rgba(235, 92, 32, 0.44), rgba(145, 52, 18, 0.14) 55%, transparent 80%), linear-gradient(180deg, #161514 0%, #0E0D0C 100%);
-      --dock-bg: rgba(8, 8, 8, 0.55);
+      --studio-bg: linear-gradient(180deg, #eef2f6 0%, #e5ebf2 100%);
+      --frame-bg: linear-gradient(180deg, #eff3f8 0%, #e6ecf3 100%);
+      --dock-bg: rgba(31, 39, 53, 0.72);
       --sheet-bg: #FFFFFF;
-      --wash: #FAFAFA;
-      --wash-hover: #F5F5F7;
+      --wash: #F8FAFC;
+      --wash-hover: #F1F5F9;
       --ink: #111111;
-      --sub: #52525B;
-      --muted: #63636D;
-      --line: #ECECEE;
-      --line-strong: #E2E2E6;
+      --sub: #475569;
+      --muted: #64748B;
+      --line: #E2E8F0;
+      --line-strong: #CBD5E1;
 
       /* Signature Vermillion Funnel & Signal Accent */
-      --accent: #FF5A1F;
+      --accent: #1c222b;
       --accent-deep: #E0440E;
       --accent-soft: #FFF5F0;
       --accent-line: #FDBA9F;
@@ -47,7 +48,7 @@
       --slate-ink: #4B5563;
       --slate-bg: #F3F4F6;
 
-      --sans: "Lufga", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --sans: "Google Sans Flex", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     * {
@@ -395,7 +396,7 @@
        INSET WHITE WORKSPACE SHEET
        ===================================================================== */
     .workspace-sheet {
-      background: #F6F6F5;
+      background: #F1F5F9;
       margin: 8px 8px 8px 0;
       border-radius: 16px;
       border: 1px solid rgba(0, 0, 0, 0.05);
@@ -471,7 +472,7 @@
     }
 
     .pill-btn.dark:hover {
-      background: #27272A;
+      background: #334155;
     }
 
     .pill-btn.accent {
@@ -886,35 +887,242 @@
       font-weight: 600;
     }
 
-    .tick-strip {
-      display: grid;
-      grid-template-columns: repeat(42, minmax(0, 1fr));
+    .stage-bar {
+      display: flex;
       gap: 3px;
-      align-items: stretch;
-      height: 28px;
-      margin-top: 2px;
+      height: 12px;
+      margin-top: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #ECEEF2;
     }
 
-    .tick-bar {
-      border-radius: 2px;
-      background: #E2E4E9;
-      transition: transform 0.15s ease, opacity 0.15s ease;
+    .stage-seg {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.2s ease, opacity 0.15s ease;
     }
 
-    .tick-bar.t-expected {
-      background: #FF6B3D;
+    .stage-seg.t-expected {
+      background: #64748b;
     }
 
-    .tick-bar.t-onsite {
-      background: #A5BED4;
+    .stage-seg.t-onsite {
+      background: #1c222b;
     }
 
-    .tick-bar.t-out {
-      background: #E3E5EA;
+    .stage-seg.t-out {
+      background: #C5C9D3;
     }
 
-    .tick-bar.is-dim {
-      opacity: 0.28;
+    .stage-seg.is-dim {
+      opacity: 0.25;
+    }
+
+    .viz-trend-pill {
+      cursor: pointer;
+    }
+
+    .gate-status-strip {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #FAFAFB;
+    }
+
+    .gate-status-strip.is-ok {
+      background: #F0FDF4;
+      border-color: #BBF7D0;
+      color: #166534;
+    }
+
+    .gate-status-strip.is-warn {
+      background: #FFF7ED;
+      border-color: #FED7AA;
+      color: #9A3412;
+    }
+
+    .gate-status-strip.is-bad {
+      background: #FEF2F2;
+      border-color: var(--red-line);
+      color: var(--red-ink);
+    }
+
+    .gate-status-strip strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .gate-status-strip p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: inherit;
+      opacity: 0.88;
+    }
+
+    .gate-active-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 11px;
+      border-radius: 999px;
+      background: #F4F4F5;
+      border: 1px solid var(--line-strong);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .choice-card {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .choice-card:has(input:checked) {
+      border-color: var(--ink);
+      background: #F8F8FA;
+      box-shadow: inset 0 0 0 1px var(--ink);
+    }
+
+    .choice-card input {
+      accent-color: var(--ink);
+      margin: 0;
+    }
+
+    .check-primary {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: #FAFAFB;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .lookup-matches {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .lookup-match-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .lookup-match-btn:hover {
+      border-color: var(--ink);
+      background: #FAFAFB;
+    }
+
+    .lookup-match-btn strong {
+      display: block;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .lookup-match-btn small {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .muster-table-wrap {
+      max-height: 320px;
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      margin: 10px 0 14px;
+    }
+
+    .muster-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .muster-table th,
+    .muster-table td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .muster-table th {
+      background: #FAFAFB;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      position: sticky;
+      top: 0;
+    }
+
+    .status-chip.st-warn {
+      background: #FFF7ED;
+      color: #9A3412;
+      border-color: #FED7AA;
+    }
+
+    .inline-exit-summary {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #FAFAFB;
+      font-size: 12.5px;
+    }
+
+    .inline-exit-summary.is-warn {
+      background: #FFF7ED;
+      border-color: #FED7AA;
+    }
+
+    .inline-exit-summary ul {
+      margin: 6px 0 0;
+      padding-left: 16px;
+    }
+
+    .inline-exit-summary li {
+      margin: 3px 0;
+    }
+
+    .mobile-back-btn {
+      display: none;
+      margin-bottom: 10px;
     }
 
     .hourly-chart-wrap {
@@ -984,8 +1192,8 @@
     }
 
     .pipeline-card.active {
-      background: linear-gradient(145deg, #27272B 0%, #161518 100%);
-      border-color: #27272B;
+      background: linear-gradient(145deg, #334155 0%, #1f2735 100%);
+      border-color: #334155;
       color: #FFFFFF;
       box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
     }
@@ -1319,8 +1527,8 @@
     }
 
     .visit-pill-row.active {
-      background: linear-gradient(145deg, #27272B 0%, #161518 100%);
-      border-color: #27272B;
+      background: linear-gradient(145deg, #334155 0%, #1f2735 100%);
+      border-color: #334155;
       color: #FFFFFF;
       box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
     }
@@ -1494,7 +1702,7 @@
       justify-content: space-between;
       padding: 13px 16px;
       border-radius: 12px;
-      background: #141312;
+      background: #242d3b;
       color: #FFFFFF;
       margin-bottom: 14px;
     }
@@ -1736,7 +1944,7 @@
     }
 
     .phone-hero {
-      background: #141312;
+      background: #242d3b;
       color: #FFFFFF;
       border-radius: 14px;
       padding: 18px;
@@ -2266,6 +2474,18 @@
         border-right: 0;
         border-bottom: 1px solid var(--line);
       }
+
+      .sheet-split.has-tablet-nav.is-detail-open .split-col-left {
+        display: none;
+      }
+
+      .sheet-split.has-tablet-nav:not(.is-detail-open) .split-col-right {
+        display: none;
+      }
+
+      .sheet-split.has-tablet-nav.is-detail-open .mobile-back-btn {
+        display: inline-flex;
+      }
     }
 
     @media (max-width: 820px) {
@@ -2344,7 +2564,1016 @@
         display: none;
       }
     }
-  </style>
+  
+
+    /* ==========================================================================
+       REBUILT COLOR SCHEME FROM SCRATCH · PLATINUM & WHITE COOL-MIST
+       ========================================================================== */
+    :root {
+      --studio-bg: linear-gradient(145deg, #d7dce3 0%, #e4e8ee 52%, #d5dae2 100%) !important;
+      --frame-bg: #eef1f5 !important;
+      --dock-bg: #e5e9f0 !important;
+      --sheet-bg: #f6f8fb !important;
+      --surface: #ffffff;
+      --wash: #f4f6f9 !important;
+      --wash-hover: #eaeef4 !important;
+      --ink: #14181f !important;
+      --sub: #545d6b !important;
+      --muted: #848e9e !important;
+      --line: rgba(20, 24, 31, 0.065) !important;
+      --line-strong: rgba(20, 24, 31, 0.12) !important;
+      --accent: #1c222b !important;
+      --accent-deep: #0f1318 !important;
+      --accent-soft: #eef2f6 !important;
+      --accent-line: #cbd5e1 !important;
+      --sans: "Google Sans Flex", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    }
+
+    html, body, button, input, select, textarea, h1, h2, h3, h4, p, span, a, td, th, code {
+      font-family: "Google Sans Flex", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+      font-optical-sizing: auto;
+    }
+
+    body {
+      background: var(--studio-bg) !important;
+      color: var(--ink) !important;
+    }
+
+    /* App Window Shell */
+    .app-window {
+      background: var(--frame-bg) !important;
+      border: 1px solid rgba(255, 255, 255, 0.85) !important;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.09), 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+      border-radius: 20px !important;
+    }
+
+    /* Far-Left Company Dock (Light Cool Mist) */
+    .company-dock {
+      background: var(--dock-bg) !important;
+      border-right: 1px solid var(--line) !important;
+    }
+
+    .tenant-orb {
+      background: rgba(255, 255, 255, 0.65) !important;
+      border: 1px solid rgba(20, 24, 31, 0.08) !important;
+      color: #545d6b !important;
+    }
+
+    .tenant-orb:hover {
+      background: #ffffff !important;
+      color: #14181f !important;
+      border-color: rgba(20, 24, 31, 0.16) !important;
+    }
+
+    .tenant-orb[aria-pressed="true"] {
+      background: #1c222b !important;
+      color: #ffffff !important;
+      border-color: #1c222b !important;
+      box-shadow: 0 4px 12px rgba(20, 24, 31, 0.18) !important;
+    }
+
+    .dock-divider { background: var(--line-strong) !important; }
+    .dock-add { color: #64748b !important; border-color: rgba(20, 24, 31, 0.16) !important; }
+    .dock-add:hover { background: #ffffff !important; color: #14181f !important; }
+
+    /* Left Navigation Rail (Platinum) */
+    .rail {
+      background: transparent !important;
+      color: #545d6b !important;
+      padding: 20px 14px 16px !important;
+    }
+
+    .rail-brand-title { color: #14181f !important; font-weight: 500 !important; }
+    .rail-brand-sub, .rail-group { color: #848e9e !important; }
+
+    .nav-item {
+      color: #545d6b !important;
+      border-radius: 999px !important;
+      padding: 9px 14px !important;
+      font-size: 13.5px !important;
+      border: 1px solid transparent !important;
+      background: transparent !important;
+    }
+
+    .nav-item .icon { color: #64748b !important; }
+    .nav-item em { color: #848e9e !important; background: transparent !important; }
+
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.6) !important;
+      color: #14181f !important;
+      border-color: transparent !important;
+    }
+
+    .nav-item:hover .icon { color: #14181f !important; }
+
+    /* Signature Pure-White Floating Active Pill (Celoxis Style) */
+    .nav-item[aria-pressed="true"] {
+      background: #ffffff !important;
+      color: #14181f !important;
+      font-weight: 500 !important;
+      border-color: rgba(20, 24, 31, 0.05) !important;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.055) !important;
+    }
+
+    .nav-item[aria-pressed="true"] .icon { color: #14181f !important; }
+    .nav-item[aria-pressed="true"] em {
+      color: #14181f !important;
+      background: #eef1f5 !important;
+      padding: 1px 8px !important;
+      border-radius: 999px !important;
+    }
+
+    .rail-tail { border-top: 1px solid var(--line) !important; }
+    .rail-avatar { background: #ffffff !important; border: 1px solid var(--line-strong) !important; color: #14181f !important; }
+    .rail-tail-meta b { color: #14181f !important; font-weight: 500 !important; }
+    .rail-tail-meta small { color: #848e9e !important; }
+
+    /* Main Workspace Sheet (#F6F8FB) + Pure #FFFFFF Floating Cards */
+    .workspace-sheet {
+      background: var(--sheet-bg) !important;
+      border: 1px solid rgba(255, 255, 255, 0.9) !important;
+      border-radius: 16px !important;
+    }
+
+    .viz-card,
+    .pipeline-card,
+    .choice-card,
+    .muster-table-wrap,
+    .gate-status-strip,
+    .visit-pill-row,
+    .guard-focus-steps {
+      background: #ffffff !important;
+      border: 1px solid rgba(20, 24, 31, 0.05) !important;
+      border-radius: 16px !important;
+      box-shadow: 0 3px 14px rgba(15, 23, 42, 0.03) !important;
+    }
+
+    .visit-pill-row {
+      border-radius: 12px !important;
+      padding: 12px 16px !important;
+    }
+
+    .visit-pill-row:hover {
+      border-color: rgba(20, 24, 31, 0.12) !important;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.055) !important;
+    }
+
+    /* Typography Hierarchy */
+    .sheet-title, h1 { font-size: 24px !important; font-weight: 500 !important; color: #14181f !important; letter-spacing: -0.025em !important; }
+    .row-text strong { font-size: 14.5px !important; font-weight: 500 !important; color: #14181f !important; }
+    .row-text span, .row-time, .viz-card-title { font-size: 12.5px !important; font-weight: 400 !important; color: #64748b !important; }
+    .viz-hero-row strong, .viz-hero-num { font-size: 28px !important; font-weight: 500 !important; color: #14181f !important; letter-spacing: -0.03em !important; }
+
+    /* Controls: Quiet Secondary + Single Matte Charcoal Primary */
+    .pill-btn,
+    .date-pill,
+    .search-pill,
+    .select-pill {
+      background: #ffffff !important;
+      border: 1px solid rgba(20, 24, 31, 0.09) !important;
+      color: #475569 !important;
+      border-radius: 999px !important;
+      font-weight: 500 !important;
+    }
+
+    .pill-btn:hover, .date-pill:hover {
+      background: #f1f5f9 !important;
+      color: #14181f !important;
+    }
+
+    .pill-btn.dark,
+    .pill-btn.accent,
+    .btn.primary,
+    .btn-primary {
+      background: #1c222b !important;
+      border-color: #1c222b !important;
+      color: #ffffff !important;
+      border-radius: 999px !important;
+      box-shadow: 0 4px 12px rgba(20, 24, 31, 0.14) !important;
+    }
+
+    .pill-btn.dark:hover,
+    .pill-btn.accent:hover,
+    .btn.primary:hover,
+    .btn-primary:hover {
+      background: #0f1318 !important;
+      border-color: #0f1318 !important;
+    }
+
+    /* Soft Mist Avatars, IDs & Quiet Semantic Status Dots */
+    .row-avatar { background: #eef1f6 !important; color: #545d6b !important; border: none !important; font-weight: 500 !important; }
+    .id-badge, .row-zone-chip { background: #f1f5f9 !important; border: none !important; color: #545d6b !important; border-radius: 999px !important; }
+
+    .status-chip {
+      background: transparent !important;
+      border: none !important;
+      padding: 2px 0 !important;
+      gap: 7px !important;
+      color: #475569 !important;
+      font-weight: 500 !important;
+      font-size: 12.5px !important;
+    }
+
+    .status-chip::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: #94a3b8;
+    }
+
+    .status-chip.st-0::before { background: #f5b041; }
+    .status-chip.st-1::before { background: #60a5fa; }
+    .status-chip.st-2::before { background: #34d399; }
+    .status-chip.st-3::before { background: #94a3b8; }
+    .status-chip.st-warn::before { background: #f28b66; }
+    .status-chip.st-declined::before { background: #f27474; }
+
+    /* Calendar Selected Day: Matte Charcoal instead of loud orange */
+    .cal-day.is-selected {
+      background: #1c222b !important;
+      border-color: #1c222b !important;
+      box-shadow: 0 4px 10px rgba(20, 24, 31, 0.18) !important;
+    }
+
+    /* Guard Focused Mode (Zero Admin Chrome) */
+    body.is-guard-mode .viz-card,
+    body.is-guard-mode .viz-row,
+    body.is-guard-mode .viz-grid,
+    body.is-guard-mode .date-pill {
+      display: none !important;
+    }
+
+    .guard-focus-steps {
+      display: none;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+      color: #545d6b;
+    }
+
+    body.is-guard-mode .guard-focus-steps { display: flex; }
+    .guard-focus-step { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; color: #14181f; }
+    .guard-focus-num { width: 18px; height: 18px; border-radius: 50%; background: #eef1f6; color: #14181f; display: inline-grid; place-items: center; font-size: 11px; font-weight: 500; }
+    .guard-focus-sep { color: #94a3b8; }
+
+    /* Remove far-left company dock (N1 / NO / AX / +) completely */
+    .company-dock {
+      display: none !important;
+    }
+
+    .app-window {
+      grid-template-columns: 228px minmax(0, 1fr) !important;
+    }
+
+    @media (max-width: 900px) {
+      .app-window {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+    /* ==========================================================================
+       FOCUSED GATE CONSOLE UX (Zero Sidebar / Zero Dashboard Clutter)
+       ========================================================================== */
+    body.is-guard-mode .rail {
+      display: none !important;
+    }
+
+    body.is-guard-mode .app-window {
+      grid-template-columns: 1fr !important;
+    }
+
+    body.is-guard-mode .workspace-sheet {
+      margin: 8px !important;
+    }
+
+    .gate-command-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 16px;
+      padding: 0 24px 16px;
+    }
+
+    .gate-command-lookup {
+      flex: 1 1 340px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .gate-command-lookup .search-pill {
+      flex: 1;
+      height: 46px !important;
+      padding: 0 16px !important;
+      background: #ffffff !important;
+      box-shadow: 0 3px 14px rgba(15, 23, 42, 0.045) !important;
+    }
+
+    .gate-command-lookup .pill-btn {
+      height: 46px !important;
+      padding: 0 18px !important;
+    }
+
+    .gate-queue-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #e9edf3;
+      padding: 4px;
+      border-radius: 999px;
+    }
+
+    .gate-queue-tab {
+      border: none;
+      background: transparent;
+      color: #545d6b;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .gate-queue-tab:hover { color: #14181f; }
+
+    .gate-queue-tab.is-active {
+      background: #ffffff;
+      color: #14181f;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    .gate-queue-tab.is-alert { color: #b91c1c; }
+
+    .gate-queue-count {
+      font-size: 11.5px;
+      color: #848e9e;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .gate-queue-tab.is-active .gate-queue-count { color: #14181f; }
+
+    .gate-stepper {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      padding: 10px 14px;
+      margin: 12px 0;
+      background: #f4f6f9;
+      border-radius: 12px;
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    .gate-stepper-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 500;
+    }
+
+    .gate-stepper-item.is-done { color: #047857; }
+    .gate-stepper-item.is-now { color: #14181f; }
+
+    .gate-stepper-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #cbd5e1;
+    }
+
+    .gate-stepper-item.is-done .gate-stepper-dot { background: #10b981; }
+    .gate-stepper-item.is-now .gate-stepper-dot { background: #1c222b; }
+
+    /* 3-Step Blocker Indicator (Host ✓ -> Space Ops ⏳ -> Gate) */
+    .blocker-stepper {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 8px;
+      padding: 10px 12px;
+      margin: 10px 0 12px;
+      background: #f4f6f9;
+      border: 1px solid rgba(20, 24, 31, 0.06);
+      border-radius: 12px;
+      font-size: 12px;
+    }
+
+    .blocker-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 500;
+      background: #ffffff;
+      color: #64748b;
+      border: 1px solid rgba(20, 24, 31, 0.06);
+    }
+
+    .blocker-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #cbd5e1; flex-shrink: 0; }
+    .blocker-pill.is-ok { color: #14181f; background: #ffffff; border-color: rgba(20, 24, 31, 0.08); }
+    .blocker-pill.is-ok::before { background: #34d399; }
+    .blocker-pill.is-wait { color: #14181f; background: #ffffff; border-color: rgba(20, 24, 31, 0.14); }
+    .blocker-pill.is-wait::before { background: #f5b041; }
+    .blocker-pill.is-bad { color: #64748b; background: #f8fafc; border-color: rgba(20, 24, 31, 0.06); }
+    .blocker-pill.is-bad::before { background: #f27474; }
+    .blocker-arr { color: #94a3b8; font-size: 11px; }
+
+    /* Unmistakable Error Prevention & Recovery Card */
+    .gate-recovery-card {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .gate-recovery-card.is-warn {
+      background: #fffbeb;
+      border-color: #fde68a;
+    }
+
+    .gate-recovery-title {
+      font-size: 15.5px;
+      font-weight: 500;
+      color: #991b1b;
+      margin: 0;
+    }
+
+    .gate-recovery-card.is-warn .gate-recovery-title { color: #92400e; }
+
+    .gate-recovery-body {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #475569;
+      margin: 0;
+    }
+
+    .gate-recovery-next {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #14181f;
+      border: 1px solid rgba(20, 24, 31, 0.08);
+    }
+
+    .gate-recovery-next strong { font-weight: 500; }
+
+    /* ==========================================================================
+       SLIDE-OVER INSPECTOR DRAWER (replaces cramped center modal; keeps queue crisp)
+       ========================================================================== */
+    dialog {
+      margin: 0 0 0 auto !important;
+      inset: 0 0 0 auto !important;
+      width: min(500px, 100vw) !important;
+      height: 100dvh !important;
+      max-height: 100dvh !important;
+      border: none !important;
+      border-left: 1px solid rgba(20, 24, 31, 0.08) !important;
+      border-radius: 22px 0 0 22px !important;
+      padding: 26px 28px 32px !important;
+      background: #ffffff !important;
+      box-shadow: -20px 0 60px rgba(15, 23, 42, 0.12) !important;
+      overflow-y: auto !important;
+    }
+
+    dialog[open] {
+      animation: drawerSlideIn 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes drawerSlideIn {
+      from { transform: translateX(36px); opacity: 0; }
+      to   { transform: translateX(0); opacity: 1; }
+    }
+
+    dialog::backdrop {
+      background: rgba(15, 23, 42, 0.14) !important;
+      backdrop-filter: none !important;
+    }
+
+    dialog .bar {
+      padding-bottom: 16px !important;
+      margin-bottom: 18px !important;
+    }
+
+    dialog .bar h2 {
+      font-size: 18px !important;
+      font-weight: 500 !important;
+      letter-spacing: -0.02em;
+    }
+
+    .gate-primary-dock {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 0 24px 12px;
+    }
+
+    .gate-cta-scan {
+      height: 48px !important;
+      padding: 0 22px !important;
+      font-size: 14px !important;
+      gap: 8px !important;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .gate-cta-walkin {
+      height: 48px !important;
+      padding: 0 18px !important;
+      font-size: 14px !important;
+      background: #ffffff !important;
+      color: #14181f !important;
+      border: 1px solid rgba(20, 24, 31, 0.12) !important;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03) !important;
+    }
+
+    .gate-cta-walkin:hover {
+      background: #f1f5f9 !important;
+    }
+
+    .gate-primary-dock .gate-command-lookup {
+      flex: 1 1 280px;
+    }
+
+    .gate-primary-dock .search-pill {
+      height: 48px !important;
+    }
+
+    .gate-primary-dock .gate-lookup-btn {
+      height: 48px !important;
+      padding: 0 16px !important;
+    }
+
+    /* Light Cool Platinum Mobile Pass Hero (#guest) */
+    .phone-hero {
+      background: linear-gradient(145deg, #eef2f7 0%, #e3e9f1 100%) !important;
+      color: #14181f !important;
+      border: 1px solid rgba(20, 24, 31, 0.08) !important;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04) !important;
+    }
+
+    .phone-hero h1,
+    .phone-hero h2,
+    .phone-hero strong,
+    .phone-hero .pass-code {
+      color: #14181f !important;
+    }
+
+    .phone-hero p,
+    .phone-hero span,
+    .phone-hero small,
+    .phone-hero .cap {
+      color: #545d6b !important;
+    }
+
+    /* Compact 2-Column Facts Grid inside Inspector */
+    .facts {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 10px 14px !important;
+      padding: 12px 14px !important;
+      background: #f8fafc;
+      border: 1px solid rgba(20, 24, 31, 0.06);
+      border-radius: 12px;
+      margin: 10px 0 !important;
+    }
+
+    .facts > div {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 2px !important;
+      padding: 0 !important;
+      border: none !important;
+    }
+
+    .facts > div.is-full {
+      grid-column: 1 / -1;
+      padding-top: 8px !important;
+      border-top: 1px solid rgba(20, 24, 31, 0.06) !important;
+    }
+
+    .facts dt {
+      font-size: 11px !important;
+      color: #848e9e !important;
+      font-weight: 500 !important;
+    }
+
+    .facts dd {
+      margin: 0 !important;
+      font-size: 13px !important;
+      color: #14181f !important;
+      font-weight: 500 !important;
+      text-align: left !important;
+    }
+
+    /* Centered Popup Modal for Invite Visitor (distinct from Gate Slide-Over Drawer) */
+    dialog.is-center {
+      margin: auto !important;
+      inset: 0 !important;
+      width: min(520px, 94vw) !important;
+      height: fit-content !important;
+      max-height: 90dvh !important;
+      border-radius: 20px !important;
+      border: 1px solid rgba(20, 24, 31, 0.08) !important;
+      box-shadow: 0 24px 64px rgba(15, 23, 42, 0.18) !important;
+      padding: 24px 26px 26px !important;
+    }
+
+    dialog.is-center[open] {
+      animation: centerPopIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes centerPopIn {
+      from { transform: scale(0.97) translateY(8px); opacity: 0; }
+      to   { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .invite-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .invite-grid-3 {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr 1.2fr;
+      gap: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .invite-more-fold {
+      background: #f6f8fb;
+      border: 1px solid rgba(20, 24, 31, 0.06);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin: 10px 0;
+    }
+
+    .invite-more-fold summary {
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #545d6b;
+      list-style: none;
+    }
+
+    .invite-reqs-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin: 10px 0 14px;
+    }
+
+    .invite-reqs-row .check {
+      margin: 0 !important;
+      font-size: 13px !important;
+    }
+
+    @media (max-width: 600px) {
+      .invite-grid-2,
+      .invite-grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Fix all remaining white-on-light text leaks (.visit-pill-row.active, .pipeline-card.active, .pass-top) */
+    .visit-pill-row.active,
+    .pipeline-card.active {
+      background: #eef2f7 !important;
+      border-color: #1c222b !important;
+      color: #14181f !important;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06) !important;
+    }
+
+    .visit-pill-row.active .row-text strong,
+    .visit-pill-row.active .row-time,
+    .pipeline-card.active strong,
+    .pipeline-card.active h3,
+    .pipeline-card.active .pipeline-zone {
+      color: #14181f !important;
+    }
+
+    .visit-pill-row.active .row-text small,
+    .visit-pill-row.active .row-text span,
+    .pipeline-card.active .pipeline-meta,
+    .pipeline-card.active .pipeline-foot,
+    .pipeline-card.active small {
+      color: #545d6b !important;
+      border-bottom-color: rgba(20, 24, 31, 0.08) !important;
+    }
+
+    .pipeline-card.active .pipeline-track {
+      border-bottom-color: rgba(20, 24, 31, 0.16) !important;
+    }
+
+    .pass-top {
+      background: linear-gradient(145deg, #eef2f7 0%, #e3e9f1 100%) !important;
+      color: #14181f !important;
+      border: 1px solid rgba(20, 24, 31, 0.08) !important;
+    }
+
+    .pass-top .cap,
+    .pass-top small,
+    .pass-top span,
+    .gate-number span {
+      color: #545d6b !important;
+    }
+
+    .pass-top strong,
+    .pass-top h2,
+    .gate-number {
+      color: #14181f !important;
+    }
+
+
+    /* ==========================================================================
+       MODERN PLATINUM DATA VIZ (matches Celoxis Cool-Mist UI)
+       ========================================================================== */
+    .stage-bar {
+      display: flex !important;
+      gap: 5px !important;
+      height: 14px !important;
+      background: transparent !important;
+      border-radius: 999px !important;
+      overflow: hidden;
+      margin-top: 10px !important;
+    }
+
+    .stage-bar > span,
+    .stage-bar > div {
+      border-radius: 999px !important;
+      height: 100% !important;
+    }
+
+    .snapshot-callouts {
+      display: flex !important;
+      flex-wrap: wrap;
+      gap: 8px !important;
+      margin-top: 8px !important;
+    }
+
+    .snapshot-stem-btn {
+      background: #f5f7fa !important;
+      border: 1px solid rgba(20, 24, 31, 0.06) !important;
+      border-radius: 999px !important;
+      padding: 5px 12px !important;
+      display: inline-flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      gap: 6px !important;
+      transition: background 0.18s ease, border-color 0.18s ease !important;
+    }
+
+    .snapshot-stem-btn:hover,
+    .snapshot-stem-btn.is-active {
+      background: #eef2f7 !important;
+      border-color: #1c222b !important;
+    }
+
+    .snapshot-stem-dot {
+      width: 7px !important;
+      height: 7px !important;
+      border-radius: 50% !important;
+    }
+
+    .snapshot-stem-num {
+      font-size: 13px !important;
+      font-weight: 500 !important;
+      color: #14181f !important;
+    }
+
+    .snapshot-stem-label {
+      font-size: 12px !important;
+      color: #64748b !important;
+    }
+
+    /* Screenshot fixes: soft active selection (no black border), inline snapshot dots, single status dot */
+    .visit-pill-row.active,
+    .pipeline-card.active {
+      background: #eaf0f7 !important;
+      border-color: #cbd5e1 !important;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04) !important;
+    }
+
+    .snapshot-stem-dot {
+      position: static !important;
+      transform: none !important;
+      margin: 0 !important;
+      flex-shrink: 0 !important;
+    }
+
+    .status-chip .dot {
+      display: none !important;
+    }
+
+    /* Crisp Platinum Digital Entry Pass (#guest) */
+    .pass {
+      background: #ffffff !important;
+      border: 1px solid rgba(20, 24, 31, 0.08) !important;
+      border-radius: 20px !important;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.07) !important;
+      overflow: hidden;
+    }
+
+    .pass-top {
+      background: linear-gradient(145deg, #eef2f7 0%, #e4eaf2 100%) !important;
+      border: none !important;
+      border-bottom: 1px solid rgba(20, 24, 31, 0.07) !important;
+      color: #14181f !important;
+    }
+
+    .pass-top .record-top {
+      border-bottom: 1px solid rgba(20, 24, 31, 0.08) !important;
+    }
+
+    .pass-top code {
+      background: #ffffff !important;
+      color: #14181f !important;
+      border: 1px solid rgba(20, 24, 31, 0.08) !important;
+      font-weight: 500 !important;
+      padding: 3px 10px !important;
+    }
+
+    .pass-top p {
+      color: #475569 !important;
+    }
+
+    .pass-heading,
+    .gate-number {
+      color: #14181f !important;
+    }
+
+    .ready-mark {
+      background: #ecfdf5 !important;
+      border: 1px solid #a7f3d0 !important;
+      color: #047857 !important;
+      font-weight: 500 !important;
+    }
+
+    .qr-well {
+      background: #f6f8fb !important;
+      border: 1px solid rgba(20, 24, 31, 0.06) !important;
+      border-radius: 14px !important;
+    }
+
+    .pass-bottom {
+      border-top: 1px dashed rgba(20, 24, 31, 0.14) !important;
+      color: #14181f !important;
+    }
+
+    .pass-bottom span,
+    .pass-bottom small {
+      color: #545d6b !important;
+    }
+
+    /* Remove internal horizontal & vertical dividing lines inside workspace-sheet */
+    .sheet-header,
+    .toolbar-row,
+    .viz-grid,
+    .sheet-split,
+    .split-col-left,
+    .split-col-right,
+    .rail-tail {
+      border-top: none !important;
+      border-bottom: none !important;
+      border-left: none !important;
+      border-right: none !important;
+    }
+
+    /* ==========================================================================
+       AESTHETIC APPLE-WALLET STYLE DIGITAL ENTRY PASS (#guest)
+       ========================================================================== */
+    .phone {
+      max-width: 420px !important;
+      margin: 14px auto !important;
+      background: #ffffff !important;
+      border: 1px solid rgba(255, 255, 255, 0.9) !important;
+      border-radius: 28px !important;
+      padding: 24px 22px 26px !important;
+      box-shadow: 0 28px 70px rgba(15, 23, 42, 0.10), 0 4px 16px rgba(15, 23, 42, 0.04) !important;
+    }
+
+    .phone > h1 {
+      font-size: 22px !important;
+      font-weight: 500 !important;
+      letter-spacing: -0.025em !important;
+      margin: 8px 0 16px !important;
+      color: #14181f !important;
+    }
+
+    .pass {
+      border-radius: 22px !important;
+      border: 1px solid rgba(20, 24, 31, 0.07) !important;
+      box-shadow: 0 12px 34px rgba(15, 23, 42, 0.06) !important;
+      background: #ffffff !important;
+      position: relative;
+    }
+
+    .pass-top {
+      background: linear-gradient(155deg, #f3f6fa 0%, #e5ecf4 100%) !important;
+      padding: 20px 22px 22px !important;
+    }
+
+    .gate-number {
+      display: inline-flex !important;
+      align-items: baseline !important;
+      gap: 6px !important;
+      font-size: 38px !important;
+      line-height: 1 !important;
+      letter-spacing: -0.04em !important;
+      font-weight: 500 !important;
+      margin: 10px 0 6px !important;
+    }
+
+    .gate-number span {
+      font-size: 13px !important;
+      letter-spacing: 0.04em !important;
+      text-transform: uppercase;
+      color: #64748b !important;
+    }
+
+    .pass-body {
+      padding: 22px !important;
+      background: #ffffff !important;
+    }
+
+    .qr-well {
+      background: #f6f8fb !important;
+      border: 1px solid rgba(20, 24, 31, 0.05) !important;
+      border-radius: 18px !important;
+      padding: 18px !important;
+      display: flex;
+      justify-content: center;
+    }
+
+    .qr-well .qr {
+      background: #ffffff;
+      padding: 10px;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    .pass-bottom {
+      position: relative;
+      padding: 16px 22px 18px !important;
+      background: #fafbfd !important;
+      border-top: 1.5px dashed rgba(20, 24, 31, 0.12) !important;
+    }
+
+    .pass-bottom::before,
+    .pass-bottom::after {
+      content: "";
+      position: absolute;
+      top: -9px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1px solid rgba(20, 24, 31, 0.07);
+    }
+
+    .pass-bottom::before { left: -9px; }
+    .pass-bottom::after { right: -9px; }
+
+    .visit-fold {
+      margin-top: 16px !important;
+      background: #f6f8fb !important;
+      border: 1px solid rgba(20, 24, 31, 0.06) !important;
+      border-radius: 18px !important;
+      padding: 14px 16px !important;
+    }
+
+    .visit-fold summary {
+      font-size: 13.5px !important;
+      font-weight: 500 !important;
+      color: #14181f !important;
+      cursor: pointer;
+    }
+
+    .visit-fold .facts {
+      background: #ffffff !important;
+      margin-top: 10px !important;
+    }
+</style>
 </head>
 
 <body>
@@ -2355,6 +3584,7 @@
     <button type="button" data-login-tab="admin" onclick="switchLoginRole('admin')">Admin</button>
     <button type="button" data-login-tab="employee" onclick="switchLoginRole('employee')">Employee</button>
     <button type="button" data-login-tab="guard" onclick="switchLoginRole('guard')">Security Guard</button>
+    <button type="button" data-login-tab="guest" onclick="switchLoginRole('guest')">Visitor</button>
     <span class="dock-sep" aria-hidden="true"></span>
     <button type="button" class="dock-reset" onclick="resetDemoData()" title="Restore default visits">Reset</button>
     <button type="button" onclick="toggleDock()" title="Hide bar (Press H)">Hide (H)</button>
@@ -2741,12 +3971,99 @@
 
     let tenants = createSeedTenants();
     let activeTenantId = 'nordic-p1';
-    let setupTab = 'plants', setupPlantId = 'np-p1', setupEmpId = 'emp-np-1', setupCompanyId = 'nordic-p1', gatePlantFilter = 'all', gateGateFilter = 'all', activeEmpId = 'emp-np-2', empTab = 'visits', guestPortalTab = 'pass', loginRole = 'admin';
+    let setupTab = 'plants', setupPlantId = 'np-p1', setupEmpId = 'emp-np-1', setupCompanyId = 'nordic-p1', gatePlantFilter = 'np-p1', gateGateFilter = 'Gate 01 · North Entry', activeEmpId = 'emp-np-2', empTab = 'visits', guestPortalTab = 'pass', loginRole = 'admin', tabletDetailOpen = false;
 
     const currentTenant = () => tenants.find(t => t.id === activeTenantId) || tenants[0];
     const tenantGateCount = t => t.plants.reduce((n, p) => n + p.gates.length, 0);
     const plantById = (t, pid) => t.plants.find(p => p.id === pid) || t.plants[0];
     const spaceOpsContact = t => t.employees.find(e => e.role === 'Room & Space Ops') || t.employees.find(e => e.role === 'Facility Admin') || t.employees[0];
+    const defaultGateScope = t => ({ plantId: t?.plants?.[0]?.id || 'all', gate: t?.plants?.[0]?.gates?.[0] || 'all' });
+    const hasDiscrepancy = v => {
+      const last = v?.entries?.at(-1);
+      return Boolean(Array.isArray(last?.outcomes) && last.outcomes.includes('exception'));
+    };
+    const gateLabelFor = v => {
+      const t = tenants.find(x => x.id === v.tenant) || currentTenant();
+      return v.gate || plantById(t, v.plantId).gates[0];
+    };
+    function nextStepFor(v, audience) {
+      if (!v) return '';
+      const t = tenants.find(x => x.id === v.tenant) || currentTenant();
+      const gateName = gateLabelFor(v);
+      const last = v.entries?.at(-1);
+      if (v.opsApproval === 'pending') {
+        return audience === 'guest'
+          ? 'Your host accepted ' + v.time + ' IST. Room confirmation is pending.'
+          : 'Awaiting room approval · Room & Space Ops';
+      }
+      if (v.opsApproval === 'declined') {
+        return audience === 'guest'
+          ? 'Room booking was declined. Contact ' + (v.host || t.host) + ' to reschedule.'
+          : 'Room booking declined · Room & Space Ops';
+      }
+      if (v.reply === 'declined') {
+        return audience === 'guest'
+          ? 'This visit invitation was declined or withdrawn.'
+          : 'Invitation declined';
+      }
+      if (v.reply === 'pending') {
+        return audience === 'guest'
+          ? 'Accept this invitation to continue to pre-check.'
+          : 'Awaiting visitor response';
+      }
+      if (v.state === 0) {
+        return audience === 'guest'
+          ? 'Complete your pre-check to get your pass.'
+          : 'Awaiting visitor pre-check';
+      }
+      if (v.state === 1) {
+        return audience === 'guest'
+          ? 'Your pass is ready. Bring photo ID to ' + gateName + '.'
+          : 'Ready for gate check-in · ' + gateName;
+      }
+      if (v.state === 2) {
+        const inTime = last?.in ? clock(last.in) + ' IST' : '';
+        return audience === 'guest'
+          ? 'Checked in at ' + gateName + (inTime ? ' · ' + inTime : '')
+          : 'On site' + (inTime ? ' · ' + inTime : '') + ' · ' + gateName;
+      }
+      if (hasDiscrepancy(v)) {
+        return audience === 'guest'
+          ? 'Checked out · item exception recorded'
+          : 'Checked out with an item discrepancy · view note';
+      }
+      const outTime = last?.out ? clock(last.out) + ' IST' : '';
+      return 'Checked out' + (outTime ? ' · ' + outTime : '');
+    }
+    function requestStatusFor(r, audience) {
+      if (!r) return '';
+      if (r.stage === 'pending') {
+        return audience === 'guest'
+          ? 'Sent to ' + r.host + '. Awaiting host review.'
+          : 'Awaiting host review';
+      }
+      if (r.stage === 'proposed') {
+        return audience === 'guest'
+          ? r.host + ' suggested ' + readable(r.proposedDate) + ' at ' + r.proposedTime + ' IST.'
+          : 'New time proposed · awaiting visitor reply';
+      }
+      if (r.stage === 'approved') {
+        const linked = r.visitId ? visits.find(x => x.id === r.visitId) : null;
+        if (linked) return nextStepFor(linked, audience);
+        return audience === 'guest'
+          ? 'Your host accepted ' + (r.proposedTime || r.time) + ' IST. Room confirmation is pending.'
+          : 'Awaiting room approval · Room & Space Ops';
+      }
+      if (r.stage === 'declined') return 'Request declined';
+      if (r.stage === 'withdrawn') return 'Proposed time declined';
+      return '';
+    }
+    function closeTabletDetail() {
+      tabletDetailOpen = false;
+      render();
+      const activeBtn = $('.split-col-left .visit-pill-row.active') || $('.split-col-left .visit-pill-row');
+      if (activeBtn?.focus) activeBtn.focus();
+    }
 
     function syncTenantDerived(t) {
       if (!t.plants || !t.plants.length) t.plants = [{ id: t.id + '-p1', name: t.site || 'Main Plant', code: 'PLT-01', gates: ['Gate 01 · Main Entry'] }];
@@ -2799,12 +4116,12 @@
 
     let visits = createSeedVisits();
     let requests = createSeedRequests();
-    let registerDay = today, inbox = false, opsMode = false, opsSelectedId = 'NV-2404', reviewId = '', guestRequestId = '';
+    let registerDay = today, inbox = false, opsMode = false, opsTabFilter = 'pending', opsSelectedId = 'NV-2404', reviewId = '', guestRequestId = '';
 
     const requestLabels = {
-      pending: 'Awaiting host approval',
+      pending: 'Awaiting host review',
       proposed: 'New time proposed',
-      approved: 'Appointment confirmed',
+      approved: 'Host approved',
       declined: 'Request declined',
       withdrawn: 'Proposed time declined'
     };
@@ -2859,8 +4176,10 @@
       filter = 'All visits';
       query = '';
       gateFilter = 'Arrivals';
-      gatePlantFilter = 'all';
-      gateGateFilter = 'all';
+      const defGate = defaultGateScope(currentTenant());
+      gatePlantFilter = defGate.plantId;
+      gateGateFilter = defGate.gate;
+      tabletDetailOpen = false;
       activeEmpId = 'emp-np-2';
       empTab = 'visits';
       guestPortalTab = 'pass';
@@ -2880,8 +4199,10 @@
       setupPlantId = t.plants[0]?.id || '';
       setupEmpId = t.employees[0]?.id || '';
       activeEmpId = (t.employees.find(e => e.role !== 'Facility Admin') || t.employees[0])?.id || '';
-      gatePlantFilter = 'all';
-      gateGateFilter = 'all';
+      const defGate = defaultGateScope(t);
+      gatePlantFilter = defGate.plantId;
+      gateGateFilter = defGate.gate;
+      tabletDetailOpen = false;
       const tVisits = visits.filter(v => v.tenant === activeTenantId);
       if (tVisits.length) selected = visitorId = tVisits[0].id;
       const pendingOp = tVisits.find(v => v.opsApproval === 'pending');
@@ -2993,20 +4314,35 @@
       const t = currentTenant();
       const r = requests.find(x => x.id === guestRequestId);
       if (r) {
+        const linked = r.visitId ? visits.find(x => x.id === r.visitId) : null;
+        const roomPending = r.stage === 'approved' && (!linked || linked.opsApproval === 'pending');
+        const roomDeclined = r.stage === 'approved' && linked?.opsApproval === 'declined';
+        const precheckPending = r.stage === 'approved' && linked?.opsApproval === 'approved' && linked.state === 0;
+        const passReady = r.stage === 'approved' && linked?.opsApproval === 'approved' && linked.state >= 1;
+        const headline = r.stage === 'approved'
+          ? (roomPending ? 'Host approved · Room pending'
+            : roomDeclined ? 'Room booking declined'
+              : precheckPending ? 'Room confirmed · Pre-check needed'
+                : labelFor(linked))
+          : requestLabels[r.stage];
+        const heroCap = r.stage === 'proposed' ? 'Suggested by host'
+          : roomPending ? 'Host-approved slot'
+            : passReady ? 'Confirmed visit'
+              : precheckPending ? 'Room confirmed'
+                : 'Requested slot';
         return '<section class="phone">' +
           '<div class="col-header-row"><span class="cap">' + esc(t.company) + '</span><span class="id-badge">' + r.id + '</span></div>' +
-          '<h1>' + requestLabels[r.stage] + '</h1>' +
-          '<div class="phone-hero"><div><span class="cap">' + (r.stage === 'proposed' ? 'Suggested by host' : r.stage === 'approved' ? 'Confirmed slot' : 'Requested slot') + '</span>' +
+          '<h1>' + esc(headline) + '</h1>' +
+          '<div class="phone-hero"><div><span class="cap">' + esc(heroCap) + '</span>' +
           '<strong>' + esc(r.stage === 'withdrawn' ? r.time : r.proposedTime || r.time) + '</strong>' +
-          '<p>' + requestRange(r) + ' · IST</p></div>' + stateGlyph(r.stage === 'approved' ? 1 : 0) + '</div>' +
+          '<p>' + requestRange(r) + ' · IST</p></div>' + stateGlyph(passReady ? linked.state : 0) + '</div>' +
           '<div class="profile"><div class="initials">' + esc(initials(r)) + '</div><div><h2>' + esc(r.name) + '</h2><p>' + esc(r.purpose) + ' · ' + esc(r.host) + '</p></div></div>' +
+          '<div class="ops-banner ' + (roomDeclined ? 'is-bad' : passReady ? 'is-ok' : '') + '"><strong>Next step</strong><p>' + esc(requestStatusFor(r, 'guest')) + '</p></div>' +
           (r.stage === 'proposed'
             ? '<p class="request-note">Originally requested ' + readable(r.date) + ' at ' + r.time + '.</p><div class="action-stack"><button class="pill-btn dark full" onclick="guestDecision(true)">Accept new time</button><button class="pill-btn full" onclick="guestDecision(false)">Decline new time</button></div>'
             : r.stage === 'approved'
-              ? '<button class="pill-btn accent full" onclick="openPrecheck()">' + ((r.visitId && visits.find(x => x.id === r.visitId)?.opsApproval === 'approved') ? 'Open pre-check-in →' : 'View room clearance status →') + '</button>'
-              : r.stage === 'pending'
-                ? '<p class="request-note">Your host will confirm zone access shortly.</p>'
-                : '') +
+              ? '<button class="pill-btn accent full" onclick="openPrecheck()">' + (precheckPending ? 'Complete pre-check →' : passReady ? 'View digital pass →' : 'View room clearance status →') + '</button>'
+              : '') +
           '<button class="pill-btn full" style="margin-top:8px;" onclick="newGuestRequest()">Request another visit</button>' +
           '</section>';
       }
@@ -3053,6 +4389,7 @@
       role = 'host';
       inbox = true;
       opsMode = false;
+      tabletDetailOpen = false;
       history.replaceState(null, '', '#host');
       render();
     }
@@ -3060,11 +4397,12 @@
       role = 'host';
       inbox = false;
       opsMode = true;
+      tabletDetailOpen = Boolean(id);
       if (id) opsSelectedId = id;
       history.replaceState(null, '', '#host');
       render();
     }
-    function reviewRequest(id) { reviewId = id; render(); }
+    function reviewRequest(id) { reviewId = id; tabletDetailOpen = true; render(); }
 
     function nearby(r) {
       const day = r.proposedDate || r.date, time = r.proposedTime || r.time;
@@ -3117,9 +4455,17 @@
       const tVisits = visits.filter(v => v.tenant === activeTenantId);
       const pendingReqs = requests.filter(r => r.tenant === activeTenantId && r.stage === 'pending').length;
       const pendingOps = tVisits.filter(v => v.opsApproval === 'pending').length;
-      const arrCount = tVisits.filter(v => within(v, today) && v.state < 2 && v.reply !== 'declined').length;
-      const siteCount = tVisits.filter(v => v.state === 2).length;
-      const logCount = tVisits.filter(v => v.state === 3 || (v.entries && v.entries.length) || v.opsApproval === 'declined').length;
+      const activePlant = gatePlantFilter === 'all' ? null : plantById(t, gatePlantFilter);
+      const gateChoices = activePlant ? activePlant.gates : t.plants.flatMap(p => p.gates);
+      const validGateFilter = gateGateFilter !== 'all' && gateChoices.includes(gateGateFilter) ? gateGateFilter : 'all';
+      const scopedGateVisits = tVisits.filter(v =>
+        (gatePlantFilter === 'all' || v.plantId === gatePlantFilter) &&
+        (validGateFilter === 'all' || (v.gate || plantById(t, v.plantId).gates[0]) === validGateFilter)
+      );
+      const arrCount = scopedGateVisits.filter(v => within(v, today) && v.state < 2 && v.opsApproval === 'approved' && v.reply !== 'declined').length;
+      const allClearedArrCount = tVisits.filter(v => within(v, today) && v.state < 2 && v.opsApproval === 'approved' && v.reply !== 'declined').length;
+      const siteCount = scopedGateVisits.filter(v => v.state === 2).length;
+      const logCount = scopedGateVisits.filter(v => v.state === 3 || (v.entries && v.entries.length) || v.opsApproval === 'declined').length;
 
       if (loginRole === 'employee') {
         const emp = t.employees.find(e => e.id === activeEmpId) || t.employees[0];
@@ -3129,9 +4475,9 @@
         const myPendingOps = myVisits.filter(v => v.opsApproval === 'pending').length;
         return '<nav class="rail" aria-label="Employee Portal Navigation">' +
           '<div class="rail-brand"><div><span class="rail-brand-title">' + esc(t.company) + '</span><span class="rail-brand-sub">Employee workspace</span></div></div>' +
-          '<button class="nav-item" aria-pressed="' + (empTab === 'visits') + '" onclick="empTab=\'visits\';render()">' + icon('users') + 'My visitors<em>' + myVisits.length + '</em></button>' +
-          '<button class="nav-item" aria-pressed="' + (empTab === 'requests') + '" onclick="empTab=\'requests\';render()">' + icon('calendar') + 'My requests<em>' + myReqs.length + '</em></button>' +
-          '<button class="nav-item" aria-pressed="' + (empTab === 'ops') + '" onclick="empTab=\'ops\';render()">' + icon('building') + 'Room Ops status<em' + (myPendingOps ? ' style="background:rgba(255,90,31,.25);color:#FFB599;padding:1px 7px;border-radius:999px;"' : '') + '>' + myPendingOps + '</em></button>' +
+          '<button class="nav-item" aria-pressed="' + (empTab === 'visits') + '" onclick="empTab=\'visits\';tabletDetailOpen=false;render()">' + icon('users') + 'My visitors<em>' + myVisits.length + '</em></button>' +
+          '<button class="nav-item" aria-pressed="' + (empTab === 'requests') + '" onclick="empTab=\'requests\';tabletDetailOpen=false;render()">' + icon('calendar') + 'My requests<em>' + myReqs.length + '</em></button>' +
+          '<button class="nav-item" aria-pressed="' + (empTab === 'ops') + '" onclick="empTab=\'ops\';tabletDetailOpen=false;render()">' + icon('building') + 'Room Ops status<em' + (myPendingOps ? ' style="background:rgba(255,90,31,.25);color:#FFB599;padding:1px 7px;border-radius:999px;"' : '') + '>' + myPendingOps + '</em></button>' +
           '<div class="rail-group">Actions</div>' +
           '<button class="nav-item" onclick="invite(\'' + esc(emp.name) + '\')">' + icon('incoming') + 'Invite visitor</button>' +
           '<div class="rail-tail"><div class="rail-avatar">' + esc(emp.code) + '</div><div class="rail-tail-meta"><b>' + esc(emp.name) + '</b><small>' + esc(emp.role) + ' · ' + esc(empPlant.code) + '</small></div></div>' +
@@ -3139,17 +4485,16 @@
       }
 
       if (loginRole === 'guard') {
-        const activePlant = gatePlantFilter === 'all' ? null : plantById(t, gatePlantFilter);
         return '<nav class="rail" aria-label="Security Guard Navigation">' +
           '<div class="rail-brand"><div><span class="rail-brand-title">Security guard</span><span class="rail-brand-sub">' + esc(t.company) + '</span></div></div>' +
           '<div class="rail-group">Gate Queue</div>' +
-          '<button class="nav-item" aria-pressed="' + (gateFilter === 'Arrivals') + '" onclick="gateFilter=\'Arrivals\';render()">' + icon('incoming') + 'Arrivals<em>' + arrCount + '</em></button>' +
-          '<button class="nav-item" aria-pressed="' + (gateFilter === 'On site') + '" onclick="gateFilter=\'On site\';render()">' + icon('site') + 'On site<em>' + siteCount + '</em></button>' +
-          '<button class="nav-item" aria-pressed="' + (gateFilter === 'Gate log') + '" onclick="gateFilter=\'Gate log\';render()">' + icon('exit') + 'Gate log<em>' + logCount + '</em></button>' +
+          '<button class="nav-item" aria-pressed="' + (gateFilter === 'Arrivals') + '" onclick="gateFilter=\'Arrivals\';tabletDetailOpen=false;render()">' + icon('incoming') + 'Arrivals<em>' + arrCount + '</em></button>' +
+          '<button class="nav-item" aria-pressed="' + (gateFilter === 'On site') + '" onclick="gateFilter=\'On site\';tabletDetailOpen=false;render()">' + icon('site') + 'On site<em>' + siteCount + '</em></button>' +
+          '<button class="nav-item" aria-pressed="' + (gateFilter === 'Gate log') + '" onclick="gateFilter=\'Gate log\';tabletDetailOpen=false;render()">' + icon('exit') + 'Gate log<em>' + logCount + '</em></button>' +
           '<div class="rail-group">Scanner</div>' +
           '<button class="nav-item" onclick="scanPass()">' + icon('qr') + 'Scan QR pass</button>' +
           '<button class="nav-item" onclick="logWalkIn()">' + icon('incoming') + 'Log walk-in</button>' +
-          '<div class="rail-tail"><div class="rail-avatar">JR</div><div class="rail-tail-meta"><b>Gate Officer</b><small>' + esc(activePlant ? activePlant.name : 'All plant gates') + '</small></div></div>' +
+          '<div class="rail-tail"><div class="rail-avatar">JR</div><div class="rail-tail-meta"><b>Gate Officer</b><small>' + esc(validGateFilter !== 'all' ? validGateFilter : (activePlant ? activePlant.name : 'All plant gates')) + '</small></div></div>' +
           '</nav>';
       }
 
@@ -3180,11 +4525,10 @@
         '<button class="nav-item" aria-pressed="' + (onHostMode && !inbox && !opsMode && filter === 'On site') + '" onclick="chooseFilter(2)">' + icon('site') + 'On site<em>' + tVisits.filter(v => within(v, registerDay) && match(v, 'On site')).length + '</em></button>' +
         '<button class="nav-item" aria-pressed="' + (onHostMode && !inbox && !opsMode && filter === 'Checked out') + '" onclick="chooseFilter(3)">' + icon('exit') + 'Checked out<em>' + tVisits.filter(v => within(v, registerDay) && match(v, 'Checked out')).length + '</em></button>' +
         '<div class="rail-group">Perimeter</div>' +
-        '<button class="nav-item" aria-pressed="' + onGateMode + '" onclick="setRole(\'gate\')">' + icon('site') + 'Gate terminal<em>' + arrCount + '</em></button>' +
+        '<button class="nav-item" aria-pressed="' + onGateMode + '" onclick="setRole(\'gate\')">' + icon('site') + 'Gate terminal<em>' + allClearedArrCount + '</em></button>' +
         '<button class="nav-item" onclick="scanPass()">' + icon('qr') + 'Scan QR pass</button>' +
         '<div class="rail-group">Organization</div>' +
-        '<button class="nav-item" aria-pressed="' + (onSetupMode && setupTab === 'companies') + '" onclick="openSetup(\'companies\')">' + icon('building') + 'Companies<em>' + tenants.length + '</em></button>' +
-        '<button class="nav-item" aria-pressed="' + (onSetupMode && setupTab === 'plants') + '" onclick="openSetup(\'plants\')">' + icon('gate') + 'Plants &amp; gates<em>' + t.plants.length + '</em></button>' +
+'<button class="nav-item" aria-pressed="' + (onSetupMode && setupTab === 'plants') + '" onclick="openSetup(\'plants\')">' + icon('gate') + 'Plants &amp; gates<em>' + t.plants.length + '</em></button>' +
         '<button class="nav-item" aria-pressed="' + (onSetupMode && setupTab === 'employees') + '" onclick="openSetup(\'employees\')">' + icon('users') + 'Employees<em>' + t.employees.length + '</em></button>' +
         '<div class="rail-tail"><div class="rail-avatar">' + esc(t.hostCode) + '</div><div class="rail-tail-meta"><b>' + esc(t.host) + '</b><small>Facility Admin · ' + t.plants.length + ' plants</small></div></div>' +
         '</nav>';
@@ -3199,14 +4543,15 @@
       return '<div class="app-window">' + companyDock() + rail('host') + '<section class="workspace-sheet">' +
         '<header class="sheet-header"><div class="sheet-title-wrap"><h1 class="sheet-title">Appointment requests</h1><span class="sheet-tenant-tag">' + esc(t.company) + '</span></div>' +
         '<div class="sheet-actions"><button class="pill-btn dark" onclick="invite()">＋ Invite visitor</button></div></header>' +
-        '<div class="sheet-split" style="border-top:1px solid var(--line);">' +
+        '<div class="sheet-split has-tablet-nav ' + (tabletDetailOpen ? 'is-detail-open' : '') + '" style="border-top:1px solid var(--line);">' +
         '<div class="split-col-left"><div class="col-header-row"><div class="col-heading-tabs"><span class="col-heading-title">Inbound queue</span><span class="col-heading-sub">' + list.length + ' total</span></div></div>' +
         '<div class="pill-list">' +
         (list.map(x => '<button class="visit-pill-row ' + (x.id === reviewId ? 'active' : '') + '" onclick="reviewRequest(\'' + x.id + '\')">' +
-          '<div class="row-main"><div class="row-avatar">' + esc(initials(x)) + '</div><div class="row-text"><strong>' + esc(x.name) + '</strong><small>' + esc(x.org) + ' · ' + requestLabels[x.stage] + '</small></div></div>' +
-          '<div class="row-right"><span class="row-time">' + x.time + '</span><span class="status-chip ' + (x.stage === 'approved' ? 'st-2' : x.stage === 'declined' ? 'st-declined' : 'st-0') + '">' + esc(x.stage) + '</span></div></button>').join('') || '<p class="request-note">No inbound requests for this facility.</p>') +
+          '<div class="row-main"><div class="row-avatar">' + esc(initials(x)) + '</div><div class="row-text"><strong>' + esc(x.name) + '</strong><small>' + esc(x.org) + ' · ' + esc(requestStatusFor(x, 'staff')) + '</small></div></div>' +
+          '<div class="row-right"><span class="row-time">' + x.time + '</span><span class="status-chip ' + (x.stage === 'approved' ? 'st-2' : x.stage === 'declined' ? 'st-declined' : 'st-0') + '">' + esc(requestLabels[x.stage]) + '</span></div></button>').join('') || '<p class="request-note">No inbound requests for this facility.</p>') +
         '</div></div>' +
         '<aside class="split-col-right">' +
+        '<button type="button" class="pill-btn mobile-back-btn" onclick="closeTabletDetail()">← Back to requests</button>' +
         (r ? '<div class="record-top"><span class="cap">Request details</span><span class="id-badge">' + r.id + '</span></div>' +
           '<div class="profile"><div class="initials">' + esc(initials(r)) + '</div><div><h2>' + esc(r.name) + '</h2><p>' + esc(r.contact) + '</p></div></div>' +
           '<dl class="facts"><div><dt>Organisation</dt><dd>' + esc(r.org) + '</dd></div><div><dt>Purpose</dt><dd>' + esc(r.purpose) + '</dd></div><div><dt>Requested</dt><dd>' + range(r) + ' · ' + r.time + '</dd></div>' +
@@ -3215,8 +4560,8 @@
           (r.stage === 'pending'
             ? accessSettings(r) + '<button class="pill-btn dark full" style="height:36px;" onclick="hostDecision(\'approve\')">Approve &amp; send to Room Ops</button><div class="choices"><button class="pill-btn" onclick="suggestTime()">Suggest time</button><button class="pill-btn" onclick="hostDecision(\'decline\')">Decline</button></div>'
             : (r.stage === 'approved' && r.visitId && get(r.visitId).opsApproval === 'pending'
-              ? '<div class="ops-banner"><strong>Awaiting Room &amp; Space Ops</strong><button type="button" class="pill-btn dark" style="margin-top:8px;" onclick="openOpsQueue(\'' + r.visitId + '\')">Open in Room &amp; Ops →</button></div>'
-              : '<p class="pending">' + requestLabels[r.stage] + '</p>'))
+              ? '<div class="ops-banner"><strong>Awaiting room approval · Room &amp; Space Ops</strong><p>Room confirmation is required before the visitor can complete pre-check.</p><button type="button" class="pill-btn dark" style="margin-top:8px;" onclick="openOpsQueue(\'' + r.visitId + '\')">Open in Room &amp; Ops →</button></div>'
+              : '<div class="ops-banner"><strong>' + esc(requestLabels[r.stage]) + '</strong><p>' + esc(requestStatusFor(r, 'staff')) + '</p></div>'))
           : '<p class="request-note">Select a request to review details.</p>') +
         '</aside></div></section></div>';
     }
@@ -3313,8 +4658,9 @@
     function icon(k) { return '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="' + icons[k] + '"/></svg>'; }
 
     function status(v) {
-      const cls = (v.reply === 'declined' || v.opsApproval === 'declined') ? 'st-declined' : v.opsApproval === 'pending' ? 'st-0' : ('st-' + v.state);
-      const dotCls = (v.reply === 'declined' || v.opsApproval === 'declined') ? 'red' : v.opsApproval === 'pending' ? 'orange' : (v.state === 0 ? 'orange' : v.state === 1 ? 'blue' : v.state === 2 ? 'green' : 'slate');
+      const disc = v.state === 3 && hasDiscrepancy(v);
+      const cls = (v.reply === 'declined' || v.opsApproval === 'declined') ? 'st-declined' : disc ? 'st-warn' : v.opsApproval === 'pending' ? 'st-0' : ('st-' + v.state);
+      const dotCls = (v.reply === 'declined' || v.opsApproval === 'declined') ? 'red' : (disc || v.opsApproval === 'pending' || v.state === 0) ? 'orange' : (v.state === 1 ? 'blue' : v.state === 2 ? 'green' : 'slate');
       return '<span class="status-chip ' + cls + '"><i class="dot ' + dotCls + '"></i>' + labelFor(v) + '</span>';
     }
 
@@ -3328,13 +4674,12 @@
       const t = currentTenant();
       const p = plantById(t, v.plantId);
       return '<dl class="facts">' + [
-        ['Visit dates', range(v)],
-        ['Arrival', v.time + ' IST'],
-        ['Plant & gate', p.name + ' · ' + (v.gate || p.gates[0])],
-        ['Access zone', v.zone],
-        ['Host', v.host || t.host],
-        ['Purpose', v.purpose]
-      ].map(([k, x]) => '<div><dt>' + k + '</dt><dd>' + esc(x) + '</dd></div>').join('') + '</dl>';
+        ['When', range(v) + ' · ' + v.time + ' IST', false],
+        ...(loginRole === 'employee' ? [] : [['Host', v.host || t.host, false]]),
+        ['Gate', (v.gate || p.gates[0]), false],
+        ['Zone', v.zone, false],
+        ['Purpose', v.purpose, true]
+      ].map(([k, x, full]) => '<div' + (full ? ' class="is-full"' : '') + '><dt>' + k + '</dt><dd>' + esc(x) + '</dd></div>').join('') + '</dl>';
     }
 
     function checks(v) {
@@ -3354,6 +4699,7 @@
 
     function switchLoginRole(lr) {
       loginRole = lr;
+      tabletDetailOpen = false;
       if (lr === 'admin') {
         role = 'host'; inbox = false; opsMode = false;
         history.replaceState(null, '', '#admin');
@@ -3373,6 +4719,7 @@
 
     function setRole(r) {
       role = r;
+      tabletDetailOpen = false;
       if (r === 'employee') loginRole = 'employee';
       else if (['guest', 'visitor', 'request'].includes(r)) loginRole = 'guest';
       else if (r === 'host' || r === 'setup') loginRole = 'admin';
@@ -3398,6 +4745,7 @@
     });
 
     function render() {
+      document.body.classList.toggle("is-guard-mode", role === "gate");
       syncDay();
       document.body.dataset.role = role;
       document.body.dataset.login = loginRole;
@@ -3425,6 +4773,7 @@
       role = 'host';
       inbox = false;
       opsMode = false;
+      tabletDetailOpen = false;
       filter = filters[i];
       history.replaceState(null, '', '#host');
       render();
@@ -3454,64 +4803,30 @@
 
     function vizSection() {
       const dayList = sorted().filter(v => within(v, registerDay) && v.reply !== 'declined');
-      const cExp = dayList.filter(v => v.state < 2).length;
+      const upcomingList = dayList.filter(v => v.state < 2);
+      const cExp = upcomingList.length;
       const cSite = dayList.filter(v => v.state === 2).length;
       const cOut = dayList.filter(v => v.state === 3).length;
-      const cReady = dayList.filter(v => v.state >= 1).length;
       const cTotal = dayList.length;
-      const readyPct = cTotal ? Math.round((cReady / cTotal) * 100) : 0;
+      const upcomingReady = upcomingList.filter(v => v.state === 1 && v.opsApproval === 'approved').length;
+      const upcomingPct = cExp ? Math.round((upcomingReady / cExp) * 100) : 100;
 
-      // Allocate 42 proportional vertical ticks across Expected, On site, Checked out
-      const totalTicks = 42;
-      let tExp = 0, tSite = 0, tOut = 0;
-      if (cTotal > 0) {
-        tExp = cExp ? Math.max(2, Math.round((cExp / cTotal) * totalTicks)) : 0;
-        tSite = cSite ? Math.max(2, Math.round((cSite / cTotal) * totalTicks)) : 0;
-        tOut = cOut ? Math.max(2, Math.round((cOut / cTotal) * totalTicks)) : 0;
-        let diff = totalTicks - (tExp + tSite + tOut);
-        while (diff !== 0) {
-          if (diff > 0) {
-            if (tExp >= tSite && tExp >= tOut) tExp++;
-            else if (tSite >= tOut) tSite++;
-            else tOut++;
-            diff--;
-          } else {
-            if (tExp >= tSite && tExp >= tOut && tExp > 2) tExp--;
-            else if (tSite >= tOut && tSite > 2) tSite--;
-            else if (tOut > 2) tOut--;
-            else break;
-            diff++;
-          }
-        }
-      }
+      const pctExp = cTotal ? (cExp / cTotal) * 100 : 0;
+      const pctSite = cTotal ? (cSite / cTotal) * 100 : 0;
+      const pctOut = cTotal ? (cOut / cTotal) * 100 : 0;
+      const segHtml = cTotal > 0
+        ? (cExp ? '<span class="stage-seg t-expected' + (filter === 'All visits' || filter === 'Expected' ? '' : ' is-dim') + '" style="width:' + pctExp.toFixed(2) + '%" title="Expected: ' + cExp + '"></span>' : '') +
+          (cSite ? '<span class="stage-seg t-onsite' + (filter === 'All visits' || filter === 'On site' ? '' : ' is-dim') + '" style="width:' + pctSite.toFixed(2) + '%" title="On site: ' + cSite + '"></span>' : '') +
+          (cOut ? '<span class="stage-seg t-out' + (filter === 'All visits' || filter === 'Checked out' ? '' : ' is-dim') + '" style="width:' + pctOut.toFixed(2) + '%" title="Checked out: ' + cOut + '"></span>' : '')
+        : '';
 
-      const tickEls = [];
-      for (let i = 0; i < totalTicks; i++) {
-        let cls = 'tick-bar';
-        let activeBucket = true;
-        if (cTotal === 0) {
-          cls += ' is-dim';
-        } else if (i < tExp) {
-          cls += ' t-expected';
-          activeBucket = filter === 'All visits' || filter === 'Expected';
-        } else if (i < tExp + tSite) {
-          cls += ' t-onsite';
-          activeBucket = filter === 'All visits' || filter === 'On site';
-        } else {
-          cls += ' t-out';
-          activeBucket = filter === 'All visits' || filter === 'Checked out';
-        }
-        if (!activeBucket) cls += ' is-dim';
-        tickEls.push('<span class="' + cls + '"></span>');
-      }
-
-      // Hourly arrival load buckets (2h windows matching plant shifts)
+      // Scheduled arrival windows (open-ended outer windows labeled accurately)
       const buckets = [
-        { label: '08–10', min: 0, max: 10 },
+        { label: 'Before 10', min: 0, max: 10 },
         { label: '10–12', min: 10, max: 12 },
         { label: '12–14', min: 12, max: 14 },
         { label: '14–16', min: 14, max: 16 },
-        { label: '16–18', min: 16, max: 24 }
+        { label: '16+', min: 16, max: 24 }
       ].map((b, idx) => {
         const items = dayList.filter(v => {
           const hr = Number(v.time.slice(0, 2));
@@ -3533,7 +4848,7 @@
         const y = Math.round(yBase - ratio * maxH);
         const val = Math.round(ratio * maxSlot);
         return '<line x1="28" y1="' + y + '" x2="352" y2="' + y + '" stroke="#ECECEE" stroke-dasharray="3 3" />' +
-          '<text x="20" y="' + (y + 3.5) + '" text-anchor="end" fill="#8C919B" font-size="10" font-family="Inter, sans-serif">' + val + '</text>';
+          '<text x="20" y="' + (y + 3.5) + '" text-anchor="end" fill="#8C919B" font-size="10" font-family="Google Sans Flex, sans-serif">' + val + '</text>';
       }).join('');
 
       const barEls = buckets.map((b, i) => {
@@ -3552,14 +4867,14 @@
         }
         el += '<rect x="' + x + '" y="' + yFill + '" width="' + barW + '" height="' + fillH + '" rx="6" fill="' + barFill + '" />';
         if (isHi) {
-          el += '<circle cx="' + cx + '" cy="' + yFill + '" r="3.2" fill="#FFFFFF" stroke="#FF5A1F" stroke-width="1.8" />';
+          el += '<circle cx="' + cx + '" cy="' + yFill + '" r="3.2" fill="#FFFFFF" stroke="#1c222b" stroke-width="1.8" />';
           const chipW = 74;
           const chipX = Math.max(30, Math.min(352 - chipW, cx - chipW / 2));
           const chipY = Math.max(0, yFill - 24);
           el += '<rect x="' + chipX + '" y="' + chipY + '" width="' + chipW + '" height="18" rx="6" fill="#18181B" />' +
-            '<text x="' + (chipX + chipW / 2) + '" y="' + (chipY + 12) + '" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="600" font-family="Inter, sans-serif">' + b.count + (b.count === 1 ? ' arrival' : ' arrivals') + '</text>';
+            '<text x="' + (chipX + chipW / 2) + '" y="' + (chipY + 12) + '" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="600" font-family="Google Sans Flex, sans-serif">' + b.count + (b.count === 1 ? ' arrival' : ' arrivals') + '</text>';
         }
-        el += '<text x="' + cx + '" y="121" text-anchor="middle" fill="' + (isHi ? '#111111' : '#8C919B') + '" font-size="10" font-weight="' + (isHi ? '600' : '500') + '" font-family="Inter, sans-serif">' + b.label + '</text></g>';
+        el += '<text x="' + cx + '" y="121" text-anchor="middle" fill="' + (isHi ? '#111111' : '#8C919B') + '" font-size="10" font-weight="' + (isHi ? '600' : '500') + '" font-family="Google Sans Flex, sans-serif">' + b.label + '</text></g>';
         return el;
       }).join('');
 
@@ -3571,27 +4886,43 @@
         '</div>' +
         '<div>' +
         '<div class="snapshot-callouts">' +
-        '<button type="button" class="snapshot-stem-btn ' + (filter === 'Expected' ? 'is-active' : '') + '" onclick="chooseFilter(1)"><span class="snapshot-stem-dot" style="background:#FF6B3D;"></span><span class="snapshot-stem-num">' + cExp + '</span><span class="snapshot-stem-label">Expected</span></button>' +
-        '<button type="button" class="snapshot-stem-btn ' + (filter === 'On site' ? 'is-active' : '') + '" onclick="chooseFilter(2)"><span class="snapshot-stem-dot" style="background:#7AA7CE;"></span><span class="snapshot-stem-num">' + cSite + '</span><span class="snapshot-stem-label">On site</span></button>' +
-        '<button type="button" class="snapshot-stem-btn ' + (filter === 'Checked out' ? 'is-active' : '') + '" onclick="chooseFilter(3)"><span class="snapshot-stem-dot" style="background:#B8BCC6;"></span><span class="snapshot-stem-num">' + cOut + '</span><span class="snapshot-stem-label">Checked out</span></button>' +
+        '<button type="button" class="snapshot-stem-btn ' + (filter === 'Expected' ? 'is-active' : '') + '" onclick="chooseFilter(1)"><span class="snapshot-stem-dot" style="background:#64748b;"></span><span class="snapshot-stem-num">' + cExp + '</span><span class="snapshot-stem-label">Expected</span></button>' +
+        '<button type="button" class="snapshot-stem-btn ' + (filter === 'On site' ? 'is-active' : '') + '" onclick="chooseFilter(2)"><span class="snapshot-stem-dot" style="background:#1c222b;"></span><span class="snapshot-stem-num">' + cSite + '</span><span class="snapshot-stem-label">On site</span></button>' +
+        '<button type="button" class="snapshot-stem-btn ' + (filter === 'Checked out' ? 'is-active' : '') + '" onclick="chooseFilter(3)"><span class="snapshot-stem-dot" style="background:#cbd5e1;"></span><span class="snapshot-stem-num">' + cOut + '</span><span class="snapshot-stem-label">Checked out</span></button>' +
         '</div>' +
-        '<div class="tick-strip" aria-label="Visitor stage distribution">' + tickEls.join('') + '</div>' +
+        '<div class="stage-bar" role="img" aria-label="Expected ' + cExp + ', On site ' + cSite + ', Checked out ' + cOut + '">' + segHtml + '</div>' +
         '</div></article>' +
         '<article class="viz-card">' +
-        '<div class="viz-card-head"><span class="viz-card-title">Hourly Arrival Load</span><span class="viz-trend-pill">▲ ' + readyPct + '% pass ready</span></div>' +
-        '<div class="viz-hero-row"><span class="viz-hero-num">' + cReady + '</span><span class="viz-hero-sub">of ' + cTotal + ' passes verified</span></div>' +
+        '<div class="viz-card-head"><span class="viz-card-title">Scheduled arrivals</span><button type="button" class="viz-trend-pill" onclick="chooseFilter(1)" title="View upcoming arrivals">' + (cExp ? upcomingPct + '% upcoming ready' : 'No upcoming arrivals') + '</button></div>' +
+        '<div class="viz-hero-row"><span class="viz-hero-num">' + upcomingReady + '</span><span class="viz-hero-sub">of ' + cExp + ' upcoming arrivals pass-ready</span></div>' +
         '<div class="hourly-chart-wrap">' +
-        '<svg class="hourly-svg" viewBox="0 0 360 128" aria-label="Hourly visitor arrivals vs gate capacity">' +
+        '<svg class="hourly-svg" viewBox="0 0 360 128" aria-label="Scheduled arrivals by time window">' +
         '<defs>' +
-        '<pattern id="nvHatch" width="5" height="5" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="5" stroke="#E2E5EC" stroke-width="1.4" /></pattern>' +
-        '<linearGradient id="nvBarGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF5A1F" /><stop offset="100%" stop-color="#FF9B75" stop-opacity="0.88" /></linearGradient>' +
+        '<linearGradient id="nvHatch" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#dfe5ee" /><stop offset="100%" stop-color="#eef2f7" /></linearGradient>' +
+        '<linearGradient id="nvBarGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1c222b" /><stop offset="100%" stop-color="#475569" stop-opacity="0.92" /></linearGradient>' +
         '</defs>' +
         gridLines + barEls +
         '</svg></div></article></section>';
     }
 
     function stateBand(v) {
-      return '<div class="state-band"><div><span class="cap">Visit status</span><strong>' + labelFor(v) + '</strong></div>' + stateGlyph(v.state) + '</div>';
+      return '<div class="state-band"><div><span class="cap">Visit status</span><strong>' + labelFor(v) + '</strong><p style="margin:3px 0 0;font-size:12px;color:rgba(255,255,255,0.72);">' + esc(nextStepFor(v, 'staff')) + '</p></div>' + stateGlyph(v.state) + '</div>';
+    }
+
+    function approvalStepper(v) {
+      if (!v) return '';
+      const hostDone = v.reply !== 'declined';
+      const opsState = v.opsApproval === 'approved' ? 'is-ok' : v.opsApproval === 'declined' ? 'is-bad' : 'is-wait';
+      const opsTxt = v.opsApproval === 'approved' ? 'Space Ops' : v.opsApproval === 'declined' ? 'Space Ops · Declined' : 'Space Ops · Pending';
+      const gateState = v.state >= 2 ? 'is-ok' : v.opsApproval === 'approved' ? '' : 'is-bad';
+      const gateTxt = v.state === 3 ? 'Checked out' : v.state === 2 ? 'On site' : v.opsApproval === 'approved' ? 'Gate ready' : 'Gate blocked';
+      return '<div class="blocker-stepper" aria-label="Approval dependency status">' +
+        '<span class="blocker-pill ' + (hostDone ? 'is-ok' : 'is-bad') + '">Host</span>' +
+        '<span class="blocker-arr">›</span>' +
+        '<span class="blocker-pill ' + opsState + '">' + opsTxt + '</span>' +
+        '<span class="blocker-arr">›</span>' +
+        '<span class="blocker-pill ' + gateState + '">' + gateTxt + '</span>' +
+      '</div>';
     }
 
     function host() {
@@ -3608,7 +4939,7 @@
         '<label class="search-pill">' + icon('search') + '<input type="search" aria-label="Search visitors" placeholder="Find visitor or ID" value="' + esc(query) + '" oninput="query=this.value;rows()"></label>' +
         '</div>' +
         vizSection() +
-        '<div class="sheet-split">' +
+        '<div class="sheet-split has-tablet-nav ' + (tabletDetailOpen ? 'is-detail-open' : '') + '">' +
         '<div class="split-col-left">' +
         '<div class="col-header-row"><div class="col-heading-tabs"><span class="col-heading-title">Visitors</span><span class="col-heading-sub">Access zones</span></div><span class="col-meta-tag">Arrival · Status</span></div>' +
         '<div class="pill-list" id="rows"></div>' +
@@ -3620,7 +4951,17 @@
     function selectRow(id) {
       selected = id;
       visitorId = id;
+      tabletDetailOpen = true;
+      const split = $('.sheet-split.has-tablet-nav');
+      if (split) split.classList.add('is-detail-open');
       rows();
+      if (window.innerWidth <= 1080) {
+        const backBtn = $('#record .mobile-back-btn');
+        if (backBtn?.focus) backBtn.focus();
+      } else {
+        const rowBtn = $('#row-' + id);
+        if (rowBtn?.focus) rowBtn.focus();
+      }
     }
 
     function rows() {
@@ -3632,19 +4973,21 @@
         '<div class="row-right"><span class="row-time">' + v.time + '</span>' + status(v) + '</div>' +
         '</button>'
       ).join('') || '<div class="setup-box" style="text-align:center;padding:24px 16px;"><p class="request-note" style="margin:0 0 10px;">No matching visits for this date or filter.</p><button type="button" class="pill-btn dark" onclick="query=\'\';chooseFilter(0)">Show all visits</button></div>';
-      $('#record').innerHTML = list.length ? record(get(selected)) : '<p class="request-note">Select a visitor to view details.</p>';
+      $('#record').innerHTML = list.length ? ('<button type="button" class="pill-btn mobile-back-btn" onclick="closeTabletDetail()">← Back to visitors</button>' + record(get(selected))) : '<p class="request-note">Select a visitor to view details.</p>';
     }
 
     function record(v) {
       return '<div class="record-top"><span class="cap">Visit details</span><span class="id-badge">' + v.id + '</span></div>' +
         '<div class="profile"><div class="initials">' + esc(initials(v)) + '</div><div><h2>' + esc(v.name) + '</h2><p>' + esc(v.org) + '</p></div></div>' +
-        stateBand(v) +
+        
         (v.opsApproval === 'pending'
-          ? '<div class="ops-banner"><strong>Awaiting Room &amp; Space Ops</strong>' + (loginRole === 'admin' ? '<button type="button" class="pill-btn dark" style="margin-top:8px;" onclick="openOpsQueue(\'' + v.id + '\')">Review in Room &amp; Ops →</button>' : '') + '</div>'
+          ? '<div class="ops-banner"><strong>Awaiting room approval · Room &amp; Space Ops</strong><p>Room confirmation is required before the visitor can complete pre-check.</p>' + (loginRole === 'admin' ? '<button type="button" class="pill-btn dark" style="margin-top:8px;" onclick="openOpsQueue(\'' + v.id + '\')">Review in Room &amp; Ops →</button>' : '') + '</div>'
           : v.opsApproval === 'declined'
             ? '<div class="ops-banner is-bad"><strong>Room &amp; Space Ops declined</strong></div>'
-            : '') +
-        progress(v) +
+            : hasDiscrepancy(v)
+              ? '<div class="ops-banner is-warn"><strong>Checked out with an item discrepancy</strong><p>' + esc(v.entries?.at(-1)?.note || 'See gate history below.') + '</p></div>'
+              : '') +
+        approvalStepper(v) +
         facts(v) +
         ledger(v) +
         '<div class="cap" style="margin-top:8px;">Entry compliance</div>' +
@@ -3655,59 +4998,73 @@
     function hostOpsQueue() {
       const t = currentTenant();
       const opsLead = spaceOpsContact(t);
-      const list = visits.filter(v => v.tenant === activeTenantId).sort((a, b) => {
+      const allOps = visits.filter(v => v.tenant === activeTenantId).sort((a, b) => {
         const rank = x => x.opsApproval === 'pending' ? 0 : x.opsApproval === 'declined' ? 2 : 1;
         return rank(a) - rank(b) || a.time.localeCompare(b.time);
       });
-      const v = list.find(x => x.id === opsSelectedId) || list[0];
+      const pendingCount = allOps.filter(x => x.opsApproval === 'pending').length;
+      const approvedCount = allOps.filter(x => x.opsApproval === 'approved').length;
+      const list = opsTabFilter === 'pending'
+        ? allOps.filter(x => x.opsApproval === 'pending')
+        : opsTabFilter === 'approved'
+          ? allOps.filter(x => x.opsApproval === 'approved')
+          : allOps;
+      const v = list.find(x => x.id === opsSelectedId) || list[0] || allOps[0];
       if (v) opsSelectedId = v.id;
       const p = v ? plantById(t, v.plantId) : t.plants[0];
       const sameDayBookings = v ? visits.filter(x => x.tenant === activeTenantId && x.id !== v.id && within(x, v.date) && x.opsApproval === 'approved') : [];
+      const roomConflict = v ? sameDayBookings.find(b => b.zone === v.zone && b.time === v.time) : null;
       const roomOpts = ['Conference Room A', 'Boardroom 02', 'Meeting room', 'Metrology lab', 'Assembly hall', 'Inspection lab'];
       if (v && !roomOpts.includes(v.zone)) roomOpts.unshift(v.zone);
 
       return '<div class="app-window">' + companyDock() + rail('host') + '<section class="workspace-sheet">' +
         '<header class="sheet-header">' +
-        '<div class="sheet-title-wrap"><h1 class="sheet-title">Room &amp; Space Ops Approvals</h1><span class="sheet-tenant-tag">' + esc(t.company) + '</span></div>' +
-        '<div class="sheet-actions"><button type="button" class="pill-btn dark" onclick="invite()">＋ Invite visitor</button></div>' +
-        '</header>' +
-        '<div class="toolbar-row"><div class="toolbar-pills">' +
-        '<span class="status-chip st-0"><i class="dot orange"></i>' + esc(opsLead.name) + ' · ' + esc(opsLead.email) + '</span>' +
-        '</div></div>' +
-        '<div class="sheet-split" style="border-top:1px solid var(--line);">' +
+        '<div class="sheet-title-wrap"><h1 class="sheet-title">Room &amp; Space Ops</h1><span class="sheet-tenant-tag">' + esc(opsLead.name) + ' · ' + esc(t.company) + '</span></div>' +
+        '<div class="sheet-actions">' +
+        '<div class="gate-queue-tabs" role="tablist" aria-label="Space Ops filter">' +
+        '<button type="button" class="gate-queue-tab ' + (opsTabFilter === 'pending' ? 'is-active' : '') + '" onclick="opsTabFilter=\'pending\';tabletDetailOpen=false;render()">Pending <span class="gate-queue-count">' + pendingCount + '</span></button>' +
+        '<button type="button" class="gate-queue-tab ' + (opsTabFilter === 'approved' ? 'is-active' : '') + '" onclick="opsTabFilter=\'approved\';tabletDetailOpen=false;render()">Approved <span class="gate-queue-count">' + approvedCount + '</span></button>' +
+        '<button type="button" class="gate-queue-tab ' + (opsTabFilter === 'all' ? 'is-active' : '') + '" onclick="opsTabFilter=\'all\';tabletDetailOpen=false;render()">All <span class="gate-queue-count">' + allOps.length + '</span></button>' +
+        '</div></div></header>' +
+        '<div class="sheet-split has-tablet-nav ' + (tabletDetailOpen ? 'is-detail-open' : '') + '" style="border-top:1px solid var(--line);">' +
         '<div class="split-col-left">' +
-        '<div class="col-header-row"><div class="col-heading-tabs"><span class="col-heading-title">Booking &amp; Invite notifications</span><span class="col-heading-sub">' + list.filter(x => x.opsApproval === 'pending').length + ' pending</span></div><span class="col-meta-tag">Room · Status</span></div>' +
+        '<div class="col-header-row"><div class="col-heading-tabs"><span class="col-heading-title">Space requests</span><span class="col-heading-sub">' + list.length + ' shown</span></div><span class="col-meta-tag">Time · Status</span></div>' +
         '<div class="pill-list">' +
-        (list.map(x => '<button type="button" class="visit-pill-row ' + (v && x.id === v.id ? 'active' : '') + '" onclick="opsSelectedId=\'' + x.id + '\';render()">' +
-          '<div class="row-main"><div class="row-avatar">' + esc(initials(x)) + '</div><div class="row-text"><strong>' + esc(x.name) + '</strong><small>Host: ' + esc(x.host || t.host) + ' · ' + esc(x.zone) + '</small></div></div>' +
-          '<div class="row-right"><span class="row-time">' + x.time + '</span>' + status(x) + '</div></button>').join('') || '<p class="request-note">No invite notifications yet.</p>') +
+        (list.map(x => '<button type="button" class="visit-pill-row ' + (v && x.id === v.id ? 'active' : '') + '" onclick="opsSelectedId=\'' + x.id + '\';tabletDetailOpen=true;render()">' +
+          '<div class="row-main"><div class="row-avatar">' + esc(initials(x)) + '</div><div class="row-text"><strong>' + esc(x.name) + '</strong><small>' + esc(x.zone) + ' · Host: ' + esc(x.host || t.host) + '</small></div></div>' +
+          '<div class="row-right"><span class="row-time">' + x.time + '</span>' + status(x) + '</div></button>').join('') || '<p class="request-note" style="padding:16px;">No ' + opsTabFilter + ' room bookings.</p>') +
         '</div></div>' +
         '<aside class="split-col-right">' +
+        '<button type="button" class="pill-btn mobile-back-btn" onclick="closeTabletDetail()">← Back to requests</button>' +
         (v ? '<div class="record-top"><span class="cap">Space clearance</span><span class="id-badge">' + v.id + '</span></div>' +
-          '<div class="profile"><div class="initials">' + esc(initials(v)) + '</div><div><h2>' + esc(v.name) + '</h2><p>Invited by ' + esc(v.host || t.host) + ' · ' + esc(v.org) + '</p></div></div>' +
-          '<div class="ops-banner ' + (v.opsApproval === 'approved' ? 'is-ok' : v.opsApproval === 'declined' ? 'is-bad' : '') + '">' +
-          '<strong>' + (v.opsApproval === 'approved' ? '✓ Room cleared' : v.opsApproval === 'declined' ? 'Room booking declined' : 'Pending · ' + esc(opsLead.name)) + '</strong></div>' +
+          '<div class="profile"><div class="initials">' + esc(initials(v)) + '</div><div><h2>' + esc(v.name) + '</h2><p>' + esc(v.org) + ' · Invited by ' + esc(v.host || t.host) + '</p></div></div>' +
+          approvalStepper(v) +
           '<dl class="facts">' +
-          '<div><dt>Facility &amp; gate</dt><dd>' + esc(p.name + ' · ' + (v.gate || p.gates[0])) + '</dd></div>' +
-          '<div><dt>Date &amp; time</dt><dd>' + esc(range(v) + ' · ' + v.time + ' IST') + '</dd></div>' +
-          '<div><dt>Purpose</dt><dd>' + esc(v.purpose) + '</dd></div>' +
+          '<div><dt>When</dt><dd>' + esc(range(v) + ' · ' + v.time + ' IST') + '</dd></div>' +
+          '<div><dt>Gate</dt><dd>' + esc(v.gate || p.gates[0]) + '</dd></div>' +
+          '<div class="is-full"><dt>Purpose</dt><dd>' + esc(v.purpose) + '</dd></div>' +
           '</dl>' +
-          '<fieldset class="access-settings" style="margin-top:10px;"><legend>Assign or confirm room / zone</legend>' +
-          '<label class="field">Meeting room / access zone<select id="ops-room-select">' +
+          '<fieldset class="access-settings" style="margin-top:8px;background:#ffffff;border:1px solid rgba(20,24,31,0.08);border-radius:14px;padding:14px 16px;">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">' +
+          '<span style="font-size:12.5px;font-weight:500;color:#14181f;">Requested room / zone</span>' +
+          (roomConflict
+            ? '<span class="status-chip st-warn">Conflict at ' + v.time + '</span>'
+            : '<span class="status-chip st-2">No conflict at ' + v.time + '</span>') +
+          '</div>' +
+          '<select id="ops-room-select" style="width:100%;height:40px;">' +
           roomOpts.map(z => '<option' + (z === v.zone ? ' selected' : '') + '>' + esc(z) + '</option>').join('') +
-          '</select></label>' +
-          (sameDayBookings.length ? '<div class="cap" style="margin-top:6px;">Same-day approved bookings</div><ul class="checks">' +
-            sameDayBookings.slice(0, 3).map(b => '<li><code>' + b.time + '</code><span>' + esc(b.zone) + ' (' + esc(b.name) + ')</span></li>').join('') + '</ul>' : '<p class="request-note" style="margin-top:4px;">No room conflicts found on ' + readable(v.date) + '.</p>') +
+          '</select>' +
+          (sameDayBookings.length
+            ? '<details style="margin-top:10px;font-size:12.5px;color:#64748b;"><summary style="cursor:pointer;font-weight:500;color:#475569;">Same-day approved bookings (' + sameDayBookings.length + ')</summary><ul class="checks" style="margin-top:6px;">' +
+              sameDayBookings.slice(0, 4).map(b => '<li><code>' + b.time + '</code><span>' + esc(b.zone) + ' · ' + esc(b.name) + '</span></li>').join('') + '</ul></details>'
+            : '') +
           '</fieldset>' +
           (v.opsApproval === 'pending'
-            ? '<div class="action-stack" style="margin-top:12px;"><button type="button" class="pill-btn dark full" onclick="opsDecision(\'' + v.id + '\',\'approved\')">✓ Approve room &amp; release pass</button><button type="button" class="pill-btn full" style="color:var(--red-ink);border-color:var(--red-line);" onclick="opsDecision(\'' + v.id + '\',\'declined\')">Decline booking</button></div>'
-            : '<div class="action-stack" style="margin-top:12px;">' +
-            (v.opsApproval !== 'approved' ? '<button type="button" class="pill-btn dark full" onclick="opsDecision(\'' + v.id + '\',\'approved\')">Re-approve room booking</button>' : '<button type="button" class="pill-btn full" onclick="selected=\'' + v.id + '\';chooseFilter(0)">View in Overview ↗</button>') +
-            '</div>')
-          : '<p class="request-note">Select an invite notification to review room clearance.</p>') +
+            ? '<div style="display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:14px;"><button type="button" class="pill-btn dark" style="height:44px;justify-content:center;" onclick="opsDecision(\'' + v.id + '\',\'approved\')">✓ Approve room booking</button><button type="button" class="pill-btn" style="height:44px;color:var(--red-ink);border-color:#fecaca;" onclick="opsDecision(\'' + v.id + '\',\'declined\')">Decline</button></div>'
+            : '<div style="margin-top:14px;"><button type="button" class="pill-btn" style="height:40px;" onclick="opsDecision(\'' + v.id + '\',\'pending\')">Reopen review</button></div>')
+          : '<p class="request-note">Select a request to review space clearance.</p>') +
         '</aside></div></section></div>';
     }
-
     function opsDecision(id, decision) {
       const v = visits.find(x => x.id === id);
       if (!v) return;
@@ -3716,7 +5073,9 @@
       v.opsApproval = decision;
       if (decision === 'approved') selected = visitorId = v.id;
       save(); render();
-      announce(decision === 'approved' ? 'Room approved and visitor pass unlocked' : 'Room booking declined');
+      announce(decision === 'approved'
+        ? (v.state === 0 ? 'Room approved — visitor can now complete pre-check' : 'Room booking approved')
+        : 'Room booking declined');
     }
 
     function wireValidation(root) {
@@ -3778,7 +5137,7 @@
 
     function savedVisitors() {
       const map = new Map();
-      const pool = [...visits.filter(v => v.tenant === activeTenantId), ...visits];
+      const pool = visits.filter(v => v.tenant === activeTenantId);
       pool.forEach(v => {
         const key = (v.email || v.name).toLowerCase().trim();
         if (key && !map.has(key)) map.set(key, v);
@@ -3797,6 +5156,23 @@
       if (match.email) f.elements.email.value = match.email;
       f.elements.name.value = match.name;
       f.elements.org.value = match.org;
+
+      const note = $('#autofill-status');
+      if (note) {
+        note.hidden = false;
+        note.innerHTML = '<span>Filled contact details for <strong>' + esc(match.name) + '</strong> (' + esc(match.org) + ').</span> ' +
+          '<button type="button" class="pill-btn" style="height:26px;padding:0 10px;font-size:11.5px;margin-left:6px;" onclick="repeatPreviousVisit(\'' + esc(match.id) + '\')">Repeat previous visit</button>';
+      }
+      modal.querySelectorAll('.saved-chip').forEach(btn => {
+        btn.classList.toggle('is-picked', btn.dataset.savedKey === (match.email || match.name).toLowerCase());
+      });
+      return true;
+    }
+
+    function repeatPreviousVisit(visitId) {
+      const f = $('#inviteform');
+      const match = visits.find(v => v.id === visitId && v.tenant === activeTenantId);
+      if (!f || !match) return;
       if (match.purpose) f.elements.purpose.value = match.purpose;
 
       const t = currentTenant();
@@ -3824,50 +5200,54 @@
       const note = $('#autofill-status');
       if (note) {
         note.hidden = false;
-        note.textContent = '✓ Autofilled saved profile: ' + match.name + ' · ' + match.org;
+        note.innerHTML = 'Copied previous visit details: <strong>' + esc(match.purpose) + '</strong> · ' + esc(match.zone) + ' · Host: ' + esc(match.host || t.host) + ' — review before submitting.';
       }
-      modal.querySelectorAll('.saved-chip').forEach(btn => {
-        btn.classList.toggle('is-picked', btn.dataset.savedKey === (match.email || match.name).toLowerCase());
-      });
-      return true;
     }
 
     function invite(defaultHost) {
       const t = currentTenant();
       const firstPlant = t.plants[0];
-      const opsLead = spaceOpsContact(t);
       const directory = savedVisitors();
-      const quickList = directory.slice(0, 5);
+      const quickList = directory.slice(0, 4);
+      const initDate = registerDay < today ? today : registerDay;
       openDialog('Invite a visitor',
-        '<p class="request-note">' + readable(registerDay) + ' · ' + esc(t.company) + '</p>' +
-        (quickList.length ? '<div class="saved-strip"><span class="cap" style="margin-right:2px;">Saved visitors</span>' +
+        (quickList.length ? '<div class="saved-strip" style="margin-bottom:10px;"><span class="cap" style="margin-right:4px;">Quick fill</span>' +
           quickList.map(sv => '<button type="button" class="saved-chip" data-saved-key="' + esc((sv.email || sv.name).toLowerCase()) + '" onclick="applySavedVisitor(\'' + esc(sv.email || sv.name) + '\')">' + esc(sv.name) + '</button>').join('') +
           '</div>' : '') +
         '<div hidden id="autofill-status" class="autofill-badge" role="status"></div>' +
         '<form id="inviteform">' +
         '<datalist id="saved-emails">' + directory.filter(x => x.email).map(x => '<option value="' + esc(x.email) + '">' + esc(x.name + ' · ' + x.org) + '</option>').join('') + '</datalist>' +
         '<datalist id="saved-names">' + directory.map(x => '<option value="' + esc(x.name) + '">' + esc(x.org) + '</option>').join('') + '</datalist>' +
-        '<label class="field">Visitor email<input type="email" name="email" list="saved-emails" autocomplete="email" maxlength="120" placeholder="Type email or pick a saved visitor" oninput="applySavedVisitor(this.value, this.form)" required></label>' +
-        '<div class="fields">' +
-        '<label class="field">Visitor name<input name="name" list="saved-names" maxlength="65" placeholder="Full name" oninput="applySavedVisitor(this.value, this.form)" required></label>' +
-        '<label class="field">Organisation<input name="org" maxlength="70" placeholder="Company" required></label>' +
+        '<div class="invite-grid-2">' +
+        '<label class="field">Visitor email<input type="email" name="email" list="saved-emails" autocomplete="email" maxlength="120" placeholder="name@company.com" oninput="applySavedVisitor(this.value, this.form)" required></label>' +
+        '<label class="field">Full name<input name="name" list="saved-names" maxlength="65" placeholder="Visitor name" oninput="applySavedVisitor(this.value, this.form)" required></label>' +
         '</div>' +
-        '<div class="fields">' +
+        '<div class="invite-grid-2">' +
+        '<label class="field">Organisation<input name="org" maxlength="70" placeholder="Company" required></label>' +
+        '<label class="field">Purpose<input name="purpose" maxlength="90" placeholder="Calibration review" required></label>' +
+        '</div>' +
+        '<div class="invite-grid-3">' +
+        '<label class="field">Date<input type="date" name="date" min="' + today + '" value="' + initDate + '" onchange="alignEnd(this)" required></label>' +
+        '<label class="field">Arrival<input type="time" name="time" value="15:30" required></label>' +
+        '<label class="field">Room / Zone<select name="zone"><option>Conference Room A</option><option>Boardroom 02</option><option>Meeting room</option><option>Metrology lab</option><option>Assembly hall</option><option>Inspection lab</option></select></label>' +
+        '</div>' +
+        '<details class="invite-more-fold"><summary>More options · ' + esc(firstPlant.name) + ' · ' + esc(firstPlant.gates[0]) + '</summary>' +
+        '<div class="invite-grid-2" style="margin-top:10px;">' +
         '<label class="field">Plant<select name="plantId" onchange="syncInviteGates(this)">' + t.plants.map(p => '<option value="' + p.id + '">' + esc(p.name) + '</option>').join('') + '</select></label>' +
         '<label class="field">Entry gate<select name="gate" id="invite-gate-select">' + firstPlant.gates.map(g => '<option>' + esc(g) + '</option>').join('') + '</select></label>' +
         '</div>' +
-        '<div class="fields">' +
-        '<label class="field">Inviting employee<select name="host">' + t.employees.map(emp => '<option' + (defaultHost && emp.name === defaultHost ? ' selected' : '') + '>' + esc(emp.name) + '</option>').join('') + '</select></label>' +
-        '<label class="field">Room / Access zone<select name="zone"><option>Conference Room A</option><option>Boardroom 02</option><option>Meeting room</option><option>Metrology lab</option><option>Assembly hall</option><option>Inspection lab</option></select></label>' +
-        '</div>' +
-        '<label class="field">Purpose of visit<input name="purpose" maxlength="90" placeholder="Calibration review" required></label>' +
-        '<label class="field">First visit date<input type="date" name="date" min="' + today + '" value="' + (registerDay < today ? today : registerDay) + '" onchange="alignEnd(this)" required></label>' +
-        durationField(registerDay < today ? today : registerDay) +
-        '<label class="field">Arrival time<input type="time" name="time" value="15:30" required></label>' +
-        '<div class="cap" style="margin-top:12px;margin-bottom:6px;">Requirements</div>' +
-        '<label class="check"><input type="checkbox" name="nda" checked>Confidentiality acknowledgement</label>' +
+        '<div class="invite-grid-2" style="margin-bottom:0;">' +
+        '<label class="field">Host<select name="host">' + t.employees.map(emp => '<option' + (defaultHost && emp.name === defaultHost ? ' selected' : '') + '>' + esc(emp.name) + '</option>').join('') + '</select></label>' +
+        '<div>' + durationField(initDate) + '</div>' +
+        '</div></details>' +
+        '<div class="invite-reqs-row">' +
+        '<label class="check"><input type="checkbox" name="nda" checked>Confidentiality NDA</label>' +
         '<label class="check"><input type="checkbox" name="ppe" checked>Safety briefing</label>' +
-        '<button class="pill-btn dark full" style="margin-top:12px;height:38px;">Request Room &amp; Ops approval →</button></form>');
+        '</div>' +
+        '<div style="display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;">' +
+        '<button type="button" class="pill-btn" style="height:42px;padding:0 18px;" onclick="modal.close()">Cancel</button>' +
+        '<button class="pill-btn dark" style="height:42px;justify-content:center;">Request Room &amp; Ops approval →</button>' +
+        '</div></form>', true);
 
       $('#inviteform').onsubmit = e => {
         e.preventDefault();
@@ -3884,12 +5264,12 @@
       const t = currentTenant();
       const opsLead = spaceOpsContact(t);
       openDialog('Sent to Room & Space Ops',
-        '<div class="ops-banner"><strong>Notified ' + esc(opsLead.name) + '</strong><p>Room clearance pending before pass release.</p></div>' +
+        '<div class="ops-banner"><strong>Awaiting review from ' + esc(opsLead.name) + '</strong><p>Room confirmation is required before the visitor can complete pre-check and receive a pass.</p></div>' +
         '<dl class="facts">' +
         '<div><dt>Visitor</dt><dd>' + esc(v.name) + ' (' + esc(v.org) + ')</dd></div>' +
         '<div><dt>Invited by</dt><dd>' + esc(v.host || t.host) + '</dd></div>' +
         '<div><dt>Requested room</dt><dd>' + esc(v.zone) + '</dd></div>' +
-        '<div><dt>Notified team</dt><dd>' + esc(opsLead.role + ' · ' + opsLead.email) + '</dd></div>' +
+        '<div><dt>Assigned reviewer</dt><dd>' + esc(opsLead.name + ' · ' + opsLead.email) + '</dd></div>' +
         '</dl>' +
         '<div class="action-stack" style="margin-top:12px;">' +
         '<button type="button" class="pill-btn dark full" id="go-ops-queue" style="height:36px;">' + (loginRole === 'employee' ? 'Track in Room Ops status →' : 'Review in Room &amp; Ops queue →') + '</button>' +
@@ -3921,16 +5301,17 @@
       if (v.opsApproval !== 'approved') {
         return '<section class="phone">' +
           '<div class="col-header-row"><span class="cap">' + esc(t.company) + '</span><span class="id-badge">' + v.id + '</span></div>' +
-          '<h1>' + (v.opsApproval === 'declined' ? 'Visit hold' : 'Awaiting room clearance') + '</h1>' +
+          '<h1>' + (v.opsApproval === 'declined' ? 'Visit hold' : 'Room confirmation pending') + '</h1>' +
           '<div class="phone-hero"><div><span class="cap">Host: ' + esc(v.host || t.host) + '</span><strong>' + v.time + '</strong><p>' + range(v) + ' · ' + esc(v.zone) + '</p></div>' + stateGlyph(0) + '</div>' +
-          '<div class="ops-banner ' + (v.opsApproval === 'declined' ? 'is-bad' : '') + '"><strong>' + (v.opsApproval === 'declined' ? 'Room booking declined' : 'Pending room clearance') + '</strong>' +
-          '<p>' + (v.opsApproval === 'declined' ? 'Contact your host for a new slot.' : 'Your gate pass will unlock once confirmed.') + '</p></div>' +
+          '<div class="ops-banner ' + (v.opsApproval === 'declined' ? 'is-bad' : '') + '"><strong>' + (v.opsApproval === 'declined' ? 'Room booking declined' : 'Pending room confirmation') + '</strong>' +
+          '<p>' + esc(nextStepFor(v, 'guest')) + '</p></div>' +
           '<details class="visit-fold" open><summary>Visit details</summary>' + facts(v) + '</details></section>';
       }
       if (['pending', 'declined'].includes(v.reply)) return rsvpInner(v);
       let action = '';
       if (v.state === 0) {
         action = '<div class="phone-hero"><div><span class="cap">Scheduled arrival · IST</span><strong>' + v.time + '</strong><p>' + range(v) + ' · ' + esc(gateLabel) + '</p></div>' + stateGlyph(0) + '</div>' +
+          '<p class="request-note" style="margin:0 0 10px;">Complete your pre-check to get your pass.</p>' +
           '<form onsubmit="confirmVisit(event)"><div class="cap" style="margin-bottom:8px;">Before you arrive</div>' +
           (v.nda ? '<label class="check"><input type="checkbox" required>I agree to keep plant drawings and processes confidential.</label>' : '') +
           (v.ppe ? '<label class="check"><input type="checkbox" required>I will wear safety shoes and stay with my host on the shop floor.</label>' : '') +
@@ -3942,15 +5323,18 @@
           '<div class="pass-top"><div class="record-top"><span class="cap">' + esc(gateLabel) + '</span><code>' + v.id + '</code></div>' +
           '<div class="pass-heading"><div class="gate-number">' + esc(gateCode) + '<span>Gate</span></div><div class="ready-mark"><span class="dock-status" style="width:6px;height:6px;"></span>Pass ready</div></div></div>' +
           '<div class="pass-body"><div class="qr-well">' + qr(v.id) + '</div>' +
-          '<p class="center">Present this QR code and your photo ID at ' + esc(gateLabel) + '.</p>' +
+          '<p class="center">Your pass is ready. Bring photo ID to ' + esc(gateLabel) + '.</p>' +
           '<div class="pass-bottom"><strong>' + esc(v.name) + '</strong><span>' + v.time + ' IST · ' + esc(v.zone) + '</span></div></div></article>';
       } else {
-        action = '<div class="phone-hero"><div><span class="cap">Visit status</span><h2>' + labelFor(v) + '</h2><p>' + esc(v.name) + ' · ' + esc(v.zone) + '</p></div>' + stateGlyph(v.state) + '</div>';
+        const last = v.entries?.at(-1);
+        const disc = v.state === 3 && hasDiscrepancy(v);
+        action = '<div class="phone-hero"><div><span class="cap">Visit status</span><h2>' + esc(labelFor(v)) + '</h2><p>' + esc(nextStepFor(v, 'guest')) + '</p></div>' + stateGlyph(v.state) + '</div>' +
+          (disc && last?.note ? '<div class="ops-banner is-warn" style="margin-top:10px;"><strong>Recorded item exception</strong><p>' + esc(last.note) + '</p></div>' : '');
       }
 
       return '<section class="phone">' +
         '<div class="col-header-row"><span class="cap">' + esc(t.company) + '</span><span class="id-badge">' + readable(v.date) + '</span></div>' +
-        '<h1>' + (v.state === 0 ? 'Pre-check-in' : 'Digital entry pass') + '</h1>' +
+        '<h1>' + (v.state === 0 ? 'Pre-check-in' : v.state === 1 ? 'Digital entry pass' : v.state === 2 ? 'Checked in' : 'Visit complete') + '</h1>' +
         action +
         '<details class="visit-fold" ' + (v.state >= 2 ? 'open' : '') + '><summary>Visit details</summary>' +
         '<div style="padding-bottom:8px;"><strong>' + esc(v.name) + '</strong><br><small style="color:var(--muted);">' + esc(v.org) + '</small></div>' +
@@ -3969,8 +5353,10 @@
       const emp = t.employees.find(e => e.id === activeEmpId) || t.employees[0];
       activeEmpId = emp.id;
       const empPlant = plantById(t, emp.plantId);
-      const myVisits = sorted().filter(v => v.host === emp.name);
-      const myReqs = requests.filter(r => r.tenant === activeTenantId && r.host === emp.name);
+      const q = (query || '').trim().toLowerCase();
+      const matchQ = x => !q || (x.name + ' ' + x.org + ' ' + x.id + ' ' + (x.zone || '')).toLowerCase().includes(q);
+      const myVisits = sorted().filter(v => v.host === emp.name && matchQ(v));
+      const myReqs = requests.filter(r => r.tenant === activeTenantId && r.host === emp.name && matchQ(r));
       const onSiteGuest = myVisits.find(v => v.state === 2);
       const activeV = myVisits.find(x => x.id === selected) || myVisits[0];
       if (empTab === 'visits' && activeV) selected = activeV.id;
@@ -3986,7 +5372,7 @@
           (myVisits.map(v => {
             const st = stepFor(v), pct = st === 4 ? 100 : st === 3 ? 68 : 34, ok = v.opsApproval === 'approved';
             const pObj = plantById(t, v.plantId);
-            return '<button type="button" class="pipeline-card ' + (activeV && v.id === activeV.id ? 'active' : '') + '" onclick="selected=\'' + v.id + '\';render()">' +
+            return '<button type="button" class="pipeline-card ' + (activeV && v.id === activeV.id ? 'active' : '') + '" onclick="selected=\'' + v.id + '\';tabletDetailOpen=true;render()">' +
               '<div class="pipeline-meta"><span>' + esc(pObj.code) + '</span><span>|</span><span>' + esc(v.gate || pObj.gates[0]) + '</span><span>|</span><span>' + esc(v.time) + '</span><span>|</span><span>' + esc(v.id) + '</span></div>' +
               '<div class="pipeline-main"><span class="pipeline-id">' + esc(v.name.split(' ')[0]) + ' <span class="pipeline-step-badge">' + st + '</span></span>' +
               '<div class="pipeline-track"><span class="pipeline-track-fill ' + (ok ? 'is-ok' : '') + '" style="width:' + pct + '%"></span><span class="pipeline-track-dot ' + (ok ? 'is-ok' : '') + '" style="left:' + pct + '%"></span></div>' +
@@ -3996,24 +5382,24 @@
           '</div>';
         rightHtml = activeV ? '<div class="record-top"><span class="cap">Space Ops notification</span><span class="id-badge">' + activeV.id + '</span></div>' +
           '<div class="ops-banner ' + (activeV.opsApproval === 'approved' ? 'is-ok' : activeV.opsApproval === 'declined' ? 'is-bad' : '') + '">' +
-          '<strong>' + (activeV.opsApproval === 'approved' ? '✓ Room cleared by ' + esc(opsLead.name) : activeV.opsApproval === 'declined' ? 'Room booking declined' : 'Notified ' + esc(opsLead.name) + ' (' + esc(opsLead.email) + ')') + '</strong>' +
-          '<p>' + (activeV.opsApproval === 'approved' ? 'Gate pass unlocked for your visitor.' : 'Approval from Space & Room Ops is mandatory before the visitor pass is issued.') + '</p></div>' +
+          '<strong>' + (activeV.opsApproval === 'approved' ? '✓ Room approved by ' + esc(opsLead.name) : activeV.opsApproval === 'declined' ? 'Room booking declined' : 'Notified ' + esc(opsLead.name) + ' (' + esc(opsLead.email) + ')') + '</strong>' +
+          '<p>' + esc(nextStepFor(activeV, 'staff')) + '</p></div>' +
           facts(activeV) + checks(activeV) : '<p class="request-note">Select an invite.</p>';
       } else if (empTab === 'requests') {
         leftHtml = '<div class="col-header-row"><div class="col-heading-tabs"><span class="col-heading-title">Inbound requests for ' + esc(emp.name) + '</span><span class="col-heading-sub">' + myReqs.length + ' total</span></div></div>' +
           '<div class="pill-list">' +
-          (myReqs.map(x => '<button type="button" class="visit-pill-row ' + (activeR && x.id === activeR.id ? 'active' : '') + '" onclick="reviewRequest(\'' + x.id + '\')">' +
-            '<div class="row-main"><div class="row-avatar">' + esc(initials(x)) + '</div><div class="row-text"><strong>' + esc(x.name) + '</strong><small>' + esc(x.org) + ' · ' + requestLabels[x.stage] + '</small></div></div>' +
-            '<div class="row-right"><span class="row-time">' + x.time + '</span><span class="status-chip ' + (x.stage === 'approved' ? 'st-2' : x.stage === 'declined' ? 'st-declined' : 'st-0') + '">' + x.stage + '</span></div></button>').join('') || '<p class="request-note">No inbound requests assigned to ' + esc(emp.name) + '.</p>') +
+          (myReqs.map(x => '<button type="button" class="visit-pill-row ' + (activeR && x.id === activeR.id ? 'active' : '') + '" onclick="reviewId=\'' + x.id + '\';tabletDetailOpen=true;render()">' +
+            '<div class="row-main"><div class="row-avatar">' + esc(initials(x)) + '</div><div class="row-text"><strong>' + esc(x.name) + '</strong><small>' + esc(x.org) + ' · ' + esc(requestStatusFor(x, 'staff')) + '</small></div></div>' +
+            '<div class="row-right"><span class="row-time">' + x.time + '</span><span class="status-chip ' + (x.stage === 'approved' ? 'st-2' : x.stage === 'declined' ? 'st-declined' : 'st-0') + '">' + esc(requestLabels[x.stage]) + '</span></div></button>').join('') || '<p class="request-note">No inbound requests assigned to ' + esc(emp.name) + '.</p>') +
           '</div>';
         rightHtml = activeR ? '<div class="record-top"><span class="cap">Host decision</span><span class="id-badge">' + activeR.id + '</span></div>' +
           '<div class="profile"><div class="initials">' + esc(initials(activeR)) + '</div><div><h2>' + esc(activeR.name) + '</h2><p>' + esc(activeR.org) + '</p></div></div>' +
           '<dl class="facts"><div><dt>Date</dt><dd>' + esc(requestRange(activeR)) + ' · ' + esc(activeR.proposedTime || activeR.time) + '</dd></div><div><dt>Purpose</dt><dd>' + esc(activeR.purpose) + '</dd></div></dl>' +
-          (activeR.stage === 'pending' ? accessSettings(activeR) + '<button class="pill-btn dark full" style="height:36px;" onclick="hostDecision(\'approve\')">Approve &amp; send to Room Ops</button><div class="choices"><button class="pill-btn" onclick="suggestTime()">Suggest time</button><button class="pill-btn" onclick="hostDecision(\'decline\')">Decline</button></div>' : '<p class="pending">' + requestLabels[activeR.stage] + '</p>') : '<p class="request-note">Select a request.</p>';
+          (activeR.stage === 'pending' ? accessSettings(activeR) + '<button class="pill-btn dark full" style="height:36px;" onclick="hostDecision(\'approve\')">Approve &amp; send to Room Ops</button><div class="choices"><button class="pill-btn" onclick="suggestTime()">Suggest time</button><button class="pill-btn" onclick="hostDecision(\'decline\')">Decline</button></div>' : '<div class="ops-banner"><strong>' + esc(requestLabels[activeR.stage]) + '</strong><p>' + esc(requestStatusFor(activeR, 'staff')) + '</p></div>') : '<p class="request-note">Select a request.</p>';
       } else {
         leftHtml = '<div class="col-header-row"><div class="col-heading-tabs"><span class="col-heading-title">My invited &amp; scheduled guests</span><span class="col-heading-sub">' + myVisits.length + ' visitors</span></div><span class="col-meta-tag">Room · Status</span></div>' +
           '<div class="pill-list">' +
-          (myVisits.map(v => '<button type="button" class="visit-pill-row ' + (activeV && v.id === activeV.id ? 'active' : '') + '" onclick="selected=\'' + v.id + '\';render()">' +
+          (myVisits.map(v => '<button type="button" class="visit-pill-row ' + (activeV && v.id === activeV.id ? 'active' : '') + '" onclick="selected=\'' + v.id + '\';tabletDetailOpen=true;render()">' +
             '<div class="row-main"><div class="row-avatar">' + esc(initials(v)) + '</div><div class="row-text"><strong>' + esc(v.name) + '</strong><small>' + esc(v.org) + ' · ' + esc(v.zone) + '</small></div></div>' +
             '<div class="row-right"><span class="row-time">' + v.time + '</span>' + status(v) + '</div></button>').join('') || '<p class="request-note">No visitors scheduled under ' + esc(emp.name) + ' yet.</p>') +
           '</div>';
@@ -4025,16 +5411,12 @@
         '<div class="sheet-title-wrap"><h1 class="sheet-title">Welcome, ' + esc(emp.name.split(' ')[0]) + '</h1><span class="sheet-tenant-tag">' + esc(emp.role) + ' · ' + esc(empPlant.name) + '</span></div>' +
         '<div class="sheet-actions"><button type="button" class="pill-btn dark" onclick="invite(\'' + esc(emp.name) + '\')">＋ Invite visitor</button></div>' +
         '</header>' +
-        '<div class="toolbar-row"><div class="toolbar-pills">' +
-        '<select class="select-pill" aria-label="Active employee login" onchange="activeEmpId=this.value;render()">' +
-        t.employees.map(e => '<option value="' + e.id + '"' + (e.id === emp.id ? ' selected' : '') + '>Signed in: ' + esc(e.name) + ' (' + esc(e.role) + ')</option>').join('') +
-        '</select>' +
+        '<div class="toolbar-row"><div class="toolbar-pills">' + dateControl() + '</div>' +
+        '<label class="search-pill">' + icon('search') + '<input type="search" aria-label="Search visitors" placeholder="Find visitor or ID" value="' + esc(query) + '" oninput="query=this.value;render()"></label>' +
         '</div>' +
-        (onSiteGuest ? '<span class="status-chip st-2"><i class="dot green"></i>Escort alert: ' + esc(onSiteGuest.name) + ' at ' + esc(onSiteGuest.gate || empPlant.gates[0]) + '</span>' : '') +
-        '</div>' +
-        '<div class="sheet-split" style="border-top:1px solid var(--line);">' +
+        '<div class="sheet-split has-tablet-nav ' + (tabletDetailOpen ? 'is-detail-open' : '') + '" style="border-top:1px solid var(--line);">' +
         '<div class="split-col-left">' + leftHtml + '</div>' +
-        '<aside class="split-col-right">' + rightHtml + '</aside>' +
+        '<aside class="split-col-right"><button type="button" class="pill-btn mobile-back-btn" onclick="closeTabletDetail()">← Back to list</button>' + rightHtml + '</aside>' +
         '</div></section></div>';
     }
 
@@ -4077,12 +5459,13 @@
           '<div class="row-main"><div class="row-avatar">' + esc(initials(x)) + '</div><div class="row-text"><strong>' + esc(x.purpose) + '</strong><small>' + esc(x.zone) + ' · Host: ' + esc(x.host || t.host) + '</small></div></div>' +
           '<div class="row-right"><span class="row-time">' + x.time + '</span>' + status(x) + '</div></button>').join('') || '<p class="request-note">No upcoming visits under your account yet.</p>') +
         myGuestReqs.map(r => '<button type="button" class="visit-pill-row ' + (guestPortalTab === 'request' && guestRequestId === r.id ? 'active' : '') + '" onclick="guestPortalTab=\'request\';guestRequestId=\'' + r.id + '\';render()">' +
-          '<div class="row-main"><div class="row-avatar">' + esc(initials(r)) + '</div><div class="row-text"><strong>' + esc(r.purpose) + '</strong><small>' + readable(r.date) + ' · ' + requestLabels[r.stage] + '</small></div></div>' +
-          '<div class="row-right"><span class="status-chip st-0"><i class="dot orange"></i>' + esc(r.stage) + '</span></div></button>').join('') +
+          '<div class="row-main"><div class="row-avatar">' + esc(initials(r)) + '</div><div class="row-text"><strong>' + esc(r.purpose) + '</strong><small>' + readable(r.date) + ' · ' + esc(requestStatusFor(r, 'guest')) + '</small></div></div>' +
+          '<div class="row-right"><span class="status-chip st-0"><i class="dot orange"></i>' + esc(requestLabels[r.stage]) + '</span></div></button>').join('') +
         '</div>' +
         (v ? '<div class="setup-box" style="margin-top:14px;">' +
-          '<span class="cap">Entry &amp; compliance status</span>' +
-          '<div style="margin-top:8px;">' + checks(v) + '</div>' +
+          '<span class="cap">Next step</span>' +
+          '<p class="request-note" style="margin:6px 0 8px;color:var(--ink);font-weight:500;">' + esc(nextStepFor(v, 'guest')) + '</p>' +
+          '<div style="margin-top:6px;">' + checks(v) + '</div>' +
           '<dl class="facts" style="margin-top:8px;">' +
           '<div><dt>Entry gate</dt><dd>' + esc(p.name + ' · ' + (v.gate || p.gates[0])) + '</dd></div>' +
           '<div><dt>Requirement</dt><dd>Valid photo ID at ' + esc(v.gate || p.gates[0]) + '</dd></div>' +
@@ -4102,74 +5485,183 @@
       return (Date.now() - Date.parse(entryIn)) > 4 * 3600 * 1000;
     }
 
+    function selectGateRow(id) {
+      selected = id;
+      tabletDetailOpen = true;
+      render();
+      if (window.innerWidth <= 1080) {
+        const backBtn = $('.gate-record .mobile-back-btn');
+        if (backBtn?.focus) backBtn.focus();
+      } else {
+        const btn = $('#gate-row-' + id);
+        if (btn?.focus) btn.focus();
+      }
+    }
+
+    function openMusterRosterModal(scopeAll) {
+      const t = currentTenant();
+      const activePlant = gatePlantFilter === 'all' ? null : plantById(t, gatePlantFilter);
+      const onSiteAll = sorted().filter(v => v.state === 2);
+      const onSiteScoped = onSiteAll.filter(v =>
+        (gatePlantFilter === 'all' || v.plantId === gatePlantFilter) &&
+        (gateGateFilter === 'all' || gateLabelFor(v) === gateGateFilter)
+      );
+      const rowsList = scopeAll ? onSiteAll : onSiteScoped;
+      const scopeLabel = scopeAll
+        ? 'All plants (' + t.company + ')'
+        : (gateGateFilter !== 'all' ? gateGateFilter : (activePlant ? activePlant.name : 'All gates'));
+
+      const tableHtml = rowsList.length
+        ? '<div class="muster-table-wrap"><table class="muster-table"><thead><tr><th>Visitor</th><th>Organisation</th><th>Gate &amp; Zone</th><th>Host</th><th>Checked in</th></tr></thead><tbody>' +
+          rowsList.map(v => {
+            const entryIn = v.entries?.at(-1)?.in;
+            return '<tr><td><strong>' + esc(v.name) + '</strong><br><small style="color:var(--muted);">' + esc(v.id) + '</small></td>' +
+              '<td>' + esc(v.org) + '</td>' +
+              '<td>' + esc(gateLabelFor(v)) + '<br><small style="color:var(--muted);">' + esc(v.zone) + '</small></td>' +
+              '<td>' + esc(v.host || t.host) + '</td>' +
+              '<td>' + esc(entryIn ? clock(entryIn) + ' IST' : v.time + ' IST') + (isOverstay(v) ? ' <span style="color:var(--red-ink);font-weight:600;">(Overstay)</span>' : '') + '</td></tr>';
+          }).join('') + '</tbody></table></div>'
+        : '<div class="setup-box" style="margin:12px 0;text-align:center;"><p class="request-note" style="margin:0;">No visitors currently on site for ' + esc(scopeLabel) + '.</p></div>';
+
+      openDialog('Emergency muster roster',
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
+        '<p class="request-note" style="margin:0;"><strong>' + rowsList.length + ' on-site</strong> · Scope: ' + esc(scopeLabel) + '</p>' +
+        '<div style="display:flex;gap:6px;">' +
+        '<button type="button" class="pill-btn ' + (!scopeAll ? 'dark' : '') + '" style="height:28px;font-size:11.5px;" onclick="openMusterRosterModal(false)">Current terminal (' + onSiteScoped.length + ')</button>' +
+        '<button type="button" class="pill-btn ' + (scopeAll ? 'dark' : '') + '" style="height:28px;font-size:11.5px;" onclick="openMusterRosterModal(true)">All company sites (' + onSiteAll.length + ')</button>' +
+        '</div></div>' +
+        tableHtml +
+        '<div class="action-stack">' +
+        '<button type="button" class="pill-btn dark full" style="height:38px;" onclick="downloadMusterCsv(' + Boolean(scopeAll) + ')">Download muster CSV (' + rowsList.length + ') ↓</button>' +
+        '<button type="button" class="pill-btn full" onclick="modal.close()">Close</button>' +
+        '</div>');
+    }
+
+    function downloadMusterCsv(scopeAll) {
+      const t = currentTenant();
+      const onSiteAll = sorted().filter(v => v.state === 2);
+      const list = scopeAll ? onSiteAll : onSiteAll.filter(v =>
+        (gatePlantFilter === 'all' || v.plantId === gatePlantFilter) &&
+        (gateGateFilter === 'all' || gateLabelFor(v) === gateGateFilter)
+      );
+      const cell = val => '"' + String(val ?? '').replace(/"/g, '""') + '"';
+      const header = ['Pass ID', 'Visitor Name', 'Organisation', 'Plant', 'Gate', 'Access Zone', 'Host', 'Checked In (IST)', 'Overstay (>4h)'];
+      const lines = [header.map(cell).join(',')].concat(list.map(v => {
+        const entryIn = v.entries?.at(-1)?.in;
+        return [
+          v.id,
+          v.name,
+          v.org,
+          plantById(t, v.plantId).name,
+          gateLabelFor(v),
+          v.zone,
+          v.host || t.host,
+          entryIn ? clock(entryIn) : v.time,
+          isOverstay(v) ? 'Yes' : 'No'
+        ].map(cell).join(',');
+      }));
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'nordic-muster-roster-' + today + '.csv';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      announce('Downloaded muster CSV (' + list.length + ' on-site visitors)');
+    }
+
     function gate() {
       const t = currentTenant();
       const activePlant = gatePlantFilter === 'all' ? null : plantById(t, gatePlantFilter);
       const gateChoices = activePlant ? activePlant.gates : t.plants.flatMap(p => p.gates);
       if (gateGateFilter !== 'all' && !gateChoices.includes(gateGateFilter)) gateGateFilter = 'all';
+      const activeGateLabel = gateGateFilter !== 'all' ? gateGateFilter : (activePlant ? activePlant.name + ' (all gates)' : 'All plant gates');
 
       const scopedVisits = sorted().filter(v =>
         (gatePlantFilter === 'all' || v.plantId === gatePlantFilter) &&
-        (gateGateFilter === 'all' || (v.gate || plantById(t, v.plantId).gates[0]) === gateGateFilter)
+        (gateGateFilter === 'all' || gateLabelFor(v) === gateGateFilter)
       );
       const list = scopedVisits.filter(v =>
         gateFilter === 'Arrivals' ? within(v, today) && v.state < 2 && v.opsApproval === 'approved' && v.reply !== 'declined'
           : gateFilter === 'On site' ? v.state === 2
-            : (v.state === 3 || (v.entries && v.entries.length) || v.opsApproval === 'declined')
+            : gateFilter === 'Overstays' ? isOverstay(v)
+              : (v.state === 3 || (v.entries && v.entries.length) || v.opsApproval === 'declined')
       );
       const v = list.find(x => x.id === selected) || list[0];
       if (v) selected = v.id;
 
       const arrCount = scopedVisits.filter(v => within(v, today) && v.state < 2 && v.opsApproval === 'approved' && v.reply !== 'declined').length;
+      const expectedTodayCount = scopedVisits.filter(v => within(v, today) && v.state < 2 && v.reply !== 'declined').length;
+      const pendingRoomCount = Math.max(0, expectedTodayCount - arrCount);
       const siteCount = scopedVisits.filter(v => v.state === 2).length;
       const overstayCount = scopedVisits.filter(v => isOverstay(v)).length;
-      const logCount = scopedVisits.filter(v => v.state === 3 || (v.entries && v.entries.length) || v.opsApproval === 'declined').length;
       const hostEmp = v ? t.employees.find(e => e.name === (v.host || t.host)) : null;
+
+      const gateStatusCls = v
+        ? (isOverstay(v) || v.opsApproval === 'declined' || v.reply === 'declined' ? 'is-bad'
+          : (hasDiscrepancy(v) || v.opsApproval === 'pending' || v.state === 0) ? 'is-warn'
+            : (v.state === 1 || v.state === 2 || v.state === 3) ? 'is-ok' : '')
+        : '';
 
       return '<div class="app-window">' + companyDock() + rail('gate') + '<section class="workspace-sheet">' +
         '<header class="sheet-header">' +
-        '<div class="sheet-title-wrap"><h1 class="sheet-title">Gate terminal</h1><span class="sheet-tenant-tag">' + esc(t.company) + ' · ' + esc(activePlant ? activePlant.name : 'All plants (' + tenantGateCount(t) + ' gates)') + '</span></div>' +
-        '<div class="sheet-actions"><button type="button" class="pill-btn" onclick="logWalkIn()">＋ Log walk-in</button><button type="button" class="pill-btn dark" onclick="scanPass()">' + icon('qr') + 'Scan QR pass</button></div>' +
-        '</header>' +
-        '<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:0 24px 12px;">' +
-        '<button type="button" style="text-align:left;cursor:pointer;background:#FAFAFB;border:1px solid var(--line);border-radius:12px;padding:12px 14px;" onclick="gateFilter=\'On site\';render()"><span class="cap">Active on-site</span><strong style="font-size:22px;display:block;margin-top:4px;color:var(--ink);">' + siteCount + '</strong></button>' +
-        '<button type="button" style="text-align:left;cursor:pointer;background:#FAFAFB;border:1px solid var(--line);border-radius:12px;padding:12px 14px;" onclick="gateFilter=\'Arrivals\';render()"><span class="cap">Confirmed arrivals</span><strong style="font-size:22px;display:block;margin-top:4px;color:var(--ink);">' + arrCount + '</strong></button>' +
-        '<button type="button" style="text-align:left;cursor:pointer;background:' + (overstayCount ? '#FFF5F5' : '#FAFAFB') + ';border:1px solid ' + (overstayCount ? 'var(--red-line)' : 'var(--line)') + ';border-radius:12px;padding:12px 14px;" onclick="gateFilter=\'On site\';render()"><span class="cap">Overstays</span><strong style="font-size:22px;display:block;margin-top:4px;color:' + (overstayCount ? 'var(--red-ink)' : 'var(--ink)') + ';">' + overstayCount + '</strong></button>' +
-        '<button type="button" style="text-align:left;cursor:pointer;background:#FAFAFB;border:1px solid var(--line);border-radius:12px;padding:12px 14px;" onclick="announce(\'Muster roll exported: \' + ' + siteCount + ' + \' on-site visitors\')"><span class="cap">Emergency muster</span><strong style="font-size:14px;display:block;margin-top:8px;color:var(--ink);">Export roster (' + siteCount + ') ↗</strong></button>' +
-        '</div>' +
-        '<div class="toolbar-row"><div class="toolbar-pills">' +
-        '<select class="select-pill" aria-label="Filter by plant" onchange="gatePlantFilter=this.value;gateGateFilter=\'all\';render()">' +
-        '<option value="all"' + (gatePlantFilter === 'all' ? ' selected' : '') + '>All plants (' + t.plants.length + ')</option>' +
-        t.plants.map(p => '<option value="' + p.id + '"' + (gatePlantFilter === p.id ? ' selected' : '') + '>' + esc(p.name) + '</option>').join('') +
-        '</select>' +
-        '<select class="select-pill" aria-label="Filter by entry gate" onchange="gateGateFilter=this.value;render()">' +
+        '<div class="sheet-title-wrap"><h1 class="sheet-title">Gate Console</h1>' +
+        '<select class="select-pill" aria-label="Active gate" style="height:32px;font-size:12.5px;" onchange="gateGateFilter=this.value;tabletDetailOpen=false;render()">' +
         '<option value="all"' + (gateGateFilter === 'all' ? ' selected' : '') + '>All gates (' + gateChoices.length + ')</option>' +
         gateChoices.map(g => '<option value="' + esc(g) + '"' + (gateGateFilter === g ? ' selected' : '') + '>' + esc(g) + '</option>').join('') +
-        '</select>' +
-        '</div><form class="lookup" onsubmit="lookup(event)">' +
-        '<label class="search-pill">' + icon('search') + '<input name="q" aria-label="Visitor name or pass ID" required placeholder="Scan pass ID (e.g. NV-2403) or enter visitor name"></label>' +
-        '<button class="pill-btn">Verify pass</button>' +
+        '</select></div>' +
+        '<div class="sheet-actions">' +
+        '<button type="button" class="pill-btn" onclick="openMusterRosterModal(false)">Emergency muster (' + siteCount + ')</button>' +
+        '</div></header>' +
+        '<div class="gate-primary-dock">' +
+        '<button type="button" class="pill-btn dark gate-cta-scan" onclick="scanPass()">' + icon('qr') + 'Scan QR pass</button>' +
+        '<button type="button" class="pill-btn gate-cta-walkin" onclick="logWalkIn()">＋ Log walk-in</button>' +
+        '<form class="gate-command-lookup" onsubmit="lookup(event)">' +
+        '<label class="search-pill">' + icon('search') + '<input name="q" aria-label="Enter Pass ID or visitor name" required placeholder="Type Pass ID (NV-2403) or visitor name…"></label>' +
+        '<button class="pill-btn gate-lookup-btn">Find</button>' +
         '</form></div>' +
+        '<div class="gate-command-bar">' +
+        '<div class="gate-queue-tabs" role="tablist" aria-label="Gate queue filter">' +
+        '<button type="button" class="gate-queue-tab ' + (gateFilter === 'Arrivals' ? 'is-active' : '') + '" onclick="gateFilter=\'Arrivals\';tabletDetailOpen=false;render()">Arrivals <span class="gate-queue-count">' + arrCount + '</span></button>' +
+        '<button type="button" class="gate-queue-tab ' + (gateFilter === 'On site' ? 'is-active' : '') + '" onclick="gateFilter=\'On site\';tabletDetailOpen=false;render()">On site <span class="gate-queue-count">' + siteCount + '</span></button>' +
+        (overstayCount ? '<button type="button" class="gate-queue-tab is-alert ' + (gateFilter === 'Overstays' ? 'is-active' : '') + '" onclick="gateFilter=\'Overstays\';tabletDetailOpen=false;render()">Overstays <span class="gate-queue-count">' + overstayCount + '</span></button>' : '') +
+        '<button type="button" class="gate-queue-tab ' + (gateFilter === 'History' ? 'is-active' : '') + '" onclick="gateFilter=\'History\';tabletDetailOpen=false;render()">Checked out</button>' +
+        '</div></div>' +
         '<div role="status" id="lookupmsg"></div>' +
-        '<div class="sheet-split" style="border-top:1px solid var(--line);">' +
+        '<div class="sheet-split has-tablet-nav ' + (tabletDetailOpen ? 'is-detail-open' : '') + '" style="border-top:1px solid var(--line);">' +
         '<div class="split-col-left">' +
         '<div class="col-header-row"><div class="col-heading-tabs"><span class="col-heading-title">' + esc(gateFilter) + ' queue</span><span class="col-heading-sub">' + list.length + ' records</span></div><span class="col-meta-tag">Gate · Status</span></div>' +
         '<div class="pill-list">' +
-        (list.map(x => '<button type="button" class="visit-pill-row ' + (x.id === selected ? 'active' : '') + '" onclick="selected=\'' + x.id + '\';render()">' +
-          '<div class="row-main"><div class="row-avatar">' + esc(initials(x)) + '</div><div class="row-text"><strong>' + esc(x.name) + '</strong><small>' + esc(x.org) + ' · ' + esc(x.gate || plantById(t, x.plantId).gates[0]) + '</small></div></div>' +
-          '<div class="row-right"><span class="row-time">' + x.time + '</span>' + (isOverstay(x) ? '<span class="status-chip st-declined">Overstay</span>' : status(x)) + '</div></button>').join('') || '<p class="request-note">No visitors in this queue.</p>') +
+        (list.map(x => '<button type="button" id="gate-row-' + x.id + '" class="visit-pill-row ' + (x.id === selected ? 'active' : '') + '" onclick="selectGateRow(\'' + x.id + '\')">' +
+          '<div class="row-main"><div class="row-avatar">' + esc(initials(x)) + '</div><div class="row-text"><strong>' + esc(x.name) + '</strong><small>' + esc(x.org) + ' · ' + esc(gateLabelFor(x)) + '</small></div></div>' +
+          '<div class="row-right"><span class="row-time">' + x.time + '</span>' + (isOverstay(x) ? '<span class="status-chip st-declined">Overstay</span>' : status(x)) + '</div></button>').join('') ||
+          '<div class="setup-box" style="text-align:center;padding:20px 14px;"><p class="request-note" style="margin:0 0 8px;">No visitors in ' + esc(gateFilter.toLowerCase()) + ' for ' + esc(activeGateLabel) + '.</p>' +
+          (gateFilter === 'Overstays' ? '<button type="button" class="pill-btn" onclick="gateFilter=\'On site\';render()">View all on-site visitors</button>' : (gateGateFilter !== 'all' || gatePlantFilter !== 'all' ? '<button type="button" class="pill-btn" onclick="gatePlantFilter=\'all\';gateGateFilter=\'all\';render()">Show all plants &amp; gates</button>' : '')) +
+          '</div>') +
         '</div></div>' +
         '<aside class="split-col-right gate-record">' +
+        '<button type="button" class="pill-btn mobile-back-btn" onclick="closeTabletDetail()">← Back to ' + esc(gateFilter.toLowerCase()) + '</button>' +
         (v ? '<div class="record-top"><span class="cap">Gate record</span><span class="id-badge">' + v.id + '</span></div>' +
-          '<div class="profile"><div class="initials">' + esc(initials(v)) + '</div><div><h2>' + esc(v.name) + '</h2><p>' + esc(v.org) + '</p></div></div>' +
-          (isOverstay(v) ? '<div class="ops-banner is-bad" style="margin-bottom:10px;"><strong>Time expired · Still on site</strong><p>Contact visitor or host to confirm checkout.</p></div>' : stateBand(v)) +
-          '<dl class="facts" style="margin-bottom:10px;">' +
-          '<div><dt>Visitor contact</dt><dd>' + esc(v.phone || '+91 98204 ' + String(1000 + Number(v.id.slice(3)) % 8999)) + '</dd></div>' +
+          '<div class="profile"><div class="initials">' + esc(initials(v)) + '</div><div><h2>' + esc(v.name) + '</h2><p>' + esc(v.org) + ' · ' + esc(v.zone) + '</p></div></div>' +
+          (isOverstay(v)
+            ? '<div class="gate-status-strip is-bad"><div><strong>Overstay (&gt; 4h policy) · Still on site</strong><p>Contact visitor or host (' + esc(v.host || t.host) + ') to confirm checkout.</p></div></div>'
+            : '<div class="gate-status-strip ' + gateStatusCls + '"><div><strong>' + esc(labelFor(v)) + '</strong><p>' + esc(nextStepFor(v, 'staff')) + '</p></div></div>') +
+          '<div class="gate-stepper" aria-label="Gate check-in steps">' +
+            '<span class="gate-stepper-item is-done"><span class="gate-stepper-dot"></span>1. Pass</span><span>→</span>' +
+            '<span class="gate-stepper-item ' + (v.state >= 2 ? 'is-done' : 'is-now') + '"><span class="gate-stepper-dot"></span>2. Photo ID</span><span>→</span>' +
+            '<span class="gate-stepper-item ' + (v.state >= 2 ? 'is-done' : 'is-now') + '"><span class="gate-stepper-dot"></span>3. Items</span><span>→</span>' +
+            '<span class="gate-stepper-item ' + (v.state >= 2 ? 'is-done' : '') + '"><span class="gate-stepper-dot"></span>4. Access</span>' +
+          '</div>' +
+          entryPanel(v) +
+          '<dl class="facts" style="margin-top:12px;margin-bottom:10px;">' +
+          '<div><dt>Visitor phone</dt><dd>' + (v.phone ? esc(v.phone) : '<span style="color:var(--muted);">No phone number provided</span>') + '</dd></div>' +
           '<div><dt>Host / Escort</dt><dd>' + esc(v.host || t.host) + (hostEmp ? ' · ' + esc(hostEmp.email) : '') + '</dd></div>' +
-          '<div><dt>Plant &amp; gate</dt><dd>' + esc(plantById(t, v.plantId).name + ' · ' + (v.gate || plantById(t, v.plantId).gates[0])) + '</dd></div>' +
+          '<div><dt>Plant &amp; gate</dt><dd>' + esc(plantById(t, v.plantId).name + ' · ' + gateLabelFor(v)) + '</dd></div>' +
           '</dl>' +
           '<div class="cap" style="margin-bottom:4px;">Compliance checks</div>' +
-          checks(v) + entryPanel(v) + ledger(v)
+          checks(v) + ledger(v)
           : '<p class="request-note">Select a visitor or scan a pass.</p>') +
         '</aside></div></section></div>';
     }
@@ -4479,13 +5971,31 @@
         '<label class="field">Access zone<select name="zone"><option>Gate Reception</option><option>Material Bay</option><option>Meeting room</option></select></label>' +
         '</div>' +
         '<label class="field">Purpose<input name="purpose" maxlength="90" placeholder="Material delivery / urgent drop-in" required></label>' +
-        '<label class="check"><input type="checkbox" name="idmatch" required>Photo ID verified &amp; NDA / safety acknowledged on gate tablet</label>' +
-        '<button class="pill-btn accent full" style="margin-top:12px;height:38px;">Check in walk-in &amp; notify host →</button></form>');
+        '<div class="cap" style="margin-top:10px;">Belongings at entry</div>' +
+        '<div class="choice-grid">' +
+        '<label class="choice-card"><input type="radio" name="declaration" value="none" checked onchange="setItemModeValue(this.value)">No items carried</label>' +
+        '<label class="choice-card"><input type="radio" name="declaration" value="items" onchange="setItemModeValue(this.value)">Record items</label>' +
+        '<label class="choice-card"><input type="radio" name="declaration" value="unrecorded" onchange="setItemModeValue(this.value)">Not recorded</label>' +
+        '</div>' +
+        '<div hidden id="items-panel" style="margin-top:10px;"><div id="item-rows"></div><button type="button" class="pill-btn" onclick="addItem()">＋ Add item</button></div>' +
+        '<div class="cap" style="margin-top:12px;margin-bottom:6px;">Gate checks</div>' +
+        '<label class="check"><input type="checkbox" name="idmatch" required>Photo ID verified against visitor</label>' +
+        '<label class="check"><input type="checkbox" name="briefing" required>Confidentiality &amp; safety briefing acknowledged on gate tablet</label>' +
+        '<p role="status" id="walkin-error" style="color:var(--red-ink);font-size:12px;"></p>' +
+        '<button class="pill-btn accent full" style="margin-top:10px;height:38px;">Check in walk-in &amp; notify host →</button></form>');
 
       $('#walkin-form').onsubmit = e => {
         e.preventDefault();
         const f = new FormData(e.target), v = Object.fromEntries(f);
-        if (!v.name || !f.has('idmatch')) return;
+        if (!v.name || !f.has('idmatch') || !f.has('briefing')) return;
+        const decl = f.get('declaration') || 'unrecorded';
+        const names = f.getAll('itemName'), qty = f.getAll('quantity'), serial = f.getAll('serial');
+        const items = names.map((n, i) => ({ name: n.trim(), qty: Number(qty[i]), serial: serial[i].trim() }));
+        if (decl === 'items' && (!items.length || items.some(x => !x.name || !Number.isInteger(x.qty) || x.qty < 1 || x.qty > 999))) {
+          const err = $('#walkin-error');
+          if (err) err.textContent = 'Add an item description and valid quantity, or select another belongings option.';
+          return;
+        }
         const nowIso = new Date().toISOString();
         const id = 'NV-' + (Math.max(2400, ...visits.map(a => Number(a.id.slice(3)))) + 1);
         const rec = {
@@ -4506,15 +6016,15 @@
           walkIn: true,
           state: 2,
           tenant: activeTenantId,
-          entries: [{ day: today, in: nowIso, items: [] }]
+          entries: [{ day: today, in: nowIso, itemsStatus: decl, items: decl === 'items' ? items : [] }]
         };
         visits.push(rec);
         selected = rec.id;
         gateFilter = 'On site';
         save(); modal.close(); render();
-        announce('Walk-in checked in — host ' + rec.host + ' notified');
+        announce(rec.name + ' (walk-in) checked in at ' + rec.gate + ' at ' + clock(nowIso) + ' IST');
         const msg = $('#lookupmsg');
-        if (msg) msg.textContent = rec.name + ' (walk-in) checked in at ' + rec.gate + '.';
+        if (msg) { msg.className = 'is-ok'; msg.textContent = rec.name + ' (walk-in) checked in at ' + rec.gate + ' at ' + clock(nowIso) + ' IST.'; }
       };
     }
     function lookup(e) { e.preventDefault(); findPass(new FormData(e.target).get('q')); }
@@ -4528,7 +6038,11 @@
     function labelFor(v) {
       if (v.opsApproval === 'declined') return 'Room Ops declined';
       if (v.opsApproval === 'pending') return 'Awaiting Room Ops';
-      return v.reply === 'declined' ? 'Declined' : v.reply === 'pending' ? 'Awaiting RSVP' : v.state === 0 ? 'Pre-check-in' : labels[v.state];
+      if (v.reply === 'declined') return 'Declined';
+      if (v.reply === 'pending') return 'Awaiting RSVP';
+      if (v.state === 0) return 'Awaiting pre-check';
+      if (v.state === 3 && hasDiscrepancy(v)) return 'Checked out · Exception';
+      return labels[v.state];
     }
     function durationField(date) {
       return '<label class="check"><input type="checkbox" onchange="toggleDuration(this)">Multi-day visit</label><label hidden class="field end-field">Last visit date<input type="date" name="endDate" min="' + date + '" value="' + date + '" disabled></label>';
@@ -4546,9 +6060,10 @@
     function reviewMail(id) {
       const v = get(id);
       const t = currentTenant();
+      const hostName = v.host || t.host;
       openDialog('Invitation sent',
         '<dl class="facts"><div><dt>To</dt><dd>' + esc(v.email || 'Guest') + '</dd></div><div><dt>Subject</dt><dd>Visit invitation · ' + esc(t.company) + '</dd></div></dl>' +
-        '<p class="request-note">Hello ' + esc(v.name) + ', ' + esc(t.host) + ' has scheduled your visit for <strong>' + esc(v.purpose) + '</strong> on ' + range(v) + ' at ' + v.time + ' IST (' + esc(v.zone) + ').</p>' +
+        '<p class="request-note">Hello ' + esc(v.name) + ', ' + esc(hostName) + ' has scheduled your visit for <strong>' + esc(v.purpose) + '</strong> on ' + range(v) + ' at ' + v.time + ' IST (' + esc(v.zone) + ').</p>' +
         '<button class="pill-btn dark full" id="review-invite" style="height:36px;">Close</button>');
       $('#review-invite').onclick = () => modal.close();
     }
@@ -4562,9 +6077,10 @@
 
     function rsvpInner(v) {
       const t = currentTenant();
+      const hostName = v.host || t.host;
       return '<section class="phone"><div class="col-header-row"><span class="cap">' + esc(t.company) + '</span><span class="id-badge">Invitation</span></div>' +
         '<h1>' + (v.reply === 'declined' ? 'Invitation declined' : 'You’re invited') + '</h1>' +
-        '<div class="phone-hero"><div><span class="cap">Host: ' + esc(t.host) + '</span><strong>' + v.time + '</strong><p>' + range(v) + ' · IST</p></div>' + stateGlyph(0) + '</div>' +
+        '<div class="phone-hero"><div><span class="cap">Host: ' + esc(hostName) + '</span><strong>' + v.time + '</strong><p>' + range(v) + ' · IST</p></div>' + stateGlyph(0) + '</div>' +
         '<h2>' + esc(v.name) + '</h2>' + facts(v) +
         (v.reply === 'pending'
           ? '<div class="action-stack"><button class="pill-btn accent full" onclick="replyToInvite(true)">Accept invitation</button><button class="pill-btn full" onclick="replyToInvite(false)">Decline</button></div>'
@@ -4582,35 +6098,75 @@
 
     function entryPanel(v) {
       if (v.opsApproval !== 'approved') {
-        return '<div class="ops-banner ' + (v.opsApproval === 'declined' ? 'is-bad' : '') + '" style="margin-top:10px;"><strong>' +
+        return '<div class="ops-banner ' + (v.opsApproval === 'declined' ? 'is-bad' : '') + '" style="margin-top:8px;"><strong>' +
           (v.opsApproval === 'declined' ? 'Gate clearance blocked · Room Ops declined' : 'Gate clearance locked · Awaiting Room &amp; Space Ops') +
           '</strong>' +
           (loginRole === 'admin' ? '<button type="button" class="pill-btn dark" style="margin-top:8px;" onclick="openOpsQueue(\'' + v.id + '\')">Open Room &amp; Ops queue →</button>' : '') + '</div>';
       }
       if (v.state === 0) {
         if (v.reply === 'declined') return '<p class="pending">Invitation declined.</p>';
-        return '<div class="ops-banner" style="margin-top:10px;"><strong>Pre-check-in incomplete</strong>' +
-          '<button type="button" class="pill-btn dark" style="margin-top:8px;" onclick="completeGatePrecheck(\'' + v.id + '\')">Verify NDA &amp; safety on gate tablet →</button></div>';
+        return '<div class="ops-banner" style="margin-top:8px;"><strong>Pre-check incomplete</strong><p>Visitor has not acknowledged required entry terms yet.</p>' +
+          '<button type="button" class="pill-btn dark" style="margin-top:8px;" onclick="openGatePrecheckModal(\'' + v.id + '\')">Open gate-side pre-check →</button></div>';
       }
       if (v.state === 1) {
-        return '<div class="action-stack" style="margin-top:12px;">' +
-          '<button type="button" class="pill-btn accent full" style="height:40px;" onclick="openGateCheckInModal(\'' + v.id + '\')">' + icon('qr') + 'Scan QR &amp; check in →</button>' +
+        return '<div class="action-stack" style="margin-top:8px;">' +
+          '<button type="button" class="pill-btn accent full" style="height:40px;" onclick="openGateCheckInModal(\'' + v.id + '\')">Start check-in →</button>' +
           '</div>';
       }
       if (v.state === 2) {
         const last = v.entries?.at(-1), items = last?.items || [];
+        const noItemsMsg = !last || last.itemsStatus === 'unrecorded'
+          ? 'Belongings were not recorded at entry — verify at exit.'
+          : 'No items declared at entry.';
         return '<form onsubmit="exitGate(event)">' +
-          '<div class="cap" style="margin-top:12px;">Exit reconciliation</div>' +
+          '<div class="cap" style="margin-top:8px;">Exit reconciliation</div>' +
           (last?.vehicle ? '<p class="request-note" style="margin-bottom:8px;">Vehicle: <strong>' + esc(last.vehicle) + '</strong></p>' : '') +
           (items.length
             ? items.map((it, i) => '<label class="field">' + esc(it.name) + ' × ' + it.qty + (it.serial ? ' · ' + esc(it.serial) : '') +
               '<select required name="item' + i + '"><option value="">Record outcome</option><option value="returned">All items leaving with visitor</option><option value="exception">Record discrepancy</option></select></label>').join('')
-            : '<p class="request-note">' + (last ? 'No items declared at entry.' : 'Verify belongings at exit.') + '</p>') +
+            : '<p class="request-note">' + noItemsMsg + '</p>') +
           '<label class="field">Exit note <small>(required for discrepancy)</small><input name="note" maxlength="250" placeholder="Item, quantity and disposition"></label>' +
           '<p role="status" id="exit-error" style="color:var(--red-ink);font-size:12px;"></p>' +
           '<button class="pill-btn dark full" style="height:38px;margin-top:8px;">Confirm check-out →</button></form>';
       }
-      return '<div class="ops-banner is-ok" style="margin-top:10px;"><strong>✓ Checked out</strong></div>';
+      const lastExit = v.entries?.at(-1);
+      const hadDiscrepancy = hasDiscrepancy(v);
+      const exitDetails = lastExit && (lastExit.items?.length || lastExit.note)
+        ? '<div class="inline-exit-summary ' + (hadDiscrepancy ? 'is-warn' : '') + '">' +
+          '<strong>' + (hadDiscrepancy ? 'Exit discrepancy record' : 'Exit record') + (lastExit.out ? ' · ' + clock(lastExit.out) + ' IST' : '') + '</strong>' +
+          (lastExit.items?.length ? '<ul>' + lastExit.items.map((it, j) => '<li>' + esc(it.name) + ' × ' + it.qty + (it.serial ? ' · ' + esc(it.serial) : '') + (lastExit.outcomes ? ' — <strong>' + (lastExit.outcomes[j] === 'returned' ? 'Returned' : 'Discrepancy') + '</strong>' : '') + '</li>').join('') + '</ul>' : '') +
+          (lastExit.note ? '<p style="margin:6px 0 0;"><strong>Note:</strong> ' + esc(lastExit.note) + '</p>' : '') +
+          '</div>'
+        : '';
+      return (hadDiscrepancy
+        ? '<div class="ops-banner is-warn" style="margin-top:8px;"><strong>Checked out · Item discrepancy logged</strong></div>'
+        : '<div class="ops-banner is-ok" style="margin-top:8px;"><strong>✓ Checked out' + (lastExit?.out ? ' · ' + clock(lastExit.out) + ' IST' : '') + '</strong></div>') + exitDetails;
+    }
+
+    function openGatePrecheckModal(id) {
+      const v = visits.find(x => x.id === id);
+      if (!v || v.opsApproval !== 'approved' || v.state !== 0 || v.reply === 'declined') return;
+      const t = currentTenant();
+      const gateName = gateLabelFor(v);
+      const firstName = v.name.split(' ')[0];
+      openDialog('Gate-side pre-check · ' + v.id,
+        '<div class="profile" style="margin-bottom:10px;"><div class="initials">' + esc(initials(v)) + '</div><div><h2>' + esc(v.name) + '</h2><p>' + esc(v.org) + ' · ' + esc(v.zone) + '</p></div></div>' +
+        '<dl class="facts" style="margin-bottom:12px;">' +
+        '<div><dt>Confirming officer</dt><dd>Gate Officer · ' + esc(gateName) + '</dd></div>' +
+        '<div><dt>Host</dt><dd>' + esc(v.host || t.host) + '</dd></div>' +
+        '</dl>' +
+        '<form id="gate-precheck-form">' +
+        '<div class="cap" style="margin-bottom:6px;">Required acknowledgments</div>' +
+        (v.nda ? '<label class="check"><input type="checkbox" name="ndaAck" required>Visitor reviewed and acknowledged plant confidentiality terms on gate tablet.</label>' : '') +
+        (v.ppe ? '<label class="check"><input type="checkbox" name="ppeAck" required>Visitor reviewed and acknowledged shop-floor safety footwear &amp; escort rules.</label>' : '') +
+        (!v.nda && !v.ppe ? '<label class="check"><input type="checkbox" name="termsAck" required>Visitor confirmed standard site entry guidelines on gate tablet.</label>' : '') +
+        '<button class="pill-btn dark full" style="height:40px;margin-top:12px;">Complete pre-check for ' + esc(firstName) + ' →</button></form>');
+
+      $('#gate-precheck-form').onsubmit = e => {
+        e.preventDefault();
+        completeGatePrecheck(v.id);
+        if (modal.open) modal.close();
+      };
     }
 
     function completeGatePrecheck(id) {
@@ -4618,16 +6174,23 @@
       if (!v || v.opsApproval !== 'approved' || v.state !== 0 || v.reply === 'declined') return;
       v.reply = 'accepted';
       v.state = 1;
+      v.precheckBy = 'Gate Officer · ' + gateLabelFor(v);
       selected = v.id;
       save(); render();
-      announce('Gate-side NDA and safety verified for ' + v.name);
+      announce('Gate-side pre-check completed for ' + v.name + ' — ready for check-in');
+    }
+
+    function setItemModeValue(val) {
+      const panel = $('#items-panel');
+      if (!panel) return;
+      panel.hidden = val !== 'items';
+      const rowsEl = $('#item-rows');
+      if (rowsEl) rowsEl.innerHTML = '';
+      if (!panel.hidden) addItem();
     }
 
     function setItemMode(select) {
-      const panel = $('#items-panel');
-      panel.hidden = select.value !== 'items';
-      $('#item-rows').innerHTML = '';
-      if (!panel.hidden) addItem();
+      setItemModeValue(select.value);
     }
 
     function addItem() {
@@ -4641,39 +6204,58 @@
       const v = visits.find(x => x.id === id);
       if (!v || v.state !== 1 || v.opsApproval !== 'approved') return;
       selected = v.id;
+      const firstName = v.name.split(' ')[0];
+      const gateName = gateLabelFor(v);
       openDialog('Gate check-in · ' + v.id,
-        '<div class="profile" style="margin-bottom:12px;"><div class="initials">' + esc(initials(v)) + '</div><div><h2>' + esc(v.name) + '</h2><p>' + esc(v.org) + ' · ' + esc(v.zone) + '</p></div></div>' +
+        '<div class="profile" style="margin-bottom:12px;"><div class="initials">' + esc(initials(v)) + '</div><div><h2>' + esc(v.name) + '</h2><p>' + esc(v.org) + ' · ' + esc(v.zone) + ' · ' + esc(gateName) + '</p></div></div>' +
         '<form onsubmit="enterGate(event)">' +
-        '<label class="field">Vehicle number <small>(optional)</small><input name="vehicle" maxlength="32" placeholder="MH-12-AB-4821 or On foot"></label>' +
-        '<label class="field">Carried items<select name="declaration" required onchange="setItemMode(this)"><option value="">Choose declaration</option><option value="none">No items carried</option><option value="items">Items to record</option></select></label>' +
-        '<div hidden id="items-panel"><div id="item-rows"></div><button type="button" class="pill-btn" onclick="addItem()">＋ Add item</button></div>' +
-        '<label class="check"><input name="idmatch" type="checkbox" required>Photo ID matches visitor</label>' +
-        '<button class="pill-btn accent full" style="height:40px;margin-top:12px;">Grant final access →</button></form>');
+        '<label class="check check-primary"><input id="checkin-idmatch" name="idmatch" type="checkbox" required>Photo ID matches visitor</label>' +
+        '<div class="cap">Declare belongings</div>' +
+        '<div class="choice-grid">' +
+        '<label class="choice-card"><input type="radio" name="declaration" value="none" required onchange="setItemModeValue(this.value)">No items carried</label>' +
+        '<label class="choice-card"><input type="radio" name="declaration" value="items" required onchange="setItemModeValue(this.value)">Record items</label>' +
+        '</div>' +
+        '<div hidden id="items-panel" style="margin-top:10px;"><div id="item-rows"></div><button type="button" class="pill-btn" onclick="addItem()">＋ Add item</button></div>' +
+        '<label class="field" style="margin-top:12px;">Vehicle number <small>(optional)</small><input name="vehicle" maxlength="32" placeholder="MH-12-AB-4821 or On foot"></label>' +
+        '<p role="status" id="checkin-error" style="color:var(--red-ink);font-size:12px;"></p>' +
+        '<button class="pill-btn accent full" style="height:40px;margin-top:10px;">Check in ' + esc(firstName) + ' →</button></form>');
+      const idBox = $('#checkin-idmatch');
+      if (idBox?.focus) idBox.focus();
     }
 
     function enterGate(e) {
       e.preventDefault(); syncDay();
       const v = get(selected), f = new FormData(e.target);
       if (v.state !== 1 || v.opsApproval !== 'approved' || !within(v, today) || ['pending', 'declined'].includes(v.reply) || !f.has('idmatch')) return;
+      const decl = f.get('declaration');
       const names = f.getAll('itemName'), qty = f.getAll('quantity'), serial = f.getAll('serial');
       const items = names.map((n, i) => ({ name: n.trim(), qty: Number(qty[i]), serial: serial[i].trim() }));
-      if (f.get('declaration') === 'items' && (!items.length || items.some(x => !x.name || !Number.isInteger(x.qty) || x.qty < 1 || x.qty > 999))) {
-        $('#lookupmsg').textContent = 'Add an item description and quantity, or choose no items.';
+      if (!['items', 'none'].includes(decl)) {
+        const err = $('#checkin-error');
+        if (err) err.textContent = 'Select whether the visitor is carrying items.';
         return;
       }
-      if (!['items', 'none'].includes(f.get('declaration'))) return;
+      if (decl === 'items' && (!items.length || items.some(x => !x.name || !Number.isInteger(x.qty) || x.qty < 1 || x.qty > 999))) {
+        const err = $('#checkin-error');
+        if (err) err.textContent = 'Add an item description and valid quantity, or choose No items carried.';
+        return;
+      }
       const vehicle = String(f.get('vehicle') || '').trim();
-      (v.entries ||= []).push({ day: today, in: new Date().toISOString(), vehicle, items: f.get('declaration') === 'items' ? items : [] });
+      const nowIso = new Date().toISOString();
+      const gateName = gateLabelFor(v);
+      (v.entries ||= []).push({ day: today, in: nowIso, vehicle, itemsStatus: decl, items: decl === 'items' ? items : [] });
       v.state = 2; gateFilter = 'On site'; save(); if (modal.open) modal.close(); render();
+      const msg = v.name + ' checked in at ' + gateName + ' at ' + clock(nowIso) + ' IST.';
+      announce(msg);
       const lm = $('#lookupmsg');
-      if (lm) { lm.className = 'is-ok'; lm.textContent = v.name + ' checked in at ' + (v.gate || plantById(currentTenant(), v.plantId).gates[0]) + '.'; }
+      if (lm) { lm.className = 'is-ok'; lm.textContent = msg; }
     }
 
     function exitGate(e) {
       e.preventDefault();
       const v = get(selected);
       if (v.state !== 2) return;
-      const f = new FormData(e.target), last = v.entries?.at(-1) || { day: v.date, items: [], legacy: true };
+      const f = new FormData(e.target), last = v.entries?.at(-1) || { day: v.date, items: [], itemsStatus: 'unrecorded', legacy: true };
       const outcomes = last.items.map((_, i) => f.get('item' + i));
       if (outcomes.some(x => !['returned', 'exception'].includes(x))) return;
       const note = String(f.get('note') || '').trim();
@@ -4682,17 +6264,33 @@
         return;
       }
       if (!v.entries?.length) v.entries = [last];
-      last.out = new Date().toISOString(); last.outcomes = outcomes; last.note = note;
+      const outIso = new Date().toISOString();
+      last.out = outIso; last.outcomes = outcomes; last.note = note;
       v.state = 3; save(); render();
+      const remainingOnSite = sorted().filter(x =>
+        x.state === 2 &&
+        (gatePlantFilter === 'all' || x.plantId === gatePlantFilter) &&
+        (gateGateFilter === 'all' || gateLabelFor(x) === gateGateFilter)
+      ).length;
+      const disc = outcomes.includes('exception');
+      const msg = disc
+        ? v.name + ' checked out with an item discrepancy logged · Removed from on-site count (' + remainingOnSite + ' remaining).'
+        : v.name + ' checked out at ' + clock(outIso) + ' IST · Removed from on-site count (' + remainingOnSite + ' remaining).';
+      announce(msg);
       const lm = $('#lookupmsg');
-      if (lm) { lm.className = 'is-ok'; lm.textContent = v.name + ' checked out cleanly.'; }
+      if (lm) {
+        lm.className = disc ? 'is-error' : 'is-ok';
+        lm.textContent = msg;
+      }
     }
 
     function ledger(v) {
       if (!v.entries?.length) return '';
       return '<details class="visit-fold"><summary>Gate history · ' + v.entries.length + ' ' + (v.entries.length === 1 ? 'entry' : 'entries') + '</summary>' +
         v.entries.slice().reverse().map(l => '<div class="gate-event"><b>' + readable(l.day) + '</b><p>' + [l.in && ('In ' + clock(l.in)), l.out && ('Out ' + clock(l.out))].filter(Boolean).join(' · ') + ' IST</p>' +
-          l.items.map((i, j) => '<div>' + esc(i.name) + ' × ' + i.qty + (i.serial ? ' · ' + esc(i.serial) : '') + (l.outcomes ? ' · ' + (l.outcomes[j] === 'returned' ? 'Reconciled' : 'Discrepancy') : '') + '</div>').join('') +
+          (l.items.length
+            ? l.items.map((i, j) => '<div>' + esc(i.name) + ' × ' + i.qty + (i.serial ? ' · ' + esc(i.serial) : '') + (l.outcomes ? ' · ' + (l.outcomes[j] === 'returned' ? 'Reconciled' : 'Discrepancy') : '') + '</div>').join('')
+            : (l.itemsStatus === 'unrecorded' ? '<div>Belongings not recorded at entry</div>' : '')) +
           (l.note ? '<p>' + esc(l.note) + '</p>' : '') + '</div>').join('') + '</details>';
     }
 
@@ -4703,6 +6301,10 @@
     modal.addEventListener('close', () => {
       stopScanner();
       if (lastFocus?.isConnected && lastFocus.focus) lastFocus.focus();
+      else {
+        const fallback = $('.sheet-header button') || $('.nav-item[aria-pressed="true"]');
+        if (fallback?.focus) fallback.focus();
+      }
       lastFocus = null;
     });
     modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
@@ -4741,29 +6343,77 @@
 
     function findPass(raw) {
       syncDay();
-      const q = String(raw).trim().toLowerCase();
-      const matches = sorted().filter(x => x.id.toLowerCase() === q || x.name.toLowerCase() === q);
+      const q = String(raw || '').trim().toLowerCase();
+      if (!q) return;
+      const all = sorted();
+      const exactId = all.filter(x => x.id.toLowerCase() === q);
+      const matches = exactId.length
+        ? exactId
+        : all.filter(x => x.name.toLowerCase().includes(q) || x.org.toLowerCase().includes(q));
+
+      if (matches.length > 1) {
+        selected = '';
+        tabletDetailOpen = true;
+        const split = $('.sheet-split.has-tablet-nav');
+        if (split) split.classList.add('is-detail-open');
+        const rec = $('.gate-record');
+        if (rec) {
+          rec.innerHTML = '<button type="button" class="pill-btn mobile-back-btn" onclick="closeTabletDetail()">← Back to queue</button>' +
+            '<div class="record-top"><span class="cap">Matching visitors</span><span class="id-badge">' + matches.length + ' found</span></div>' +
+            '<p class="request-note" style="margin:6px 0 0;">Select the visitor matching "' + esc(raw) + '" to verify their pass:</p>' +
+            '<div class="lookup-matches">' +
+            matches.map(m => '<button type="button" class="lookup-match-btn" onclick="findPass(\'' + esc(m.id) + '\')">' +
+              '<div><strong>' + esc(m.name) + ' · ' + esc(m.id) + '</strong><small>' + esc(m.org) + ' · ' + esc(m.time) + ' IST · ' + esc(gateLabelFor(m)) + '</small></div>' +
+              status(m) + '</button>').join('') +
+            '</div>';
+        }
+        const lm = $('#lookupmsg');
+        if (lm) { lm.className = ''; lm.textContent = matches.length + ' visitors matched "' + raw + '". Select one to verify.'; }
+        return;
+      }
+
       let error = '', v = matches[0];
-      if (matches.length !== 1) error = matches.length ? 'Multiple visitors match. Use the pass ID.' : 'Pass not found.';
+      if (!v) error = 'No visitor or pass matched "' + raw + '".';
       else if (v.opsApproval !== 'approved') error = v.opsApproval === 'declined' ? 'Visit blocked: Room booking declined by Space Ops.' : 'Visit blocked: Awaiting mandatory Room & Space Ops approval.';
       else if (v.reply === 'declined') error = 'Invitation declined.';
       else if (gatePlantFilter !== 'all' && v.plantId !== gatePlantFilter) error = 'Wrong facility: pass issued for ' + plantById(currentTenant(), v.plantId).name + '.';
-      else if (gateGateFilter !== 'all' && (v.gate || plantById(currentTenant(), v.plantId).gates[0]) !== gateGateFilter) error = 'Wrong gate: pass issued for ' + (v.gate || plantById(currentTenant(), v.plantId).gates[0]) + '.';
+      else if (gateGateFilter !== 'all' && gateLabelFor(v) !== gateGateFilter) error = 'Wrong gate: pass issued for ' + gateLabelFor(v) + '.';
       else if (v.state !== 2 && !within(v, today)) error = 'Pass outside its valid dates: ' + range(v) + '.';
       else if (v.state === 3) error = 'Visitor has already checked out today.';
       if (error) {
         selected = '';
+        tabletDetailOpen = true;
+        const split = $('.sheet-split.has-tablet-nav');
+        if (split) split.classList.add('is-detail-open');
         const rec = $('.gate-record');
-        if (rec) rec.innerHTML = '<h3>Pass could not be verified</h3><p class="request-note">Check the pass ID or select a visitor from the queue.</p>';
+        const isWrongGate = v && gateGateFilter !== 'all' && gateLabelFor(v) !== gateGateFilter;
+        const isPendingOps = v && v.opsApproval === 'pending';
+        const nextHint = isWrongGate
+          ? 'Redirect ' + esc(v.name) + ' to <strong>' + esc(gateLabelFor(v)) + '</strong>.'
+          : isPendingOps
+            ? 'Contact Room &amp; Space Ops to approve <strong>' + esc(v.zone) + '</strong> before granting entry.'
+            : 'Ask the visitor to confirm their pass ID or check with their host.';
+        const switchBtn = isWrongGate
+          ? '<button type="button" class="pill-btn dark" style="align-self:flex-start;margin-top:4px;" onclick="gateGateFilter=\'' + esc(gateLabelFor(v)) + '\';selected=\'' + v.id + '\';render()">Switch console to ' + esc(gateLabelFor(v)) + ' ↗</button>'
+          : '';
+        if (rec) rec.innerHTML = '<button type="button" class="pill-btn mobile-back-btn" onclick="closeTabletDetail()">← Back to queue</button>' +
+          '<div class="gate-recovery-card ' + (isPendingOps ? 'is-warn' : '') + '">' +
+          '<h3 class="gate-recovery-title">' + (isWrongGate ? 'Wrong gate · Entry blocked' : isPendingOps ? 'Awaiting Room &amp; Space Ops' : 'Pass could not be verified') + '</h3>' +
+          '<p class="gate-recovery-body">' + esc(error) + '</p>' +
+          (v ? approvalStepper(v) : '') +
+          '<div class="gate-recovery-next"><strong>Next step:</strong> ' + nextHint + '</div>' +
+          switchBtn +
+          '</div>';
         const lm = $('#lookupmsg');
         if (lm) { lm.className = 'is-error'; lm.textContent = error; }
         return;
       }
       selected = v.id;
+      tabletDetailOpen = true;
       gateFilter = v.state === 2 ? 'On site' : 'Arrivals';
       render();
       const lm = $('#lookupmsg');
-      if (lm) { lm.className = 'is-ok'; lm.textContent = v.name + ' · ' + labelFor(v); }
+      if (lm) { lm.className = 'is-ok'; lm.textContent = v.name + ' · ' + nextStepFor(v, 'staff'); }
     }
 
     render();
