@@ -10,7 +10,12 @@
 
   <!-- Site Access Gate (Password: 8962) -->
   <script src="design-system/gate.js"></script>
-  <!-- Portfolio Design System (1200px max-width, Inter font, 0px radiuses + pill controls) -->
+  <!-- Preconnect + single-source Inter (rsms.me) matching typography.css to prevent font swap -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,300,0,0">
+  <!-- Portfolio Design System (0px radiuses + pill controls) -->
   <link rel="stylesheet" href="design-system/design-system.css">
   <!-- Project Journey Navigator -->
   <script src="design-system/journey-nav.js" defer></script>
@@ -45,7 +50,8 @@
       align-items: center !important;
       justify-content: space-between !important;
       gap: 32px !important;
-      width: min(1200px, calc(100vw - 48px)) !important;
+      width: calc(100vw - clamp(32px, 6vw, 120px)) !important;
+      max-width: none !important;
       margin: 0 auto !important;
       height: 100%;
       padding: 0 !important;
@@ -85,13 +91,14 @@
 
     .journey-project-tag {
       text-transform: none !important;
-      letter-spacing: -0.01em !important;
-      font-size: 14px !important;
+      letter-spacing: -0.015em !important;
+      font-size: 15px !important;
       font-weight: 600 !important;
       color: #0a0a0a !important;
       border-left: none !important;
       padding-left: 0 !important;
       white-space: nowrap;
+      font-family: "Google Sans Flex", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
     }
 
     .journey-track-wrapper {
@@ -115,18 +122,19 @@
 
     .journey-pill {
       text-transform: none !important;
-      letter-spacing: 0.01em !important;
+      letter-spacing: -0.01em !important;
       background: transparent !important;
       border: none !important;
       border-radius: 0 !important;
       box-shadow: none !important;
       padding: 6px 2px !important;
-      font-size: 12.5px !important;
+      font-size: 13.5px !important;
       font-weight: 500 !important;
       color: #9aa2b1 !important;
       white-space: nowrap;
       flex-shrink: 0;
       transition: color 0.2s ease !important;
+      font-family: "Google Sans Flex", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
     }
 
     .journey-pill:hover {
@@ -135,7 +143,8 @@
     }
 
     .journey-pill.is-done {
-      color: #525866 !important;
+      color: #0a0a0a !important;
+      font-weight: 700 !important;
       background: transparent !important;
       border: none !important;
     }
@@ -398,9 +407,15 @@
        HERO STICKY PIN + SLIDING DRAWER SHEET (Classic UX presentation pattern)
        Strict 1200px width alignment, clean natural drawer flow
        ========================================================================== */
+    /* Responsive fluid container override for Nordic ONE (no 1200px cap) */
+    .wrap {
+      width: calc(100vw - clamp(32px, 6vw, 120px)) !important;
+      max-width: none !important;
+    }
+
     .hero-drawer-stage {
       position: relative;
-      width: min(1200px, calc(100vw - 48px));
+      width: calc(100vw - clamp(32px, 6vw, 120px));
       margin: 0 auto;
     }
 
@@ -451,9 +466,318 @@
     }
 
     /* ==========================================================================
-       EARLIER VISION INTERFACES: SIDE-BY-SIDE UX PRESENTATION
-       (Image on Left, All 3 items on Right matching "Design decisions" .change-ledger)
+       UX AUDIT: STICKY ONE-BY-ONE STACKING CARDS (Phenomenon-style)
        ========================================================================== */
+    .ux-stack-deck {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      margin-top: 28px;
+      padding-bottom: 24px;
+    }
+
+    .ux-stack-card {
+      position: sticky;
+      top: calc(78px + var(--stack-i, 0) * 14px);
+      z-index: calc(2 + var(--stack-i, 0));
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 0;
+      align-items: center;
+      background: #ffffff;
+      border: 1px solid #e6e9ef;
+      border-radius: 0;
+      padding: 0;
+      box-shadow: 0 -10px 24px rgba(15, 23, 42, 0.04);
+      margin-bottom: 16vh;
+    }
+
+    .ux-stack-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .ux-stack-media {
+      width: 100%;
+      border-radius: 0;
+      border-right: 1px solid #e6e9ef;
+      background: #ffffff;
+    }
+
+    .ux-stack-media img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .ux-stack-body {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 28px 32px;
+    }
+
+    .ux-stack-tag {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #64748b;
+    }
+
+    .ux-stack-title {
+      font-size: clamp(20px, 2.2vw, 28px);
+      line-height: 1.24;
+      letter-spacing: -0.025em;
+      font-weight: 600;
+      color: #0a0a0a;
+      margin: 0;
+    }
+
+    .ux-stack-desc {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #525866;
+      margin: 0;
+    }
+
+    .ux-stack-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .ux-stack-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 11px;
+      border-radius: 0;
+      background: #0a0a0a;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .ux-stack-chip.is-muted {
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    @media (max-width: 860px) {
+      .ux-stack-card {
+        position: relative;
+        top: 0;
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 18px;
+        margin-bottom: 0;
+      }
+
+      .cs-split-grid,
+      .cs-dual-cols,
+      .metrology-split-grid {
+        grid-template-columns: 1fr !important;
+      }
+
+      .cs-dual-col:last-child {
+        border-left: none !important;
+        padding-left: 0 !important;
+        border-top: 1px solid #e2e6ee;
+        padding-top: 20px;
+      }
+
+      .metrology-scroll-runway {
+        height: auto !important;
+      }
+
+      .metrology-scroll-sticky {
+        position: relative !important;
+        top: 0 !important;
+        min-height: 0 !important;
+      }
+    }
+
+    /* Long Sticky Scroll Runway for 05 Workspace UI */
+    .metrology-scroll-runway {
+      position: relative;
+      height: 280vh;
+    }
+
+    .metrology-scroll-sticky {
+      position: sticky;
+      top: 96px;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .metrology-pointer {
+      opacity: 0.22;
+      transform: translate3d(0, 8px, 0);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      cursor: pointer;
+    }
+
+    .metrology-pointer.is-revealed {
+      opacity: 0.55;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .metrology-pointer.is-active {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .metrology-pointer.is-active::before {
+      background: transparent !important;
+      color: #ff5a1f !important;
+    }
+
+    /* 3-Scroll Sticky Reveal for 02 Impact */
+    .impact-scroll-runway {
+      position: relative;
+      height: 210vh;
+    }
+
+    .impact-scroll-sticky {
+      position: sticky;
+      top: 82px;
+      min-height: calc(100vh - 104px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .impact-beat {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0);
+      transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .impact-beat.is-in {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    @media (max-width: 860px) {
+      .impact-scroll-runway {
+        height: auto !important;
+      }
+
+      .impact-scroll-sticky {
+        position: relative !important;
+        top: 0 !important;
+        min-height: 0 !important;
+      }
+
+      .impact-beat {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+
+    /* Challenges / Solutions Split Section (0px sharp Swiss theme) */
+    .cs-split-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .cs-image-slot {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: #64748b;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .cs-split-heading {
+      font-size: clamp(26px, 3vw, 38px);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      font-weight: 500;
+      color: #0a0a0a;
+      margin: 0 0 28px;
+    }
+
+    .cs-dual-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      padding: 20px 0 28px;
+      border-top: 1px solid #e2e6ee;
+    }
+
+    .cs-dual-col:last-child {
+      border-left: 1px solid #e2e6ee;
+      padding-left: 28px;
+    }
+
+    .cs-col-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: #64748b;
+      margin-bottom: 14px;
+    }
+
+    .cs-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cs-list li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #1e293b;
+    }
+
+    .cs-list li::before {
+      content: "✳";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: #94a3b8;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .cs-explore-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 22px;
+      background: #ff5a1f;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      border-radius: 0;
+      transition: background 0.15s ease;
+    }
+
+    .cs-explore-btn:hover {
+      background: #e0440e;
+    }
+
     .ux-scroll-slideshow {
       position: relative;
       height: 380vh;
@@ -2754,9 +3078,9 @@
 
     /* Masked Clip-Path Slide-Up on Oversized Pull Statements */
     .ixd-statement.reveal-on-scroll {
-      opacity: 0;
-      clip-path: inset(0 0 100% 0);
-      transform: translateY(34px);
+      opacity: 1;
+      clip-path: none;
+      transform: none;
       transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
         clip-path 0.85s cubic-bezier(0.16, 1, 0.3, 1),
         transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
@@ -4503,7 +4827,7 @@
     input,
     select,
     textarea {
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+      font-family: "Google Sans Flex", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
       font-variant-numeric: tabular-nums;
     }
 
@@ -4511,9 +4835,70 @@
     body {
       background-color: #FFFFFF !important;
       color: #111111 !important;
-      font-size: 17px;
-      line-height: 1.65;
-      overflow-x: clip;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    /* Bold Responsive Editorial Type Scale (matching full-width canvas) */
+    .hero-compact-h1 {
+      font-size: clamp(40px, 4.8vw, 72px) !important;
+      line-height: 1.06 !important;
+      letter-spacing: -0.035em !important;
+    }
+
+    .hero-compact-subtitle {
+      font-size: 20px !important;
+      line-height: 1.55 !important;
+      max-width: 68ch !important;
+      margin-bottom: 64px !important;
+    }
+
+    .ixd-statement {
+      font-size: clamp(32px, 3.8vw, 54px) !important;
+      line-height: 1.12 !important;
+      letter-spacing: -0.032em !important;
+    }
+
+    .sec-subhead,
+    .cs-split-heading {
+      font-size: clamp(28px, 3vw, 44px) !important;
+      line-height: 1.14 !important;
+      letter-spacing: -0.03em !important;
+    }
+
+    .impact-heading,
+    .ux-stack-title {
+      font-size: clamp(22px, 2vw, 30px) !important;
+      line-height: 1.22 !important;
+    }
+
+    .sec-content>p,
+    .deepdive-header-row p,
+    .ux-stack-desc,
+    .spec-goal-text,
+    .key-callout p {
+      font-size: 17px !important;
+      line-height: 1.65 !important;
+    }
+
+    .change-ledger li,
+    .impact-list li,
+    .cs-list li {
+      font-size: 16px !important;
+      line-height: 1.6 !important;
+    }
+
+    .spec-primary {
+      font-size: 17px !important;
+    }
+
+    .spec-secondary,
+    .fig-cap span:last-child {
+      font-size: 14.5px !important;
+    }
+
+    line-height: 1.65;
+    overflow-x: clip;
     }
 
     /* Editorial Typography & Consistent Hierarchy (Inspired by Framer Case Study Scale) */
@@ -4633,7 +5018,7 @@
 
     .hero-sliding-drawer {
       padding-top: 56px !important;
-      padding-bottom: 96px !important;
+      padding-bottom: 72px !important;
     }
 
     .hero-sliding-drawer .caption,
@@ -4646,7 +5031,7 @@
     }
 
     .impact-duo-wrapper {
-      margin: 72px 0 36px !important;
+      margin: 28px 0 0 !important;
       gap: 28px !important;
     }
 
@@ -4740,7 +5125,9 @@
 
     .hero-drawer-stage,
     .section,
-    #before-vision-slideshow {
+    #before-vision-slideshow,
+    #part-setup,
+    #metrology-setup {
       scroll-snap-align: start;
       scroll-margin-top: 64px;
     }
@@ -5057,160 +5444,6 @@
 
     .ux-slide-item {
       color: #595E68 !important;
-    }
-
-    /* ==========================================================================
-       DARK SECTION EXPERIMENT (#role & #outcome) — Easily reversible block
-       ========================================================================== */
-    #role,
-    #outcome {
-      background-color: #111111 !important;
-      color: #FFFFFF !important;
-      border-top-color: rgba(255, 255, 255, 0.14) !important;
-      max-width: none !important;
-      width: 100% !important;
-      padding-left: max(24px, calc((100vw - 1200px) / 2)) !important;
-      padding-right: max(24px, calc((100vw - 1200px) / 2)) !important;
-    }
-
-    #role .ux-slideshow-sticky {
-      background: #111111 !important;
-    }
-
-    #role .sec-label .sec-num,
-    #role .sec-label .sec-title,
-    #role .ixd-statement-eyebrow,
-    #outcome .sec-label .sec-num,
-    #outcome .sec-label .sec-title,
-    #outcome .ixd-statement-eyebrow {
-      color: #9AA0AA !important;
-    }
-
-    #role .ixd-statement,
-    #outcome .ixd-statement {
-      color: #9AA0AA !important;
-    }
-
-    #role .ixd-statement strong,
-    #outcome .ixd-statement strong,
-    #role h2,
-    #role h3,
-    #role h4,
-    #outcome h2,
-    #outcome h3,
-    #outcome h4,
-    #role p strong,
-    #role li strong,
-    #outcome p strong,
-    #outcome li strong {
-      color: #FFFFFF !important;
-    }
-
-    #role p,
-    #role li,
-    #outcome p,
-    #outcome li,
-    #role .change-ledger li,
-    #role .ux-slideshow-ledger li,
-    #role .fig-cap,
-    #outcome .fig-cap {
-      color: #D0D4DC !important;
-    }
-
-    #role .change-ledger li,
-    #role .ux-slideshow-ledger li {
-      border-color: rgba(255, 255, 255, 0.14) !important;
-    }
-
-    #role .ux-slide-item.is-active,
-    #role .ux-ledger-item.is-active {
-      border-left-color: #FFFFFF !important;
-    }
-
-    #role .ux-ledger-item {
-      color: #8E95A2 !important;
-    }
-
-    #role .ux-ledger-item.is-active,
-    #role .ux-ledger-item.is-active strong {
-      color: #FFFFFF !important;
-    }
-
-    #role .ba-toolbar {
-      background: #1A1B1E !important;
-      border-color: rgba(255, 255, 255, 0.16) !important;
-      color: #D0D4DC !important;
-    }
-
-    #role .ba-btn {
-      background: #111111 !important;
-      color: #FFFFFF !important;
-      border-color: rgba(255, 255, 255, 0.28) !important;
-    }
-
-    #role .ba-btn.is-active {
-      background: #FFFFFF !important;
-      color: #111111 !important;
-      border-color: #FFFFFF !important;
-    }
-
-    #role .key-callout {
-      background: #1A1B1E !important;
-      border: 1px solid rgba(255, 255, 255, 0.16) !important;
-      border-left: 3px solid #FFFFFF !important;
-    }
-
-    #role .key-callout span,
-    #role .key-callout p,
-    #role .key-callout strong {
-      color: #FFFFFF !important;
-    }
-
-    #role .pinpoint-pill {
-      background: #1A1B1E !important;
-      color: #FFFFFF !important;
-      border-color: rgba(255, 255, 255, 0.35) !important;
-    }
-
-    #role .pinpoint-line {
-      background: rgba(255, 255, 255, 0.55) !important;
-    }
-
-    #role .pinpoint-target-dot {
-      border-color: #FFFFFF !important;
-      background: #111111 !important;
-    }
-
-    #role .pinpoint-target-dot::after {
-      background: #FFFFFF !important;
-    }
-
-    #role .fig,
-    #role .fig img,
-    #role .ux-slideshow-media,
-    #role .part-setup-media-frame,
-    #outcome .fig,
-    #outcome .fig img {
-      border-color: rgba(255, 255, 255, 0.16) !important;
-    }
-
-    #outcome .credits-box {
-      background: #1A1B1E !important;
-      border: 1px solid rgba(255, 255, 255, 0.16) !important;
-    }
-
-    #outcome .credits-box h3 {
-      color: #FFFFFF !important;
-    }
-
-    #outcome .credits-box p {
-      color: #B6BBC4 !important;
-    }
-
-    #role ::selection,
-    #outcome ::selection {
-      background: #FFFFFF;
-      color: #111111;
     }
 
     /* ==========================================================================
@@ -5648,10 +5881,1796 @@
         grid-template-columns: 1fr;
       }
     }
+
+    /* Lightweight GPU-friendly Text Reveal (zero blur/layer thrash) */
+    .text-reveal {
+      opacity: 0;
+      transform: translate3d(0, 12px, 0);
+      transition: opacity 0.48s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.52s cubic-bezier(0.16, 1, 0.3, 1);
+      transition-delay: var(--tr-delay, 0ms);
+    }
+
+    .text-reveal.is-in {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .tr-word {
+      display: inline-block;
+      opacity: 0;
+      transform: translate3d(0, 12px, 0);
+      transition: opacity 0.48s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.52s cubic-bezier(0.16, 1, 0.3, 1);
+      transition-delay: var(--w-delay, 0ms);
+    }
+
+    .is-in .tr-word,
+    .tr-word.is-in {
+      opacity: 1;
+      filter: blur(0);
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* Clean White Section for 06 Role-Based UX (normal flow, no sticky overlap) */
+    #metrology-setup {
+      position: relative;
+      background: #ffffff;
+    }
+
+    #challenge.rbac-full-drawer {
+      position: relative;
+      width: 100% !important;
+      max-width: none !important;
+      background-color: #ffffff !important;
+      color: #0a0a0a !important;
+      padding: 96px clamp(20px, 5vw, 80px) !important;
+      margin-top: 0;
+      border-top: 1px solid #e2e4e8 !important;
+    }
+
+    #challenge.rbac-full-drawer::after {
+      background: #ffffff !important;
+      box-shadow: none !important;
+    }
+
+    #challenge.rbac-full-drawer .sec-num {
+      color: #94a3b8 !important;
+    }
+
+    #challenge.rbac-full-drawer .sec-title,
+    #challenge.rbac-full-drawer .ixd-statement strong {
+      color: #0a0a0a !important;
+    }
+
+    #challenge.rbac-full-drawer .ixd-statement,
+    #challenge.rbac-full-drawer .ixd-statement-eyebrow,
+    #challenge.rbac-full-drawer .sec-content>p {
+      color: #525866 !important;
+    }
+
+    .rbac-dark-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      background: #ffffff;
+      border: 1px solid #e6e9ef;
+      margin-top: 36px;
+    }
+
+    .rbac-dark-cell {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px;
+      text-align: left;
+      background: #ffffff;
+      border-right: 1px solid #e6e9ef;
+      border-bottom: 1px solid #e6e9ef;
+      cursor: pointer;
+      color: #0a0a0a;
+      transition: background 0.2s ease;
+    }
+
+    .rbac-dark-cell:hover {
+      background: #f8fafc;
+    }
+
+    .rbac-dark-cell:nth-child(2n) {
+      border-right: none;
+    }
+
+    .rbac-dark-cell.is-wide {
+      grid-column: 1 / -1;
+      border-right: none;
+      border-bottom: none;
+    }
+
+    .rbac-dark-bg {
+      position: relative;
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 8px 0 14px;
+      border: 1px solid #e6e9ef;
+      opacity: 1;
+    }
+
+    .rbac-dark-scrim {
+      display: none;
+    }
+
+    .rbac-dark-num {
+      font-size: 13px;
+      font-weight: 500;
+      color: #94a3b8;
+    }
+
+    .rbac-dark-foot {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .rbac-dark-title {
+      font-size: clamp(20px, 1.8vw, 26px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #0a0a0a;
+      margin: 0 0 8px;
+    }
+
+    .rbac-dark-desc {
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: #525866;
+      margin: 0;
+      max-width: 46ch;
+    }
+
+    .rbac-dark-arrow {
+      flex: none;
+      width: 44px;
+      height: 44px;
+      background: #0a0a0a;
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      font-weight: 600;
+      transition: transform 0.2s ease;
+    }
+
+    .rbac-dark-cell:hover .rbac-dark-arrow {
+      transform: translate3d(3px, 0, 0);
+    }
+
+    @media (max-width: 860px) {
+      .rbac-dark-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .rbac-dark-cell {
+        border-right: none;
+        min-height: 240px;
+        padding: 24px;
+      }
+    }
+
+    /* Unified & Standardized Section Paddings & Vertical Rhythm (8px grid) */
+    .section {
+      padding-top: 56px !important;
+      padding-bottom: 56px !important;
+    }
+
+    #challenge.rbac-full-drawer {
+      padding: 56px clamp(20px, 5vw, 80px) !important;
+    }
+
+    .sec-label {
+      margin-bottom: 16px !important;
+    }
+
+    .ixd-statement {
+      margin-top: 0 !important;
+      margin-bottom: 24px !important;
+    }
+
+    .impact-duo-wrapper {
+      margin: 24px 0 0 !important;
+    }
+
+    .process-hairline-grid {
+      margin: 24px 0 0 !important;
+      padding-top: 20px !important;
+    }
+
+    .fig {
+      margin: 28px 0 0 !important;
+    }
+
+    .key-callout {
+      margin-top: 32px !important;
+      margin-bottom: 0 !important;
+      background: #f8fafc !important;
+      border: 1px solid #e6e9ef !important;
+      border-left: 3px solid #ff5a1f !important;
+      border-radius: 0 !important;
+      padding: 20px 24px !important;
+    }
+
+    .key-callout span {
+      color: #64748b !important;
+      font-weight: 600 !important;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .key-callout p {
+      color: #334155 !important;
+      margin: 0 !important;
+    }
+
+    .key-callout strong {
+      color: #0a0a0a !important;
+    }
+
+    .credits-box {
+      margin-top: 32px !important;
+    }
+
+    @media (max-width: 860px) {
+      .section {
+        padding-top: 40px !important;
+        padding-bottom: 40px !important;
+      }
+      #challenge.rbac-full-drawer {
+        padding: 40px 20px !important;
+      }
+    }
+
+    /* Disciplined Monochrome Architecture + High-Signal #FF5A1F Accent (5% Rule) */
+    .sec-label .sec-num {
+      color: #0a0a0a !important;
+    }
+
+    .sec-label .sec-title,
+    .spec-label,
+    .cs-col-label,
+    .ux-stack-tag,
+    .process-hairline-item .idx,
+    .key-callout span,
+    .impact-badge,
+    .rbac-dark-num {
+      color: #64748b !important;
+    }
+
+    /* Monochrome star bullets everywhere by default */
+    .impact-list li::before,
+    .change-ledger li::before,
+    .metrology-pointer::before {
+      content: "✳" !important;
+      width: auto !important;
+      height: auto !important;
+      background: transparent !important;
+      color: #94a3b8 !important;
+      font-size: 12px !important;
+      line-height: 1.65 !important;
+      top: 11px !important;
+      transition: color 0.25s ease !important;
+    }
+
+    .change-ledger li::before,
+    .metrology-pointer::before {
+      top: 2px !important;
+    }
+
+    .impact-badge-dot {
+      width: auto !important;
+      height: auto !important;
+      background: transparent !important;
+    }
+
+    .impact-badge-dot::before {
+      content: "✳";
+      color: #0a0a0a;
+      font-size: 11px;
+      line-height: 1;
+    }
+
+    /* SIGNAL 1: Live Reading Position (Sticky Journey Spine Active State Only) */
+    .journey-pill.active {
+      color: #ff5a1f !important;
+    }
+
+    .nav-connector-fill {
+      background: #ff5a1f !important;
+    }
+
+    /* SIGNAL 2: High-Signal Proof Metrics (02 Impact & 05 Benchmark) */
+    .accent-signal {
+      color: #ff5a1f !important;
+    }
+
+    .stat-muted {
+      color: #8a94a6 !important;
+      font-weight: 400 !important;
+    }
+
+    /* SIGNAL 3: Interactive Metrology Walkthrough (Active Scroll Pointer + Draggable Handle) */
+    .metrology-pointer.is-active::before {
+      color: #ff5a1f !important;
+      background: transparent !important;
+    }
+
+    .metrology-pointer.is-active strong {
+      color: #0a0a0a !important;
+    }
+
+    .ba-handle {
+      background: #ff5a1f !important;
+      border-color: #ffffff !important;
+      color: #ffffff !important;
+      box-shadow: 0 4px 16px rgba(255, 90, 31, 0.35) !important;
+    }
+
+    /* SIGNAL 4: Primary Conversion CTA (Footer Email Action) */
+    .footer-cta-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ff5a1f;
+      color: #ffffff !important;
+      text-decoration: none !important;
+      padding: 12px 20px;
+      font-size: 14.5px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .footer-cta-primary:hover {
+      background: #0a0a0a;
+      transform: translateY(-2px);
+    }
+
+    /* Clean Editorial Gallery Override for 06 Role-Based UX (no double borders or clunky arrow boxes) */
+    .rbac-dark-grid {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 40px 28px !important;
+      background: transparent !important;
+      border: none !important;
+      margin-top: 28px !important;
+    }
+
+    .rbac-dark-cell {
+      padding: 0 !important;
+      background: transparent !important;
+      border: none !important;
+      justify-content: flex-start !important;
+    }
+
+    .rbac-dark-cell:hover {
+      background: transparent !important;
+    }
+
+    .rbac-bezel {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      margin: 0 0 16px 0;
+      border: 4px solid #141416;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 12px 32px rgba(15, 23, 42, 0.07);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+    }
+
+    .rbac-dark-cell:hover .rbac-bezel {
+      transform: translate3d(0, -3px, 0);
+      box-shadow: 0 16px 36px rgba(10, 10, 10, 0.14);
+    }
+
+    .rbac-bezel .rbac-dark-bg {
+      margin: 0 !important;
+      border: none !important;
+      border-radius: 0 !important;
+      width: 102.8% !important;
+      max-width: none !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      object-position: left top !important;
+      display: block !important;
+    }
+
+    .rbac-dark-num {
+      font-size: 12px !important;
+      font-weight: 600 !important;
+      margin-bottom: 4px !important;
+      display: block !important;
+    }
+
+    .rbac-dark-title {
+      font-size: 19px !important;
+      font-weight: 600 !important;
+      margin: 0 0 4px 0 !important;
+    }
+
+    .rbac-dark-desc {
+      font-size: 14.5px !important;
+      color: #525866 !important;
+      max-width: 52ch !important;
+    }
+
+    .rbac-dark-arrow {
+      display: none !important;
+    }
+
+    @media (max-width: 860px) {
+      .rbac-dark-grid {
+        grid-template-columns: 1fr !important;
+        gap: 32px !important;
+      }
+    }
+
+    /* Bento Grid Boxes for 07 Design Outcome (0px sharp Swiss grid) */
+    #outcome .sec-content {
+      min-width: 0;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .outcome-bento {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.12fr);
+      grid-template-rows: auto auto;
+      gap: 18px;
+      margin: 24px 0 40px;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    .outcome-box {
+      position: relative;
+      background: #ffffff;
+      border: 1px solid #e2e6ee;
+      border-top: 2px solid #0a0a0a;
+      padding: 28px 28px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      min-width: 0;
+      box-sizing: border-box;
+      overflow: hidden;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.28s ease,
+                  box-shadow 0.28s ease;
+    }
+
+    .outcome-box:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 32px rgba(10, 10, 10, 0.06);
+    }
+
+    .outcome-box.is-warm {
+      background: #f6f7f9;
+      border-color: #e2e6ee;
+      border-top: 2px solid #64748b;
+    }
+
+    /* SIGNAL 5: Deep Obsidian Transformation Anchor (03 · What changed) */
+    .outcome-box.is-wide {
+      grid-column: 1 / 3;
+      grid-row: 2;
+      background: linear-gradient(140deg, #1f242c 0%, #2b313c 55%, #1c2028 100%);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+
+    .outcome-box.is-wide:hover {
+      border-color: rgba(255, 255, 255, 0.22);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
+    }
+
+    .outcome-box.is-hero {
+      grid-column: 3;
+      grid-row: 1 / span 2;
+      background: #D3CFD0;
+      border: 1px solid #c5c0c1;
+      border-top: 1px solid #c5c0c1;
+      padding: 0;
+      justify-content: flex-start;
+      gap: 0;
+    }
+
+    .outcome-hero-media {
+      width: 100%;
+      overflow: hidden;
+      background: #D3CFD0;
+    }
+
+    .outcome-hero-media img {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .outcome-box.is-hero:hover .outcome-hero-media img {
+      transform: scale(1.02);
+    }
+
+    .outcome-hero-body {
+      padding: 24px 28px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 20px;
+    }
+
+    .outcome-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .outcome-box-num {
+      font-size: 28px;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      font-weight: 500 !important;
+      color: #0a0a0a;
+    }
+
+    .outcome-box.is-warm .outcome-box-num {
+      color: #475569;
+    }
+
+    .outcome-box.is-wide .outcome-box-num {
+      color: #ffffff !important;
+    }
+
+    .outcome-box-icon {
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #f4f6f9;
+      color: #0a0a0a;
+      flex-shrink: 0;
+    }
+
+    .outcome-box-icon .material-symbols-outlined {
+      font-size: 18px;
+      margin: 0;
+      color: inherit;
+    }
+
+    .outcome-box.is-warm .outcome-box-icon {
+      background: #ffffff;
+      border: 1px solid #e2e6ee;
+      color: #475569;
+    }
+
+    .outcome-box.is-wide .outcome-box-icon {
+      background: rgba(255, 255, 255, 0.10);
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .outcome-box-idx {
+      font-size: 13px;
+      font-weight: 500;
+      color: #4a4849;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .outcome-box-title {
+      font-size: 21px;
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      color: #0a0a0a;
+      margin: 0 0 10px;
+    }
+
+    .outcome-box.is-wide .outcome-box-title {
+      color: #ffffff !important;
+      font-size: 23px;
+    }
+
+    .outcome-box p {
+      font-size: 15.5px !important;
+      line-height: 1.62 !important;
+      color: #3f4b5b;
+      margin: 0;
+    }
+
+    .outcome-box.is-wide p {
+      color: rgba(255, 255, 255, 0.92) !important;
+      max-width: 62ch;
+    }
+
+    .outcome-box.is-hero .outcome-hero-body p {
+      font-size: 16.5px !important;
+      line-height: 1.64 !important;
+      color: #0a0a0a;
+    }
+
+    .outcome-flow-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.72);
+      letter-spacing: 0.01em;
+    }
+
+    .outcome-flow-step {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+
+    .outcome-flow-dot {
+      width: 5px;
+      height: 5px;
+      background: #ff5a1f;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .outcome-flow-sep {
+      color: rgba(255, 255, 255, 0.28);
+    }
+
+    .outcome-hero-meta {
+      padding-top: 16px;
+      border-top: 1px solid rgba(10, 10, 10, 0.12);
+      font-size: 12.5px;
+      color: #3a3839;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+    }
+
+    @media (max-width: 900px) {
+      .outcome-bento {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+      .outcome-box.is-wide {
+        grid-column: 1 / -1;
+        grid-row: auto;
+      }
+      .outcome-box.is-hero {
+        grid-column: 1 / -1;
+        grid-row: auto;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .outcome-bento {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Segmented Workflow & Time Breakdown Visual (05 Calibration Benchmark & 07 What Changed) */
+    .flow-breakdown-card {
+      margin-top: 48px;
+      background: #f6f7f9;
+      border: none;
+      border-radius: 20px;
+      padding: 36px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+      box-sizing: border-box;
+      width: 100%;
+    }
+
+    .flow-row {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .flow-row-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .flow-row-title {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .flow-row-name {
+      font-size: 17px;
+      font-weight: 500 !important;
+      color: #0a0a0a;
+      letter-spacing: -0.015em;
+    }
+
+    .flow-row-sub {
+      font-size: 16px;
+      font-weight: 400 !important;
+      color: #6b7280;
+    }
+
+    .flow-row-total {
+      font-size: 28px;
+      font-weight: 400 !important;
+      letter-spacing: -0.025em;
+      font-variant-numeric: tabular-nums;
+      color: #0a0a0a;
+      line-height: 1;
+    }
+
+    .flow-row-total.is-accent {
+      color: #0a0a0a;
+      font-weight: 500 !important;
+    }
+
+    .flow-bar {
+      display: flex;
+      align-items: stretch;
+      gap: 5px;
+      width: 100%;
+      height: 56px;
+    }
+
+    .flow-seg {
+      display: flex;
+      align-items: center;
+      padding: 0 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500 !important;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+      transition: filter 0.2s ease;
+    }
+
+    .flow-seg:hover {
+      filter: brightness(0.96);
+    }
+
+    .flow-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 22px;
+      padding-top: 2px;
+    }
+
+    .flow-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: #374151;
+      line-height: 1.4;
+    }
+
+    .flow-legend-swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .flow-legend-time {
+      color: #6b7280;
+      font-variant-numeric: tabular-nums;
+      margin-left: 3px;
+    }
+
+    /* Dark-Surface Segmented Bar inside 07 · 03 What changed */
+    .outcome-flow-visual {
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .outcome-flow-visual .flow-row-name {
+      color: #ffffff !important;
+      font-size: 15px;
+    }
+
+    .outcome-flow-visual .flow-row-sub {
+      color: rgba(255, 255, 255, 0.78) !important;
+      font-size: 14px;
+    }
+
+    .outcome-flow-visual .flow-row-total {
+      font-size: 15px;
+      color: #ffffff !important;
+      font-weight: 500 !important;
+      letter-spacing: -0.01em;
+    }
+
+    .outcome-flow-visual .flow-bar {
+      height: 46px;
+      gap: 5px;
+    }
+
+    .outcome-flow-visual .flow-seg {
+      font-size: 13px;
+      padding: 0 14px;
+      border-radius: 9px;
+    }
+
+    .outcome-flow-visual .flow-legend {
+      gap: 8px 18px;
+    }
+
+    .outcome-flow-visual .flow-legend-item {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.92) !important;
+    }
+
+    @media (max-width: 720px) {
+      .flow-breakdown-card {
+        padding: 24px 20px;
+        gap: 28px;
+        border-radius: 16px;
+      }
+      .flow-bar {
+        height: 46px;
+      }
+      .flow-seg {
+        padding: 0 12px;
+        font-size: 12.5px;
+        border-radius: 8px;
+      }
+      .flow-row-total {
+        font-size: 22px;
+      }
+    }
+
+    /* ==========================================================================
+       UX AUDIT · UNIFIED EDITORIAL STACK (matches 05 / 06 bezel language)
+       ========================================================================== */
+    #role .ux-stack-deck {
+      gap: 0 !important;
+      margin-top: 32px !important;
+      padding-bottom: 44px !important;
+    }
+
+    #role .ux-stack-card {
+      top: calc(84px + var(--stack-i, 0) * 12px) !important;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) !important;
+      gap: 48px !important;
+      align-items: center !important;
+      background: #ffffff !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 28px 0 !important;
+      margin-bottom: 22vh !important;
+      transform-origin: 50% 0%;
+      will-change: transform;
+    }
+
+    #role .ux-stack-card:last-child {
+      margin-bottom: 0 !important;
+    }
+
+    #role .ux-stack-media {
+      border: 4px solid #141416 !important;
+      border-right: 4px solid #141416 !important;
+      border-radius: 14px !important;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 12px 32px rgba(15, 23, 42, 0.07);
+    }
+
+    #role .ux-stack-media img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    #role .ux-stack-body {
+      padding: 0 !important;
+      gap: 12px !important;
+      max-width: 44ch;
+      transition: opacity 0.2s linear;
+    }
+
+    #role .ux-stack-tag {
+      font-size: 13px !important;
+      font-weight: 500 !important;
+      letter-spacing: 0 !important;
+      color: #64748b !important;
+    }
+
+    #role .ux-stack-title {
+      font-size: clamp(20px, 1.9vw, 26px) !important;
+      font-weight: 500 !important;
+      line-height: 1.25 !important;
+      color: #0a0a0a !important;
+    }
+
+    #role .ux-stack-desc {
+      font-size: 15.5px !important;
+      line-height: 1.6 !important;
+      color: #525866 !important;
+    }
+
+    @media (max-width: 860px) {
+      #role .ux-stack-card {
+        position: relative !important;
+        top: 0 !important;
+        grid-template-columns: 1fr !important;
+        gap: 20px !important;
+        padding: 0 !important;
+        margin-bottom: 40px !important;
+        transform: none !important;
+      }
+      #role .ux-stack-body {
+        max-width: none;
+        opacity: 1 !important;
+      }
+    }
+
+    /* HERO METADATA · TIGHT RHYTHM (removes stacked drawer + strip + brief gaps) */
+    .hero-sliding-drawer {
+      margin-top: 20px !important;
+      padding-top: 0 !important;
+      padding-bottom: 8px !important;
+      border-top: none !important;
+    }
+
+    .hero-sliding-drawer .project-spec-sheet {
+      margin: 0 0 36px 0 !important;
+      border-top: 1px solid #e2e4e8 !important;
+      border-bottom: 1px solid #e2e4e8 !important;
+    }
+
+    .hero-sliding-drawer .spec-meta-strip {
+      margin-top: 0 !important;
+      padding: 22px 0 !important;
+      border-top: none !important;
+      border-bottom: none !important;
+      gap: 20px 28px !important;
+    }
+
+    .hero-sliding-drawer .spec-meta-cell {
+      gap: 4px !important;
+    }
+
+    .hero-sliding-drawer .spec-meta-cell span {
+      margin-bottom: 0 !important;
+    }
+
+    .hero-sliding-drawer .spec-label {
+      margin-bottom: 4px;
+    }
+
+    #impact {
+      padding-top: 48px !important;
+    }
+
+    /* SCROLL PACING · shorter pinned runways so the page doesn't feel slow to get through */
+    .metrology-scroll-runway {
+      height: 175vh !important;
+    }
+
+    #role .ux-stack-card {
+      margin-bottom: 9vh !important;
+    }
+
+    #role .ux-stack-card:last-child {
+      margin-bottom: 0 !important;
+    }
+
+    /* IMPACT · OPEN EDITORIAL COLUMNS (matches Scalability / Outcome language, no boxed cards) */
+    #impact .impact-duo-wrapper {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+      gap: 0 !important;
+      margin: 8px 0 0 !important;
+      padding-top: 28px;
+      border-top: 1px solid #e2e4e8;
+    }
+
+    #impact .impact-connector {
+      display: none !important;
+    }
+
+    #impact .impact-card,
+    #impact .impact-card:last-child {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 0 48px 0 0 !important;
+      gap: 14px !important;
+    }
+
+    #impact .impact-card:last-child {
+      padding: 0 0 0 48px !important;
+      border-left: 1px solid #e2e4e8 !important;
+    }
+
+    #impact .impact-badge {
+      font-size: 13px !important;
+      font-weight: 500 !important;
+      color: #64748b !important;
+      gap: 0 !important;
+    }
+
+    #impact .impact-badge-dot {
+      display: none !important;
+    }
+
+    #impact .impact-heading {
+      font-size: clamp(20px, 1.8vw, 24px) !important;
+      font-weight: 500 !important;
+      line-height: 1.25 !important;
+      color: #0a0a0a !important;
+      margin: 0 0 2px !important;
+    }
+
+    #impact .impact-metrics-row {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 20px !important;
+      padding: 4px 0 18px !important;
+      margin: 0 !important;
+      border-top: none !important;
+      border-bottom: 1px solid #e2e4e8 !important;
+    }
+
+    #impact .impact-stat {
+      gap: 6px !important;
+    }
+
+    #impact .impact-stat-num {
+      font-size: clamp(24px, 2.3vw, 32px) !important;
+      font-weight: 500 !important;
+      letter-spacing: -0.03em !important;
+      line-height: 1.05 !important;
+      color: #0a0a0a !important;
+      font-variant-numeric: tabular-nums;
+    }
+
+    #impact .impact-stat-num .accent-signal {
+      color: #0a0a0a !important;
+    }
+
+    #impact .impact-stat-label {
+      font-size: 13.5px !important;
+      font-weight: 400 !important;
+      color: #64748b !important;
+    }
+
+    #impact .impact-list {
+      margin: 0 !important;
+      gap: 0 !important;
+    }
+
+    #impact .impact-list li {
+      border-top: none !important;
+      padding: 8px 0 8px 20px !important;
+      font-size: 15.5px !important;
+      line-height: 1.6 !important;
+      color: #525866 !important;
+    }
+
+    #impact .impact-list li:first-child {
+      padding-top: 4px !important;
+    }
+
+    #impact .impact-list li::before {
+      top: 13px !important;
+    }
+
+    #impact .impact-list li:first-child::before {
+      top: 9px !important;
+    }
+
+    #impact .impact-list li strong {
+      font-weight: 500 !important;
+      color: #0a0a0a !important;
+    }
+
+    @media (max-width: 860px) {
+      #impact .impact-duo-wrapper {
+        grid-template-columns: 1fr !important;
+        gap: 32px !important;
+      }
+      #impact .impact-card,
+      #impact .impact-card:last-child {
+        padding: 0 !important;
+        border-left: none !important;
+      }
+      #impact .impact-card:last-child {
+        padding-top: 28px !important;
+        border-top: 1px solid #e2e4e8 !important;
+      }
+      #impact .impact-metrics-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      }
+    }
+
+    /* ==========================================================================
+       SOFT UI LAYER (preview) · soft #F6F7F9 panels, rounded corners, slate ramp,
+       circular dots. Remove the soft-ui class from the body tag to revert instantly.
+       ========================================================================== */
+    body.soft-ui {
+      --soft-panel: #f6f7f9;
+      --soft-panel-2: #eef1f5;
+      --soft-radius: 20px;
+      --soft-radius-sm: 12px;
+    }
+
+    /* Sticky Journey Header: continuous growing pill containing all seen sections */
+    body.soft-ui .journey-top-bar {
+      background: rgba(255, 255, 255, 0.90) !important;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid #e6e9ef !important;
+    }
+
+    body.soft-ui .journey-back-btn {
+      border-radius: 10px !important;
+      background: var(--soft-panel) !important;
+      border: none !important;
+      color: #0a0a0a !important;
+    }
+
+    body.soft-ui .journey-back-btn:hover {
+      background: var(--soft-panel-2) !important;
+    }
+
+    body.soft-ui .journey-project-tag {
+      color: #0a0a0a !important;
+      font-weight: 500 !important;
+    }
+
+    body.soft-ui .journey-track-wrapper {
+      flex: 1 !important;
+      display: flex !important;
+      min-width: 0;
+    }
+
+    body.soft-ui .journey-track {
+      position: relative;
+      display: flex !important;
+      width: 100% !important;
+      flex: 1 !important;
+      align-items: center;
+      justify-content: space-between !important;
+      gap: 4px;
+      background: var(--soft-panel);
+      border-radius: 999px;
+      padding: 4px;
+    }
+
+    body.soft-ui .journey-growing-pill {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      width: 0px;
+      border-radius: 999px;
+      background: #262c36;
+      z-index: 0;
+      pointer-events: none;
+      transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.soft-ui .journey-pill {
+      position: relative;
+      z-index: 1;
+      color: #64748b !important;
+      padding: 6px 14px !important;
+      border-radius: 999px !important;
+      font-weight: 500 !important;
+      background: transparent !important;
+      transition: color 0.22s ease !important;
+    }
+
+    body.soft-ui .journey-pill:hover {
+      color: #0a0a0a !important;
+      background: transparent !important;
+    }
+
+    body.soft-ui .journey-pill.is-done,
+    body.soft-ui .journey-pill.active {
+      color: #ffffff !important;
+      background: transparent !important;
+    }
+
+    body.soft-ui .journey-pill.is-done:hover,
+    body.soft-ui .journey-pill.active:hover {
+      color: #ffffff !important;
+    }
+
+    body.soft-ui .nav-connector {
+      display: none !important;
+    }
+
+    /* Remove horizontal section line dividers across the page */
+    body.soft-ui .section,
+    body.soft-ui footer#contact {
+      border-top: none !important;
+    }
+
+    body.soft-ui .section.chapter-animated::before {
+      display: none !important;
+    }
+
+    /* Hero image + metadata panel */
+    body.soft-ui .hero-body.hero-drawer-stage {
+      margin-bottom: 44px !important;
+    }
+    body.soft-ui .hero-sticky-pin .hero-visual {
+      border: none !important;
+      border-radius: var(--soft-radius);
+      overflow: hidden;
+    }
+
+    body.soft-ui .hero-sliding-drawer .project-spec-sheet {
+      background: var(--soft-panel);
+      border: none !important;
+      border-radius: var(--soft-radius);
+      padding: 4px 36px;
+    }
+
+    body.soft-ui .hero-sliding-drawer .spec-meta-strip {
+      padding: 26px 0 !important;
+    }
+
+    /* Circular dots replace stars / squares everywhere */
+    body.soft-ui .impact-list li::before,
+    body.soft-ui .change-ledger li::before,
+    body.soft-ui .metrology-pointer::before,
+    body.soft-ui .cs-list li::before {
+      content: "" !important;
+      width: 7px !important;
+      height: 7px !important;
+      border-radius: 50% !important;
+      background: #94a3b8 !important;
+      color: transparent !important;
+      font-size: 0 !important;
+    }
+
+    body.soft-ui .cs-list li::before {
+      top: 10px !important;
+    }
+
+    /* 02 Impact: one soft panel, white stat tiles */
+    body.soft-ui #impact .impact-duo-wrapper {
+      background: var(--soft-panel);
+      border: none !important;
+      border-radius: var(--soft-radius);
+      padding: 36px 40px !important;
+    }
+
+    body.soft-ui #impact .impact-card:last-child {
+      border-left: 1px solid #e2e6ee !important;
+    }
+
+    body.soft-ui #impact .impact-metrics-row {
+      border-bottom: none !important;
+      gap: 8px !important;
+      padding: 4px 0 6px !important;
+    }
+
+    body.soft-ui #impact .impact-stat {
+      background: #ffffff;
+      border-radius: var(--soft-radius-sm);
+      padding: 14px 16px;
+    }
+
+    body.soft-ui #impact .impact-list li::before {
+      top: 16px !important;
+    }
+
+    body.soft-ui #impact .impact-list li:first-child::before {
+      top: 12px !important;
+    }
+
+    /* 03 UX Audit: each stacked card is a soft panel */
+    body.soft-ui #role .ux-stack-card {
+      background: var(--soft-panel) !important;
+      border-radius: var(--soft-radius) !important;
+      padding: 28px 40px 28px 28px !important;
+      gap: 40px !important;
+    }
+
+    /* 04 Guided Flows + 05 pointers: ledger items become soft tiles */
+    body.soft-ui .change-ledger {
+      gap: 8px;
+    }
+
+    body.soft-ui .change-ledger li,
+    body.soft-ui .change-ledger li:last-child {
+      background: var(--soft-panel);
+      border: none !important;
+      border-radius: 14px;
+      padding: 16px 20px 16px 38px !important;
+    }
+
+    body.soft-ui .change-ledger li::before {
+      left: 20px !important;
+      top: 25px !important;
+    }
+
+    /* 05 Metrology Pointers: unified soft panel with crisp white active card (no ghostly low-opacity cards) */
+    body.soft-ui #metrology-pointers {
+      background: var(--soft-panel);
+      border-radius: var(--soft-radius);
+      padding: 10px !important;
+      gap: 6px !important;
+      max-width: 46ch !important;
+      width: 100%;
+    }
+
+    body.soft-ui #metrology-pointers .metrology-pointer,
+    body.soft-ui #metrology-pointers .metrology-pointer:last-child {
+      background: transparent !important;
+      border-radius: var(--soft-radius-sm) !important;
+      padding: 14px 18px 14px 36px !important;
+      opacity: 1 !important;
+      transform: none !important;
+      color: #64748b !important;
+      font-size: 14.5px !important;
+      line-height: 1.55 !important;
+      transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    body.soft-ui #metrology-pointers .metrology-pointer strong {
+      color: #475569 !important;
+      font-weight: 500 !important;
+      transition: color 0.25s ease;
+    }
+
+    body.soft-ui #metrology-pointers .metrology-pointer::before {
+      left: 17px !important;
+      top: 22px !important;
+      background: #cbd5e1 !important;
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+
+    body.soft-ui #metrology-pointers .metrology-pointer.is-revealed {
+      color: #475569 !important;
+    }
+
+    body.soft-ui #metrology-pointers .metrology-pointer.is-revealed::before {
+      background: #94a3b8 !important;
+    }
+
+    body.soft-ui #metrology-pointers .metrology-pointer.is-active {
+      background: #ffffff !important;
+      color: #374151 !important;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    body.soft-ui #metrology-pointers .metrology-pointer.is-active strong {
+      color: #0a0a0a !important;
+    }
+
+    body.soft-ui #metrology-pointers .metrology-pointer.is-active::before {
+      background: #262c36 !important;
+      transform: scale(1.15);
+    }
+
+    body.soft-ui .ba-handle {
+      background: #262c36 !important;
+      border-radius: 50% !important;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25) !important;
+    }
+
+    body.soft-ui .pinpoint-pill {
+      border-radius: 999px !important;
+    }
+
+    /* 04 Guided Flows: clean full-width screenshot + unified 2x2 decision grid below */
+    body.soft-ui #part-setup .part-setup-editorial-showcase {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    body.soft-ui #part-setup .part-setup-media-frame {
+      border-radius: var(--soft-radius);
+      overflow: visible;
+      margin: 28px 0;
+    }
+
+    body.soft-ui #part-setup .part-setup-media-frame img {
+      border-radius: var(--soft-radius);
+    }
+
+    body.soft-ui #part-setup .pinpoint-pill {
+      background: #262c36 !important;
+      color: #ffffff !important;
+      border: none !important;
+      border-radius: 999px !important;
+      padding: 6px 14px !important;
+      font-size: 12px !important;
+      font-weight: 500 !important;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14) !important;
+    }
+
+    body.soft-ui #part-setup .pinpoint-line {
+      background: #64748b !important;
+    }
+
+    body.soft-ui #part-setup .pinpoint-target-dot {
+      background: #262c36 !important;
+      border-color: #ffffff !important;
+    }
+
+    body.soft-ui #part-setup .part-setup-grid-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    body.soft-ui #part-setup .part-setup-card {
+      background: var(--soft-panel);
+      border-radius: 16px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    body.soft-ui #part-setup .part-setup-card-num {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #64748b;
+    }
+
+    body.soft-ui #part-setup .part-setup-card-title {
+      font-size: 16.5px;
+      font-weight: 500;
+      color: #0a0a0a;
+      margin: 0;
+      letter-spacing: -0.015em;
+    }
+
+    body.soft-ui #part-setup .part-setup-card p {
+      font-size: 14.5px !important;
+      line-height: 1.58 !important;
+      color: #525866;
+      margin: 0;
+    }
+
+    @media (max-width: 860px) {
+      body.soft-ui #part-setup .part-setup-grid-2x2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* 06 Role-Based UX: two feature stories as soft panels */
+    body.soft-ui .process-hairline-grid {
+      border-top: none !important;
+      padding-top: 0 !important;
+      gap: 16px !important;
+    }
+
+    body.soft-ui .process-hairline-item {
+      background: var(--soft-panel);
+      border-radius: var(--soft-radius);
+      padding: 28px 32px;
+    }
+
+    /* Scalability: balanced split + paired soft cards with clean white item tiles */
+    body.soft-ui #scalability .cs-split-grid {
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    body.soft-ui #slot-nordic-scalability-img {
+      border: none !important;
+      border-radius: var(--soft-radius);
+    }
+
+    body.soft-ui #scalability .cs-dual-cols {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 14px !important;
+      padding: 0 !important;
+      border: none !important;
+      background: transparent !important;
+    }
+
+    body.soft-ui #scalability .cs-dual-col {
+      background: var(--soft-panel);
+      border: none !important;
+      border-radius: var(--soft-radius);
+      padding: 22px !important;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    body.soft-ui #scalability .cs-dual-col:last-child {
+      background: var(--soft-panel-2);
+      border: none !important;
+      padding: 22px !important;
+    }
+
+    body.soft-ui #scalability .cs-col-label {
+      font-size: 13.5px !important;
+      font-weight: 500 !important;
+      letter-spacing: -0.01em !important;
+      color: #64748b !important;
+      margin: 0 !important;
+      padding-left: 2px;
+    }
+
+    body.soft-ui #scalability .cs-dual-col:last-child .cs-col-label {
+      color: #0a0a0a !important;
+    }
+
+    body.soft-ui #scalability .cs-list {
+      gap: 8px !important;
+    }
+
+    body.soft-ui #scalability .cs-list li {
+      background: #ffffff;
+      border-radius: var(--soft-radius-sm);
+      padding: 13px 15px 13px 32px !important;
+      font-size: 14.5px !important;
+      line-height: 1.48 !important;
+      letter-spacing: -0.01em !important;
+      color: #374151 !important;
+    }
+
+    body.soft-ui #scalability .cs-list li::before {
+      left: 15px !important;
+      top: 20px !important;
+      background: #94a3b8 !important;
+    }
+
+    body.soft-ui #scalability .cs-dual-col:last-child .cs-list li {
+      color: #0a0a0a !important;
+    }
+
+    body.soft-ui #scalability .cs-dual-col:last-child .cs-list li::before {
+      background: #262c36 !important;
+    }
+
+    /* 07 Outcome: rounded soft bento */
+    body.soft-ui .outcome-box,
+    body.soft-ui .outcome-box.is-warm {
+      background: var(--soft-panel);
+      border: none !important;
+      border-radius: var(--soft-radius);
+    }
+
+    body.soft-ui .outcome-box.is-warm {
+      background: var(--soft-panel-2);
+    }
+
+    body.soft-ui .outcome-box.is-wide {
+      background: var(--soft-panel) !important;
+      border: none !important;
+      border-radius: var(--soft-radius);
+      color: #0a0a0a !important;
+    }
+
+    body.soft-ui .outcome-box.is-wide .outcome-box-num {
+      color: #64748b !important;
+    }
+
+    body.soft-ui .outcome-box.is-wide .outcome-box-title {
+      color: #0a0a0a !important;
+    }
+
+    body.soft-ui .outcome-box.is-wide p {
+      color: #525866 !important;
+    }
+
+    body.soft-ui .outcome-box.is-wide .outcome-box-icon {
+      background: #ffffff !important;
+      color: #0a0a0a !important;
+    }
+
+    body.soft-ui .outcome-box.is-wide .outcome-flow-visual {
+      border-top: 1px solid #e2e6ee !important;
+    }
+
+    body.soft-ui .outcome-box.is-wide .outcome-flow-visual .flow-row-name,
+    body.soft-ui .outcome-box.is-wide .outcome-flow-visual .flow-row-total {
+      color: #0a0a0a !important;
+    }
+
+    body.soft-ui .outcome-box.is-wide .outcome-flow-visual .flow-row-sub,
+    body.soft-ui .outcome-box.is-wide .outcome-flow-visual .flow-legend-item {
+      color: #525866 !important;
+    }
+
+    body.soft-ui .outcome-box.is-hero {
+      border: none !important;
+      border-radius: var(--soft-radius);
+    }
+
+    body.soft-ui .outcome-box-icon,
+    body.soft-ui .outcome-box.is-warm .outcome-box-icon {
+      background: #ffffff;
+      border: none !important;
+      border-radius: 10px;
+    }
+
+    body.soft-ui .outcome-box.is-wide .outcome-box-icon {
+      background: rgba(255, 255, 255, 0.10);
+    }
+
+    body.soft-ui #slot-nordic-img-09 img {
+      border-radius: var(--soft-radius);
+    }
+
+    /* Footer CTA: graphite pill instead of orange block */
+    body.soft-ui .footer-cta-primary {
+      background: #262c36;
+      border-radius: var(--soft-radius-sm);
+    }
+
+    body.soft-ui .footer-cta-primary:hover {
+      background: #0a0a0a;
+    }
+
+    @media (max-width: 860px) {
+      body.soft-ui #impact .impact-duo-wrapper,
+      body.soft-ui #role .ux-stack-card {
+        padding: 22px 20px !important;
+      }
+      body.soft-ui #impact .impact-card:last-child {
+        border-left: none !important;
+        border-top: 1px solid #e2e6ee !important;
+      }
+      body.soft-ui #scalability .cs-split-grid,
+      body.soft-ui #scalability .cs-dual-cols {
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
+      }
+      body.soft-ui #metrology-pointers {
+        max-width: none !important;
+      }
+      body.soft-ui .hero-sliding-drawer .project-spec-sheet {
+        padding: 4px 20px;
+      }
+    }
+
+    /* Material Symbols Outlined (restrained, high-signal icons only) */
+    .material-symbols-outlined.ms-icon {
+      font-family: 'Material Symbols Outlined' !important;
+      font-weight: 300;
+      font-style: normal;
+      font-size: 16px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      vertical-align: -3px;
+      margin-right: 6px;
+      color: #64748b;
+      user-select: none;
+    }
+
+    /* Google Fonts Knowledge Typographic System (No Bold — Max Weight 500 Medium) */
+    html,
+    body {
+      font-optical-sizing: auto;
+      font-weight: 400;
+      text-rendering: optimizeLegibility;
+    }
+
+    h1, h2, h3, h4, h5, h6,
+    strong, b,
+    .hero-compact-h1,
+    .ixd-statement,
+    .ixd-statement strong,
+    .sec-subhead,
+    .impact-heading,
+    .impact-stat-num,
+    .ux-stack-title,
+    .rbac-dark-title,
+    .outcome-box-title,
+    .process-hairline-item strong,
+    .spec-primary,
+    .sec-title,
+    .journey-project-tag,
+    .journey-pill.active,
+    .journey-pill.is-done,
+    .ux-stack-chip,
+    .impact-badge,
+    .spec-label,
+    .cs-col-label,
+    .outcome-box-idx {
+      font-weight: 500 !important;
+      text-wrap: balance;
+    }
+
+    p,
+    .sec-content > p,
+    .ux-stack-desc,
+    .outcome-box p {
+      font-weight: 400 !important;
+      text-wrap: pretty;
+    }
+
+    strong, b {
+      color: #0a0a0a;
+    }
+
+    /* Crisp Two-Tone Contrast on .ixd-statement (Regular muted lead + Medium #0A0A0A emphasis) */
+    .ixd-statement,
+    #challenge.rbac-full-drawer .ixd-statement {
+      color: #8a94a6 !important;
+      font-weight: 400 !important;
+    }
+
+    .ixd-statement strong,
+    #challenge.rbac-full-drawer .ixd-statement strong {
+      color: #0a0a0a !important;
+      font-weight: 500 !important;
+    }
+
+    /* Keep pointer lists narrow, crisp, and tightly tracked */
+    #metrology-pointers,
+    .change-ledger {
+      max-width: 44ch !important;
+    }
+
+    .change-ledger li,
+    .metrology-pointer,
+    .impact-list li,
+    .cs-list li {
+      letter-spacing: -0.015em !important;
+    }
+
+    /* Matching 8px Black Desktop Bezel (28px radius) for 05 Metrology Setup */
+    #metrology-ba-stage {
+      border: 4px solid #141416 !important;
+      border-radius: 14px !important;
+      overflow: hidden !important;
+      background: #ffffff !important;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 12px 32px rgba(15, 23, 42, 0.07) !important;
+    }
+
+    #metrology-ba-stage > img {
+      width: 102.8% !important;
+      max-width: none !important;
+      height: auto !important;
+      display: block !important;
+    }
   </style>
 </head>
 
-<body>
+<body class="soft-ui">
 
   <!-- Global Reading Progress Bar -->
   <div class="journey-progress-bar" id="journey-progress" aria-hidden="true"></div>
@@ -5672,7 +7691,9 @@
       </nav>
       <div class="hero-compact-content">
         <h1 id="hero-heading" class="hero-compact-h1">Designed a Connected Industrial software ecosystem</h1>
-        <p class="hero-compact-subtitle">Nordic ONE · I led interaction design and shipped UI implementation for Nordic's flagship machine vision platform. Bringing four standalone inspection applications together through a consistent, intuitive experience</p>
+        <p class="hero-compact-subtitle">Nordic ONE · I led interaction design and shipped UI implementation for
+          Nordic's flagship machine vision platform. Bringing four standalone inspection applications together through a
+          consistent, intuitive experience</p>
         <div class="hero-compact-disciplines">Industrial Interaction Design · Enterprise UX · Systems Thinking ·
           Prototyping &amp; Implementation</div>
       </div>
@@ -5690,123 +7711,51 @@
         </div>
       </div>
 
-      <!-- Sliding Drawer Sheet (Slides up over hero visual like a classic UX drawer) -->
-      <div class="hero-sliding-drawer">
-        <div class="caption">
-          <span>Nordic ONE · Industrial Vision Platform</span>
-          <span>Guided setup, optical metrology, model training, and live shop-floor inspection</span>
-        </div>
-
-        <!-- Project Spec Sheet (4-Col Metadata Strip + Scope/Goal Anchor) -->
-        <div class="project-spec-sheet" aria-label="Project Specifications">
-          <div class="spec-meta-strip">
+      <!-- Sliding Drawer Sheet (Metadata Strip + Section 01 · Project Brief) -->
+      <div class="hero-sliding-drawer" id="project-brief">
+        <!-- Project Spec Sheet (4-Col Metadata Strip right after Hero Image) -->
+        <div class="project-spec-sheet" aria-label="Project Specifications"
+          style="margin-top: 0; margin-bottom: 32px; border-top: none !important;">
+          <div class="spec-meta-strip" style="border-top: none;">
             <div class="spec-meta-cell">
-              <div class="spec-label">Industry</div>
+              <div class="spec-label"><span class="material-symbols-outlined ms-icon" aria-hidden="true">precision_manufacturing</span>Industry</div>
               <span class="spec-primary">Precision Manufacturing</span>
               <span class="spec-secondary">Optical inspection &amp; automotive lines</span>
             </div>
 
             <div class="spec-meta-cell">
-              <div class="spec-label">Timeline</div>
+              <div class="spec-label"><span class="material-symbols-outlined ms-icon" aria-hidden="true">schedule</span>Timeline</div>
               <span class="spec-primary">6 Months</span>
               <span class="spec-secondary">Prototype review through hardware deployment</span>
             </div>
 
             <div class="spec-meta-cell">
-              <div class="spec-label">Role</div>
+              <div class="spec-label"><span class="material-symbols-outlined ms-icon" aria-hidden="true">person</span>Role</div>
               <span class="spec-primary">Lead Interaction Designer</span>
               <span class="spec-secondary">UX, usability testing &amp; frontend code</span>
             </div>
 
             <div class="spec-meta-cell">
-              <div class="spec-label">Team</div>
+              <div class="spec-label"><span class="material-symbols-outlined ms-icon" aria-hidden="true">groups</span>Team</div>
               <span class="spec-primary">Me · 1 Developer · CEO</span>
               <span class="spec-secondary">Direct collaboration through factory runs</span>
             </div>
           </div>
-
-          <div class="spec-anchor-grid">
-            <div class="spec-anchor-cell">
-              <div class="spec-label">Scope</div>
-              <p class="spec-goal-text">
-                <strong>5 Core Workflows:</strong> Hardware Setup, 8-step Part Calibration, Metrology, Model Trainer,
-                and Live Inspection.
-              </p>
-            </div>
-
-            <div class="spec-anchor-cell">
-              <div class="spec-label">Goal</div>
-              <div class="spec-goal-container">
-                <div class="spec-goal-bar" aria-hidden="true"></div>
-                <p class="spec-goal-text">
-                  Replace fragmented engineering parameters with guided, error-proof workflows operators can run
-                  confidently on the factory floor.
-                </p>
-              </div>
-            </div>
-          </div>
         </div>
 
-        <!-- Contribution & Impact Light Swiss Split -->
-        <div class="impact-duo-wrapper" aria-label="Contribution and Result Highlights">
-          <div class="impact-card">
-            <div class="impact-badge badge-contribution">
-              <span class="impact-badge-dot" aria-hidden="true"></span>
-              <span>01 · My Contribution</span>
-            </div>
-            <h3 class="impact-heading">From Prototype to Working Code</h3>
-            <div class="impact-body">
-              <ul class="impact-list">
-                <li><strong>Field Workflow Audit:</strong> Mapped calibration dead ends and visual noise across raw
-                  engineering builds.</li>
-                <li><strong>Guided Architecture:</strong> Designed the 8-step setup wizard, Dual Sidebar tools, and
-                  role-based density rules.</li>
-                <li><strong>Production Code:</strong> Built shipping UI components and calibration logic directly
-                  alongside engineering.</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="impact-connector" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="square" stroke-linejoin="miter">
-              <line x1="4" y1="12" x2="19" y2="12"></line>
-              <polyline points="13 6 19 12 13 18"></polyline>
-            </svg>
-          </div>
-
-          <div class="impact-card">
-            <div class="impact-badge badge-result">
-              <span class="impact-badge-dot" aria-hidden="true"></span>
-              <span>02 · Result &amp; Impact</span>
-            </div>
-            <h3 class="impact-heading">Predictable Setup &amp; Protected Shifts</h3>
-
-            <div class="impact-metrics-row" aria-label="Key outcome metrics">
-              <div class="impact-stat">
-                <span class="impact-stat-num">3.5 hrs → 30 min</span>
-                <span class="impact-stat-label">End-to-end calibration</span>
-              </div>
-              <div class="impact-stat">
-                <span class="impact-stat-num">0 edits</span>
-                <span class="impact-stat-label">Specs locked mid-shift</span>
-              </div>
-              <div class="impact-stat">
-                <span class="impact-stat-num">5 modules</span>
-                <span class="impact-stat-label">Role-tailored workspaces</span>
-              </div>
-            </div>
-
-            <div class="impact-body">
-              <ul class="impact-list">
-                <li><strong>Guided Part Setup &amp; Calibration:</strong> Cut onboarding from 3.5+ hrs of
-                  trial-and-error to ~15 min for part setup and ~30 min end-to-end calibration.</li>
-                <li><strong>Protected Live Production:</strong> Approved profiles freeze tolerances automatically so
-                  floor operators cannot alter calibration mid-shift.</li>
-              </ul>
-            </div>
-          </div>
+        <div class="sec-label" style="margin-bottom: 14px;">
+          <span class="sec-num">01</span>
+          <span class="sec-title">Project Brief</span>
         </div>
+
+        <h2
+          style="font-size: clamp(22px, 2vw, 28px); font-weight: 600; letter-spacing: -0.025em; color: #0a0a0a; margin: 0 0 10px 0;">
+          Redesigning five core Nordic Vision workflows
+        </h2>
+        <p style="font-size: 18px; line-height: 1.55; color: #525866; max-width: 72ch; margin: 0;">
+          Hardware Setup, Part Calibration, Metrology, Model Trainer, and Live Inspection. Replace fragmented
+          engineering parameters to interfaces that operators can use on the shop floor.
+        </p>
       </div>
     </section>
 
@@ -5830,30 +7779,92 @@
         <!-- Horizontal Chapter Spine with Live Progress Connectors -->
         <nav class="journey-track-wrapper" aria-label="Project Chapters">
           <div class="journey-track">
+            <span class="journey-growing-pill" id="journey-growing-pill" aria-hidden="true"></span>
             <a href="#hero-heading" class="journey-pill is-done" data-step="0">Overview</a>
             <span class="nav-connector" aria-hidden="true"><span class="nav-connector-fill" data-seg="0"></span></span>
-            <!-- COMMENTED OUT: Scope & IA
-            <a href="#scope-ia" class="journey-pill active" data-step="1">Scope &amp; IA</a>
+            <a href="#impact" class="journey-pill" data-step="1">Impact</a>
             <span class="nav-connector" aria-hidden="true"><span class="nav-connector-fill" data-seg="1"></span></span>
-            -->
-            <a href="#role" class="journey-pill" data-step="2">Identified Gaps</a>
+            <a href="#role" class="journey-pill" data-step="2">UX Audit</a>
             <span class="nav-connector" aria-hidden="true"><span class="nav-connector-fill" data-seg="2"></span></span>
-            <a href="#challenge" class="journey-pill" data-step="3">Floor UX</a>
+            <a href="#part-setup" class="journey-pill" data-step="3">Guided Flows</a>
             <span class="nav-connector" aria-hidden="true"><span class="nav-connector-fill" data-seg="3"></span></span>
-            <!-- COMMENTED OUT: Journey
-            <a href="#factory-flow" class="journey-pill" data-step="4">Journey</a>
+            <a href="#metrology-setup" class="journey-pill" data-step="4">Workspace UI</a>
             <span class="nav-connector" aria-hidden="true"><span class="nav-connector-fill" data-seg="4"></span></span>
-            -->
-            <!-- COMMENTED OUT: Shared UI
-            <a href="#platform-design" class="journey-pill" data-step="5">Shared UI</a>
+            <a href="#challenge" class="journey-pill" data-step="5">Role-Based UX</a>
             <span class="nav-connector" aria-hidden="true"><span class="nav-connector-fill" data-seg="5"></span></span>
-            -->
             <a href="#outcome" class="journey-pill" data-step="6">Outcome</a>
           </div>
         </nav>
 
       </div>
     </nav>
+
+    <!-- SECTION 02: Contribution & Impact -->
+    <section class="section wrap" id="impact">
+      <div class="sec-label">
+        <span class="sec-num">02</span>
+        <span class="sec-title">Impact</span>
+      </div>
+      <div class="ixd-statement" style="margin-top: 0; margin-bottom: 32px;"><div>From fragmented builds to <strong>measurable shop-floor impact.</strong></div></div>
+      <div class="sec-content">
+        <div class="impact-duo-wrapper" aria-label="Contribution and Result Highlights">
+          <div class="impact-card text-reveal" style="--tr-delay: 0ms; transition-duration: 0.85s;">
+            <div class="impact-badge badge-contribution">
+              <span class="impact-badge-dot" aria-hidden="true"></span>
+              <span>01 · My Contribution</span>
+            </div>
+            <h3 class="impact-heading">From Prototype to Working Code</h3>
+            <div class="impact-body">
+              <ul class="impact-list">
+                <li><strong>Field Workflow Audit:</strong> Mapped calibration dead ends and visual noise across raw
+                  engineering builds.</li>
+                <li><strong>Guided Architecture:</strong> Designed the 8-step setup wizard, Dual Sidebar tools, and
+                  role-based density rules.</li>
+                <li><strong>Production Code:</strong> Built shipping UI components and calibration logic directly
+                  alongside engineering.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="impact-connector text-reveal" style="--tr-delay: 180ms; transition-duration: 0.85s;"
+            aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="square" stroke-linejoin="miter">
+              <line x1="4" y1="12" x2="19" y2="12"></line>
+              <polyline points="13 6 19 12 13 18"></polyline>
+            </svg>
+          </div>
+
+          <div class="impact-card text-reveal" style="--tr-delay: 320ms; transition-duration: 0.85s;">
+            <div class="impact-badge badge-result">
+              <span class="impact-badge-dot" aria-hidden="true"></span>
+              <span>02 · Result &amp; Impact</span>
+            </div>
+            <h3 class="impact-heading">Predictable Setup &amp; Protected Shifts</h3>
+
+            <div class="impact-metrics-row" aria-label="Key outcome metrics">
+              <div class="impact-stat">
+                <span class="impact-stat-num"><span class="stat-muted">3.5 hrs</span> <span class="accent-signal">→ 30 min</span></span>
+                <span class="impact-stat-label">End-to-end calibration</span>
+              </div>
+              <div class="impact-stat">
+                <span class="impact-stat-num"><span class="accent-signal">0</span> edits</span>
+                <span class="impact-stat-label">Specs locked mid-shift</span>
+              </div>
+            </div>
+
+            <div class="impact-body">
+              <ul class="impact-list">
+                <li><strong>Guided Part Setup &amp; Calibration:</strong> Cut onboarding from 3.5+ hrs of
+                  trial-and-error to ~15 min for part setup and ~30 min end-to-end calibration.</li>
+                <li><strong>Protected Live Production:</strong> Approved profiles freeze tolerances automatically so
+                  floor operators cannot alter calibration mid-shift.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- COMMENTED OUT: SECTION 01 (Information Architecture)
     [!-- SECTION 01: Goals, MVP, Metrics & Information Architecture --]
@@ -6142,8 +8153,7 @@
             </button>
             <div class="ia-caption-center">
               <p class="ia-caption-text" id="ia-caption-text">
-                <span class="ia-step-counter" id="ia-counter">01 / 06 ·</span><strong>Dual-Station Architecture</strong>
-                — Every physical part shares one locked 8-step Part Setup profile, then passes through both Live
+                <span class="ia-step-counter" id="ia-counter">01 / 06 ·</span><strong>Dual-Station Architecture:</strong> Every physical part shares one locked 8-step Part Setup profile, then passes through both Live
                 Inspection (visual defects) and Metrology (dimensional accuracy) before converging in the read-only
                 Quality Dashboard.
               </p>
@@ -6224,7 +8234,7 @@
             [!-- Row 2 (Snake Right -> Left): Step 08 <- Step 07 <- Step 06 <- Step 05 --]
             <div class="ia-sub-grid-4">
               <button type="button" class="ia-step-card is-ink" data-group="partsetup" data-hover-focus="partsetup"
-                data-note="<strong>Step 08 · Approve &amp; Lock:</strong> Freezes the verified Part Profile so active factory shifts cannot accidentally edit tolerances — unlocking both stations.">
+                data-note="<strong>Step 08 · Approve &amp; Lock:</strong> Freezes the verified Part Profile so active factory shifts cannot accidentally edit tolerances, unlocking both stations.">
                 <div class="ia-step-card-top"><span>Step 08</span></div>
                 <strong>Approve &amp; Lock</strong>
                 <span>Spec freeze</span>
@@ -6339,112 +8349,91 @@
 
     -->
 
-    <!-- SECTION 02: Nordic Vision Flagship Redesign -->
-    <section class="section wrap" id="role" style="padding-top: 0;">
-      <!-- UX PRESENTATION SCROLL SLIDESHOW: Centered Presentation Deck with Heading -->
-      <div class="ux-scroll-slideshow" id="before-vision-slideshow">
-        <div class="ux-slideshow-sticky">
-          <div class="ux-slideshow-container">
-            <!-- Section Heading (Centered together with slideshow) -->
-            <div class="ux-slideshow-heading-group">
-              <div class="sec-label" style="margin-bottom: 8px;">
-                <span class="sec-num">01</span>
-                <span class="sec-title">Identified Gaps</span>
-              </div>
-              <div class="ixd-statement" style="margin-top: 0; margin-bottom: 24px;">
-                <div>Turning engineering controls into <strong>guided workflows.</strong></div>
-              </div>
-            </div>
-
-            <div class="ux-slideshow-grid">
-              <!-- Left: Slideshow Media Frame (3 authentic prototype screenshots) -->
-              <div class="ux-slideshow-media">
-                <img class="ux-slide-img is-active"
-                  src="assets/projects/nordic/nordic-vision-before-inspector-error.png"
-                  alt="Desktop prototype showing configuration errors without clear guidance" loading="lazy">
-                <img class="ux-slide-img" src="assets/projects/nordic/nordic-vision-before-cv-parameters.jpg"
-                  alt="Web interface showing 15+ computer vision controls competing on one screen" loading="lazy">
-                <img class="ux-slide-img" src="assets/projects/nordic/nordic-vision-before-pipeline-editor.png"
-                  alt="Pipeline editor requiring users to assemble inspection recipes from technical blocks"
-                  loading="lazy">
-              </div>
-
-              <!-- Right: All 4 points displayed together matching Design decisions .change-ledger -->
-              <div class="ux-slideshow-sidebar">
-                <ul class="change-ledger ux-slideshow-ledger">
-                  <li class="ux-ledger-item is-active" data-index="0">
-                    <strong>Desktop prototype · Errors without guidance</strong> — System errors showed technical
-                    details but no clear next step.
-                  </li>
-                  <li class="ux-ledger-item" data-index="1">
-                    <strong>Web interface · Too many controls at once</strong> — 15+ image-processing controls appeared
-                    without a clear sequence.
-                  </li>
-                  <li class="ux-ledger-item" data-index="2">
-                    <strong>Pipeline editor · Setup built from blocks</strong> — Operators had to assemble inspection
-                    recipes from technical blocks.
-                  </li>
-                  <li class="ux-ledger-item" data-index="3">
-                    <strong>Independent engineering</strong> — Early Vision interfaces were built independently by
-                    different engineers. Each exposed a different problem for operators.
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
+    <!-- SECTION 02: Nordic Vision Flagship Redesign (Sticky One-by-One Stacking Cards) -->
+    <section class="section wrap" id="role" style="padding-top: 32px;">
+      <div class="sec-label" style="margin-bottom: 8px;">
+        <span class="sec-num">03</span>
+        <span class="sec-title">UX Audit</span>
+      </div>
+      <div class="ixd-statement" style="margin-top: 0; margin-bottom: 12px;">
+        <div>Turning engineering controls into <strong>guided workflows.</strong></div>
       </div>
 
-      <div class="sec-content" style="padding-top: 48px;">
+      <div class="ux-stack-deck" id="ux-audit-deck">
+        <article class="ux-stack-card" style="--stack-i: 0;">
+          <div class="ux-stack-media">
+            <img src="assets/projects/nordic/nordic-vision-before-inspector-error.png"
+              alt="Desktop prototype showing configuration errors without clear guidance" loading="lazy">
+          </div>
+          <div class="ux-stack-body">
+            <span class="ux-stack-tag">01 / 03 · Desktop prototype</span>
+            <h3 class="ux-stack-title">Failures showed the error, not the next step</h3>
+            <p class="ux-stack-desc">When setup failed, the interface exposed raw parameter logs without showing what needed attention or how to recover.</p>
+          </div>
+        </article>
+
+        <article class="ux-stack-card" style="--stack-i: 1;">
+          <div class="ux-stack-media">
+            <img src="assets/projects/nordic/nordic-vision-before-cv-parameters.jpg"
+              alt="Web interface showing 15+ computer vision controls competing on one screen" loading="lazy">
+          </div>
+          <div class="ux-stack-body">
+            <span class="ux-stack-tag">02 / 03 · Web interface</span>
+            <h3 class="ux-stack-title">15+ controls appeared without a clear order</h3>
+            <p class="ux-stack-desc">Operators had to decide which vision parameters to configure first, with no guided sequence through setup.</p>
+          </div>
+        </article>
+
+        <article class="ux-stack-card" style="--stack-i: 2;">
+          <div class="ux-stack-media">
+            <img src="assets/projects/nordic/nordic-vision-before-pipeline-editor.png"
+              alt="Pipeline editor requiring users to assemble inspection recipes from technical blocks" loading="lazy">
+          </div>
+          <div class="ux-stack-body">
+            <span class="ux-stack-tag">03 / 03 · Pipeline editor</span>
+            <h3 class="ux-stack-title">Inspection recipes had to be assembled manually</h3>
+            <p class="ux-stack-desc">Users connected engineering blocks themselves, while independently built screens left the wider workflow fragmented across tools.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="part-setup">
+      <div class="sec-label">
+        <span class="sec-num">04</span>
+        <span class="sec-title">Guided Flows</span>
+      </div>
+
+      <div class="sec-content">
         <!-- Design response transition -->
-        <h3 class="sec-subhead" style="margin-top: 0; margin-bottom: 24px;">Design response</h3>
+        <div class="ixd-statement" style="margin-top: 0; margin-bottom: 28px;"><div>Turning raw engineering parameters into <strong>an 8-step guided setup.</strong></div></div>
 
         <figure class="fig" id="slot-nordic-vision-files" style="margin: 0 0 56px 0;">
           <div class="part-setup-editorial-showcase">
-            <!-- Decisions Row (Above Photo) using exact .change-ledger styling -->
-            <div class="part-setup-ledger-grid top-grid">
-              <ul class="change-ledger" style="max-width: none; margin: 0;">
-                <li>
-                  <strong>Guided workflow sidebar</strong> — Created a persistent process rail across stages to
-                  structure complex engineering tasks, keeping progress milestones and approval requirements visible.
-                </li>
-              </ul>
-              <ul class="change-ledger" style="max-width: none; margin: 0;">
-                <li>
-                  <strong>Protected approved profiles</strong> — Designed the interface to show approved tolerances as
-                  locked during live production runs.
-                </li>
-              </ul>
-            </div>
-
-            <!-- Hero Media Stage: SVG Image 100% Width -->
+            <!-- Hero Media Stage: Full Width -->
             <div class="part-setup-media-frame">
-              <img id="nordic-vision-files" src="assets/projects/nordic/nordic-vision-part-setup.svg"
+              <img id="nordic-vision-files" src="assets/projects/nordic/nordic-vision-part-setup-new.png"
                 alt="Nordic Vision Redesigned Part Setup vector interface showing 8-step wizard rail, Part Information form, draft status badge, and camera-adaptive bottom navigation"
                 loading="lazy">
 
-              <!-- 1. Guided workflow sidebar (Pill outside above top-left, pointing to workflow rail) -->
               <div class="pinpoint-callout pointer-top pin-top-guided-setup" title="Guided workflow sidebar">
                 <div class="pinpoint-target-dot"></div>
                 <div class="pinpoint-line"></div>
                 <div class="pinpoint-pill">Guided workflow sidebar</div>
               </div>
 
-              <!-- 2. Protected approved profiles (Pill outside above top-right, pointing to Draft/Approved lock) -->
               <div class="pinpoint-callout pointer-top pin-top-approved-profiles" title="Protected approved profiles">
                 <div class="pinpoint-target-dot"></div>
                 <div class="pinpoint-line"></div>
                 <div class="pinpoint-pill">Protected approved profiles</div>
               </div>
 
-              <!-- 3. Task-based navigation (Pill outside below, pointing to Part Setup & Metrology stages) -->
               <div class="pinpoint-callout pointer-bottom pin-bottom-task-nav" title="Task-based navigation">
                 <div class="pinpoint-target-dot"></div>
                 <div class="pinpoint-line"></div>
                 <div class="pinpoint-pill">Task-based navigation</div>
               </div>
 
-              <!-- 4. Hardware-adaptive navigation (Pill outside below, pointing to Hardware adaptive camera stages) -->
               <div class="pinpoint-callout pointer-bottom pin-bottom-hardware-nav" title="Hardware-adaptive navigation">
                 <div class="pinpoint-target-dot"></div>
                 <div class="pinpoint-line"></div>
@@ -6452,208 +8441,266 @@
               </div>
             </div>
 
-            <!-- Decisions Row (Below Photo) using exact .change-ledger styling -->
-            <div class="part-setup-ledger-grid bottom-grid">
-              <ul class="change-ledger" style="max-width: none; margin: 0;">
-                <li>
-                  <strong>Task-based navigation</strong> — Added a stage rail to help users move between Part Setup,
-                  Live Inspection, Metrology, and Quality.
-                </li>
-              </ul>
-              <ul class="change-ledger" style="max-width: none; margin: 0;">
-                <li>
-                  <strong>Hardware-adaptive navigation</strong> — Automatically adds or subtracts bottom navigation
-                  stages based on physical cameras configured in hardware setup.
-                </li>
-              </ul>
+            <!-- Unified 2x2 Design Decisions Grid -->
+            <div class="part-setup-grid-2x2">
+              <div class="part-setup-card">
+                <span class="part-setup-card-num">01</span>
+                <h3 class="part-setup-card-title">Guide users through setup</h3>
+                <p>The web interface exposed 15+ parameters without a clear sequence, and errors offered no clear next step. I organized Part Setup into an 8-step flow with a persistent sidebar, making progress and approval requirements visible.</p>
+              </div>
+              <div class="part-setup-card">
+                <span class="part-setup-card-num">02</span>
+                <h3 class="part-setup-card-title">Protect approved profiles</h3>
+                <p>The prototypes made it difficult to distinguish setup from live production. I designed approved tolerances to appear locked during live runs, reducing the risk of accidental changes.</p>
+              </div>
+              <div class="part-setup-card">
+                <span class="part-setup-card-num">03</span>
+                <h3 class="part-setup-card-title">Organize navigation around tasks</h3>
+                <p>The earlier tools were built independently, leaving users to piece together related workflows. I added navigation between Part Setup, Live Inspection, Metrology, and Quality to make those work areas easier to find.</p>
+              </div>
+              <div class="part-setup-card">
+                <span class="part-setup-card-num">04</span>
+                <h3 class="part-setup-card-title">Adapt navigation to configured hardware</h3>
+                <p>Inspection stages depend on the cameras set up for a station. I made the bottom navigation respond to that configuration, so it reflects the stages available for the hardware in use.</p>
+              </div>
             </div>
           </div>
         </figure>
+      </div>
+    </section>
 
-        <!-- METROLOGY SETUP DEEP DIVE: Two-Column Section Header -->
-        <div class="deepdive-header-row" style="margin-top: 48px; margin-bottom: 24px;">
-          <h3 class="sec-subhead">Metrology setup</h3>
-          <p>The layout keeps calibration steps, measurement tools, the inspection canvas, and saved results visible in
-            one unified workspace.</p>
+    <section class="section wrap" id="metrology-setup">
+      <div class="sec-label">
+        <span class="sec-num">05</span>
+        <span class="sec-title">Workspace UI</span>
+      </div>
+
+      <div class="sec-content">
+        <div class="ixd-statement" style="margin-top: 0; margin-bottom: 14px;"><div>Metrology setup, <strong>all in one unified workspace.</strong></div></div>
+        <p style="margin-top: 0; margin-bottom: 24px;">The layout keeps calibration steps, measurement tools, the inspection canvas, and saved results visible together.</p>
+
+        <!-- Long Sticky Scroll Runway: Left Before/After Stage + Right Point-by-Point Reveal -->
+        <div class="metrology-scroll-runway" id="metrology-runway">
+          <div class="metrology-scroll-sticky">
+            <figure class="fig" id="slot-nordic-vision-metrology" style="margin: 0;">
+              <div
+                style="display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 36px; align-items: center;"
+                class="metrology-split-grid">
+                <div>
+                  <div class="part-setup-media-frame ba-stage" id="metrology-ba-stage"
+                    style="--ba-pos: 100%; margin: 0;">
+                    <!-- AFTER Layer (Base) -->
+                    <img id="nordic-vision-metrology" src="assets/projects/nordic/nordic-role-qa-metrology.png?v=2"
+                      alt="Nordic Vision Metrology Setup direct interface showing calibration steps, measurement tools, inspection canvas, and saved results"
+                      loading="lazy">
+
+                    <!-- BEFORE Layer (Clipped Overlay) -->
+                    <div class="ba-before-layer" aria-hidden="true">
+                      <img src="assets/projects/nordic/nordic-vision-metrology-before.png"
+                        alt="Legacy Industrial Metrology Console before redesign" loading="lazy">
+                    </div>
+
+                    <!-- Draggable Divider Handle -->
+                    <div class="ba-divider" id="metrology-ba-divider" role="slider" tabindex="0"
+                      aria-label="Before and After comparison slider" aria-valuemin="0" aria-valuemax="100"
+                      aria-valuenow="100">
+                      <div class="ba-handle" aria-hidden="true">⇄</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <ul class="change-ledger" id="metrology-pointers" style="max-width: none; margin: 0;">
+                    <li class="metrology-pointer is-active" data-step="0">
+                      <strong>Fixed calibration steps:</strong> Keeps the user oriented through the measurement
+                      sequence.
+                    </li>
+                    <li class="metrology-pointer" data-step="1">
+                      <strong>Measurement results:</strong> Keeps saved dimensions and their status visible alongside
+                      the image.
+                    </li>
+                    <li class="metrology-pointer" data-step="2">
+                      <strong>Grouped measurement tools:</strong> Makes geometric tools easier to scan beside the
+                      canvas.
+                    </li>
+                    <li class="metrology-pointer" data-step="3">
+                      <strong>On-screen measurement overlay:</strong> Projects live dimension calipers and datum
+                      alignment brackets directly over the part silhouette.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </figure>
+          </div>
         </div>
 
-        <!-- Large Full-Width Figure: Metrology Setup Editorial Showcase (Matching Part Setup showcase pattern) -->
-        <figure class="fig" id="slot-nordic-vision-metrology" style="margin: 0 0 56px 0;">
-          <div class="part-setup-editorial-showcase">
-            <!-- Decisions Row (Above Photo) using exact .change-ledger styling -->
-            <div class="part-setup-ledger-grid top-grid">
-              <ul class="change-ledger" style="max-width: none; margin: 0;">
-                <li>
-                  <strong>Fixed calibration steps</strong> — Keeps the user oriented through the measurement sequence.
-                </li>
-              </ul>
-              <ul class="change-ledger" style="max-width: none; margin: 0;">
-                <li>
-                  <strong>Measurement results</strong> — Keeps saved dimensions and their status visible alongside the
-                  image.
-                </li>
-              </ul>
-            </div>
-
-            <!-- Hero Media Stage: Interactive Before / After Metrology Drawer -->
-            <div class="ba-toolbar" role="group" aria-label="Metrology Before and After comparison controls">
-              <span>Drag the divider or switch views to compare the legacy console against the redesigned Metrology
-                Setup.</span>
-              <div class="ba-toolbar-btns">
-                <button type="button" class="ba-btn" data-ba-jump="100">Before</button>
-                <button type="button" class="ba-btn is-active" data-ba-jump="50">50 / 50</button>
-                <button type="button" class="ba-btn" data-ba-jump="0">After</button>
+        <!-- CALIBRATION BENCHMARK BREAKDOWN -->
+        <div class="flow-breakdown-card" aria-label="Calibration time comparison: Legacy setup vs Nordic ONE">
+          <div class="flow-row">
+            <div class="flow-row-head">
+              <div class="flow-row-title">
+                <span class="flow-row-name">Legacy setup</span>
+                <span class="flow-row-sub">developer-assisted</span>
               </div>
+              <span class="flow-row-total">3h 30m+</span>
             </div>
-            <div class="part-setup-media-frame ba-stage" id="metrology-ba-stage" style="--ba-pos: 50%;">
-              <!-- AFTER Layer (Base) -->
-              <img id="nordic-vision-metrology" src="assets/projects/nordic/nordic-role-qa-metrology.png?v=2"
-                alt="Nordic Vision Metrology Setup direct interface showing calibration steps, measurement tools, inspection canvas, and saved results"
-                loading="lazy">
-
-              <!-- BEFORE Layer (Clipped Overlay) -->
-              <div class="ba-before-layer" aria-hidden="true">
-                <img src="assets/projects/nordic/nordic-vision-metrology-before.png"
-                  alt="Legacy Industrial Metrology Console before redesign" loading="lazy">
-              </div>
-
-              <span class="ba-tag ba-tag--before">Before · Legacy Console</span>
-              <span class="ba-tag ba-tag--after">After · Nordic ONE</span>
-
-              <!-- Draggable Divider Handle -->
-              <div class="ba-divider" id="metrology-ba-divider" role="slider" tabindex="0"
-                aria-label="Before and After comparison slider" aria-valuemin="0" aria-valuemax="100"
-                aria-valuenow="50">
-                <div class="ba-handle" aria-hidden="true">⇄</div>
-              </div>
+            <div class="flow-bar" role="img" aria-label="Legacy setup breakdown across four friction stages totaling over 3 hours 30 minutes">
+              <div class="flow-seg" style="flex: 1.5; background: #e5e8ee; color: #334155;">Raw parameter config</div>
+              <div class="flow-seg" style="flex: 3.3; background: #64748b; color: #ffffff;">Trial-and-error calibration</div>
+              <div class="flow-seg" style="flex: 2.3; background: #94a3b8; color: #ffffff;">Manual pipeline assembly</div>
+              <div class="flow-seg" style="flex: 1.8; background: #cbd5e1; color: #1e293b;">Error debugging</div>
             </div>
-
-            <!-- Decisions Row (Below Photo) using exact .change-ledger styling -->
-            <div class="part-setup-ledger-grid bottom-grid">
-              <ul class="change-ledger" style="max-width: none; margin: 0;">
-                <li>
-                  <strong>Grouped measurement tools</strong> — Makes geometric tools easier to scan beside the canvas.
-                </li>
-              </ul>
-              <ul class="change-ledger" style="max-width: none; margin: 0;">
-                <li>
-                  <strong>On-screen measurement overlay</strong> — Projects live dimension calipers and datum alignment
-                  brackets directly over the part silhouette.
-                </li>
-              </ul>
+            <div class="flow-legend">
+              <span class="flow-legend-item"><span class="flow-legend-swatch" style="background: #e5e8ee;"></span>Raw parameter config</span>
+              <span class="flow-legend-item"><span class="flow-legend-swatch" style="background: #64748b;"></span>Trial-and-error calibration</span>
+              <span class="flow-legend-item"><span class="flow-legend-swatch" style="background: #94a3b8;"></span>Manual pipeline assembly</span>
+              <span class="flow-legend-item"><span class="flow-legend-swatch" style="background: #cbd5e1;"></span>Error debugging</span>
             </div>
           </div>
-        </figure>
 
-        <!-- OUTCOME CALLOUT -->
-        <div class="key-callout" style="margin-top: 48px; margin-bottom: 0;">
-          <span>CALIBRATION BENCHMARK · OUTCOME</span>
-          <p>In end-to-end calibration walkthroughs with engineering, the guided flow took around <strong>30
-              minutes</strong>, compared with more than <strong>3.5 hours</strong> in the previous developer-assisted
-            process.</p>
+          <div class="flow-row">
+            <div class="flow-row-head">
+              <div class="flow-row-title">
+                <span class="flow-row-name">Nordic ONE</span>
+                <span class="flow-row-sub">guided operator flow</span>
+              </div>
+              <span class="flow-row-total is-accent">~30m</span>
+            </div>
+            <div class="flow-bar" role="img" aria-label="Nordic ONE guided workflow breakdown totaling around 30 minutes">
+              <div class="flow-seg" style="flex: 1.3; background: #dce2ec; color: #1e293b;">Hardware Setup</div>
+              <div class="flow-seg" style="flex: 3.2; background: #262c36; color: #ffffff;">8-Step Part Setup</div>
+              <div class="flow-seg" style="flex: 2.3; background: #475569; color: #ffffff;">Metrology Calibration</div>
+              <div class="flow-seg" style="flex: 1.5; background: #94a3b8; color: #ffffff;">Profile Lock &amp; Live Run</div>
+            </div>
+            <div class="flow-legend">
+              <span class="flow-legend-item"><span class="flow-legend-swatch" style="background: #dce2ec;"></span>Hardware Setup</span>
+              <span class="flow-legend-item"><span class="flow-legend-swatch" style="background: #262c36;"></span>8-Step Part Setup <span class="flow-legend-time">~15m</span></span>
+              <span class="flow-legend-item"><span class="flow-legend-swatch" style="background: #475569;"></span>Metrology Calibration</span>
+              <span class="flow-legend-item"><span class="flow-legend-swatch" style="background: #94a3b8;"></span>Profile Lock &amp; Live Run</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section wrap" id="challenge">
+    <section class="section wrap rbac-full-drawer" id="challenge">
       <div class="sec-label">
-        <span class="sec-num">02</span>
-        <span class="sec-title">Floor UX</span>
+        <span class="sec-num">06</span>
+        <span class="sec-title">Role-Based UX</span>
       </div>
       <div class="sec-content">
         <div class="ixd-statement" style="margin-top: 0;">
-          <span class="ixd-statement-eyebrow">Interaction Design · Roles &amp; Work Environments</span>
           <div>One system, <strong>shaped around different roles and work settings.</strong></div>
         </div>
 
         <p>Shop-floor operators, optical QA engineers, and plant managers work in very different conditions. I adjusted
-          screen hierarchy, information density, and control size to fit each role—from gloved line monitoring and
+          screen hierarchy, information density, and control size to fit each role, from gloved line monitoring and
           hardware commissioning to precision metrology, model validation, and executive quality oversight.</p>
 
-        <!-- Row 1: Role-Based Views (3 columns) -->
-        <div class="rbac-editorial-list" id="slot-nordic-img-02a" style="margin-top: 32px;" role="region"
-          aria-label="Role-based interface screens">
-          <!-- 01: Shop-Floor Operator -->
-          <figure class="rbac-figure">
-            <div class="rbac-figure-meta">
-              <span class="rbac-figure-role">01 · Shop-Floor Operator</span>
-              <span class="rbac-figure-note">Live station feeds and one-tap OK/NG review — setup controls hidden.</span>
+        <!-- Dark Interactive Hairline Grid (Hover to reveal UI screenshot, Click to inspect full screen) -->
+        <div class="rbac-dark-grid" id="slot-nordic-img-02a" role="region" aria-label="Role-based interface screens">
+          <button type="button" class="rbac-dark-cell rbac-shot-btn"
+            data-rbac-img="assets/projects/nordic/nordic-role-operator-live.png?v=2"
+            data-rbac-title="01 · Shop-Floor Operator, Live Inspection"
+            aria-label="Inspect Shop-Floor Operator Live Inspection screenshot">
+            <div class="rbac-bezel"><img class="rbac-dark-bg" src="assets/projects/nordic/nordic-role-operator-live.png?v=2" alt=""
+              loading="lazy"></div>
+            <span class="rbac-dark-scrim" aria-hidden="true"></span>
+            <span class="rbac-dark-num">01</span>
+            <div class="rbac-dark-foot">
+              <div>
+                <h3 class="rbac-dark-title">Shop-Floor Operator</h3>
+                <p class="rbac-dark-desc">Live station feeds and one-tap OK/NG review, setup controls hidden.</p>
+              </div>
+              <span class="rbac-dark-arrow" aria-hidden="true">→</span>
             </div>
-            <button type="button" class="rbac-shot-btn"
-              data-rbac-img="assets/projects/nordic/nordic-role-operator-live.png?v=2"
-              data-rbac-title="01 · Shop-Floor Operator — Live Inspection"
-              aria-label="Inspect Shop-Floor Operator Live Inspection screenshot">
-              <img src="assets/projects/nordic/nordic-role-operator-live.png?v=2"
-                alt="Nordic ONE Live Inspection final interface for Shop-Floor Operators" loading="lazy"
-                decoding="async">
-            </button>
-          </figure>
+          </button>
 
-          <!-- 02: Optical QA Engineer -->
-          <figure class="rbac-figure">
-            <div class="rbac-figure-meta">
-              <span class="rbac-figure-role">02 · Optical QA Engineer</span>
-              <span class="rbac-figure-note">Dual-sidebar calibration, geometric calipers, and tolerance
-                publishing.</span>
+          <button type="button" class="rbac-dark-cell rbac-shot-btn"
+            data-rbac-img="assets/projects/nordic/nordic-role-qa-metrology.png?v=2"
+            data-rbac-title="02 · Optical QA Engineer, Metrology Setup"
+            aria-label="Inspect Optical QA Engineer Metrology Setup screenshot">
+            <div class="rbac-bezel"><img class="rbac-dark-bg" src="assets/projects/nordic/nordic-role-qa-metrology.png?v=2" alt=""
+              loading="lazy"></div>
+            <span class="rbac-dark-scrim" aria-hidden="true"></span>
+            <span class="rbac-dark-num">02</span>
+            <div class="rbac-dark-foot">
+              <div>
+                <h3 class="rbac-dark-title">Optical QA Engineer</h3>
+                <p class="rbac-dark-desc">Dual-sidebar calibration, geometric calipers, and tolerance publishing.</p>
+              </div>
+              <span class="rbac-dark-arrow" aria-hidden="true">→</span>
             </div>
-            <button type="button" class="rbac-shot-btn"
-              data-rbac-img="assets/projects/nordic/nordic-role-qa-metrology.png?v=2"
-              data-rbac-title="02 · Optical QA Engineer — Metrology Setup"
-              aria-label="Inspect Optical QA Engineer Metrology Setup screenshot">
-              <img src="assets/projects/nordic/nordic-role-qa-metrology.png?v=2"
-                alt="Nordic ONE Metrology Setup final interface for Optical QA Engineers" loading="lazy"
-                decoding="async">
-            </button>
-          </figure>
+          </button>
 
-          <!-- 03: Plant Manager & Auditor -->
-          <figure class="rbac-figure">
-            <div class="rbac-figure-meta">
-              <span class="rbac-figure-role">03 · Plant Manager &amp; Auditor</span>
-              <span class="rbac-figure-note">Read-safe Pareto defect trends, Cpk capability, and inspection
-                evidence.</span>
+          <button type="button" class="rbac-dark-cell rbac-shot-btn"
+            data-rbac-img="assets/projects/nordic/nordic-role-manager-quality.png?v=2"
+            data-rbac-title="03 · Plant Manager &amp; Auditor, Quality Intelligence"
+            aria-label="Inspect Plant Manager Quality Intelligence screenshot">
+            <div class="rbac-bezel"><img class="rbac-dark-bg" src="assets/projects/nordic/nordic-role-manager-quality.png?v=2" alt=""
+              loading="lazy"></div>
+            <span class="rbac-dark-scrim" aria-hidden="true"></span>
+            <span class="rbac-dark-num">03</span>
+            <div class="rbac-dark-foot">
+              <div>
+                <h3 class="rbac-dark-title">Plant Manager &amp; Auditor</h3>
+                <p class="rbac-dark-desc">Read-safe Pareto defect trends, Cpk capability, and inspection evidence.</p>
+              </div>
+              <span class="rbac-dark-arrow" aria-hidden="true">→</span>
             </div>
-            <button type="button" class="rbac-shot-btn"
-              data-rbac-img="assets/projects/nordic/nordic-role-manager-quality.png?v=2"
-              data-rbac-title="03 · Plant Manager &amp; Auditor — Quality Intelligence"
-              aria-label="Inspect Plant Manager Quality Intelligence screenshot">
-              <img src="assets/projects/nordic/nordic-role-manager-quality.png?v=2"
-                alt="Nordic ONE Quality Intelligence final interface for Plant Managers and Auditors" loading="lazy"
-                decoding="async">
-            </button>
-          </figure>
+          </button>
+
+          <button type="button" class="rbac-dark-cell rbac-shot-btn"
+            data-rbac-img="assets/projects/nordic/nordic-hardware-setup.png"
+            data-rbac-title="04 · Hardware Setup: Stations &amp; Cameras"
+            aria-label="Inspect Hardware Setup screenshot">
+            <div class="rbac-bezel"><img class="rbac-dark-bg" src="assets/projects/nordic/nordic-hardware-setup.png" alt="" loading="lazy"></div>
+            <span class="rbac-dark-scrim" aria-hidden="true"></span>
+            <span class="rbac-dark-num">04</span>
+            <div class="rbac-dark-foot">
+              <div>
+                <h3 class="rbac-dark-title">Hardware Setup: Stations &amp; Cameras</h3>
+                <p class="rbac-dark-desc">Links cameras, lighting wavelength, strobe triggers, and station calibration
+                  in two guided steps.</p>
+              </div>
+              <span class="rbac-dark-arrow" aria-hidden="true">→</span>
+            </div>
+          </button>
+
+          <button type="button" class="rbac-dark-cell is-wide rbac-shot-btn"
+            data-rbac-img="assets/projects/nordic/nordic-model-trainer.png"
+            data-rbac-title="05 · Model Trainer: Inference Sandbox"
+            aria-label="Inspect Model Trainer Inference Sandbox screenshot">
+            <div class="rbac-bezel"><img class="rbac-dark-bg" src="assets/projects/nordic/nordic-model-trainer.png" alt="" loading="lazy"></div>
+            <span class="rbac-dark-scrim" aria-hidden="true"></span>
+            <span class="rbac-dark-num">05</span>
+            <div class="rbac-dark-foot">
+              <div>
+                <h3 class="rbac-dark-title">Model Trainer: Inference Sandbox</h3>
+                <p class="rbac-dark-desc">Validates trained defect models side-by-side with heatmaps, anomaly scores,
+                  and verdict thresholds.</p>
+              </div>
+              <span class="rbac-dark-arrow" aria-hidden="true">→</span>
+            </div>
+          </button>
         </div>
 
-        <!-- Row 2: Hardware Setup & Model Trainer (2 columns) -->
-        <div class="rbac-editorial-list rbac-editorial-list--2col" id="slot-nordic-img-05" style="margin-top: 28px;"
-          role="region" aria-label="Hardware Setup and Model Trainer screens">
-          <figure class="rbac-figure">
-            <div class="rbac-figure-meta">
-              <span class="rbac-figure-role">04 · Hardware Setup — Stations &amp; Cameras</span>
-              <span class="rbac-figure-note">Links cameras, lighting wavelength, strobe triggers, and station
-                calibration in two guided steps.</span>
-            </div>
-            <button type="button" class="rbac-shot-btn" data-rbac-img="assets/projects/nordic/nordic-hardware-setup.png"
-              data-rbac-title="04 · Hardware Setup — Stations &amp; Cameras"
-              aria-label="Inspect Hardware Setup screenshot">
-              <img src="assets/projects/nordic/nordic-hardware-setup.png"
-                alt="Nordic ONE Hardware Setup interface for Stations and Cameras" loading="lazy" decoding="async">
-            </button>
-          </figure>
+        <!-- Feature Stories: Live Inspection & Production Safeguards -->
+        <div class="process-hairline-grid"
+          style="grid-template-columns: repeat(2, 1fr); gap: 40px; margin: 48px 0 0; border-top-color: #e6e9ef;">
+          <div class="process-hairline-item">
+            <span class="idx"><span class="material-symbols-outlined ms-icon" aria-hidden="true">fact_check</span>Live Inspection · Decision Loop</span>
+            <strong>Turning unfamiliar defects into reviewable decisions</strong>
+            <p>When the system encounters an unfamiliar defect, the operator reviews the image and marks it OK or NG.
+              That decision helps the system handle the same recurring defect in future inspections.</p>
+          </div>
 
-          <figure class="rbac-figure">
-            <div class="rbac-figure-meta">
-              <span class="rbac-figure-role">05 · Model Trainer — Inference Sandbox</span>
-              <span class="rbac-figure-note">Validates trained defect models side-by-side with heatmaps, anomaly scores,
-                and verdict thresholds.</span>
-            </div>
-            <button type="button" class="rbac-shot-btn" data-rbac-img="assets/projects/nordic/nordic-model-trainer.png"
-              data-rbac-title="05 · Model Trainer — Inference Sandbox"
-              aria-label="Inspect Model Trainer Inference Sandbox screenshot">
-              <img src="assets/projects/nordic/nordic-model-trainer.png"
-                alt="Nordic ONE Model Trainer Inference Sandbox interface" loading="lazy" decoding="async">
-            </button>
-          </figure>
+          <div class="process-hairline-item">
+            <span class="idx"><span class="material-symbols-outlined ms-icon" aria-hidden="true">lock</span>Live Production · Safeguard</span>
+            <strong>Protecting approved settings during production</strong>
+            <p>Once a part profile is approved, its tolerances stay locked during a live run. Operators can monitor
+              inspection results without accidentally changing the approved settings.</p>
+          </div>
         </div>
 
         <div class="rbac-lightbox" id="rbac-lightbox" role="dialog" aria-modal="true"
@@ -6693,7 +8740,7 @@
 
         <p style="max-width: 860px; margin-bottom: 32px;">A defect affects more than the inspection station. It can
           require production and quality teams to respond, and inventory teams to contain affected parts. I mapped how
-          that information could move across Vision, MES, EQMS, and ERP—connecting the <strong>main production pipeline
+          that information could move across Vision, MES, EQMS, and ERP, connecting the <strong>main production pipeline
           (Planning → Execution → Inspection)</strong> with a <strong>quality exception branch (Non-Conformance &amp;
           Interlock)</strong> to show how systems relate in a factory.</p>
 
@@ -6702,7 +8749,7 @@
           <div class="flow-cards-grid">
             [!-- Step 01: ERP --]
             <article class="flow-step-card">
-              <div class="flow-step-head flow-step-head--erp">01 / Plan the Work — ERP</div>
+              <div class="flow-step-head flow-step-head--erp">01 / Plan the Work, ERP</div>
               <div class="flow-step-body">
                 <h3 class="flow-step-title">Enterprise Planning &amp; Ledger</h3>
                 <p class="flow-step-desc">Defines business requirements, raw material allocation, and batch scheduling.</p>
@@ -6716,7 +8763,7 @@
 
             [!-- Step 02: MES --]
             <article class="flow-step-card">
-              <div class="flow-step-head flow-step-head--mes">02 / Execute the Work — MES</div>
+              <div class="flow-step-head flow-step-head--mes">02 / Execute the Work, MES</div>
               <div class="flow-step-body">
                 <h3 class="flow-step-title">Manufacturing Execution</h3>
                 <p class="flow-step-desc">Tracks active shop-floor operations, CNC spindle speed, and cycle time.</p>
@@ -6730,7 +8777,7 @@
 
             [!-- Step 03: Vision --]
             <article class="flow-step-card">
-              <div class="flow-step-head flow-step-head--vision">03 / Inspect Result — Vision</div>
+              <div class="flow-step-head flow-step-head--vision">03 / Inspect Result, Vision</div>
               <div class="flow-step-body">
                 <h3 class="flow-step-title">Machine Vision Inspection</h3>
                 <p class="flow-step-desc">Automated 4K optical scan verifies dimensions and scans for surface fractures.</p>
@@ -6749,7 +8796,7 @@
 
             [!-- Step 04: EQMS --]
             <article class="flow-step-card flow-step-card--eqms">
-              <div class="flow-step-head flow-step-head--eqms">04 / Quality Issue — EQMS</div>
+              <div class="flow-step-head flow-step-head--eqms">04 / Quality Issue, EQMS</div>
               <div class="flow-step-body">
                 <h3 class="flow-step-title">Quality Management</h3>
                 <p class="flow-step-desc">Documents non-conformance, triggers CAPA investigation, and pauses affected runs.</p>
@@ -6867,25 +8914,127 @@
     </section>
     -->
 
-    <!-- SECTION 03: Outcome & Closing Reflection -->
+    <!-- SECTION: Challenges & Solutions Split (Left Image Slot + Right 2-Col Ledger) -->
+    <section class="section wrap" id="scalability">
+      <div class="cs-split-grid">
+        <div id="slot-nordic-scalability-img" style="width: 100%; display: flex; justify-content: flex-end; overflow: hidden; border: 1px solid #d5d1d2; background: linear-gradient(180deg, #CECACB 0%, #CFCDCE 40%, #D6D4D5 82%, #C7C3C4 84.5%, #D4D0D1 86%, #D3CFD0 100%);">
+          <img src="assets/projects/nordic/nordic-scalability-laptop.jpg" alt="Nordic ONE Quality Intelligence workspace on laptop" loading="lazy" style="max-height: 440px; width: auto; height: auto; display: block;">
+        </div>
+
+        <div>
+          <div class="ixd-statement" style="margin-top: 0; margin-bottom: 24px;"><div>Scalable UX for <strong>complex industrial workflows.</strong></div></div>
+          <div class="cs-dual-cols">
+            <div class="cs-dual-col">
+              <span class="cs-col-label">Challenges</span>
+              <ul class="cs-list">
+                <li>High cognitive load from fragmented, engineer-built interfaces</li>
+                <li>Scaling dense workflows without slowing task completion</li>
+                <li>Unclear state visibility risking accidental live edits</li>
+              </ul>
+            </div>
+            <div class="cs-dual-col">
+              <span class="cs-col-label">How I solved them</span>
+              <ul class="cs-list">
+                <li>Guided step-by-step flows to standardize complex setup</li>
+                <li>Modular component systems &amp; consistent workspace patterns</li>
+                <li>Role-based density rules and clear read/edit permissions</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 07: Outcome & Closing Reflection -->
     <section class="section wrap" id="outcome">
       <div class="sec-label">
-        <span class="sec-num">03</span>
-        <span class="sec-title">Outcome</span>
+        <span class="sec-num">07</span>
+        <span class="sec-title">Design Outcome</span>
       </div>
       <div class="sec-content">
         <div class="ixd-statement" style="margin-top: 0; margin-bottom: 24px;">
-          <span class="ixd-statement-eyebrow">Closing Reflection</span>
           <div>Making complex workflows <strong>easier to follow.</strong></div>
         </div>
 
-        <p style="max-width: 860px; margin-bottom: 32px;">I worked across interaction design, walkthroughs, and frontend
-          implementation for Nordic ONE. The work turned fragmented engineering interfaces into clearer hardware setup,
-          calibration, model training, and live inspection workflows for factory teams.</p>
+        <div class="outcome-bento">
+          <div class="outcome-box">
+            <div>
+              <div class="outcome-box-head">
+                <span class="outcome-box-num">01</span>
+                <span class="outcome-box-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></svg></span>
+              </div>
+              <h3 class="outcome-box-title">What I’d repeat</h3>
+              <p>Start by mapping the workflow across tools, then build shared patterns around the tasks people need to complete.</p>
+            </div>
+          </div>
+
+          <div class="outcome-box is-warm">
+            <div>
+              <div class="outcome-box-head">
+                <span class="outcome-box-num">02</span>
+                <span class="outcome-box-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+              </div>
+              <h3 class="outcome-box-title">What I’d evolve</h3>
+              <p>Bring shop-floor operators into validation earlier, alongside engineering, to test the flows in their actual working conditions.</p>
+            </div>
+          </div>
+
+          <div class="outcome-box is-wide">
+            <div>
+              <div class="outcome-box-head">
+                <span class="outcome-box-num">03</span>
+                <span class="outcome-box-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+              </div>
+              <h3 class="outcome-box-title">What changed</h3>
+              <p>Nordic Vision moved from disconnected engineering screens toward guided setup, role-specific workspaces, and clearer controls during live production.</p>
+            </div>
+            <div class="outcome-flow-visual" aria-label="Unified Nordic ONE workflow stages">
+              <div class="flow-row-head">
+                <div class="flow-row-title">
+                  <span class="flow-row-name">Unified Nordic ONE flow</span>
+                  <span class="flow-row-sub">4 standalone tools consolidated</span>
+                </div>
+                <span class="flow-row-total">1 workspace</span>
+              </div>
+              <div class="flow-bar">
+                <div class="flow-seg" style="flex: 1.15; background: #dce2ec; color: #1e293b;">Hardware Setup</div>
+                <div class="flow-seg" style="flex: 1.45; background: #94a3b8; color: #ffffff;">Calibration</div>
+                <div class="flow-seg" style="flex: 1.45; background: #475569; color: #ffffff;">Model Training</div>
+                <div class="flow-seg" style="flex: 1.65; background: #262c36; color: #ffffff;">Live Inspection</div>
+              </div>
+              <div class="flow-legend">
+                <span class="flow-legend-item"><span class="flow-legend-swatch" style="background: #dce2ec;"></span>Hardware Setup</span>
+                <span class="flow-legend-item"><span class="flow-legend-swatch" style="background: #94a3b8;"></span>Calibration</span>
+                <span class="flow-legend-item"><span class="flow-legend-swatch" style="background: #475569;"></span>Model Training</span>
+                <span class="flow-legend-item"><span class="flow-legend-swatch" style="background: #262c36;"></span>Live Inspection</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="outcome-box is-hero">
+            <div class="outcome-hero-media">
+              <img src="assets/projects/nordic/nordic-outcome-detail.png" alt="Nordic ONE Quality Intelligence detail on laptop" loading="lazy">
+            </div>
+            <div class="outcome-hero-body">
+              <div>
+                <span class="outcome-box-idx">Summary</span>
+                <p>I worked across interaction design, walkthroughs, and frontend implementation for Nordic ONE. The work turned fragmented engineering interfaces into clearer hardware setup, calibration, model training, and live inspection workflows for factory teams.</p>
+              </div>
+              <div class="outcome-hero-meta">
+                <span>Interaction Design</span>
+                <span>·</span>
+                <span>Guided Walkthroughs</span>
+                <span>·</span>
+                <span>Frontend Implementation</span>
+              </div>
+            </div>
+          </div>
+        </div>
 
         <!-- [ASSET: NORDIC-IMG-09] Final Nordic ONE Banner -->
         <figure class="fig" id="slot-nordic-img-09" style="margin: 0;">
-          <img id="nordic-img-09" data-asset-id="NORDIC-IMG-09" src="assets/projects/nordic/nordic-one-banner.png"
+          <img id="nordic-img-09" data-asset-id="NORDIC-IMG-09"
+            src="assets/projects/nordic/nordic-one-final-display.png"
             alt="Nordic ONE platform overview showing Metrology Setup and Quality Intelligence" loading="lazy"
             decoding="async" style="width: 100%; height: auto; display: block;">
           <figcaption class="fig-cap">
@@ -6893,83 +9042,33 @@
             <span>Guided setup, optical metrology, and quality intelligence in one workspace.</span>
           </figcaption>
         </figure>
-
-        <!-- Project Credits Box -->
-        <div class="credits-box" style="margin-top: 48px;">
-          <h3>Nordic ONE — Industrial Vision &amp; Metrology Platform</h3>
-          <p>Lead Industrial Interaction Designer · Interaction Design, Design Systems &amp; Hands-On Implementation</p>
-        </div>
       </div>
     </section>
 
-    <section class="section wrap" id="selected-work"
-      style="border-top: 1px solid var(--color-border-subtle); padding-top: var(--space-7); margin-top: var(--space-7);">
-      <div class="sec-label">
-        <span class="sec-num">Explore</span>
-        <span class="sec-title">More Projects</span>
-      </div>
-      <div class="sec-content">
-        <h2>Explore other case studies</h2>
-        <div class="more-projects-grid"
-          style="display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--space-4); margin-top: var(--space-5);">
+    <!-- Let's Connect Footer -->
+    <footer class="section wrap" id="contact"
+      style="border-top: 1px solid #e6e9ef; padding-top: 64px; padding-bottom: 64px;">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px;">
+        <div>
+          <div class="sec-label" style="margin-bottom: 12px;">
+            <span class="sec-num">Connect</span>
+            <span class="sec-title">Let’s Connect</span>
+          </div>
+          <h2
+            style="font-size: clamp(28px, 3vw, 42px); font-weight: 600; letter-spacing: -0.03em; color: #0a0a0a; margin: 0 0 8px 0;">
+            Let’s build clear, reliable systems together.
+          </h2>
+          <p style="font-size: 16px; color: #525866; margin: 0;">Diksha Shinde · Interaction &amp; Industrial Designer
+          </p>
+        </div>
 
-          <!-- Project 1: AERA -->
-          <a href="aera.html" class="more-project-card"
-            style="text-decoration: none; color: inherit; display: block; border: 1px solid var(--color-border-hairline); background: var(--color-canvas-wash); padding: var(--space-5);">
-            <div
-              style="font-size: 11px; font-weight: 700; color: var(--color-accent-primary); letter-spacing: 0.02em; margin-bottom: 6px;">
-              Case Study 01</div>
-            <h3 style="font-size: 16px; margin: 0 0 6px; color: var(--color-ink-primary);">AERA</h3>
-            <p style="font-size: 12px; color: var(--color-ink-secondary); margin: 0 0 14px; line-height: 1.55;">
-              Improving clean air distribution in commercial workspaces through modular architectural air-purification.
-            </p>
-            <span style="font-size: 12px; font-weight: 600; color: var(--color-ink-primary);">View case study →</span>
-          </a>
-
-          <!-- Project 2: GLIDE -->
-          <a href="glide.html" class="more-project-card"
-            style="text-decoration: none; color: inherit; display: block; border: 1px solid var(--color-border-hairline); background: var(--color-canvas-wash); padding: var(--space-5);">
-            <div
-              style="font-size: 11px; font-weight: 700; color: var(--color-accent-primary); letter-spacing: 0.02em; margin-bottom: 6px;">
-              Case Study 02</div>
-            <h3 style="font-size: 16px; margin: 0 0 6px; color: var(--color-ink-primary);">GLIDE</h3>
-            <p style="font-size: 12px; color: var(--color-ink-secondary); margin: 0 0 14px; line-height: 1.55;">
-              Taking local businesses beyond the storefront with a transformable electric vehicle and pop-up retail
-              system.
-            </p>
-            <span style="font-size: 12px; font-weight: 600; color: var(--color-ink-primary);">View case study →</span>
-          </a>
-
-          <!-- Project 3: Nordic OS -->
-          <a href="nordicos.html" class="more-project-card"
-            style="text-decoration: none; color: inherit; display: block; border: 1px solid var(--color-border-hairline); background: var(--color-canvas-wash); padding: var(--space-5);">
-            <div
-              style="font-size: 11px; font-weight: 700; color: var(--color-accent-primary); letter-spacing: 0.02em; margin-bottom: 6px;">
-              Case Study 04</div>
-            <h3 style="font-size: 16px; margin: 0 0 6px; color: var(--color-ink-primary);">Nordic OS</h3>
-            <p style="font-size: 12px; color: var(--color-ink-secondary); margin: 0 0 14px; line-height: 1.55;">
-              Internal operations workspace connecting optical discovery, 9-stage engineering handoffs, and 11-role
-              access.
-            </p>
-            <span style="font-size: 12px; font-weight: 600; color: var(--color-ink-primary);">View case study →</span>
-          </a>
-
-          <!-- Project 4: Extra Work -->
-          <a href="extra-work.html" class="more-project-card"
-            style="text-decoration: none; color: inherit; display: block; border: 1px solid var(--color-border-hairline); background: var(--color-canvas-wash); padding: var(--space-5);">
-            <div
-              style="font-size: 11px; font-weight: 700; color: var(--color-accent-primary); letter-spacing: 0.02em; margin-bottom: 6px;">
-              Case Study 05</div>
-            <h3 style="font-size: 16px; margin: 0 0 6px; color: var(--color-ink-primary);">Extra Work</h3>
-            <p style="font-size: 12px; color: var(--color-ink-secondary); margin: 0 0 14px; line-height: 1.55;">
-              Physical hardware consoles, vibe-coded canvas utilities, and foam ergonomics studies.
-            </p>
-            <span style="font-size: 12px; font-weight: 600; color: var(--color-ink-primary);">View explorations →</span>
-          </a>
-
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px; font-size: 15px; font-weight: 500;">
+          <a href="mailto:dikshashinde1104@gmail.com" class="footer-cta-primary">dikshashinde1104@gmail.com ↗</a>
+          <a href="index.html" style="color: #525866; text-decoration: none;">Back to homepage ↗</a>
+          <a href="#hero-heading" style="color: #525866; text-decoration: none;">Back to top ↑</a>
         </div>
       </div>
-    </section>
+    </footer>
 
   </main>
 
@@ -7005,7 +9104,7 @@
         });
       }, { threshold: 0.01, rootMargin: '0px 0px -20px 0px' });
 
-      document.querySelectorAll('#scope-ia, #role, #challenge, #factory-flow, #platform-design, #outcome').forEach(function (sec) {
+      document.querySelectorAll('#scope-ia, #impact, #role, #part-setup, #metrology-setup, #challenge, #factory-flow, #platform-design, #scalability, #outcome').forEach(function (sec) {
         sec.classList.add('chapter-animated');
         chapterObserver.observe(sec);
       });
@@ -7031,13 +9130,13 @@
 
       // Full-Viewport Directional Architectural Slide Curtain on Nav Chapter Jumps
       var chapterMeta = {
-        '#hero-heading': { num: '00', title: 'Overview' },
-        '#scope-ia': { num: '01', title: 'Scope, MVP & IA' },
-        '#role': { num: '02', title: 'Nordic Vision' },
-        '#challenge': { num: '03', title: 'Floor UX' },
-        '#factory-flow': { num: '04', title: 'Defective Part Journey' },
-        '#platform-design': { num: '05', title: 'Shared Workspace UI' },
-        '#outcome': { num: '06', title: 'Outcome & Reflection' }
+        '#hero-heading': { num: '01', title: 'Project Brief' },
+        '#impact': { num: '02', title: 'Impact' },
+        '#role': { num: '03', title: 'UX Audit' },
+        '#part-setup': { num: '04', title: 'Guided Flows' },
+        '#metrology-setup': { num: '05', title: 'Workspace UI' },
+        '#challenge': { num: '06', title: 'Role-Based UX' },
+        '#outcome': { num: '07', title: 'Design Outcome' }
       };
 
       var curtain = document.createElement('div');
@@ -7324,7 +9423,7 @@
 
       // Sticky Nav Horizontal Progress Spine (Real-Time Per-Chapter Connector Fill)
       (function initNavStepper() {
-        var anchorIds = ['hero-heading', /* 'scope-ia', */ 'role', 'challenge', /* 'factory-flow', */ /* 'platform-design', */ 'outcome'];
+        var anchorIds = ['hero-heading', 'impact', 'role', 'part-setup', 'metrology-setup', 'challenge', 'outcome'];
         var navPills = document.querySelectorAll('#top-nav .journey-pill');
         var segFills = document.querySelectorAll('#top-nav .nav-connector-fill');
         if (!navPills.length) return;
@@ -7417,15 +9516,14 @@
           /*
           {
             id: 'scope-ia',
-            code: '01',
-            label: 'Scope, MVP & IA',
-            mood: 'focused',
-            text: "With one developer and four apps, scoping the MVP ruthlessly and mapping the IA first saved months of rework."
+            code: '01',                       op            ,
+            mo            ',
+                     th one developer and four             g the MVP ruthles            ing the IA first saved months of rework."
           },
           */
           {
             id: 'role',
-            code: '02',
+            code: '01',
             label: 'Before · Day 1',
             mood: 'concerned',
             text: "This is what I walked into on Day 1 — dark glare, dead-end config errors, and 15+ filters dumped onto one screen."
@@ -7461,24 +9559,21 @@
           /*
           {
             id: 'factory-flow',
-            code: '04',
-            label: 'Part Journey · Flow',
-            mood: 'confident',
-            text: "A single micro-crack shouldn't wait for paper sheets or emails — one detection now pauses the line and logs the ticket."
+            code: '                        '             · Flow',
+                      fident',
+               t: "A single micro-crack shoul            r paper sheets or e            detection now pauses the line and logs the ticket."
           },
           */
           /*
           {
-            id: 'platform-design',
-            code: '05',
-            label: 'Shared UI · Findability',
-            mood: 'focused',
-            text: "Four standalone apps feel like one workspace through shared switching, ⌘K search, and always-visible station context."
+            id: 'platform                       ode                       el             · Findability',
+                  'focused',
+             ext: "Four standalone apps feel li            pace through shar            , ⌘K search, and always-visible station context."
           },
           */
           {
             id: 'outcome',
-            code: '06',
+            code: '04',
             label: 'Reflection · Outcome',
             mood: 'warm',
             text: "Designing flows and coding real calibration tools alongside engineering taught me how to make complex machines approachable."
@@ -7864,8 +9959,9 @@
       if (!stage || !divider) return;
 
       var jumpBtns = document.querySelectorAll('.ba-btn[data-ba-jump]');
-      var currentPos = 50;
+      var currentPos = 100;
       var dragging = false;
+      var manualOverride = false;
 
       function setPos(pct) {
         currentPos = Math.max(0, Math.min(100, pct));
@@ -7877,6 +9973,43 @@
         });
       }
 
+      var runway = document.getElementById('metrology-runway');
+      var pointers = document.querySelectorAll('#metrology-pointers .metrology-pointer');
+
+      function setActivePointer(idx) {
+        pointers.forEach(function (li, i) {
+          li.classList.toggle('is-active', i === idx);
+          li.classList.toggle('is-revealed', i < idx);
+        });
+      }
+
+      pointers.forEach(function (li, i) {
+        li.addEventListener('click', function () {
+          setActivePointer(i);
+        });
+      });
+
+      function syncScrollWipe() {
+        if (runway && runway.offsetHeight > (window.innerHeight || 800)) {
+          var rect = runway.getBoundingClientRect();
+          var travel = Math.max(1, runway.offsetHeight - (window.innerHeight || 800));
+          var p = Math.max(0, Math.min(1, -rect.top / travel));
+          // Hold Before (100%) for first 18% of runway, then wipe to After (0%) by 45%
+          if (!manualOverride && !dragging) {
+            var wipeP = Math.max(0, Math.min(1, (p - 0.16) / 0.28));
+            setPos((1 - wipeP) * 100);
+          }
+          // Reveal 4 pointers one by one across the scroll runway
+          var stepIdx = p < 0.28 ? 0 : p < 0.52 ? 1 : p < 0.76 ? 2 : 3;
+          setActivePointer(stepIdx);
+        } else if (!manualOverride && !dragging) {
+          var sRect = stage.getBoundingClientRect();
+          var vh = window.innerHeight || 800;
+          var t = (vh * 0.48 - sRect.top) / (vh * 0.42);
+          setPos((1 - Math.max(0, Math.min(1, t))) * 100);
+        }
+      }
+
       function updateFromClientX(clientX) {
         var rect = stage.getBoundingClientRect();
         if (!rect.width) return;
@@ -7886,6 +10019,7 @@
       stage.addEventListener('pointerdown', function (e) {
         if (e.target.closest('.pinpoint-callout')) return;
         dragging = true;
+        manualOverride = true;
         stage.setPointerCapture && stage.setPointerCapture(e.pointerId);
         updateFromClientX(e.clientX);
       });
@@ -7900,17 +10034,30 @@
       });
 
       divider.addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowLeft') { e.preventDefault(); setPos(currentPos - 5); }
-        if (e.key === 'ArrowRight') { e.preventDefault(); setPos(currentPos + 5); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); manualOverride = true; setPos(currentPos - 5); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); manualOverride = true; setPos(currentPos + 5); }
       });
 
       jumpBtns.forEach(function (btn) {
         btn.addEventListener('click', function () {
+          manualOverride = true;
           stage.classList.add('is-animating');
           setPos(parseFloat(btn.getAttribute('data-ba-jump')));
           setTimeout(function () { stage.classList.remove('is-animating'); }, 480);
         });
       });
+
+      var wipeTicking = false;
+      window.addEventListener('scroll', function () {
+        if (!wipeTicking) {
+          wipeTicking = true;
+          window.requestAnimationFrame(function () {
+            syncScrollWipe();
+            wipeTicking = false;
+          });
+        }
+      }, { passive: true });
+      syncScrollWipe();
     })();
 
     // Scroll Progress Hairline & Staggered Reveal Micro-Interactions
@@ -8001,56 +10148,180 @@
         });
       }
 
-      // Floating Chapter Pager Dock (Intentional Chapter-by-Chapter Stepping)
-      var chapters = [
-        { id: 'hero-heading', label: '01 / 04 · Overview' },
-        { id: 'role', label: '02 / 04 · Identified Gaps' },
-        { id: 'challenge', label: '03 / 04 · Floor UX' },
-        { id: 'outcome', label: '04 / 04 · Outcome' }
-      ];
-      var dock = document.createElement('div');
-      dock.className = 'chapter-pager-dock';
-      dock.innerHTML =
-        '<span class="chapter-pager-label" id="pager-label">01 / 04 · Overview</span>' +
-        '<button type="button" class="chapter-pager-btn" id="pager-prev" aria-label="Previous chapter">↑</button>' +
-        '<button type="button" class="chapter-pager-btn" id="pager-next" aria-label="Next chapter">↓</button>';
-      document.body.appendChild(dock);
+      // Scroll-triggered Editorial Text Reveal for every text block on the page
+      var revealTargets = document.querySelectorAll([
+        '.back-link',
+        '#hero-heading',
+        '.hero-compact-subtitle',
+        '.hero-compact-disciplines',
+        '.sec-label',
+        '.caption span',
+        '.spec-meta-cell',
+        '.spec-anchor-cell',
+        '.impact-badge',
+        '.impact-heading',
+        '.impact-stat',
+        '.impact-list li',
+        '.ixd-statement',
+        '.ux-stack-tag',
+        '.ux-stack-title',
+        '.ux-stack-desc',
+        '.ux-stack-chips',
+        '.sec-subhead',
+        '.deepdive-header-row p',
+        '.change-ledger li',
+        '.key-callout',
+        '.sec-content > p',
+        '.rbac-figure-meta',
+        '.cs-split-heading',
+        '.cs-col-label',
+        '.cs-list li',
+        '.fig-cap span',
+        '.credits-box h3',
+        '.credits-box p',
+        '.more-project-card h3',
+        '.more-project-card p'
+      ].join(', '));
 
-      var pagerLabel = document.getElementById('pager-label');
-      var pagerPrev = document.getElementById('pager-prev');
-      var pagerNext = document.getElementById('pager-next');
-      var currentChap = 0;
-
-      function syncPager() {
-        var y = (window.scrollY || document.documentElement.scrollTop || 0) + 140;
-        var idx = 0;
-        for (var i = 0; i < chapters.length; i++) {
-          var el = document.getElementById(chapters[i].id);
-          if (el && (el.getBoundingClientRect().top + (window.scrollY || 0)) <= y) {
-            idx = i;
+      if ('IntersectionObserver' in window) {
+        function splitWords(el) {
+          var wordIndex = 0;
+          function walk(node) {
+            if (node.nodeType === 3) {
+              var text = node.nodeValue;
+              if (!text || !text.trim()) return;
+              var frag = document.createDocumentFragment();
+              text.split(/(\s+)/).forEach(function (part) {
+                if (!part) return;
+                if (/^\s+$/.test(part)) {
+                  frag.appendChild(document.createTextNode(part));
+                } else {
+                  var sp = document.createElement('span');
+                  sp.className = 'tr-word';
+                  sp.style.setProperty('--w-delay', (Math.min(wordIndex, 24) * 32) + 'ms');
+                  sp.textContent = part;
+                  frag.appendChild(sp);
+                  wordIndex++;
+                }
+              });
+              node.parentNode.replaceChild(frag, node);
+            } else if (node.nodeType === 1 && !node.classList.contains('ixd-statement-eyebrow')) {
+              Array.prototype.slice.call(node.childNodes).forEach(walk);
+            }
           }
+          walk(el);
         }
-        currentChap = idx;
-        if (pagerLabel) pagerLabel.textContent = chapters[idx].label;
-        if (pagerPrev) pagerPrev.disabled = idx === 0;
-        if (pagerNext) pagerNext.disabled = idx === chapters.length - 1;
-      }
 
-      function jumpChapter(targetIdx) {
-        var clamped = Math.max(0, Math.min(chapters.length - 1, targetIdx));
-        var el = document.getElementById(chapters[clamped].id);
-        if (!el) return;
-        var top = clamped === 0 ? 0 : (el.getBoundingClientRect().top + (window.scrollY || 0) - 64);
-        window.scrollTo({ top: top, behavior: prefersReduced ? 'auto' : 'smooth' });
-      }
+        var wordEls = document.querySelectorAll('#hero-heading, .ixd-statement, .cs-split-heading, .ux-stack-title, .sec-subhead, .impact-heading');
+        wordEls.forEach(splitWords);
 
-      if (pagerPrev) pagerPrev.addEventListener('click', function () { jumpChapter(currentChap - 1); });
-      if (pagerNext) pagerNext.addEventListener('click', function () { jumpChapter(currentChap + 1); });
-      window.addEventListener('scroll', syncPager, { passive: true });
-      syncPager();
+        revealTargets.forEach(function (el) {
+          if (!el.matches('#hero-heading, .ixd-statement, .cs-split-heading, .ux-stack-title, .sec-subhead, .impact-heading')) {
+            el.classList.add('text-reveal');
+          }
+          if (el.matches('.spec-meta-cell, .spec-anchor-cell, .impact-stat, .impact-list li, .cs-list li, .change-ledger li')) {
+            var idx = Array.prototype.indexOf.call(el.parentElement.children, el);
+            el.style.setProperty('--tr-delay', Math.min(idx, 5) * 65 + 'ms');
+          } else if (el.matches('.hero-compact-subtitle')) {
+            el.style.setProperty('--tr-delay', '180ms');
+          } else if (el.matches('.hero-compact-disciplines')) {
+            el.style.setProperty('--tr-delay', '280ms');
+          }
+        });
+
+        var textObs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-in');
+              textObs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -10% 0px' });
+
+        // Wait for fonts + 2 frames so Inter is loaded before hero reveal starts (no FOUT)
+        var startReveals = function () {
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+              revealTargets.forEach(function (el) { textObs.observe(el); });
+            });
+          });
+        };
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(startReveals);
+        } else {
+          startReveals();
+        }
+      }
     })();
   </script>
 
+
+  <!-- UX Audit stack: previous card recedes as the next one arrives -->
+  <script>
+    (function () {
+      var deck = document.getElementById('ux-audit-deck');
+      if (!deck) return;
+      var cards = Array.prototype.slice.call(deck.querySelectorAll('.ux-stack-card'));
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || cards.length < 2) return;
+      var ticking = false;
+      function update() {
+        ticking = false;
+        var mobile = window.innerWidth <= 860;
+        var vh = window.innerHeight;
+        cards.forEach(function (card, i) {
+          var body = card.querySelector('.ux-stack-body');
+          if (mobile || i === cards.length - 1) {
+            card.style.transform = '';
+            if (body) body.style.opacity = '';
+            return;
+          }
+          var next = cards[i + 1];
+          var stickTop = parseFloat(getComputedStyle(next).top) || 84;
+          var dist = next.getBoundingClientRect().top - stickTop;
+          var p = 1 - Math.min(Math.max(dist / (vh * 0.45), 0), 1);
+          card.style.transform = 'scale(' + (1 - p * 0.05).toFixed(4) + ')';
+          if (body) body.style.opacity = (1 - p * 0.75).toFixed(3);
+        });
+      }
+      function onScroll() {
+        if (!ticking) { ticking = true; requestAnimationFrame(update); }
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      update();
+    })();
+  </script>
+
+  <!-- Growing Sticky Nav Pill: expands to contain all seen sections -->
+  <script>
+    (function () {
+      var track = document.querySelector('.journey-track');
+      var pill = document.getElementById('journey-growing-pill');
+      if (!track || !pill) return;
+      var items = Array.prototype.slice.call(track.querySelectorAll('.journey-pill'));
+      if (!items.length) return;
+
+      function syncPill() {
+        var target = items[0];
+        for (var i = 0; i < items.length; i++) {
+          if (items[i].classList.contains('active') || items[i].classList.contains('is-done')) {
+            target = items[i];
+          }
+        }
+        var w = target.offsetLeft + target.offsetWidth - 4;
+        pill.style.width = Math.max(0, w) + 'px';
+      }
+
+      var obs = new MutationObserver(syncPill);
+      items.forEach(function (el) {
+        obs.observe(el, { attributes: true, attributeFilter: ['class'] });
+      });
+      window.addEventListener('resize', syncPill);
+      window.addEventListener('load', syncPill);
+      syncPill();
+    })();
+  </script>
 </body>
 
 </html>

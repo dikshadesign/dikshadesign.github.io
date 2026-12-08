@@ -4,9 +4,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nordic Visitor (VMS) — Multi-Role Industrial Visitor Management Software | Case Study</title>
+  <title>Nordic Visitor — Managing Factory Visits from Request to Checkout | Case Study</title>
   <meta name="description"
-    content="Industrial Interaction Design case study for Nordic Visitor (VMS): designing a synchronized 3-role software platform connecting employee invitations, visitor mobile pre-registration, and security guard gate clearance.">
+    content="Interaction Design case study for Nordic Visitor (VMS): four connected workspaces for employees, guests, facility admins (Room & Space Ops), and gate security from visit request to checkout reconciliation.">
 
   <!-- Site Access Gate (Password: 8962) -->
   <script src="design-system/gate.js"></script>
@@ -393,10 +393,10 @@
       margin-bottom: 12px;
     }
 
-    /* 3-Column Swiss Hairline Ledger */
+    /* 2x2 Swiss Hairline Ledger */
     .process-hairline-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 32px;
       border-top: 2px solid #0a0a0a;
       padding-top: 24px;
@@ -474,6 +474,73 @@
         grid-template-columns: 1fr;
         gap: 24px;
       }
+      .part-setup-ledger-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+    }
+
+    /* Hero Sticky Pin + Sliding Drawer Sheet (Matching Nordic ONE) */
+    .hero-drawer-stage {
+      position: relative;
+      width: min(1200px, calc(100vw - 48px));
+      margin: 0 auto;
+    }
+
+    .hero-sticky-pin {
+      position: sticky;
+      top: 24px;
+      z-index: 1;
+      width: 100%;
+    }
+
+    .hero-sticky-pin .hero-visual {
+      margin-top: 0;
+      border: 1px solid #E2E4E8;
+      background: #FFFFFF;
+      height: auto;
+    }
+
+    .hero-sliding-drawer {
+      position: relative;
+      z-index: 10;
+      background: #ffffff;
+      margin-top: 28px;
+      padding-top: 28px;
+      border-top: 1px solid #E2E4E8;
+      box-sizing: border-box;
+      width: 100%;
+    }
+
+    .hero-sliding-drawer .caption {
+      margin-bottom: 24px;
+      color: #B87A00 !important;
+    }
+
+    @media (max-width: 768px) {
+      .hero-sticky-pin {
+        position: relative;
+        top: 0;
+      }
+      .hero-sliding-drawer {
+        border-top: none;
+        margin-top: 16px;
+        padding-top: 0;
+      }
+    }
+
+    .part-setup-ledger-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+    }
+
+    .part-setup-ledger-grid.top-grid {
+      margin-bottom: 24px;
+    }
+
+    .part-setup-ledger-grid.bottom-grid {
+      margin-top: 24px;
     }
   </style>
 </head>
@@ -498,99 +565,84 @@
         </a>
       </nav>
       <div class="hero-compact-content">
-        <h1 id="hero-heading" class="hero-compact-h1">Nordic Visitor (VMS) — Multi-Role Industrial Visitor Management Software</h1>
-        <p class="hero-compact-subtitle">Designing a synchronized 3-role software platform connecting employee invitations, visitor mobile pre-registration, and security guard gate clearance.</p>
-        <div class="hero-compact-disciplines">Multi-Role Enterprise UX · Web &amp; Mobile Software · Access Control Workflows · Real-Time Security Systems</div>
+        <h1 id="hero-heading" class="hero-compact-h1">Managing factory visits from request to checkout</h1>
+        <p class="hero-compact-subtitle">Nordic Visitor · I designed three connected workspaces for facility admins,
+          employees, and gate security, paired with an email &amp; mobile pass flow for guests. A visit starts with an
+          employee invitation or guest request—Room &amp; Space Ops clears the location, the guest confirms arrival by
+          email to receive their QR pass, and security verifies entry and checkout at the assigned gate.</p>
+        <div class="hero-compact-disciplines">Industrial Interaction Design · Four-Role Enterprise UX · Room &amp; Space
+          Ops Workflows · Gate Access &amp; Reconciliation</div>
       </div>
     </div>
 
-    <!-- Hero Visual & Believable Enterprise Metadata -->
-    <section class="hero-body wrap" aria-label="Nordic Visitor Hero Presentation">
-      <div class="hero-visual" id="slot-vms-hero">
-        <img id="vms-hero-img" src="assets/projects/vms/vms-hero.svg"
-          alt="Nordic Visitor multi-role software platform showing company employee invitation portal, visitor mobile web pre-registration with QR pass, and security guard access clearance console"
-          loading="eager">
-      </div>
-      <figcaption class="fig-cap" style="margin-top: 16px;">
-        <span>Multi-Role Cloud Architecture — Host Portal, Mobile Web Pre-Registration &amp; Security Guard Console</span>
-        <span>Replaced disconnected emails and reception paper clipboards with a synchronized 3-role software flow: internal hosts invite guests with automated NDA rules, visitors complete requirements on mobile web before arrival, and security guards grant final access with 1-click clearance.</span>
-      </figcaption>
-
-      <!-- Spec Table -->
-      <div class="spec-table">
-        <div class="spec-row">
-          <div class="spec-label">Project &amp; Platform</div>
-          <div class="spec-value">
-            <strong>Nordic Visitor (VMS)</strong> · Enterprise Cloud Software for Manufacturing &amp; Industrial Facilities
-          </div>
-        </div>
-
-        <div class="spec-row">
-          <div class="spec-label">Role &amp; Practice</div>
-          <div class="spec-value">
-            <strong>Lead Product &amp; Interaction Designer</strong> · Multi-Role Workflows, Employee Web Portal, Visitor Mobile Web App, Gate Security Console
-          </div>
-        </div>
-
-        <div class="spec-row">
-          <div class="spec-label">Team &amp; Stakeholders</div>
-          <div class="spec-value">
-            Lead Designer (Me) · 2 Full-Stack Engineers · 1 Plant Security Director · Factory operations pilots
-          </div>
-        </div>
-
-        <div class="spec-row">
-          <div class="spec-label">Timeline</div>
-          <div class="spec-value">
-            <strong>3 Months</strong> · User shadowing, multi-role state machine design, mobile web prototyping &amp; gate trials
-          </div>
-        </div>
-
-        <div class="spec-row">
-          <div class="spec-label">Core Challenge</div>
-          <div class="spec-value">
-            Industrial access was broken across three disconnected actors: company employees scheduled external contractors via ad-hoc emails, visitors showed up at the gate without signed NDAs or safety PPE, and security guards were forced to manually phone hosts and maintain paper sign-in clipboards that leaked confidential supplier data and offered zero live headcount during evacuations.
-          </div>
+    <!-- Hero Sticky Pin + Sliding Project Brief (Matching Nordic ONE) -->
+    <section class="hero-body wrap hero-drawer-stage" aria-label="Nordic Visitor Hero Presentation">
+      <div class="hero-sticky-pin">
+        <div class="hero-visual" id="slot-vms-hero">
+          <img id="vms-hero-img" src="assets/projects/vms/vms-hero.svg"
+            alt="Nordic Visitor four-role workspace overview showing employee invitation, Room and Space Ops clearance, guest mobile pass, and gate security terminal"
+            loading="eager">
         </div>
       </div>
 
-      <!-- Contribution & Impact Split -->
-      <div class="impact-duo-wrapper" aria-label="Contribution and Result Highlights">
-        <div class="impact-card">
-          <div class="impact-badge badge-contribution">
-            <span class="impact-badge-dot" aria-hidden="true"></span>
-            <span>01 · My Contribution</span>
-          </div>
-          <h3 class="impact-heading">From Fragmented Emails &amp; Paper to Synchronized Multi-Role Software</h3>
-          <div class="impact-body">
-            <ul class="impact-list">
-              <li><strong>3-Sided Role Architecture:</strong> Mapped and connected three interdependent user personas: the internal Employee Host (invitation &amp; zone permits), the External Visitor (mobile pre-check-in &amp; NDA signing), and the Gate Security Guard (verification &amp; final access grant).</li>
-              <li><strong>Frictionless Mobile Web Onboarding:</strong> Designed a zero-download web flow delivered via SMS/link, allowing visitors to verify details, sign confidential NDAs, and receive a dynamic QR pass before arriving at the factory.</li>
-              <li><strong>High-Velocity Security Guard Terminal:</strong> Built an ergonomic gate console featuring sub-second QR matching, visual credential verification, 1-click access decision, and automated real-time host notifications.</li>
-            </ul>
-          </div>
+      <div class="hero-sliding-drawer" id="project-brief">
+        <div class="sec-label" style="margin-bottom: 14px;">
+          <span class="sec-num">01</span>
+          <span class="sec-title">Project Brief</span>
         </div>
 
-        <div class="impact-connector" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="square" stroke-linejoin="miter">
-            <line x1="4" y1="12" x2="19" y2="12"></line>
-            <polyline points="13 6 19 12 13 18"></polyline>
-          </svg>
+        <div class="caption">
+          <span>Nordic Visitor · Multi-Plant Access &amp; Clearance Platform</span>
+          <span>Visit requests, Room &amp; Space Ops approval, guest hold-to-pass, and gate checkout reconciliation</span>
         </div>
 
-        <div class="impact-card">
-          <div class="impact-badge badge-result">
-            <span class="impact-badge-dot" aria-hidden="true"></span>
-            <span>02 · Result &amp; Impact</span>
+        <div class="project-spec-sheet" aria-label="Project Specifications" style="margin-bottom: 0;">
+          <div class="spec-meta-strip">
+            <div class="spec-meta-cell">
+              <div class="spec-label">Industry</div>
+              <span class="spec-primary">Industrial Manufacturing</span>
+              <span class="spec-secondary">Multi-plant &amp; multi-gate facilities</span>
+            </div>
+
+            <div class="spec-meta-cell">
+              <div class="spec-label">Timeline</div>
+              <span class="spec-primary">3 Months</span>
+              <span class="spec-secondary">Research, 4-role architecture &amp; interactive prototype</span>
+            </div>
+
+            <div class="spec-meta-cell">
+              <div class="spec-label">Role</div>
+              <span class="spec-primary">Lead Interaction Designer</span>
+              <span class="spec-secondary">4-role architecture &amp; interactive prototype</span>
+            </div>
+
+            <div class="spec-meta-cell">
+              <div class="spec-label">Workspaces</div>
+              <span class="spec-primary">3 Role Logins + Guest Email</span>
+              <span class="spec-secondary">Admin (Room Ops) · Employee · Guard</span>
+            </div>
           </div>
-          <h3 class="impact-heading">24-Second Gate Clearance &amp; 100% Pre-Signed Compliance</h3>
-          <div class="impact-body">
-            <ul class="impact-list">
-              <li><strong>85% Faster Arrival Time:</strong> Reduced physical gate check-in time from 6+ minutes of phone calls and paper signing down to 24 seconds with pre-verified digital credentials.</li>
-              <li><strong>100% Verified Legal Compliance:</strong> Zero unbriefed visitors entering restricted CNC or cleanroom bays; all legal NDAs and PPE acknowledgments verified prior to entry.</li>
-              <li><strong>Zero Emergency Blindspots:</strong> Eliminated manual sign-in binders with a live digital muster roll transmitting verified on-site headcount to emergency fire teams in 1 click.</li>
-            </ul>
+
+          <div class="spec-anchor-grid">
+            <div class="spec-anchor-cell">
+              <div class="spec-label">Scope</div>
+              <p class="spec-goal-text">
+                <strong>End-to-End Visit Flow:</strong> Employee Invites &amp; Guest Requests, Room &amp; Space Ops
+                Approval, Mobile Pre-Check-In, Gate Entry, and Carry-Out Reconciliation.
+              </p>
+            </div>
+
+            <div class="spec-anchor-cell">
+              <div class="spec-label">The Design Challenge</div>
+              <div class="spec-goal-container">
+                <div class="spec-goal-bar" aria-hidden="true"></div>
+                <p class="spec-goal-text">
+                  An employee could agree to meet a supplier before anyone confirmed where the meeting could happen. The
+                  guest needed to know whether they could travel, and the guard needed to know whether they could enter.
+                  I designed the flow so every person sees what is approved, what is pending, and who acts next.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -608,160 +660,344 @@
               <polyline points="11 6 5 12 11 18"></polyline>
             </svg>
           </a>
-          <span class="journey-project-tag">Nordic Visitor (VMS)</span>
+          <span class="journey-project-tag">Nordic Visitor</span>
         </div>
 
         <nav class="journey-track-wrapper" aria-label="Project Chapters">
           <div class="journey-track">
             <a href="#hero-heading" class="journey-pill is-done" data-step="0">Overview</a>
             <span class="nav-connector" aria-hidden="true"><span class="nav-connector-fill" data-seg="0"></span></span>
-            <a href="#context" class="journey-pill active" data-step="1">The Problem</a>
+            <a href="#impact" class="journey-pill" data-step="1">Impact</a>
             <span class="nav-connector" aria-hidden="true"><span class="nav-connector-fill" data-seg="1"></span></span>
-            <a href="#architecture" class="journey-pill" data-step="2">3 Roles</a>
+            <a href="#context" class="journey-pill" data-step="2">UX Audit</a>
             <span class="nav-connector" aria-hidden="true"><span class="nav-connector-fill" data-seg="2"></span></span>
-            <a href="#visitor-flow" class="journey-pill" data-step="3">Visitor Flow</a>
+            <a href="#architecture" class="journey-pill" data-step="3">4-Role Flow</a>
             <span class="nav-connector" aria-hidden="true"><span class="nav-connector-fill" data-seg="3"></span></span>
-            <a href="#guard-console" class="journey-pill" data-step="4">Guard Console</a>
+            <a href="#visitor-flow" class="journey-pill" data-step="4">Request → Pass</a>
             <span class="nav-connector" aria-hidden="true"><span class="nav-connector-fill" data-seg="4"></span></span>
-            <a href="#outcome" class="journey-pill" data-step="5">Outcome</a>
+            <a href="#guard-console" class="journey-pill" data-step="5">Entry &amp; Checkout</a>
+            <span class="nav-connector" aria-hidden="true"><span class="nav-connector-fill" data-seg="5"></span></span>
+            <a href="#outcome" class="journey-pill" data-step="6">Outcome</a>
           </div>
         </nav>
       </div>
     </nav>
 
-    <!-- SECTION 01: The Problem & Context -->
-    <section class="section wrap" id="context">
-      <div class="sec-label">
-        <span class="sec-num">01</span>
-        <span class="sec-title">The Problem</span>
-      </div>
-      <div class="sec-content">
-        <div class="ixd-statement">
-          <span class="ixd-statement-eyebrow">The 3-Role Friction</span>
-          <div>Access control isn't a single user problem. <strong>It fails when employees, visitors, and security guards operate in disconnected silos.</strong></div>
-        </div>
-
-        <p>In high-security automotive and precision manufacturing plants, managing external visitors is complicated. Facilities contain restricted CNC machining bays, ISO cleanrooms, and confidential pre-release prototypes. Before our software intervention, the arrival journey suffered from three painful breakdowns:</p>
-
-        <!-- 3-Column Swiss Hairline Ledger -->
-        <div class="process-hairline-grid">
-          <div class="process-hairline-item">
-            <span class="idx">Role 01 / Internal Host</span>
-            <strong>Blind Email Scheduling</strong>
-            <p>Employees invited contractors via scattered calendar invites without attaching required non-disclosure agreements, leaving reception blind to who was authorized to enter which specific zone.</p>
-          </div>
-
-          <div class="process-hairline-item">
-            <span class="idx">Role 02 / External Visitor</span>
-            <strong>Gate Bottlenecks &amp; Paper Signing</strong>
-            <p>Visitors arrived unannounced at perimeter security, spent 10 minutes reading dense paper legal forms on clipboards, and leaked proprietary supplier names visible on previous binder pages.</p>
-          </div>
-
-          <div class="process-hairline-item">
-            <span class="idx">Role 03 / Security Guard</span>
-            <strong>Manual Phone Calls &amp; Muster Blindspots</strong>
-            <p>Guards were stuck in phone tag trying to reach busy hosts, lacked real-time visibility into who was on-site, and had zero accurate roster to hand fire fighters during plant evacuation alarms.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 02: 3-Sided Software Architecture -->
-    <section class="section wrap" id="architecture">
+    <!-- SECTION 02: Contribution & Impact (Matching Nordic ONE) -->
+    <section class="section wrap" id="impact">
       <div class="sec-label">
         <span class="sec-num">02</span>
-        <span class="sec-title">3 Roles</span>
+        <span class="sec-title">Impact</span>
       </div>
       <div class="sec-content">
-        <div class="ixd-statement">
-          <span class="ixd-statement-eyebrow">System Architecture</span>
-          <div>A synchronized multi-role state machine. <strong>Connecting company hosts, external guests, and perimeter security into one unified flow.</strong></div>
+        <div class="impact-duo-wrapper" aria-label="Contribution and Result Highlights" style="margin: 0;">
+          <div class="impact-card">
+            <div class="impact-badge badge-contribution">
+              <span class="impact-badge-dot" aria-hidden="true"></span>
+              <span>01 · My Contribution</span>
+            </div>
+            <h3 class="impact-heading">Four-Role Product Built from Scratch</h3>
+            <div class="impact-body">
+              <ul class="impact-list">
+                <li><strong>Four Connected Workspaces:</strong> Separated permissions across Admin (analytics, Room
+                  &amp; Space Ops, org setup), Employee, Guest, and Security Guard.</li>
+                <li><strong>Room Ops Clearance Gate:</strong> Replaced unilateral host zone permits with explicit room
+                  requests that Admin / Room Ops approves, reassigns, or declines.</li>
+                <li><strong>Entry &amp; Checkout Controls:</strong> Built plant/gate pass verification, gate-tablet
+                  compliance fallback, and carried-item exit reconciliation.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="impact-connector" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="square" stroke-linejoin="miter">
+              <line x1="4" y1="12" x2="19" y2="12"></line>
+              <polyline points="13 6 19 12 13 18"></polyline>
+            </svg>
+          </div>
+
+          <div class="impact-card">
+            <div class="impact-badge badge-result">
+              <span class="impact-badge-dot" aria-hidden="true"></span>
+              <span>02 · Pilot Learnings &amp; Results</span>
+            </div>
+            <h3 class="impact-heading">Faster Gate Lookup &amp; Closed Handoff Gaps</h3>
+
+            <div class="impact-metrics-row" aria-label="Key outcome metrics">
+              <div class="impact-stat">
+                <span class="impact-stat-num">6+ min → ~24 s</span>
+                <span class="impact-stat-label">Gate check-in (pre-registered)</span>
+              </div>
+              <div class="impact-stat">
+                <span class="impact-stat-num">3 workspaces</span>
+                <span class="impact-stat-label">Admin · Employee · Guard</span>
+              </div>
+              <div class="impact-stat">
+                <span class="impact-stat-num">Entry → Exit</span>
+                <span class="impact-stat-label">Carried-item reconciliation</span>
+              </div>
+            </div>
+
+            <div class="impact-body">
+              <ul class="impact-list">
+                <li><strong>Faster Gate Check-In (~93% reduction):</strong> Moving pre-registration ahead of arrival
+                  cut pre-registered gate check-in time from 6+ minutes (360s) to ~24 seconds.</li>
+                <li><strong>Closed Operational Gaps:</strong> Addressed room double-bookings, unclear guest hold
+                  states, walk-in exceptions, and unverified equipment carry-out from day one.</li>
+              </ul>
+            </div>
+          </div>
         </div>
-
-        <p>Instead of treating visitor management as a passive logging tool, we architected Nordic Visitor as a collaborative software ecosystem where every participant completes their step at the right moment:</p>
-
-        <figure class="fig" id="slot-vms-flow">
-          <img src="assets/projects/vms/vms-flow.svg"
-            alt="End-to-end multi-role clearance flow showing Host Invitation, Visitor Pre-Check-in, Guard Decision, and Real-Time Facility Sync"
-            loading="lazy">
-          <figcaption class="fig-cap">
-            <span>End-to-End Multi-Role Access Clearance Flow</span>
-            <span>Step 01: Employee host creates invite with pre-configured zone permits → Step 02: Visitor fills details and signs NDA on mobile web → Step 03: Security guard verifies match and clicks 'Grant Final Access' → Step 04: Real-time host notification &amp; emergency muster sync.</span>
-          </figcaption>
-        </figure>
       </div>
     </section>
 
-    <!-- SECTION 03: Pre-Arrival Software Surfaces -->
-    <section class="section wrap" id="visitor-flow">
+    <!-- SECTION 03: UX Audit / Problem by Role -->
+    <section class="section wrap" id="context">
       <div class="sec-label">
         <span class="sec-num">03</span>
-        <span class="sec-title">Visitor Flow</span>
+        <span class="sec-title">UX Audit</span>
       </div>
       <div class="sec-content">
-        <div class="ixd-statement">
-          <span class="ixd-statement-eyebrow">Pre-Arrival Experience</span>
-          <div>Zero friction, zero app installs. <strong>Visitors complete verification and legal agreements on their phones before arriving at the factory.</strong></div>
+        <div class="ixd-statement" style="margin-top: 0;">
+          <span class="ixd-statement-eyebrow">Problem by Role</span>
+          <div>An invitation is not an entry clearance. <strong>Breakdowns happen when each role acts without shared state.</strong></div>
         </div>
 
-        <p>When an internal employee sends an invitation from the Host Portal, the visitor receives a unique link via SMS and email. Opening the link launches a lightweight, responsive web app that guides them through a quick 2-step confirmation:</p>
+        <!-- 2x2 Swiss Hairline Ledger -->
+        <div class="process-hairline-grid" style="margin-bottom: 0;">
+          <div class="process-hairline-item">
+            <span class="idx">01 · Employee Host</span>
+            <strong>Invites Without Room Confirmation</strong>
+            <p>Employees invited suppliers without checking whether a lab or meeting room was free, and couldn't see if
+              room clearance or NDA checks were still holding up the visit.</p>
+          </div>
 
-        <figure class="fig" id="slot-vms-roles">
-          <img src="assets/projects/vms/vms-roles.svg"
-            alt="Pre-Arrival Software Surfaces showing Employee Host Portal and Visitor Mobile Web experience"
-            loading="lazy">
-          <figcaption class="fig-cap">
-            <span>Pre-Arrival Software Surfaces — Host Portal vs. Visitor Mobile Web</span>
-            <span>Left: Host invitation modal with plant zone selection and mandatory compliance toggles; Right: Visitor mobile web progressive onboarding featuring digital NDA signing and issued QR gate access pass.</span>
-          </figcaption>
-        </figure>
+          <div class="process-hairline-item">
+            <span class="idx">02 · Admin (Room &amp; Space Ops)</span>
+            <strong>Double-Booked Rooms &amp; Late Conflicts</strong>
+            <p>Without an operational approval step, Room &amp; Space Ops only caught overlapping cleanroom or lab
+              bookings after a contractor had already arrived at the plant.</p>
+          </div>
+
+          <div class="process-hairline-item">
+            <span class="idx">03 · External Guest</span>
+            <strong>No Clear Signal to Travel</strong>
+            <p>Guests couldn't tell if a visit was pending or confirmed, arrived at the wrong gate without NDA checks,
+              and saw previous suppliers' names on paper reception binders.</p>
+          </div>
+
+          <div class="process-hairline-item">
+            <span class="idx">04 · Security Guard</span>
+            <strong>Unverified Entry &amp; Blind Checkout</strong>
+            <p>Guards phoned hosts for unannounced arrivals, handled walk-ins ad hoc, and had no structured record of
+              laptops or test equipment leaving the plant at checkout.</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- SECTION 04: Security Guard Console -->
-    <section class="section wrap" id="guard-console">
+    <!-- SECTION 04: 4-Role Flow Architecture (Matching Nordic ONE Guided Flows) -->
+    <section class="section wrap" id="architecture">
       <div class="sec-label">
         <span class="sec-num">04</span>
-        <span class="sec-title">Guard Console</span>
+        <span class="sec-title">4-Role Flow</span>
       </div>
       <div class="sec-content">
-        <div class="ixd-statement">
-          <span class="ixd-statement-eyebrow">Gate Decision Terminal</span>
-          <div>High-velocity gate clearance. <strong>Empowering security guards with instant QR verification, 1-click access decisions, and live headcount rosters.</strong></div>
+        <div class="ixd-statement" style="margin-top: 0;">
+          <span class="ixd-statement-eyebrow">Design Response · State Machine</span>
+          <div>Four connected workspaces, one shared state. <strong>Every role sees what is approved, what is pending, and what blocks entry.</strong></div>
         </div>
 
-        <p>At the perimeter gate, security guards operate a dedicated desktop web console optimized for rapid decision-making. When a visitor presents their mobile QR pass, the system matches their pre-filled record in less than 0.3 seconds:</p>
+        <figure class="fig" id="slot-vms-flow" style="margin: 0;">
+          <div class="part-setup-ledger-grid top-grid">
+            <ul class="change-ledger" style="max-width: none; margin: 0;">
+              <li>
+                <strong>Two scheduled entry points</strong> — Visits start with an Employee invitation or a Guest
+                appointment request (reviewed by the host before routing to Room Ops).
+              </li>
+            </ul>
+            <ul class="change-ledger" style="max-width: none; margin: 0;">
+              <li>
+                <strong>Room &amp; Space Ops inside Admin</strong> — Operated inside the Admin workspace rather than a
+                fifth login; checks facility bookings to approve, reassign, or decline.
+              </li>
+            </ul>
+          </div>
 
-        <figure class="fig" id="slot-vms-guard-console">
-          <img src="assets/projects/vms/vms-guard-console.svg"
-            alt="Security guard web dashboard showing QR lookup, verified visitor credentials card, Grant Final Access button, and real-time on-site roster"
-            loading="lazy">
-          <figcaption class="fig-cap">
-            <span>Gate 01 Security Guard Clearance Console</span>
-            <span>Real-time QR match showing visitor identity, host sponsor, signed NDA audit badge, and prominent 'Grant Final Access' trigger; alongside a live 18-visitor on-site roster with automatic overstay warnings and 1-click emergency evacuation muster export.</span>
-          </figcaption>
+          <div class="part-setup-media-frame" style="margin: 24px 0;">
+            <img src="assets/projects/vms/vms-flow.svg"
+              alt="Four-role clearance flow showing Employee invite or Guest request, Room and Space Ops decision, Guest pre-check-in hold and pass unlock, Security Guard entry and carried-item check, and exit reconciliation"
+              loading="lazy">
+          </div>
+
+          <div class="part-setup-ledger-grid bottom-grid">
+            <ul class="change-ledger" style="max-width: none; margin: 0;">
+              <li>
+                <strong>Guest hold → cleared pass</strong> — Guests see a clear hold state until Room Ops approves;
+                gate-tablet fallback handles incomplete NDAs on arrival.
+              </li>
+            </ul>
+            <ul class="change-ledger" style="max-width: none; margin: 0;">
+              <li>
+                <strong>Walk-in gate exception</strong> — Unscheduled arrivals register directly at the guard terminal
+                with photo ID, tablet NDA/safety verification, and host notification.
+              </li>
+            </ul>
+          </div>
         </figure>
       </div>
     </section>
 
-    <!-- SECTION 05: Outcome & Reflection -->
-    <section class="section wrap" id="outcome">
+    <!-- SECTION 05: One Supplier Visit — Request → Room → Pass (Matching Nordic ONE Deep Dive) -->
+    <section class="section wrap" id="visitor-flow">
       <div class="sec-label">
         <span class="sec-num">05</span>
-        <span class="sec-title">Outcome</span>
+        <span class="sec-title">Request → Pass</span>
       </div>
       <div class="sec-content">
-        <div class="ixd-statement">
-          <span class="ixd-statement-eyebrow">Enterprise Impact</span>
-          <div>Software that respects everyone's time. <strong>Nordic Visitor proved that rigorous compliance and 24-second gate clearance can coexist.</strong></div>
+        <div class="deepdive-header-row" style="margin-top: 0; margin-bottom: 24px;">
+          <h3 class="sec-subhead">One supplier visit</h3>
+          <p>Following <strong>Anika Rao (Kern Precision)</strong> visiting Plant 01 · Gate 01 for a Metrology Lab
+            calibration review—from host room request to Room Ops clearance to unlocked QR pass.</p>
         </div>
 
-        <p>By treating visitor management as a synchronized, multi-role software challenge rather than isolated gate paperwork, we eliminated reception bottlenecks across three industrial pilot facilities while establishing a rock-solid safety and legal audit trail.</p>
+        <figure class="fig" id="slot-vms-roles" style="margin: 0;">
+          <div class="part-setup-ledger-grid top-grid">
+            <ul class="change-ledger" style="max-width: none; margin: 0;">
+              <li>
+                <strong>01. Request → room decision</strong> — The host requests the Metrology Lab (with saved-visitor
+                autofill); Room Ops reviews same-day bookings and approves or reassigns if booked.
+              </li>
+            </ul>
+            <ul class="change-ledger" style="max-width: none; margin: 0;">
+              <li>
+                <strong>02. Guest hold → gate pass</strong> — Anika’s mobile portal holds on <em>Pending room
+                  clearance</em> (QR locked) until Room Ops approves, then unlocks her gate-specific QR pass.
+              </li>
+            </ul>
+          </div>
 
-        <!-- Project Credits Box -->
-        <div class="credits-box" style="margin-top: 48px; padding: 24px; border: 1px solid #e2e8f0; background: #ffffff;">
-          <h3 style="margin: 0 0 6px; font-size: 16px; font-weight: 600; color: #0a0a0a;">Nordic Visitor (VMS) — Multi-Role Industrial Visitor Management Software</h3>
-          <p style="margin: 0; font-size: 13px; color: #64748b;">Lead Product &amp; Interaction Designer · Multi-Role Workflows, Employee Web Portal, Visitor Mobile Web App, Gate Security Console</p>
+          <div class="part-setup-media-frame" style="margin: 24px 0 0;">
+            <img src="assets/projects/vms/vms-roles.svg"
+              alt="Host invitation and Room Ops request state paired with Guest mobile hold-to-pass onboarding"
+              loading="lazy">
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SECTION 06: Gate Entry & Checkout Reconciliation -->
+    <section class="section wrap" id="guard-console">
+      <div class="sec-label">
+        <span class="sec-num">06</span>
+        <span class="sec-title">Entry &amp; Checkout</span>
+      </div>
+      <div class="sec-content">
+        <div class="ixd-statement" style="margin-top: 0;">
+          <span class="ixd-statement-eyebrow">Gate Decision &amp; Carry-Out Control</span>
+          <div>Scanning finds the record. <strong>Granting entry updates the live register—and checkout reconciles what leaves.</strong></div>
+        </div>
+
+        <figure class="fig" id="slot-vms-guard-console" style="margin: 0;">
+          <div class="part-setup-ledger-grid top-grid">
+            <ul class="change-ledger" style="max-width: none; margin: 0;">
+              <li>
+                <strong>Plant &amp; gate enforcement</strong> — Guard terminal blocks passes issued for another plant or
+                gate, or visits still awaiting Room &amp; Space Ops clearance.
+              </li>
+            </ul>
+            <ul class="change-ledger" style="max-width: none; margin: 0;">
+              <li>
+                <strong>Entry declaration → exit reconciliation</strong> — Guard logs carried items (e.g., laptop
+                serial number) on entry, then compares outgoing items at checkout and flags mismatches.
+              </li>
+            </ul>
+          </div>
+
+          <div class="part-setup-media-frame" style="margin: 24px 0 0;">
+            <img src="assets/projects/vms/vms-guard-console.svg"
+              alt="Security guard gate terminal showing plant and gate lookup, entry carried-item declaration, Grant Entry control, and checkout reconciliation"
+              loading="lazy">
+          </div>
+        </figure>
+
+        <!-- Micro-UX Decision Blocks: Setback, UX Reasoning & Solution -->
+        <div class="process-hairline-grid" style="margin-top: 48px; margin-bottom: 0;">
+          <div class="process-hairline-item">
+            <span class="idx">Decision 01 · Room Ops Hold vs. Pass</span>
+            <strong>Why the QR Stays Locked Until Room Clearance</strong>
+            <p><strong>Setback:</strong> Employees invited suppliers before checking if a lab was free, causing last-minute room conflicts at the gate. <strong>Solution:</strong> The Guest Portal holds on <em>Pending room clearance</em> with the QR disabled until Room &amp; Space Ops confirms or reassigns the room.</p>
+          </div>
+
+          <div class="process-hairline-item">
+            <span class="idx">Decision 02 · Saved Visitor Autofill</span>
+            <strong>Why Returning Suppliers Autofill in 1 Click</strong>
+            <p><strong>Setback:</strong> Repeat supplier visits forced hosts to re-type company, plant, gate, and compliance flags every time, introducing typos. <strong>Solution:</strong> Saved visitors appear as 1-click chips and email/name autocomplete in the Invite modal.</p>
+          </div>
+
+          <div class="process-hairline-item">
+            <span class="idx">Decision 03 · Scan → Declare → Grant</span>
+            <strong>Why Scanning Only Finds the Record</strong>
+            <p><strong>Setback:</strong> Treating a QR scan as automatic entry bypassed plant/gate checks and left vehicle and equipment logs unwritten. <strong>Solution:</strong> Scanning surfaces the record; the guard must verify plant/gate, log vehicle number and carried-item serials, check photo ID, and click <em>Grant final access</em>.</p>
+          </div>
+
+          <div class="process-hairline-item">
+            <span class="idx">Decision 04 · Entry → Exit Reconciliation</span>
+            <strong>Why Checkout Compares Outgoing Items</strong>
+            <p><strong>Setback:</strong> Guards had no structured way to verify whether laptops or test gear brought into a plant actually left with the visitor. <strong>Solution:</strong> Checkout lists entry declarations and vehicle notes side by side, requiring a discrepancy note on any mismatch.</p>
+          </div>
+        </div>
+
+        <div class="key-callout" style="margin-top: 40px; margin-bottom: 0;">
+          <span>GATE CHECK-IN &amp; ACCOUNTABILITY · BENCHMARK</span>
+          <p>Moving pre-registration ahead of arrival cut pre-registered gate check-in time from <strong>6+ minutes to
+              ~24 seconds</strong>, while <strong>Room &amp; Space Ops conflict checks</strong>, explicit guest hold
+            states, walk-in tablet verification, and carried-item exit reconciliation close the operational gaps around
+            the gate.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 07: Outcome & Closing Reflection (Matching Nordic ONE) -->
+    <section class="section wrap" id="outcome">
+      <div class="sec-label">
+        <span class="sec-num">07</span>
+        <span class="sec-title">Design Outcome</span>
+      </div>
+      <div class="sec-content">
+        <div class="ixd-statement" style="margin-top: 0; margin-bottom: 24px;">
+          <span class="ixd-statement-eyebrow">Closing Reflection</span>
+          <div>Making multi-role clearances <strong>easier to follow.</strong></div>
+        </div>
+
+        <p style="max-width: 860px; margin-bottom: 32px;">Designed from scratch, Nordic Visitor gives employees, facility
+          admins, guests, and security guards one clear chain of accountability—from the initial room request to the
+          final checkout inspection.</p>
+
+        <div class="process-hairline-grid" style="margin-top: 0; margin-bottom: 32px;">
+          <div class="process-hairline-item">
+            <span class="idx">Reflection · 01</span>
+            <strong>What I’d Repeat</strong>
+            <p>Designing around real handoff failures—room conflicts, walk-in exceptions, and carry-out reconciliation—instead of treating visitor management as a simple QR sign-in.</p>
+          </div>
+
+          <div class="process-hairline-item">
+            <span class="idx">Reflection · 02</span>
+            <strong>What I’d Evolve</strong>
+            <p>Testing gate-tablet fallback flows and multi-plant scoping earlier with perimeter guards before locking the initial pilot scope.</p>
+          </div>
+        </div>
+
+        <div class="credits-box"
+          style="margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+          <div>
+            <h3>Nordic Visitor (VMS) — Four-Role Visitor Management System</h3>
+            <p>Lead Industrial Interaction Designer · Admin &amp; Room Ops, Employee Portal, Guest Portal &amp; Gate Security Terminal</p>
+          </div>
+          <a href="nordic-visitor-manager.html"
+            style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border: 1px solid #0a0a0a; border-radius: 999px; font-size: 13px; font-weight: 600; color: #0a0a0a; text-decoration: none;">Open
+            interactive prototype →</a>
         </div>
       </div>
     </section>
