@@ -107,7 +107,7 @@
   <line x1="174" y1="272" x2="174" y2="302" class="rail-slate" marker-end="url(#arr-slate)"/>
 
   <!-- ===================================================================== -->
-  <!-- 02 / Nordic Vision Lifecycle — Aligned Spine + Vertical Tree + Air    -->
+  <!-- 02 / Nordic Vision Lifecycle: Aligned Spine + Vertical Tree + Air    -->
   <!-- ===================================================================== -->
   <text x="36" y="340" class="font-sans" font-size="12.5px" font-weight="600" fill="#475569">02 / Nordic Vision Lifecycle · Hardware Tree → Shared Profile → Both Stations → Quality Overview</text>
 
@@ -290,7 +290,7 @@
   <line x1="36" y1="1080" x2="1164" y2="1080" class="hairline"/>
 
   <!-- ===================================================================== -->
-  <!-- 04 / Flow B: Metrology Station (Cobalt Lineage — 5 Steps)             -->
+  <!-- 04 / Flow B: Metrology Station (Cobalt Lineage · 5 Steps)             -->
   <!-- ===================================================================== -->
   <circle cx="42" cy="1108" r="4.5" fill="#0284c7"/>
   <text x="54" y="1112" class="font-sans" font-size="12.5px" font-weight="600" fill="#0369a1">04 / Flow B · Metrology Station (Pulls Part ID + Step 03 CAD → 5-Step Calibration &amp; Run)</text>

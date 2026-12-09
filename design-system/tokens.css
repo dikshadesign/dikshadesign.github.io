@@ -1,6 +1,6 @@
 /**
  * ==============================================================================
- * DESIGN SYSTEM — TOKENS & FOUNDATIONS
+ * DESIGN SYSTEM: TOKENS & FOUNDATIONS
  * Portfolio Design System | Inspired by Framer & Modern IxD Standards
  * ==============================================================================
  * Centralized token dictionary. Edit variables here to update the entire library.
@@ -47,7 +47,7 @@
   --color-dark-border: #29344d;
 
   /* ==========================================================================
-     2. RADIUS SYSTEM — STRICT GEOMETRIC PHILOSOPHY
+     2. RADIUS SYSTEM: STRICT GEOMETRIC PHILOSOPHY
      Rule: 0px radiuses everywhere for clean modern IxD lines.
      Only pill-shaped buttons, tags, badges, and status pills are rounded.
      ========================================================================== */

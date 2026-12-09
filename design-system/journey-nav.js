@@ -1,6 +1,6 @@
 /**
  * ==============================================================================
- * DESIGN SYSTEM — PROJECT JOURNEY NAVIGATOR (SCRIPT)
+ * DESIGN SYSTEM: PROJECT JOURNEY NAVIGATOR (SCRIPT)
  * Smooth Chapter Skipping · Real-Time Scroll Spy · Reading Progress
  * ==============================================================================
  */

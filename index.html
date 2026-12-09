@@ -3,646 +3,382 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Diksha Shinde — Interaction &amp; Industrial Designer</title>
-  <meta name="description" content="Diksha Shinde designs guided workflows for complex industrial software and physical products.">
-  
+  <title>Diksha Shinde · Interaction &amp; Industrial Designer</title>
+  <meta name="description" content="Diksha Shinde designs guided workflows for complex industrial software, physical products, and mobility.">
+
   <!-- Site Access Gate (Password: 8962) -->
   <script src="design-system/gate.js"></script>
-  <!-- Portfolio Design System -->
+
+  <!-- Shared Portfolio Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&display=swap">
   <link rel="stylesheet" href="design-system/design-system.css">
 
   <style>
+    /* ==========================================================================
+       HOME · APPLE / SWISS EDITORIAL GALLERY SYSTEM
+       Monochrome restraint, generous breathing room, strict max-2-column rhythm
+       ========================================================================== */
     :root {
-      --hero-bg: #ffffff;
-      --section-bg: #ffffff;
-      --ink: #0a0a0a;
-      --ink-secondary: #4a4e57;
-      --ink-muted: #717684;
-      --line: rgba(0, 0, 0, 0.09);
-      --line-strong: rgba(0, 0, 0, 0.18);
-      --accent: #ff4713;
+      --bg: #ffffff;
+      --surface: #f5f5f7;
+      --surface-hover: #ededf0;
+      --stage-dark: #14161a;
+      --ink: #1d1d1f;
+      --ink-secondary: #515154;
+      --ink-muted: #86868b;
+      --line: rgba(0, 0, 0, 0.08);
+      --line-subtle: rgba(0, 0, 0, 0.05);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --max-w: 1380px;
+      --gutter: clamp(20px, 4vw, 56px);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     *, *::before, *::after {
       box-sizing: border-box;
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+      font-family: "Google Sans Flex", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
       font-variant-numeric: tabular-nums;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--ink);
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
     body.home-body {
       margin: 0;
       padding: 0;
-      font-family: var(--font-sans, "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
-      background-color: var(--hero-bg);
+      background-color: var(--bg);
       color: var(--ink);
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
     }
 
-    /* ==========================================================================
-       HERO SPREAD SECTION (Exact Proportions of Grid Systems 001 Reference)
-       ========================================================================== */
-    .hero-spread {
-      height: 100vh;
-      max-height: 100vh;
-      padding: clamp(24px, 4.5vh, 48px) clamp(28px, 4.5vw, 60px);
-      background: var(--hero-bg);
-      border-bottom: 1px solid var(--line);
-      overflow: hidden;
-      display: flex;
-      align-items: stretch;
-      justify-content: center;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: clamp(28px, 4vw, 56px);
-      align-items: stretch;
-      max-width: 1480px;
-      width: 100%;
-      height: 100%;
-      min-height: 0;
-    }
-
-    /* Left Column: Pure Editorial Typography + Asymmetric Photo Cluster */
-    .hero-col-left {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      height: 100%;
-      min-height: 0;
-    }
-
-    .hero-top-tag {
-      font-size: clamp(0.72rem, 0.85vw, 0.82rem);
-      font-weight: 750;
-      letter-spacing: 0.01em;
-      color: var(--ink);
-      margin: 0;
-    }
-
-    /* Upper-Middle 2-Column Micro-Typography */
-    .hero-intro-row {
-      display: grid;
-      grid-template-columns: 1.45fr 1fr;
-      gap: clamp(16px, 2.5vw, 32px);
-      margin-top: clamp(20px, 5.5vh, 64px);
-      margin-bottom: auto;
-      align-items: start;
-    }
-
-    .hero-bio-col {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .hero-bio-col p {
-      font-size: clamp(0.74rem, 0.9vw, 0.85rem);
-      line-height: 1.5;
-      color: #1a1a1a;
-      margin: 0;
-      max-width: 44ch;
-    }
-
-    .hero-side-label {
-      font-size: clamp(0.72rem, 0.85vw, 0.8rem);
-      line-height: 1.4;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .hero-side-label strong {
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .hero-side-label span {
-      color: var(--ink-secondary);
-    }
-
-    /* Bottom-Left Asymmetric Photo Cluster (Exact Ref Proportions) */
-    .hero-photo-cluster {
-      display: grid;
-      grid-template-columns: 1.65fr 1fr;
-      gap: clamp(12px, 1.5vw, 20px);
-      align-items: stretch;
-      height: clamp(200px, 44vh, 410px);
-      min-height: 0;
-      margin-top: clamp(16px, 3vh, 32px);
-    }
-
-    .photo-main-sub {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: #f2f2f0;
-    }
-
-    .photo-main-sub img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center center;
-      display: block;
-      filter: grayscale(100%) contrast(1.06);
-      transition: transform 0.35s ease;
-    }
-
-    .photo-main-sub:hover img {
-      transform: scale(1.03);
-    }
-
-    .photo-side-col {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      height: 100%;
-      min-height: 0;
-    }
-
-    .photo-side-sub {
-      width: 78%;
-      height: 55%;
-      overflow: hidden;
-      background: #111;
-    }
-
-    .photo-side-sub img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 20%;
-      display: block;
-      transition: transform 0.35s ease;
-    }
-
-    .photo-side-sub:hover img {
-      transform: scale(1.04);
-    }
-
-    .photo-side-captions {
-      display: flex;
-      flex-direction: column;
-      gap: clamp(10px, 1.8vh, 18px);
-    }
-
-    .side-caption-item {
-      font-size: clamp(0.68rem, 0.8vw, 0.76rem);
-      line-height: 1.35;
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-    }
-
-    .side-caption-item strong {
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .side-caption-item span {
-      color: var(--ink-secondary);
-    }
-
-    .side-caption-link {
-      text-decoration: none;
-      color: inherit;
-      transition: color 0.15s ease;
-    }
-
-    .side-caption-link:hover strong {
-      color: var(--accent);
-    }
-
-    /* Right Column: Clean Full-Height Portrait (No overlays) */
-    .hero-col-right {
-      height: 100%;
-      min-height: 0;
-      overflow: hidden;
-      background: #111;
-    }
-
-    .hero-col-right img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 22%;
-      display: block;
-      filter: grayscale(100%) contrast(1.05);
-    }
-
-    .scroll-hint {
-      color: var(--ink);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      text-decoration: none;
-      transition: color 0.15s ease;
-    }
-
-    .scroll-hint:hover {
-      color: var(--accent);
-    }
-
-    .scroll-arrow {
-      animation: bounce 2s infinite ease-in-out;
-    }
-
-    @keyframes bounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(3px); }
-    }
-
-
-    /* ==========================================================================
-       SCROLL & REVEAL: SELECTED PROJECTS SECTION
-       ========================================================================== */
-    .projects-section {
-      background: var(--section-bg);
-      padding: clamp(64px, 8vw, 112px) clamp(20px, 4vw, 56px);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .section-wrap {
-      max-width: 1400px;
-      margin: 0 auto;
-    }
-
-    .section-header {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      align-items: end;
-      gap: 24px;
-      padding-bottom: 24px;
-      border-bottom: 1px solid var(--line-strong);
-      margin-bottom: clamp(36px, 5vw, 64px);
-    }
-
-    .section-num {
-      font-size: 0.75rem;
-      font-weight: 750;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--ink);
-      margin-bottom: 8px;
-    }
-
-    .section-title {
-      font-size: clamp(1.8rem, 3.2vw, 2.75rem);
-      line-height: 1.15;
-      font-weight: 700;
-      letter-spacing: -0.035em;
-      margin: 0;
-      color: var(--ink);
-    }
-
-    .section-desc {
-      font-size: clamp(0.88rem, 1.1vw, 1rem);
-      line-height: 1.6;
-      color: var(--ink-secondary);
-      margin: 0;
-      max-width: 44ch;
-      justify-self: end;
-    }
-
-    /* Project Cards Grid */
-    .projects-grid {
-      display: flex;
-      flex-direction: column;
-      gap: clamp(48px, 6vw, 84px);
-    }
-
-    /* Individual Flagship Project Card (Top 2-Col Info + Full-Width Banner, No Outer Box) */
-    .project-card {
-      display: flex;
-      flex-direction: column;
-      gap: clamp(20px, 2.8vw, 32px);
-      background: transparent;
-      border: none;
-      padding: 0;
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .project-info {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-      gap: 16px 48px;
-      align-items: start;
-    }
-
-    .project-title-col {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .project-desc-col {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 16px;
-    }
-
-    .project-meta-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .project-index {
-      color: var(--accent);
-    }
-
-    .project-category {
-      color: var(--ink-muted);
-      font-size: 0.85rem;
-      font-weight: 500;
-    }
-
-    .project-name {
-      font-size: clamp(1.5rem, 2.4vw, 2.1rem);
-      line-height: 1.15;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      margin: 0;
-      color: var(--ink);
-    }
-
-    .project-summary {
-      font-size: 0.92rem;
-      line-height: 1.6;
-      color: var(--ink-secondary);
-      margin: 0;
-      max-width: 56ch;
-    }
-
-    .project-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 18px;
-      background: #111111;
+    ::selection {
+      background: #1d1d1f;
       color: #ffffff;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      transition: background 0.2s ease, transform 0.2s ease;
     }
 
-    .project-card:hover .project-btn {
-      background: var(--accent);
-      transform: translateX(3px);
+    h1, h2, h3, h4, strong, b {
+      font-weight: 500;
+      text-wrap: balance;
     }
 
-    .project-action {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink);
-      margin-top: 10px;
-      transition: color 0.15s ease, transform 0.15s ease;
+    p {
+      font-weight: 400;
+      text-wrap: pretty;
     }
 
-    .secondary-card:hover .project-action {
-      color: var(--accent);
-      transform: translateX(4px);
-    }
-
-    .project-media {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 21 / 9;
-      background: #111215;
-      border: 1px solid var(--line);
-      overflow: hidden;
-    }
-
-    .project-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.4s ease;
-    }
-
-    .project-card:hover .project-media img {
-      transform: scale(1.02);
-    }
-
-    /* Software interface containment */
-    .project-media--software img {
-      object-fit: contain;
-      background: #0d0f12;
-    }
-
-    .project-media--banner {
-      aspect-ratio: 1401 / 550;
-      background: #ffffff;
-    }
-
-    /* Secondary Projects Matrix */
-    .secondary-projects-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: clamp(16px, 2.5vw, 32px);
-      margin-top: clamp(48px, 6vw, 72px);
-      border-top: 1px solid var(--line-strong);
-      padding-top: clamp(36px, 5vw, 56px);
-    }
-
-    .secondary-card {
-      background: transparent;
-      border: none;
-      padding: 0;
-      text-decoration: none;
-      color: inherit;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .secondary-card-thumb {
-      aspect-ratio: 16 / 10;
-      background: #111;
-      border: 1px solid var(--line);
-      overflow: hidden;
-      margin-bottom: 20px;
-    }
-
-    .secondary-card-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.3s ease;
-    }
-
-    .secondary-card:hover .secondary-card-thumb img {
-      transform: scale(1.04);
-    }
-
-    .secondary-title {
-      font-size: 1.2rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin: 0 0 6px;
-      color: var(--ink);
-    }
-
-    .secondary-desc {
-      font-size: 0.8rem;
-      line-height: 1.55;
-      color: var(--ink-secondary);
-      margin: 0 0 16px;
-    }
-
-
-    /* ==========================================================================
-       SITE FOOTER
-       ========================================================================== */
-    .site-footer {
-      background: #ffffff;
-      border-top: 1px solid var(--line);
-      padding: clamp(36px, 5vw, 56px) clamp(20px, 4vw, 56px);
-    }
-
-    .footer-wrap {
-      max-width: 1400px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 20px;
-      font-size: 0.75rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      font-weight: 650;
-      color: var(--ink-secondary);
-    }
-
-    .footer-links {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
-
-    .footer-links a {
-      color: var(--ink);
-      text-decoration: none;
-      transition: color 0.15s ease;
-    }
-
-    .footer-links a:hover {
-      color: var(--accent);
-    }
-
-
-    /* ==========================================================================
-       RESPONSIVE BREAKPOINTS
-       ========================================================================== */
-    @media (max-width: 992px) {
-      .hero-spread {
-        height: auto;
-        max-height: none;
-        overflow: visible;
-      }
-
-      .hero-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-col-right {
-        height: 420px;
-        order: -1;
-      }
-
-      .hero-intro-row {
-        grid-template-columns: 1fr;
-        margin-top: 24px;
-        margin-bottom: 24px;
-      }
-
-      .hero-photo-cluster {
-        height: auto;
-        margin-top: 24px;
-      }
-
-      .photo-main-sub {
-        aspect-ratio: 4 / 5;
-      }
-
-      .photo-side-sub {
-        width: 100%;
-        height: auto;
-        aspect-ratio: 4 / 5;
-      }
-
-      .section-header {
-        grid-template-columns: 1fr;
-      }
-
-      .section-desc {
-        justify-self: start;
-      }
-
-      .project-card {
-        grid-template-columns: 1fr;
-      }
-
-      .project-info {
-        grid-template-columns: 1fr;
-        gap: 16px;
-      }
-
-      .secondary-projects-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .hero-spread {
-        padding: 20px 16px;
-      }
-
-      .hero-photo-cluster {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* ==========================================================================
-       NON-HOVER MICRO-INTERACTIONS (Scroll, Entrance, Click Detent, Clipboard)
-       ========================================================================== */
+    /* Scroll Hairline Progress */
     .scroll-progress-bar {
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
       height: 2px;
-      background: #111111;
+      background: var(--ink);
       transform-origin: left center;
       transform: scaleX(0);
-      z-index: 9999;
+      z-index: 1000;
       pointer-events: none;
     }
 
-    /* Hero Entrance Choreography */
-    @keyframes heroRevealUp {
+    /* ==========================================================================
+       TOP NAVIGATION BAR (3-Zone Quiet Architecture)
+       ========================================================================== */
+    .home-nav {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      height: 60px;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .home-nav-inner {
+      max-width: var(--max-w);
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .home-brand {
+      justify-self: start;
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 0.92rem;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .home-brand-role {
+      color: var(--ink-muted);
+      font-weight: 400;
+    }
+
+    .home-nav-links {
+      justify-self: center;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .home-nav-links a {
+      text-decoration: none;
+      color: var(--ink-secondary);
+      font-size: 0.84rem;
+      font-weight: 400;
+      letter-spacing: -0.005em;
+      transition: color 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .home-nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .home-nav-cta {
+      justify-self: end;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: -0.005em;
+      padding: 8px 16px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .home-nav-cta:hover {
+      background: #000000;
+    }
+
+    .home-nav-cta:active {
+      transform: scale(0.97);
+    }
+
+    /* ==========================================================================
+       HERO · ASYMMETRIC EDITORIAL SPREAD
+       ========================================================================== */
+    .hero-section {
+      padding: clamp(32px, 5vh, 56px) var(--gutter) clamp(56px, 8vh, 96px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-shell {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: clamp(32px, 4.8vw, 72px);
+      align-items: stretch;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: clamp(28px, 4vh, 48px);
+      min-width: 0;
+    }
+
+    .hero-copy-block {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(16px, 2.2vh, 24px);
+      padding-top: clamp(4px, 1.5vh, 16px);
+    }
+
+    .hero-eyebrow {
+      margin: 0;
+      font-size: 0.84rem;
+      font-weight: 500;
+      letter-spacing: -0.005em;
+      color: var(--ink-muted);
+    }
+
+    .hero-headline {
+      margin: 0;
+      font-size: clamp(2.35rem, 4.15vw, 3.85rem);
+      line-height: 1.05;
+      font-weight: 500;
+      letter-spacing: -0.038em;
+      color: var(--ink);
+      max-width: 15.5ch;
+    }
+
+    .hero-lead {
+      margin: 0;
+      font-size: clamp(0.98rem, 1.15vw, 1.12rem);
+      line-height: 1.62;
+      color: var(--ink-secondary);
+      max-width: 50ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding-top: 4px;
+    }
+
+    .hero-primary-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: var(--surface);
+      transition: background 0.2s ease, transform 0.16s ease;
+    }
+
+    .hero-primary-link:hover {
+      background: var(--surface-hover);
+    }
+
+    .hero-primary-link:hover .hero-arrow-down {
+      transform: translateY(2px);
+    }
+
+    .hero-arrow-down {
+      display: inline-block;
+      transition: transform 0.22s var(--ease-out);
+    }
+
+    .hero-secondary-note {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    /* Unboxed Editorial Credentials Strip */
+    .hero-meta-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px 24px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+
+    .hero-meta-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .hero-meta-label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .hero-meta-value {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.38;
+    }
+
+    /* Secondary Editorial Contact Sheet (Two Monochrome Frames) */
+    .hero-sub-gallery {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .hero-sub-frame {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--line-subtle);
+      aspect-ratio: 16 / 10;
+      cursor: zoom-in;
+    }
+
+    .hero-sub-frame--portrait {
+      aspect-ratio: auto;
+    }
+
+    .hero-sub-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(100%) contrast(1.04);
+      transition: transform 0.55s var(--ease-out), filter 0.35s ease;
+    }
+
+    .hero-sub-frame--portrait img {
+      object-position: center 20%;
+    }
+
+    .hero-sub-frame:hover img {
+      transform: scale(1.03);
+      filter: grayscale(85%) contrast(1.05);
+    }
+
+    /* Right Column: Primary Full-Height Monochrome Portrait */
+    .hero-right {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: #141517;
+      border: 1px solid var(--line-subtle);
+      min-height: clamp(460px, 66vh, 690px);
+      cursor: zoom-in;
+    }
+
+    .hero-right img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+      filter: grayscale(100%) contrast(1.05);
+      transition: transform 0.65s var(--ease-out);
+      will-change: transform;
+    }
+
+    .hero-right:hover img {
+      transform: scale(1.02);
+    }
+
+    /* Subtle Hero Entrance Choreography */
+    @keyframes fadeLift {
       from {
         opacity: 0;
-        transform: translateY(16px);
+        transform: translateY(14px);
       }
       to {
         opacity: 1;
@@ -650,46 +386,473 @@
       }
     }
 
-    @keyframes heroRevealClip {
-      from {
-        opacity: 0;
-        clip-path: inset(6% 0 0 0);
-      }
-      to {
-        opacity: 1;
-        clip-path: inset(0 0 0 0);
-      }
+    .hero-copy-block {
+      animation: fadeLift 0.7s var(--ease-out) both;
     }
 
-    .hero-top-tag {
-      animation: heroRevealUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    .hero-meta-strip {
+      animation: fadeLift 0.7s var(--ease-out) 0.08s both;
     }
 
-    .hero-intro-row {
-      animation: heroRevealUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+    .hero-sub-gallery {
+      animation: fadeLift 0.75s var(--ease-out) 0.14s both;
     }
 
-    .photo-main-sub {
-      animation: heroRevealClip 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+    .hero-right {
+      animation: fadeLift 0.8s var(--ease-out) 0.1s both;
     }
 
-    .photo-side-sub {
-      animation: heroRevealClip 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+    /* ==========================================================================
+       SELECTED WORK · STRICT MAX-2-COLUMN EDITORIAL GALLERY
+       ========================================================================== */
+    .work-section {
+      padding: clamp(72px, 9vw, 128px) var(--gutter) clamp(84px, 10vw, 140px);
     }
 
-    .photo-side-captions {
-      animation: heroRevealUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+    .work-shell {
+      max-width: var(--max-w);
+      margin: 0 auto;
     }
 
-    .hero-col-right {
-      animation: heroRevealClip 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+    .work-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px 36px;
+      padding-bottom: clamp(28px, 3.6vw, 44px);
+      border-bottom: 1px solid var(--line);
+      margin-bottom: clamp(40px, 5vw, 64px);
     }
 
-    /* Scroll-Revealed Elements */
+    .work-header-left {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .work-kicker {
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .work-title {
+      margin: 0;
+      font-size: clamp(1.85rem, 3vw, 2.75rem);
+      line-height: 1.08;
+      letter-spacing: -0.034em;
+      color: var(--ink);
+    }
+
+    /* Apple-Grade Segmented Filter Control */
+    .work-filter-wrap {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .work-segmented {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface);
+      padding: 4px;
+      border-radius: 999px;
+      gap: 2px;
+    }
+
+    .work-filter-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: -0.005em;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .work-filter-btn:hover {
+      color: var(--ink);
+    }
+
+    .work-filter-btn.is-active {
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.03);
+    }
+
+    .work-count {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      font-weight: 400;
+    }
+
+    /* Unified 2-Column Editorial Gallery (NEVER more than 2 columns) */
+    .work-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(48px, 6vw, 84px) clamp(24px, 3vw, 40px);
+    }
+
+    .work-item {
+      min-width: 0;
+    }
+
+    /* Horizontal Full-Width Flagship Banners */
+    .work-item--wide {
+      grid-column: 1 / -1;
+    }
+
+    /* Auto-promote solo visible squarish card on filter to full horizontal banner */
+    .work-item.is-solo-wide {
+      grid-column: 1 / -1;
+    }
+
+    .work-item.is-filtered-out {
+      display: none;
+    }
+
+    .work-card {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(16px, 2vw, 22px);
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Media Stage Container */
+    .work-media {
+      position: relative;
+      width: 100%;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--line-subtle);
+      transition: border-color 0.28s ease, box-shadow 0.35s var(--ease-out);
+    }
+
+    .work-card:hover .work-media {
+      border-color: rgba(0, 0, 0, 0.14);
+      box-shadow: 0 22px 48px -24px rgba(0, 0, 0, 0.14);
+    }
+
+    .work-media--wide {
+      aspect-ratio: 1401 / 550;
+    }
+
+    .work-media--square {
+      aspect-ratio: 5 / 4;
+    }
+
+    .work-item.is-solo-wide .work-media--square {
+      aspect-ratio: 16 / 8.2;
+    }
+
+    .work-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.65s var(--ease-out);
+    }
+
+    .work-card:hover .work-media img {
+      transform: scale(1.024);
+    }
+
+    /* Studio framed UI stage for Nordic OS (prevents cropped software edges) */
+    .work-media--studio-ui {
+      background: radial-gradient(ellipse at 50% 35%, #232730 0%, #14161a 100%);
+      padding: clamp(20px, 2.8vw, 34px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .work-media--studio-ui img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top left;
+      border-radius: 12px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    /* Editorial Caption Row Below Media (Clean, Zero Grey Boxes) */
+    .work-caption {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 0 2px;
+    }
+
+    /* Wide Flagship Banner Caption: 2-Column Editorial Split */
+    .work-item--wide .work-caption,
+    .work-item.is-solo-wide .work-caption {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 16px 48px;
+      align-items: start;
+      padding-top: 4px;
+    }
+
+    .work-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .work-meta-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .work-num {
+      color: var(--ink-muted);
+      letter-spacing: 0.03em;
+    }
+
+    .work-dot {
+      color: rgba(0, 0, 0, 0.22);
+    }
+
+    .work-name {
+      margin: 0;
+      font-size: clamp(1.32rem, 1.9vw, 1.75rem);
+      line-height: 1.16;
+      letter-spacing: -0.028em;
+      color: var(--ink);
+      transition: color 0.2s ease;
+    }
+
+    .work-item--wide .work-name {
+      font-size: clamp(1.5rem, 2.2vw, 2rem);
+    }
+
+    .work-summary-group {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .work-summary {
+      margin: 0;
+      font-size: 0.93rem;
+      line-height: 1.58;
+      color: var(--ink-secondary);
+      max-width: 54ch;
+    }
+
+    .work-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: -0.005em;
+      color: var(--ink);
+      transition: color 0.18s ease;
+    }
+
+    .work-cta-arrow {
+      display: inline-block;
+      transition: transform 0.25s var(--ease-out);
+    }
+
+    .work-card:hover .work-cta-arrow {
+      transform: translateX(4px);
+    }
+
+    /* ==========================================================================
+       NORDIC VISITOR LIVE MULTI-SCREEN STUDIO BANNER (Matches Nordic ONE Banner)
+       ========================================================================== */
+    .work-media--vms-bento {
+      aspect-ratio: 1401 / 550;
+      background: #14161a;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .vms-banner-grid {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.72fr) minmax(0, 1.18fr);
+      gap: 3px;
+      background: #14161a;
+      transition: transform 0.65s var(--ease-out);
+    }
+
+    .work-card:hover .vms-banner-grid {
+      transform: scale(1.016);
+    }
+
+    .vms-b-left {
+      display: grid;
+      grid-template-rows: 0.78fr 1.22fr;
+      gap: 3px;
+      min-height: 0;
+    }
+
+    .vms-b-tile {
+      position: relative;
+      overflow: hidden;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .vms-b-tile--top {
+      background: linear-gradient(155deg, #2b2e36 0%, #21242b 100%);
+      align-items: flex-end;
+      justify-content: flex-start;
+      padding: 0 22px 12px 0;
+    }
+
+    .vms-b-tile--bottom {
+      background: radial-gradient(circle at 50% 44%, #24272f 0%, #14161a 100%);
+      padding: 16px 20px;
+    }
+
+    .vms-b-tile--center {
+      background: radial-gradient(ellipse at 50% 42%, #31353f 0%, #1f2229 56%, #14161a 100%);
+      padding: 18px 16px;
+    }
+
+    .vms-b-tile--right {
+      background: linear-gradient(145deg, #2c3039 0%, #1d2027 100%);
+      align-items: center;
+      justify-content: flex-start;
+      padding: 20px 0 16px 24px;
+    }
+
+    .vms-b-crop-laptop {
+      width: 108%;
+      transform: translate(-12%, 4%);
+      flex-shrink: 0;
+    }
+
+    .vms-b-right-laptop {
+      width: 122%;
+      flex-shrink: 0;
+      filter: drop-shadow(0 22px 36px rgba(0, 0, 0, 0.42));
+    }
+
+    .vms-b-macbook {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .vms-b-macbook-lid {
+      width: 90%;
+      background: linear-gradient(180deg, #16181c 0%, #0e1013 100%);
+      padding: 7px 7px 9px;
+      border-radius: 12px 12px 3px 3px;
+      position: relative;
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+        0 0 0 1.5px #c9cdd4,
+        0 14px 28px -12px rgba(0, 0, 0, 0.4);
+    }
+
+    .vms-b-crop-laptop .vms-b-macbook-lid {
+      border-radius: 0 11px 4px 0;
+      padding: 5px 5px 6px 0;
+    }
+
+    .vms-b-macbook-screen {
+      border-radius: 5px;
+      overflow: hidden;
+      background: #f6f8fb;
+      position: relative;
+    }
+
+    .vms-b-macbook-base {
+      width: 100%;
+      height: 10px;
+      border-radius: 2px 2px 10px 10px;
+      background: linear-gradient(90deg, #adb3bc 0%, #e1e5ea 8%, #f3f5f8 48%, #e1e5ea 92%, #adb3bc 100%);
+      box-shadow: 0 18px 34px -8px rgba(0, 0, 0, 0.42);
+    }
+
+    .vms-b-tablet {
+      position: relative;
+      width: 90%;
+      max-width: 360px;
+      background: linear-gradient(160deg, #262932 0%, #111318 100%);
+      border-radius: 14px;
+      padding: 7px 9px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 16px 32px rgba(0, 0, 0, 0.48);
+    }
+
+    .vms-b-tablet-screen {
+      border-radius: 8px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .vms-b-phone-holder {
+      width: 64%;
+      max-width: 196px;
+      filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.5));
+    }
+
+    .vms-b-iphone {
+      width: 100%;
+      background: #0d0e11;
+      padding: 6px;
+      border-radius: 32px;
+      position: relative;
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+        0 0 0 2px #c4bfb5,
+        0 18px 36px -8px rgba(0, 0, 0, 0.45);
+    }
+
+    .vms-b-iphone-screen {
+      border-radius: 26px;
+      overflow: hidden;
+      background: #ffffff;
+      position: relative;
+    }
+
+    .home-screen-viewport {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .home-screen-iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      border: 0;
+      transform-origin: top left;
+      pointer-events: none;
+    }
+
+    /* Scroll Reveal */
     .reveal-item {
       opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(20px);
+      transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
     }
 
     .reveal-item.is-revealed {
@@ -697,100 +860,150 @@
       transform: translateY(0);
     }
 
-    /* Tactile Click Detent (Active Press Feedback — Zero Hover) */
-    .project-btn:active,
-    .side-caption-link:active,
-    .footer-copy-btn:active {
-      transform: scale(0.975);
+    /* ==========================================================================
+       FOOTER · QUIET EDITORIAL CLOSING
+       ========================================================================== */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      background: var(--bg);
+      padding: clamp(56px, 7vw, 88px) var(--gutter) clamp(36px, 4vw, 52px);
+    }
+
+    .footer-shell {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(36px, 5vw, 56px);
+    }
+
+    .footer-main {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 28px 48px;
+    }
+
+    .footer-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 44ch;
+    }
+
+    .footer-kicker {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .footer-heading {
+      margin: 0;
+      font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+      line-height: 1.14;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .footer-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-email-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      background: var(--ink);
+      color: #ffffff;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: -0.005em;
+      transition: background 0.2s ease, transform 0.16s ease;
+    }
+
+    .footer-email-btn:hover {
+      background: #000000;
+      transform: translateY(-1px);
+    }
+
+    .footer-email-btn:active {
+      transform: scale(0.98);
     }
 
     .footer-copy-btn {
       appearance: none;
-      background: #F2F3F5;
-      border: 1px solid #E2E4E8;
-      color: #111111;
-      padding: 5px 10px;
-      font-size: 0.72rem;
-      font-weight: 650;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      border: none;
+      background: var(--surface);
+      color: var(--ink);
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      letter-spacing: -0.005em;
       cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.12s ease;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .footer-copy-btn:hover {
+      background: var(--surface-hover);
+    }
+
+    .footer-copy-btn:active {
+      transform: scale(0.97);
     }
 
     .footer-copy-btn.is-copied {
-      background: #111111;
-      color: #FFFFFF;
-      border-color: #111111;
+      background: var(--ink);
+      color: #ffffff;
     }
 
-    /* Interactive Work Filter Bar */
-    .work-filter-bar {
+    .footer-bottom {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: clamp(28px, 4vw, 44px);
+      gap: 16px 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      font-size: 0.82rem;
+      color: var(--ink-muted);
     }
 
-    .work-filter-pills {
+    .footer-bottom-links {
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+      align-items: center;
+      gap: 24px;
     }
 
-    .work-filter-btn {
-      appearance: none;
-      background: #FFFFFF;
-      border: 1px solid #E2E4E8;
-      color: #595E68;
-      padding: 7px 14px;
-      font-size: 0.72rem;
-      font-weight: 650;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.12s ease;
+    .footer-bottom-links a {
+      text-decoration: none;
+      color: var(--ink-secondary);
+      transition: color 0.18s ease;
     }
 
-    .work-filter-btn:active {
-      transform: scale(0.975);
+    .footer-bottom-links a:hover {
+      color: var(--ink);
     }
 
-    .work-filter-btn.is-active {
-      background: #111111;
-      color: #FFFFFF;
-      border-color: #111111;
-    }
-
-    .work-filter-count {
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #595E68;
-    }
-
-    .is-filtered-out {
-      display: none !important;
-    }
-
-    /* Hero Photo Click-to-Inspect Trigger & Modal */
-    .hero-photo-trigger {
-      cursor: zoom-in;
-    }
-
-    .hero-photo-trigger:active {
-      transform: scale(0.99);
-    }
-
+    /* ==========================================================================
+       HERO PHOTO INSPECTOR MODAL
+       ========================================================================== */
     .home-photo-modal {
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: rgba(17, 17, 17, 0.88);
-      backdrop-filter: blur(6px);
+      background: rgba(17, 18, 21, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -802,17 +1015,18 @@
     }
 
     .home-photo-dialog {
-      max-width: min(920px, 92vw);
+      max-width: min(900px, 92vw);
       max-height: 90vh;
-      background: #FFFFFF;
-      border: 1px solid #E2E4E8;
+      background: #ffffff;
+      border-radius: var(--radius-lg);
       padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
+      box-shadow: 0 32px 72px rgba(0, 0, 0, 0.35);
       transform: scale(0.96);
       opacity: 0;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      transition: transform 0.28s var(--ease-out), opacity 0.24s ease;
     }
 
     .home-photo-modal.is-open .home-photo-dialog {
@@ -825,11 +1039,10 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      font-size: 0.75rem;
-      font-weight: 650;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #111111;
+      padding: 2px 4px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink);
     }
 
     .home-photo-controls {
@@ -839,13 +1052,19 @@
 
     .home-modal-btn {
       appearance: none;
-      border: 1px solid #E2E4E8;
-      background: #FFFFFF;
-      color: #111111;
-      font-size: 0.72rem;
-      font-weight: 650;
-      padding: 5px 10px;
+      border: none;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 7px 13px;
+      border-radius: 999px;
       cursor: pointer;
+      transition: background 0.18s ease, transform 0.12s ease;
+    }
+
+    .home-modal-btn:hover {
+      background: var(--surface-hover);
     }
 
     .home-modal-btn:active {
@@ -854,18 +1073,135 @@
 
     .home-photo-img {
       max-width: 100%;
-      max-height: calc(90vh - 82px);
+      max-height: calc(90vh - 96px);
       object-fit: contain;
+      border-radius: var(--radius-sm);
       display: block;
     }
 
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1040px) {
+      .hero-shell {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .hero-right {
+        order: -1;
+        min-height: 440px;
+        max-height: 540px;
+      }
+
+      .hero-headline {
+        max-width: 18ch;
+      }
+
+      .work-item--wide .work-caption,
+      .work-item.is-solo-wide .work-caption {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .home-nav-inner {
+        grid-template-columns: 1fr auto;
+      }
+
+      .home-nav-links {
+        display: none;
+      }
+
+      .home-brand-role {
+        display: none;
+      }
+
+      .work-gallery {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .work-item--wide,
+      .work-item.is-solo-wide {
+        grid-column: auto;
+      }
+
+      .work-media--wide {
+        aspect-ratio: 16 / 9;
+      }
+
+      .work-media--vms-bento {
+        aspect-ratio: auto;
+      }
+
+      .vms-banner-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .vms-b-left {
+        grid-template-rows: auto auto;
+      }
+
+      .vms-b-tile--top {
+        padding: 18px 18px 12px;
+        justify-content: center;
+      }
+
+      .vms-b-crop-laptop,
+      .vms-b-right-laptop {
+        width: 100%;
+        transform: none;
+      }
+
+      .vms-b-tile--right {
+        padding: 18px;
+        justify-content: center;
+      }
+
+      .vms-b-phone-holder {
+        width: 56%;
+        max-width: 180px;
+      }
+
+      .hero-meta-strip {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .hero-meta-strip {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .hero-sub-gallery {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .hero-sub-frame,
+      .hero-sub-frame--portrait {
+        aspect-ratio: 4 / 3;
+      }
+
+      .work-segmented {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .work-filter-btn {
+        padding: 7px 11px;
+        font-size: 0.78rem;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      .hero-top-tag,
-      .hero-intro-row,
-      .photo-main-sub,
-      .photo-side-sub,
-      .photo-side-captions,
-      .hero-col-right {
+      .hero-copy-block,
+      .hero-meta-strip,
+      .hero-sub-gallery,
+      .hero-right {
         animation: none !important;
       }
       .reveal-item {
@@ -874,412 +1210,360 @@
         transition: none !important;
       }
     }
-  
-    /* ==========================================================================
-       NORDIC ONE SOFT-UI MONOCHROME THEME (matches nordic.html)
-       ========================================================================== */
-    :root {
-      --accent: #262c36 !important;
-      --soft-panel: #f6f7f9;
-      --soft-panel-2: #eef1f5;
-      --soft-radius: 20px;
-      --soft-radius-sm: 12px;
-    }
-
-    *, *::before, *::after {
-      font-family: "Google Sans Flex", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
-    }
-
-    h1, h2, h3, h4, strong, b,
-    .hero-top-tag, .section-title, .project-title, .secondary-title,
-    .work-filter-btn.is-active, .project-action {
-      font-weight: 500 !important;
-    }
-
-    .scroll-progress-bar {
-      background: #262c36 !important;
-    }
-
-    /* Remove harsh horizontal section lines */
-    .hero-spread,
-    .section-header,
-    .site-footer {
-      border-top: none !important;
-      border-bottom: none !important;
-    }
-
-    /* Hero portrait & sub-photos: soft rounded frames */
-    .hero-col-right,
-    .photo-main-sub,
-    .photo-side-sub {
-      border: none !important;
-      border-radius: var(--soft-radius) !important;
-      overflow: hidden;
-      background: var(--soft-panel) !important;
-    }
-
-    /* Section eyebrow */
-    .section-num {
-      color: #64748b !important;
-      font-weight: 500 !important;
-    }
-
-    /* Filter pills (999px rounded, graphite active) */
-    .work-filter-btn {
-      border: none !important;
-      background: var(--soft-panel) !important;
-      color: #64748b !important;
-      border-radius: 999px !important;
-      padding: 8px 18px !important;
-      font-weight: 500 !important;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-
-    .work-filter-btn:hover {
-      background: var(--soft-panel-2) !important;
-      color: #0a0a0a !important;
-    }
-
-    .work-filter-btn.is-active {
-      background: #262c36 !important;
-      color: #ffffff !important;
-    }
-
-    /* Primary & Secondary Project Cards: soft #F6F7F9 panels, 20px radius, zero harsh borders */
-    .project-card,
-    .secondary-card {
-      background: var(--soft-panel) !important;
-      border: none !important;
-      border-radius: var(--soft-radius) !important;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, box-shadow 0.25s ease !important;
-    }
-
-    .project-card:hover,
-    .secondary-card:hover {
-      background: var(--soft-panel-2) !important;
-      transform: translateY(-3px) !important;
-      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.06) !important;
-    }
-
-    .project-thumb,
-    .secondary-card-thumb {
-      border: none !important;
-      border-radius: 14px !important;
-      overflow: hidden;
-      background: #ffffff !important;
-    }
-
-    .project-index {
-      color: #64748b !important;
-      font-weight: 500 !important;
-    }
-
-    .project-category {
-      color: #64748b !important;
-    }
-
-    .project-action {
-      color: #0a0a0a !important;
-    }
-
-    /* Footer: soft graphite CTA & clean pills */
-    .footer-links a[href^="mailto:"] {
-      display: inline-flex;
-      align-items: center;
-      background: #262c36;
-      color: #ffffff !important;
-      padding: 10px 18px;
-      border-radius: var(--soft-radius-sm);
-      text-decoration: none !important;
-      font-weight: 500 !important;
-      transition: background 0.2s ease, transform 0.2s ease;
-    }
-
-    .footer-links a[href^="mailto:"]:hover {
-      background: #0a0a0a;
-      transform: translateY(-2px);
-    }
-
-    .footer-copy-btn {
-      background: var(--soft-panel) !important;
-      border: none !important;
-      border-radius: var(--soft-radius-sm) !important;
-      padding: 10px 16px !important;
-      color: #0a0a0a !important;
-      font-weight: 500 !important;
-    }
-
-    .footer-copy-btn:hover {
-      background: var(--soft-panel-2) !important;
-    }
-</style>
+  </style>
 </head>
 
 <body class="home-body">
   <div class="scroll-progress-bar" id="home-scroll-progress" aria-hidden="true"></div>
 
   <!-- ========================================================================
-       HERO SPREAD SECTION (Exact Proportions of Grid Systems 001 Reference)
+       QUIET TOP NAVIGATION
        ======================================================================== -->
-  <section class="hero-spread" id="about" aria-label="Diksha Shinde introduction">
-    
-    <div class="hero-grid">
-      
-      <!-- Left Column: Editorial Typography + Asymmetric Photo Cluster -->
-      <div class="hero-col-left">
-        
-        <h1 class="hero-top-tag">Diksha Shinde · 01</h1>
+  <header class="home-nav">
+    <div class="home-nav-inner">
+      <a href="#about" class="home-brand">
+        <span>Diksha Shinde</span>
+        <span class="home-brand-role">· IxD &amp; ID</span>
+      </a>
+      <nav class="home-nav-links" aria-label="Primary navigation">
+        <a href="#work">Selected Work</a>
+        <a href="#about">About</a>
+        <a href="design-system/index.html">Design System</a>
+      </nav>
+      <a href="mailto:dikshashinde1104@gmail.com" class="home-nav-cta">Get in touch</a>
+    </div>
+  </header>
 
-        <!-- Upper-Middle 2-Column Intro Block -->
-        <div class="hero-intro-row">
-          <div class="hero-bio-col">
-            <p>
-              Hey, I’m Diksha — an industrial and interaction designer from the National Institute of Design (NID). 
-              I work across industrial software, physical products, and mobility.
-            </p>
-            <p>
-              Naturally curious and collaborative, I enjoy turning complex engineering systems into calm, 
-              inclusive workflows that feel effortless and accessible to everyone.
-            </p>
-          </div>
-          <div class="hero-side-label">
-            <strong>diksha shinde</strong>
-            <span>(interaction &amp; industrial design)</span>
+  <!-- ========================================================================
+       EDITORIAL HERO
+       ======================================================================== -->
+  <section class="hero-section" id="about" aria-label="Diksha Shinde introduction">
+    <div class="hero-shell">
+
+      <!-- Left Column: Display Statement, Credentials, Studio Contact Sheet -->
+      <div class="hero-left">
+        <div class="hero-copy-block">
+          <p class="hero-eyebrow">Interaction &amp; Industrial Designer · National Institute of Design</p>
+          <h1 class="hero-headline">Turning complex engineering systems into calm workflows.</h1>
+          <p class="hero-lead">
+            Hey, I’m Diksha. Naturally curious and collaborative, I design across industrial software, physical products, and mobility to make specialized tools feel clear, inclusive, and effortless.
+          </p>
+          <div class="hero-actions">
+            <a href="#work" class="hero-primary-link">
+              <span>Selected work</span>
+              <span class="hero-arrow-down" aria-hidden="true">↓</span>
+            </a>
+            <span class="hero-secondary-note">6 case studies across software, hardware &amp; mobility</span>
           </div>
         </div>
 
-        <!-- Bottom-Left Asymmetric Photo Cluster -->
-        <div class="hero-photo-cluster">
-          
-          <!-- Photo 1: Large Vertical/Square Left Image -->
-          <div class="photo-main-sub hero-photo-trigger" data-photo-idx="0" role="button" tabindex="0" aria-label="Inspect sketching photo">
+        <div class="hero-meta-strip" aria-label="Background summary">
+          <div class="hero-meta-cell">
+            <span class="hero-meta-label">Experience</span>
+            <span class="hero-meta-value">Nordic · Tata Motors</span>
+          </div>
+          <div class="hero-meta-cell">
+            <span class="hero-meta-label">Education</span>
+            <span class="hero-meta-value">NID, Ahmedabad</span>
+          </div>
+          <div class="hero-meta-cell">
+            <span class="hero-meta-label">Focus</span>
+            <span class="hero-meta-value">Software · Hardware · Systems</span>
+          </div>
+        </div>
+
+        <div class="hero-sub-gallery" aria-label="Studio snapshots">
+          <div class="hero-sub-frame hero-photo-trigger" data-photo-idx="0" role="button" tabindex="0" aria-label="Inspect sketching photo">
             <img src="assets/images/hero/hero-sub-photo-1.jpg" alt="Diksha sketching concepts on the move" loading="eager" decoding="async">
           </div>
-
-          <!-- Photo 2 + Stacked Micro-Captions Below -->
-          <div class="photo-side-col">
-            <div class="photo-side-sub hero-photo-trigger" data-photo-idx="1" role="button" tabindex="0" aria-label="Inspect portrait photo">
-              <img src="assets/images/hero/hero-sub-photo-2.png" alt="Portrait of Diksha Shinde" loading="eager" decoding="async">
-            </div>
-
-            <div class="photo-side-captions">
-              <div class="side-caption-item">
-                <strong>background</strong>
-                <span>(NID · Tata Motors · Nordic)</span>
-              </div>
-              <a href="#work" class="side-caption-item side-caption-link" aria-label="Scroll to projects">
-                <strong>selected work ↓</strong>
-                <span>(scroll to explore projects)</span>
-              </a>
-            </div>
+          <div class="hero-sub-frame hero-sub-frame--portrait hero-photo-trigger" data-photo-idx="1" role="button" tabindex="0" aria-label="Inspect portrait photo">
+            <img src="assets/images/hero/hero-sub-photo-2.png" alt="Portrait of Diksha Shinde" loading="eager" decoding="async">
           </div>
-
         </div>
       </div>
 
-      <!-- Right Column: Clean Full-Height Portrait -->
-      <div class="hero-col-right hero-photo-trigger" data-photo-idx="2" role="button" tabindex="0" aria-label="Inspect main portrait of Diksha Shinde">
+      <!-- Right Column: Clean Full-Height Monochrome Portrait -->
+      <div class="hero-right hero-photo-trigger" data-photo-idx="2" role="button" tabindex="0" aria-label="Inspect main portrait of Diksha Shinde">
         <img src="assets/images/hero/hero-portrait-main.png" alt="Monochrome portrait of Diksha Shinde" loading="eager" decoding="async">
       </div>
 
     </div>
-
   </section>
-
 
   <!-- ========================================================================
-       SCROLL & REVEAL: SELECTED PROJECTS SECTION
+       SELECTED WORK · STRICT MAX-2-COLUMN EDITORIAL RHYTHM
+       Row 1: Full-width banner (Nordic ONE)
+       Row 2: Full-width banner (Nordic Visitor)
+       Row 3: 2 squarish banners (AERA + Tata GLIDE)
+       Row 4: 2 squarish banners (Nordic OS + Extra Work & Lab)
        ======================================================================== -->
-  <section class="projects-section" id="work" aria-label="Selected interaction design projects">
-    
-    <div class="section-wrap">
-      
-      <!-- Section Header -->
-      <header class="section-header">
-        <div>
-          <div class="section-num">02 / Selected Work</div>
-          <h2 class="section-title">Case Studies &amp; Systems</h2>
+  <section class="work-section" id="work" aria-label="Selected case studies">
+    <div class="work-shell">
+
+      <header class="work-header">
+        <div class="work-header-left">
+          <span class="work-kicker">Selected Work</span>
+          <h2 class="work-title">Case Studies &amp; Systems</h2>
         </div>
-        <p class="section-desc">
-          Guided workflows built for industrial computer vision, commercial airflow architectures, and modular mobility.
-        </p>
+
+        <div class="work-filter-wrap">
+          <div class="work-segmented" role="group" aria-label="Filter projects by discipline">
+            <button type="button" class="work-filter-btn is-active" data-filter="all">All</button>
+            <button type="button" class="work-filter-btn" data-filter="software">Software</button>
+            <button type="button" class="work-filter-btn" data-filter="industrial">Industrial</button>
+            <button type="button" class="work-filter-btn" data-filter="mobility">Mobility</button>
+          </div>
+          <span class="work-count" id="work-filter-count">6 projects</span>
+        </div>
       </header>
 
-      <!-- Filter Bar -->
-      <div class="work-filter-bar" role="group" aria-label="Filter projects by discipline">
-        <div class="work-filter-pills">
-          <button type="button" class="work-filter-btn is-active" data-filter="all">All (06)</button>
-          <button type="button" class="work-filter-btn" data-filter="software">Software (03)</button>
-          <button type="button" class="work-filter-btn" data-filter="industrial">Industrial (02)</button>
-          <button type="button" class="work-filter-btn" data-filter="mobility">Mobility (01)</button>
-        </div>
-        <span class="work-filter-count" id="work-filter-count">Showing 6 of 6 projects · Press 1–6 to open</span>
-      </div>
+      <div class="work-gallery" id="work-gallery">
 
-      <!-- Flagship Case Studies -->
-      <div class="projects-grid">
-        
-        <!-- Project 01: Nordic ONE -->
-        <article data-cat="software">
-          <a href="nordic.html" class="project-card" aria-labelledby="nordic-title">
-            <div class="project-info">
-              <div class="project-title-col">
-                <div class="project-meta-row">
-                  <span class="project-index">01</span>
-                </div>
-                <h3 class="project-name" id="nordic-title">Nordic ONE</h3>
-                <span class="project-category">Industrial Software · Computer Vision</span>
-              </div>
-              <div class="project-desc-col">
-                <p class="project-summary">
-                  Guiding factory operators through multi-step camera calibration, geometric metrology, 
-                  and live defect inspection without exposing raw engineering parameters.
-                </p>
-                <span class="project-btn">Read Case Study <span aria-hidden="true">→</span></span>
-              </div>
+        <!-- 01 · Nordic ONE (Full-Width Horizontal Banner) -->
+        <article class="work-item work-item--wide" data-cat="software" data-layout="wide">
+          <a href="nordic.html" class="work-card" aria-labelledby="nordic-title">
+            <div class="work-media work-media--wide">
+              <img src="assets/projects/nordic/nordic-one-banner.png" alt="Nordic ONE industrial computer vision ecosystem banner" loading="eager" decoding="async">
             </div>
-            <div class="project-media project-media--banner">
-              <img src="assets/projects/nordic/nordic-one-banner.png" alt="Nordic ONE industrial software ecosystem banner" loading="lazy" decoding="async">
+            <div class="work-caption">
+              <div class="work-title-group">
+                <div class="work-meta-line">
+                  <span class="work-num">01</span>
+                  <span class="work-dot" aria-hidden="true">/</span>
+                  <span>Industrial Software · Computer Vision</span>
+                </div>
+                <h3 class="work-name" id="nordic-title">Nordic ONE</h3>
+              </div>
+              <div class="work-summary-group">
+                <p class="work-summary">
+                  Guiding factory operators through multi-step camera calibration, geometric metrology, and live defect inspection without exposing raw engineering parameters.
+                </p>
+                <span class="work-cta">Read case study <span class="work-cta-arrow" aria-hidden="true">→</span></span>
+              </div>
             </div>
           </a>
         </article>
 
-        <!-- Project 02: Nordic Visitor (VMS) -->
-        <article data-cat="software">
-          <a href="vms.html" class="project-card" aria-labelledby="vms-title">
-            <div class="project-info">
-              <div class="project-title-col">
-                <div class="project-meta-row">
-                  <span class="project-index">02</span>
+        <!-- 02 · Nordic Visitor (Full-Width Horizontal Live Multi-Screen Studio Banner) -->
+        <article class="work-item work-item--wide" data-cat="software" data-layout="wide">
+          <a href="vms.html" class="work-card" aria-labelledby="vms-title">
+            <div class="work-media work-media--vms-bento" role="img" aria-label="Nordic Visitor multi-screen studio banner showing Employee Host scheduling, Gate Security Console, iPhone Visitor QR Pass, and Room Ops">
+              <div class="vms-banner-grid">
+                <!-- Left Stack: Employee Host + Gate Console Tablet -->
+                <div class="vms-b-left">
+                  <div class="vms-b-tile vms-b-tile--top">
+                    <div class="vms-b-crop-laptop">
+                      <div class="vms-b-macbook">
+                        <div class="vms-b-macbook-lid">
+                          <div class="vms-b-macbook-screen">
+                            <div class="home-screen-viewport" data-vw="1280" data-vh="780">
+                              <iframe class="home-screen-iframe" src="nordic-visitor-manager.html?embed=1#employee" title="Employee Host invitation workspace" loading="lazy" tabindex="-1"></iframe>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="vms-b-macbook-base" aria-hidden="true"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="vms-b-tile vms-b-tile--bottom">
+                    <div class="vms-b-tablet">
+                      <div class="vms-b-tablet-screen">
+                        <div class="home-screen-viewport" data-vw="1280" data-vh="820">
+                          <iframe class="home-screen-iframe" src="nordic-visitor-manager.html?embed=1#guard" title="Gate Security Console on tablet" loading="lazy" tabindex="-1"></iframe>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-                <h3 class="project-name" id="vms-title">Nordic Visitor</h3>
-                <span class="project-category">Enterprise Software · Role-Based Access &amp; Kiosk UX</span>
-              </div>
-              <div class="project-desc-col">
-                <p class="project-summary">
-                  Role-tailored visitor management and gate security platform uniting pre-registration, 
-                  guard QR verification, and live room operations across factory sites.
-                </p>
-                <span class="project-btn">Read Case Study <span aria-hidden="true">→</span></span>
+
+                <!-- Center Focal: Visitor Email QR Pass on Titanium iPhone -->
+                <div class="vms-b-tile vms-b-tile--center">
+                  <div class="vms-b-phone-holder">
+                    <div class="vms-b-iphone">
+                      <div class="vms-b-iphone-screen">
+                        <div class="home-screen-viewport" data-vw="390" data-vh="844">
+                          <iframe class="home-screen-iframe" src="nordic-visitor-manager.html?embed=1&phone=1&scan=1#visitor" title="Visitor Email QR Gate Pass on iPhone" loading="lazy" tabindex="-1"></iframe>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right Wide: Room & Space Ops on MacBook Pro -->
+                <div class="vms-b-tile vms-b-tile--right">
+                  <div class="vms-b-right-laptop">
+                    <div class="vms-b-macbook">
+                      <div class="vms-b-macbook-lid">
+                        <div class="vms-b-macbook-screen">
+                          <div class="home-screen-viewport" data-vw="1280" data-vh="780">
+                            <iframe class="home-screen-iframe" src="nordic-visitor-manager.html?embed=1&view=ops#admin" title="Room and Space Ops clearance workspace" loading="lazy" tabindex="-1"></iframe>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="vms-b-macbook-base" aria-hidden="true"></div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
-            <div class="project-media">
-              <img src="assets/projects/nordic/nordic-vision-part-setup-step1.jpg" alt="Nordic Visitor management platform" loading="lazy" decoding="async">
+
+            <div class="work-caption">
+              <div class="work-title-group">
+                <div class="work-meta-line">
+                  <span class="work-num">02</span>
+                  <span class="work-dot" aria-hidden="true">/</span>
+                  <span>Enterprise Software · Role-Based Access &amp; Gate UX</span>
+                </div>
+                <h3 class="work-name" id="vms-title">Nordic Visitor</h3>
+              </div>
+              <div class="work-summary-group">
+                <p class="work-summary">
+                  Connecting employee invitations, room approvals, zero-login visitor email passes, and shift-to-shift gate accountability across manufacturing plants.
+                </p>
+                <span class="work-cta">Read case study <span class="work-cta-arrow" aria-hidden="true">→</span></span>
+              </div>
             </div>
           </a>
         </article>
 
-        <!-- Project 03: AERA -->
-        <article data-cat="industrial">
-          <a href="aera.html" class="project-card" aria-labelledby="aera-title">
-            <div class="project-info">
-              <div class="project-title-col">
-                <div class="project-meta-row">
-                  <span class="project-index">03</span>
+        <!-- 03 · AERA (2-Up Squarish Banner Left) -->
+        <article class="work-item" data-cat="industrial" data-layout="square">
+          <a href="aera.html" class="work-card" aria-labelledby="aera-title">
+            <div class="work-media work-media--square">
+              <img src="assets/projects/aera/aera-hero.png" alt="AERA ceiling-integrated air purifier hardware rendering" loading="lazy" decoding="async">
+            </div>
+            <div class="work-caption">
+              <div class="work-title-group">
+                <div class="work-meta-line">
+                  <span class="work-num">03</span>
+                  <span class="work-dot" aria-hidden="true">/</span>
+                  <span>Industrial Design · Airflow Architecture</span>
                 </div>
-                <h3 class="project-name" id="aera-title">AERA</h3>
-                <span class="project-category">Industrial Design · Airflow Architecture</span>
+                <h3 class="work-name" id="aera-title">AERA</h3>
               </div>
-              <div class="project-desc-col">
-                <p class="project-summary">
-                  Designing how clean air flows through modern commercial spaces — balancing discrete ceiling integration 
-                  with tactile filter serviceability.
+              <div class="work-summary-group">
+                <p class="work-summary">
+                  Designing how clean air moves through commercial interiors, balancing discreet ceiling integration with tactile filter serviceability.
                 </p>
-                <span class="project-btn">Read Case Study <span aria-hidden="true">→</span></span>
+                <span class="work-cta">Read case study <span class="work-cta-arrow" aria-hidden="true">→</span></span>
               </div>
             </div>
-            <div class="project-media">
-              <img src="assets/projects/aera/aera-hero.png" alt="AERA air purifier hardware rendering" loading="lazy" decoding="async">
+          </a>
+        </article>
+
+        <!-- 04 · Tata GLIDE (2-Up Squarish Banner Right) -->
+        <article class="work-item" data-cat="mobility" data-layout="square">
+          <a href="glide.html" class="work-card" aria-labelledby="glide-title">
+            <div class="work-media work-media--square">
+              <img src="assets/projects/glide/glide-hero.jpg" alt="Tata GLIDE modular electric mobility concept" loading="lazy" decoding="async">
+            </div>
+            <div class="work-caption">
+              <div class="work-title-group">
+                <div class="work-meta-line">
+                  <span class="work-num">04</span>
+                  <span class="work-dot" aria-hidden="true">/</span>
+                  <span>Mobility Concept · Tata Motors</span>
+                </div>
+                <h3 class="work-name" id="glide-title">Tata GLIDE</h3>
+              </div>
+              <div class="work-summary-group">
+                <p class="work-summary">
+                  Adaptable electric vehicle platform enabling local vendors to shift seamlessly between last-mile delivery and street retail.
+                </p>
+                <span class="work-cta">Read case study <span class="work-cta-arrow" aria-hidden="true">→</span></span>
+              </div>
+            </div>
+          </a>
+        </article>
+
+        <!-- 05 · Nordic OS (2-Up Squarish Banner Left) -->
+        <article class="work-item" data-cat="software" data-layout="square">
+          <a href="nordicos.html" class="work-card" aria-labelledby="nordicos-title">
+            <div class="work-media work-media--square work-media--studio-ui">
+              <img src="assets/projects/nordic/nordic-vision-files-standards.jpg" alt="Nordic OS design system tokens and component standards" loading="lazy" decoding="async">
+            </div>
+            <div class="work-caption">
+              <div class="work-title-group">
+                <div class="work-meta-line">
+                  <span class="work-num">05</span>
+                  <span class="work-dot" aria-hidden="true">/</span>
+                  <span>Design System · Industrial UI</span>
+                </div>
+                <h3 class="work-name" id="nordicos-title">Nordic OS</h3>
+              </div>
+              <div class="work-summary-group">
+                <p class="work-summary">
+                  Unified design tokens, state machines, and component standards engineered across industrial vision and plant applications.
+                </p>
+                <span class="work-cta">Explore system <span class="work-cta-arrow" aria-hidden="true">→</span></span>
+              </div>
+            </div>
+          </a>
+        </article>
+
+        <!-- 06 · Extra Work & Lab (2-Up Squarish Banner Right) -->
+        <article class="work-item" data-cat="industrial" data-layout="square">
+          <a href="extra-work.html" class="work-card" aria-labelledby="extra-title">
+            <div class="work-media work-media--square">
+              <img src="assets/projects/glide/glide-details.jpg" alt="Automotive form studies, physical CAD modeling, and tactile prototypes" loading="lazy" decoding="async">
+            </div>
+            <div class="work-caption">
+              <div class="work-title-group">
+                <div class="work-meta-line">
+                  <span class="work-num">06</span>
+                  <span class="work-dot" aria-hidden="true">/</span>
+                  <span>Explorations · Industrial &amp; CAD</span>
+                </div>
+                <h3 class="work-name" id="extra-title">Extra Work &amp; Lab</h3>
+              </div>
+              <div class="work-summary-group">
+                <p class="work-summary">
+                  Automotive form studies, physical CAD modeling, interface explorations, and tactile prototype experiments.
+                </p>
+                <span class="work-cta">Browse lab <span class="work-cta-arrow" aria-hidden="true">→</span></span>
+              </div>
             </div>
           </a>
         </article>
 
       </div>
-
-      <!-- Secondary Projects Matrix (Tata GLIDE, Nordic OS, Extra Work) -->
-      <div class="secondary-projects-grid">
-
-        <!-- 04: Tata GLIDE -->
-        <a href="glide.html" class="secondary-card" data-cat="mobility" aria-labelledby="glide-title">
-          <div>
-            <div class="secondary-card-thumb">
-              <img src="assets/projects/glide/glide-hero.jpg" alt="Tata GLIDE electric vehicle concept" loading="lazy" decoding="async">
-            </div>
-            <div class="project-meta-row" style="margin-bottom: 6px;">
-              <span class="project-index">04</span>
-              <span class="project-category">Mobility Concept</span>
-            </div>
-            <h4 class="secondary-title" id="glide-title">Tata GLIDE</h4>
-            <p class="secondary-desc">
-              Adaptable electric vehicle platform empowering local vendors to shift between delivery transit and street retail.
-            </p>
-          </div>
-          <span class="project-action">Read Case Study <span aria-hidden="true">↗</span></span>
-        </a>
-        
-        <!-- 05: Nordic OS -->
-        <a href="nordicos.html" class="secondary-card" data-cat="software" aria-labelledby="nordicos-title">
-          <div>
-            <div class="secondary-card-thumb">
-              <img src="assets/projects/nordic/nordic-vision-files-standards.jpg" alt="Nordic OS design system standards" loading="lazy" decoding="async">
-            </div>
-            <div class="project-meta-row" style="margin-bottom: 6px;">
-              <span class="project-index">05</span>
-              <span class="project-category">Design System</span>
-            </div>
-            <h4 class="secondary-title" id="nordicos-title">Nordic OS</h4>
-            <p class="secondary-desc">
-              Unified design tokens and component standards engineered specifically for industrial vision apps.
-            </p>
-          </div>
-          <span class="project-action">Explore System <span aria-hidden="true">↗</span></span>
-        </a>
-
-        <!-- 06: Extra Work & Lab -->
-        <a href="extra-work.html" class="secondary-card" data-cat="industrial" aria-labelledby="extra-title">
-          <div>
-            <div class="secondary-card-thumb">
-              <img src="assets/projects/glide/glide-details.jpg" alt="Hardware CAD and exploratory design work" loading="lazy" decoding="async">
-            </div>
-            <div class="project-meta-row" style="margin-bottom: 6px;">
-              <span class="project-index">06</span>
-              <span class="project-category">Explorations</span>
-            </div>
-            <h4 class="secondary-title" id="extra-title">Extra Work &amp; Lab</h4>
-            <p class="secondary-desc">
-              Automotive form studies, physical CAD modeling, and tactile prototype experiments.
-            </p>
-          </div>
-          <span class="project-action">Browse Lab <span aria-hidden="true">↗</span></span>
-        </a>
-
-      </div>
-
     </div>
-
   </section>
-
 
   <!-- ========================================================================
        FOOTER
        ======================================================================== -->
   <footer class="site-footer" id="contact">
-    <div class="footer-wrap">
-      <div>Diksha Shinde · Interaction &amp; Industrial Designer</div>
-      <div class="footer-links">
-        <a href="mailto:dikshashinde1104@gmail.com">dikshashinde1104@gmail.com ↗</a>
-        <button type="button" class="footer-copy-btn" id="copy-email-btn" data-email="dikshashinde1104@gmail.com">Copy Email</button>
-        <a href="design-system/index.html">Design System ↗</a>
-        <a href="#about" id="back-to-top-link">Back to Top ↑</a>
+    <div class="footer-shell">
+      <div class="footer-main">
+        <div class="footer-copy">
+          <span class="footer-kicker">Let’s Connect</span>
+          <h2 class="footer-heading">Open to interaction and industrial design conversations.</h2>
+        </div>
+        <div class="footer-actions">
+          <a href="mailto:dikshashinde1104@gmail.com" class="footer-email-btn">dikshashinde1104@gmail.com ↗</a>
+          <button type="button" class="footer-copy-btn" id="copy-email-btn" data-email="dikshashinde1104@gmail.com">Copy email</button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Diksha Shinde · Interaction &amp; Industrial Designer</span>
+        <div class="footer-bottom-links">
+          <a href="design-system/index.html">Design System ↗</a>
+          <a href="#about" id="back-to-top-link">Back to top ↑</a>
+        </div>
       </div>
     </div>
   </footer>
 
-  <!-- Hero Photo Inspector Modal -->
+  <!-- ========================================================================
+       HERO PHOTO INSPECTOR MODAL
+       ======================================================================== -->
   <div class="home-photo-modal" id="home-photo-modal" role="dialog" aria-modal="true" aria-labelledby="home-photo-title">
     <div class="home-photo-dialog">
       <div class="home-photo-bar">
-        <span id="home-photo-title">01 / 03 — Sketching on the move</span>
+        <span id="home-photo-title">01 / 03 · Sketching concepts on the move</span>
         <div class="home-photo-controls">
           <button type="button" class="home-modal-btn" id="home-photo-prev" aria-label="Previous photo">← Prev</button>
           <button type="button" class="home-modal-btn" id="home-photo-next" aria-label="Next photo">Next →</button>
@@ -1295,9 +1579,9 @@
       'use strict';
       var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      // 1. Scroll-Linked Progress Bar & Hero Parallax
+      // 1. Scroll Progress Bar & Gentle Hero Portrait Parallax
       var progressBar = document.getElementById('home-scroll-progress');
-      var heroImg = document.querySelector('.hero-col-right img');
+      var heroImg = document.querySelector('.hero-right img');
       var ticking = false;
 
       function onScroll() {
@@ -1309,9 +1593,11 @@
           if (progressBar) {
             progressBar.style.transform = 'scaleX(' + Math.min(1, Math.max(0, y / maxScroll)).toFixed(4) + ')';
           }
-          if (heroImg && !prefersReduced && window.innerWidth > 992) {
-            var shift = Math.min(48, y * 0.08);
-            heroImg.style.transform = 'translateY(' + shift.toFixed(1) + 'px) scale(1.04)';
+          if (heroImg && !prefersReduced && window.innerWidth > 1040) {
+            var shift = Math.min(36, y * 0.06);
+            heroImg.style.transform = 'translateY(' + shift.toFixed(1) + 'px) scale(1.03)';
+          } else if (heroImg) {
+            heroImg.style.transform = '';
           }
           ticking = false;
         });
@@ -1320,12 +1606,45 @@
       window.addEventListener('scroll', onScroll, { passive: true });
       onScroll();
 
-      // 2. Staggered Scroll-Reveal Choreography
-      var revealTargets = document.querySelectorAll('.section-header, .project-card, .secondary-card');
+      // 2. Live Scaled Viewports for Nordic Visitor Multi-Screen Banner
+      var screenViewports = document.querySelectorAll('.home-screen-viewport');
+      function syncScreenViewport(vp) {
+        var iframe = vp.querySelector('.home-screen-iframe');
+        if (!iframe) return;
+        var vw = parseFloat(vp.getAttribute('data-vw')) || 1280;
+        var vh = parseFloat(vp.getAttribute('data-vh')) || 780;
+        var w = vp.clientWidth;
+        if (!w) return;
+        var scale = w / vw;
+        iframe.style.width = vw + 'px';
+        iframe.style.height = vh + 'px';
+        iframe.style.transform = 'scale(' + scale.toFixed(4) + ')';
+        vp.style.height = Math.round(vh * scale) + 'px';
+      }
+
+      function syncAllScreens() {
+        screenViewports.forEach(syncScreenViewport);
+      }
+
+      if (typeof ResizeObserver !== 'undefined') {
+        var screenRO = new ResizeObserver(function (entries) {
+          entries.forEach(function (entry) {
+            syncScreenViewport(entry.target);
+          });
+        });
+        screenViewports.forEach(function (vp) { screenRO.observe(vp); });
+      } else {
+        window.addEventListener('resize', syncAllScreens);
+      }
+      window.addEventListener('load', syncAllScreens);
+      syncAllScreens();
+
+      // 3. Staggered Scroll-Reveal Choreography
+      var revealTargets = document.querySelectorAll('.work-header, .work-item');
       revealTargets.forEach(function (el, idx) {
         el.classList.add('reveal-item');
-        if (el.classList.contains('secondary-card')) {
-          el.style.transitionDelay = ((idx % 3) * 80) + 'ms';
+        if (el.getAttribute('data-layout') === 'square') {
+          el.style.transitionDelay = ((idx % 2) * 70) + 'ms';
         }
       });
 
@@ -1337,14 +1656,14 @@
               io.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        }, { threshold: 0.08, rootMargin: '0px 0px -36px 0px' });
 
         revealTargets.forEach(function (el) { io.observe(el); });
       } else {
         revealTargets.forEach(function (el) { el.classList.add('is-revealed'); });
       }
 
-      // 3. Smooth Anchor Scroll
+      // 4. Smooth Anchor Scroll
       document.querySelectorAll('a[href^="#"]').forEach(function (link) {
         link.addEventListener('click', function (e) {
           var id = link.getAttribute('href').slice(1);
@@ -1356,13 +1675,13 @@
         });
       });
 
-      // 4. Click-to-Copy Email Micro-Interaction
+      // 5. Click-to-Copy Email Micro-Interaction
       var copyBtn = document.getElementById('copy-email-btn');
       if (copyBtn) {
         copyBtn.addEventListener('click', function () {
           var email = copyBtn.getAttribute('data-email');
           if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(email).then(showCopied);
+            navigator.clipboard.writeText(email).then(showCopied, showCopied);
           } else {
             showCopied();
           }
@@ -1370,47 +1689,60 @@
             copyBtn.textContent = 'Copied ✓';
             copyBtn.classList.add('is-copied');
             setTimeout(function () {
-              copyBtn.textContent = 'Copy Email';
+              copyBtn.textContent = 'Copy email';
               copyBtn.classList.remove('is-copied');
             }, 2000);
           }
         });
       }
 
-      // 5. Interactive Discipline Filter Bar
+      // 6. Discipline Filter Bar (Maintains Strict Max-2-Column / No Orphan Half-Row Rule)
       var filterBtns = document.querySelectorAll('.work-filter-btn[data-filter]');
-      var filterItems = document.querySelectorAll('[data-cat]');
+      var workItems = Array.prototype.slice.call(document.querySelectorAll('.work-item[data-cat]'));
       var countEl = document.getElementById('work-filter-count');
+
+      function applyFilter(cat) {
+        var visibleSquares = [];
+        var shown = 0;
+
+        workItems.forEach(function (item) {
+          item.classList.remove('is-solo-wide');
+          var match = (cat === 'all' || item.getAttribute('data-cat') === cat);
+          item.classList.toggle('is-filtered-out', !match);
+          if (match) {
+            shown++;
+            item.classList.add('is-revealed');
+            if (item.getAttribute('data-layout') === 'square') {
+              visibleSquares.push(item);
+            }
+          }
+        });
+
+        // If a filter leaves an odd trailing square card, promote it cleanly to a horizontal banner
+        if (visibleSquares.length % 2 === 1) {
+          visibleSquares[visibleSquares.length - 1].classList.add('is-solo-wide');
+        }
+
+        if (countEl) {
+          countEl.textContent = shown + (shown === 1 ? ' project' : ' projects');
+        }
+
+        window.requestAnimationFrame(syncAllScreens);
+      }
 
       filterBtns.forEach(function (btn) {
         btn.addEventListener('click', function () {
           var cat = btn.getAttribute('data-filter');
           filterBtns.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
-          var shown = 0;
-          filterItems.forEach(function (item) {
-            var match = (cat === 'all' || item.getAttribute('data-cat') === cat);
-            item.classList.toggle('is-filtered-out', !match);
-            if (match) {
-              shown++;
-              var card = item.classList.contains('reveal-item') ? item : item.querySelector('.reveal-item');
-              if (card) {
-                card.classList.remove('is-revealed');
-                void card.offsetWidth;
-                card.classList.add('is-revealed');
-              }
-            }
-          });
-          if (countEl) {
-            countEl.textContent = 'Showing ' + shown + ' of ' + filterItems.length + ' projects · Press 1–6 to open';
-          }
+          applyFilter(cat);
         });
       });
 
-      // 6. Hero Photo Inspector Modal (Click / Arrow Keys)
+      // 7. Hero Photo Inspector Modal (Click / Arrow Keys / Escape)
       var photos = [
-        { src: 'assets/images/hero/hero-sub-photo-1.jpg', title: '01 / 03 — Sketching concepts on the move' },
-        { src: 'assets/images/hero/hero-sub-photo-2.png', title: '02 / 03 — Diksha Shinde' },
-        { src: 'assets/images/hero/hero-portrait-main.png', title: '03 / 03 — Diksha Shinde · Portrait' }
+        { src: 'assets/images/hero/hero-sub-photo-1.jpg', title: '01 / 03 · Sketching concepts on the move' },
+        { src: 'assets/images/hero/hero-sub-photo-2.png', title: '02 / 03 · Diksha Shinde' },
+        { src: 'assets/images/hero/hero-portrait-main.png', title: '03 / 03 · Diksha Shinde · Portrait' }
       ];
       var modal = document.getElementById('home-photo-modal');
       var modalImg = document.getElementById('home-photo-img');
@@ -1449,8 +1781,8 @@
         });
       }
 
-      // 7. Global Keyboard Navigation (W = Work, T = Top, 1–6 = Projects, Arrows in Modal)
-      var projectUrls = ['nordic.html', 'aera.html', 'glide.html', 'nordicos.html', 'vms.html', 'extra-work.html'];
+      // 8. Global Keyboard Navigation (1-6 match visible project order)
+      var projectUrls = ['nordic.html', 'vms.html', 'aera.html', 'glide.html', 'nordicos.html', 'extra-work.html'];
       window.addEventListener('keydown', function (e) {
         if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
         if (modal && modal.classList.contains('is-open')) {

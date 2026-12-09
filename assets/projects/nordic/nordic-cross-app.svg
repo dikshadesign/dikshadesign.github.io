@@ -181,9 +181,9 @@
 
         <rect x="12" y="132" width="226" height="85" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" rx="3"/>
         <text x="20" y="148" class="font-sans" font-size="9px" font-weight="700" fill="#0f172a">Digital Travel Sheet (B-881)</text>
-        <text x="20" y="166" class="font-sans" font-size="8.5px" fill="#64748b">Step 1: Rough Milling — <tspan fill="#10b981">Completed</tspan></text>
-        <text x="20" y="180" class="font-sans" font-size="8.5px" fill="#64748b">Step 2: Finish Grinding — <tspan fill="#10b981">Completed</tspan></text>
-        <text x="20" y="194" class="font-sans" font-size="8.5px" fill="#e11d48">Step 3: Vision Inspection — Halted at 11:42</text>
+        <text x="20" y="166" class="font-sans" font-size="8.5px" fill="#64748b">Step 1: Rough Milling · <tspan fill="#10b981">Completed</tspan></text>
+        <text x="20" y="180" class="font-sans" font-size="8.5px" fill="#64748b">Step 2: Finish Grinding · <tspan fill="#10b981">Completed</tspan></text>
+        <text x="20" y="194" class="font-sans" font-size="8.5px" fill="#e11d48">Step 3: Vision Inspection · Halted at 11:42</text>
         <text x="20" y="208" class="font-sans" font-size="8.5px" fill="#64748b">Step 4: Quality Signoff (EQMS Pending)</text>
       </g>
     </g>

@@ -1951,11 +1951,28 @@
       box-shadow: none !important;
     }
 
+    html:has(body.is-phone-embed),
+    body.is-embed.is-phone-embed {
+      overflow: hidden !important;
+      height: 100vh !important;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    html:has(body.is-phone-embed)::-webkit-scrollbar,
+    body.is-embed.is-phone-embed::-webkit-scrollbar,
+    body.is-embed.is-phone-embed *::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+
     body.is-embed.is-phone-embed,
     body.is-embed.is-phone-embed .phone-stage {
       padding: 0 !important;
       background: #ffffff !important;
       align-items: flex-start !important;
+      height: 100vh !important;
       min-height: 100vh !important;
     }
 
@@ -3815,22 +3832,1282 @@
       background: #ffffff !important;
       margin-top: 10px !important;
     }
+
+    /* =====================================================================
+       LEAD DESIGNER POLISH: UNIFIED SPACING, METRICS, PASS & ROLE BAR
+       ===================================================================== */
+    body {
+      padding: 14px 20px 24px !important;
+    }
+
+    body.is-embed {
+      padding: 0 !important;
+    }
+
+    /* Non-overlapping top prototype role switcher (never covers bottom CTAs) */
+    .studio-dock {
+      position: static !important;
+      transform: none !important;
+      left: auto !important;
+      bottom: auto !important;
+      align-self: center;
+      margin: 0 auto 12px;
+      padding: 3px 4px;
+      background: rgba(20, 24, 31, 0.06) !important;
+      border: 1px solid rgba(20, 24, 31, 0.09) !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+
+    .studio-dock.is-hidden {
+      display: none !important;
+    }
+
+    .studio-dock button {
+      height: 26px;
+      padding: 0 11px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #475569 !important;
+    }
+
+    .studio-dock button:hover {
+      color: #14181f !important;
+      background: rgba(20, 24, 31, 0.06) !important;
+    }
+
+    .studio-dock button[aria-pressed="true"] {
+      background: #14181f !important;
+      color: #ffffff !important;
+      font-weight: 600;
+    }
+
+    .studio-dock .dock-sep {
+      background: rgba(20, 24, 31, 0.14) !important;
+    }
+
+    .studio-dock .dock-reset {
+      color: #b45309 !important;
+    }
+
+    .studio-dock-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #64748b;
+      padding: 0 8px 0 10px;
+      user-select: none;
+    }
+
+    /* Unified vertical rhythm across ALL right-hand detail panels */
+    aside.split-col-right {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 24px 26px 28px !important;
+    }
+
+    aside.split-col-right > * {
+      margin-top: 0 !important;
+      margin-bottom: 0 !important;
+    }
+
+    aside.split-col-right > .record-top {
+      margin-bottom: -4px !important;
+    }
+
+    aside.split-col-right > .profile {
+      gap: 14px;
+    }
+
+    aside.split-col-right > .profile h2 {
+      line-height: 1.25;
+    }
+
+    aside.split-col-right > .profile p {
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    aside.split-col-right .crm-seg-wrap {
+      padding: 13px 15px;
+    }
+
+    aside.split-col-right .crm-seg-labels {
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+
+    aside.split-col-right .crm-seg-bars {
+      gap: 6px;
+    }
+
+    aside.split-col-right .ops-banner,
+    aside.split-col-right .gate-status-strip {
+      padding: 14px 16px;
+    }
+
+    aside.split-col-right .ops-banner p,
+    aside.split-col-right .gate-status-strip p {
+      margin-top: 4px;
+      line-height: 1.48;
+    }
+
+    aside.split-col-right .ops-banner .pill-btn {
+      margin-top: 10px !important;
+    }
+
+    aside.split-col-right .crm-timeline {
+      padding-top: 12px;
+      border-top: 0;
+    }
+
+    aside.split-col-right .crm-tl-item {
+      gap: 12px;
+      padding-bottom: 16px;
+    }
+
+    aside.split-col-right .crm-tl-item:last-child {
+      padding-bottom: 0;
+    }
+
+    aside.split-col-right .crm-tl-text small {
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+
+    aside.split-col-right .visit-fold {
+      padding: 14px 16px !important;
+    }
+
+    aside.split-col-right .gate-event {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(20, 24, 31, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    aside.split-col-right > .pill-btn.full {
+      min-height: 40px;
+    }
+
+    /* Unified status color legend + dot-only rows */
+    .emp-status-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 14px;
+      padding: 2px 2px 12px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(20, 24, 31, 0.06);
+    }
+
+    .emp-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #64748b;
+      white-space: nowrap;
+    }
+
+    .emp-legend-item .dot {
+      width: 7px;
+      height: 7px;
+    }
+
+    .status-dot-only {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-grid;
+      place-items: center;
+      flex: none;
+      background: rgba(20, 24, 31, 0.035);
+    }
+
+    .status-dot-only .dot {
+      width: 8px;
+      height: 8px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Clean segmented filter control in Admin toolbar */
+    .filter-segment {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      border: 1px solid rgba(20, 24, 31, 0.06);
+    }
+
+    .filter-segment button {
+      height: 28px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #475569;
+    }
+
+    .filter-segment button:hover {
+      color: #14181f;
+    }
+
+    .filter-segment button.is-active {
+      background: #ffffff;
+      color: #14181f;
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Single unified operational filter & summary strip (zero duplicate filter bars or decorative charts) */
+    .ops-summary-strip {
+      padding: 0 24px 14px;
+    }
+
+    .ops-kpi-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 900px) {
+      .ops-kpi-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .ops-kpi-btn {
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 13px;
+      background: #f8fafc;
+      border: 1px solid rgba(20, 24, 31, 0.07);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .ops-kpi-btn:hover {
+      background: #ffffff;
+      border-color: rgba(20, 24, 31, 0.16);
+    }
+
+    .ops-kpi-btn.is-active {
+      background: #ffffff;
+      border-color: #14181f;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.07);
+    }
+
+    .ops-kpi-lbl {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #475569;
+      white-space: nowrap;
+    }
+
+    .ops-kpi-btn.is-active .ops-kpi-lbl {
+      color: #14181f;
+      font-weight: 600;
+    }
+
+    .ops-kpi-lbl .dot {
+      width: 7px;
+      height: 7px;
+    }
+
+    .ops-kpi-num {
+      font-size: 17px;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      color: #14181f;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .setup-meta-text {
+      font-size: 12px;
+      font-weight: 500;
+      color: #64748b;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .setup-meta-text.is-active {
+      color: #14181f;
+      font-weight: 600;
+    }
+
+    @media (min-width: 1081px) {
+      .gate-command-bar {
+        display: none;
+      }
+    }
+
+    .ops-windows {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      align-items: end;
+      height: 78px;
+      padding-top: 6px;
+    }
+
+    .ops-win-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 2px;
+      border-radius: 10px;
+      transition: background-color 0.15s ease;
+    }
+
+    .ops-win-col:hover {
+      background: rgba(20, 24, 31, 0.04);
+    }
+
+    .ops-win-val {
+      font-size: 11px;
+      font-weight: 600;
+      color: #475569;
+      line-height: 1;
+    }
+
+    .ops-win-track {
+      width: 100%;
+      max-width: 32px;
+      height: 40px;
+      border-radius: 6px;
+      background: #e2e8f0;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+
+    .ops-win-bar {
+      width: 100%;
+      border-radius: 6px;
+      background: #94a3b8;
+      transition: height 0.2s ease, background-color 0.15s ease;
+    }
+
+    .ops-win-col.is-active .ops-win-bar {
+      background: #14181f;
+    }
+
+    .ops-win-col.is-active .ops-win-val,
+    .ops-win-col.is-active .ops-win-lbl {
+      color: #14181f;
+      font-weight: 600;
+    }
+
+    .ops-win-lbl {
+      font-size: 10.5px;
+      color: #64748b;
+      white-space: nowrap;
+    }
+
+    /* Clean native Gate Pass card (no fake Mailbox header, no airline boarding-pass cliché) */
+    .clean-pass-card {
+      background: #ffffff;
+      border: 1px solid rgba(20, 24, 31, 0.09);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .clean-pass-top {
+      padding: 18px 20px 16px;
+      border-bottom: 1px solid rgba(20, 24, 31, 0.07);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .clean-pass-top h2 {
+      margin: 4px 0 0;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: #14181f;
+    }
+
+    .clean-pass-top p {
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      color: #64748b;
+    }
+
+    .clean-pass-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 16px;
+      padding: 16px 20px;
+      border-bottom: 1px dashed rgba(20, 24, 31, 0.12);
+    }
+
+    .clean-pass-cell span {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: #64748b;
+    }
+
+    .clean-pass-cell strong {
+      display: block;
+      margin-top: 2px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #14181f;
+    }
+
+    .clean-pass-qr {
+      padding: 18px 20px 20px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .clean-pass-qr .qr-well {
+      width: 136px;
+      height: 136px;
+      padding: 10px;
+      background: #ffffff;
+      border: 1px solid rgba(20, 24, 31, 0.08);
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+    }
+
+    .clean-pass-qr .qr-well svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .clean-pass-ref {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: #475569;
+    }
+
+    .clean-pass-note {
+      margin: 0;
+      font-size: 12px;
+      color: #64748b;
+      max-width: 280px;
+    }
+
+    /* Authentic Apple Mail + Obsidian Wallet Pass Visitor Email */
+    .visitor-email-stage {
+      width: 100%;
+      max-width: 540px;
+      margin: 14px auto 40px;
+      padding: 0 14px;
+      box-sizing: border-box;
+    }
+
+    .mail-client-shell {
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.065);
+      border-radius: 26px;
+      box-shadow: 0 28px 70px rgba(15, 23, 42, 0.08), 0 2px 10px rgba(15, 23, 42, 0.035);
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", var(--sans), sans-serif;
+      -webkit-font-smoothing: antialiased;
+      color: #1d1d1f;
+    }
+
+    .mail-nav-bar {
+      padding: 10px 18px;
+      background: #ffffff;
+      border-bottom: 0.5px solid rgba(60, 60, 67, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .mail-back-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 16px;
+      font-weight: 400;
+      color: #007aff;
+      letter-spacing: -0.015em;
+    }
+
+    .mail-back-cue svg {
+      width: 19px;
+      height: 19px;
+      margin-left: -5px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .mail-nav-arrows {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      color: #007aff;
+    }
+
+    .mail-nav-arrows svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      display: block;
+    }
+
+    .mail-nav-arrows svg.is-muted {
+      color: #c7c7cc;
+    }
+
+    .mail-inbox-addr {
+      font-size: 12px;
+      color: #8e8e93;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mail-envelope-head {
+      padding: 14px 20px 13px;
+      background: #ffffff;
+      border-bottom: 0.5px solid rgba(60, 60, 67, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .mail-subject {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.024em;
+      line-height: 1.22;
+      color: #111114;
+      text-wrap: balance;
+    }
+
+    .mail-sender-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mail-sender-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .mail-sender-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #f2f2f7;
+      border: 0.5px solid rgba(60, 60, 67, 0.14);
+      color: #1c1c1e;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      display: inline-grid;
+      place-items: center;
+      flex: none;
+    }
+
+    .mail-sender-meta {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .mail-sender-meta strong {
+      font-size: 14px;
+      font-weight: 600;
+      color: #111114;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mail-sender-meta strong span {
+      font-weight: 400;
+      color: #8e8e93;
+    }
+
+    .mail-sender-meta small {
+      font-size: 12px;
+      color: #8e8e93;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mail-sent-time {
+      font-size: 12px;
+      color: #8e8e93;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      flex: none;
+    }
+
+    .mail-canvas {
+      padding: 20px 20px 22px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .mail-hero {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .mail-hero-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.3;
+      color: #111114;
+    }
+
+    .mail-hero-muted {
+      color: #111114;
+      font-weight: 600;
+    }
+
+    .mail-hero-lead {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.48;
+      color: #48484a;
+      max-width: 440px;
+    }
+
+    /* Architectural Matte Obsidian Gate Pass */
+    .wallet-pass {
+      position: relative;
+      background: #111215;
+      border-radius: 20px;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 14px 30px rgba(10, 11, 14, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+    }
+
+    .wallet-top {
+      padding: 16px 18px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .wallet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .wallet-site {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.48);
+    }
+
+    .wallet-state {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.62);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .wallet-hero-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .wallet-time-block {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .wallet-time {
+      font-size: 30px;
+      font-weight: 500;
+      letter-spacing: -0.035em;
+      line-height: 1;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .wallet-time small {
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      color: rgba(255, 255, 255, 0.45);
+      margin-left: 4px;
+    }
+
+    .wallet-date {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.56);
+    }
+
+    .wallet-gate-block {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .wallet-gate-block strong {
+      font-size: 15.5px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .wallet-gate-block span {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.52);
+    }
+
+    .wallet-perf {
+      height: 1px;
+      margin: 0 18px;
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .wallet-perf-line {
+      display: none;
+    }
+
+    .wallet-qr-section {
+      padding: 16px 18px 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .wallet-qr-well {
+      position: relative;
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wallet-qr-well .qr {
+      width: 132px;
+      height: 132px;
+      display: block;
+    }
+
+    /* Restrained Optical Gate 01 QR Scan Sweep (?scan=1) */
+    .wallet-scan-hud {
+      position: absolute;
+      inset: 8px;
+      border-radius: 8px;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .wallet-scan-corners {
+      position: absolute;
+      inset: -7px;
+      pointer-events: none;
+    }
+
+    .wallet-scan-corners i {
+      position: absolute;
+      width: 13px;
+      height: 13px;
+      border-color: rgba(255, 255, 255, 0.42);
+      border-style: solid;
+      border-width: 0;
+      animation: qrCornerPulse 2.8s ease-in-out infinite;
+    }
+
+    .wallet-scan-corners i:nth-child(1) { top: 0; left: 0; border-top-width: 1.5px; border-left-width: 1.5px; border-top-left-radius: 5px; }
+    .wallet-scan-corners i:nth-child(2) { top: 0; right: 0; border-top-width: 1.5px; border-right-width: 1.5px; border-top-right-radius: 5px; }
+    .wallet-scan-corners i:nth-child(3) { bottom: 0; left: 0; border-bottom-width: 1.5px; border-left-width: 1.5px; border-bottom-left-radius: 5px; }
+    .wallet-scan-corners i:nth-child(4) { bottom: 0; right: 0; border-bottom-width: 1.5px; border-right-width: 1.5px; border-bottom-right-radius: 5px; }
+
+    .wallet-scan-beam {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 22px;
+      background: linear-gradient(180deg, rgba(0, 122, 255, 0) 0%, rgba(0, 122, 255, 0.11) 85%, rgba(0, 122, 255, 0.72) 100%);
+      border-bottom: 1.5px solid rgba(0, 122, 255, 0.85);
+      animation: qrBeamSweep 2.8s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+    }
+
+    .wallet-scan-status {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: rgba(255, 255, 255, 0.56);
+    }
+
+    @keyframes qrBeamSweep {
+      0% { transform: translateY(-22px); opacity: 0; }
+      12% { opacity: 1; }
+      50% { transform: translateY(118px); opacity: 1; }
+      88% { opacity: 1; }
+      100% { transform: translateY(-22px); opacity: 0; }
+    }
+
+    @keyframes qrCornerPulse {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 0.82; }
+    }
+
+    .wallet-ref {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: rgba(255, 255, 255, 0.46);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .wallet-foot {
+      padding: 12px 18px 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .wallet-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .wallet-cell span {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.42);
+    }
+
+    .wallet-cell strong {
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.9);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Non-pass states (Pre-check / RSVP / Room Hold / Receipt) */
+    .mail-action-box {
+      background: #f5f5f7;
+      border-radius: 20px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .mail-action-box h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #1d1d1f;
+    }
+
+    .mail-action-box p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #515154;
+    }
+
+    .mail-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #ffffff;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #1d1d1f;
+      cursor: pointer;
+    }
+
+    .mail-check input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin: 1px 0 0;
+      accent-color: #1d1d1f;
+      flex: none;
+    }
+
+    .mail-btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .mail-cta {
+      width: 100%;
+      min-height: 46px;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: 0;
+      font: 600 14.5px/1 -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--sans), sans-serif;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.16s ease;
+    }
+
+    .mail-cta:active {
+      transform: scale(0.985);
+    }
+
+    .mail-cta.primary {
+      background: #1d1d1f;
+      color: #ffffff;
+    }
+
+    .mail-cta.primary:hover {
+      background: #333336;
+    }
+
+    .mail-cta.secondary {
+      background: #e8e8ed;
+      color: #1d1d1f;
+    }
+
+    .mail-cta.secondary:hover {
+      background: #dcdce2;
+    }
+
+    /* Clean Hairline-Separated Arrival Details (Apple Store Email Grammar) */
+    .mail-details {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid rgba(0, 0, 0, 0.07);
+    }
+
+    .mail-detail-row {
+      padding: 13px 0;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      display: grid;
+      grid-template-columns: 108px minmax(0, 1fr);
+      gap: 12px;
+      align-items: baseline;
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+
+    .mail-detail-row:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .mail-detail-k {
+      color: #86868b;
+      font-weight: 500;
+    }
+
+    .mail-detail-v {
+      color: #1d1d1f;
+      font-weight: 500;
+    }
+
+    .mail-footer {
+      padding: 18px 26px 20px;
+      background: #f5f5f7;
+      border-top: 1px solid rgba(0, 0, 0, 0.05);
+      font-size: 12px;
+      line-height: 1.55;
+      color: #86868b;
+    }
+
+    .mail-footer strong {
+      color: #1d1d1f;
+      font-weight: 600;
+    }
+
+    body.is-embed.is-phone-embed .visitor-email-stage {
+      max-width: none;
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    body.is-embed.is-phone-embed .mail-client-shell {
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    /* Authentic iOS 18 Status Bar + Dynamic Island + Mail Bottom Toolbar */
+    .ios-status-bar {
+      position: relative;
+      height: 50px;
+      padding: 14px 24px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #ffffff;
+      color: #000000;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .ios-status-time {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: #000000;
+      padding-left: 4px;
+    }
+
+    .ios-dynamic-island {
+      position: absolute;
+      top: 11px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 96px;
+      height: 27px;
+      border-radius: 999px;
+      background: #000000;
+    }
+
+    .ios-dynamic-island::after {
+      content: "";
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 38%, #253047 0%, #0d111a 64%, #000000 100%);
+    }
+
+    .ios-status-icons {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: #000000;
+    }
+
+    .ios-status-icons svg {
+      display: block;
+    }
+
+    .ios-mail-toolbar {
+      height: 46px;
+      padding: 0 28px;
+      border-top: 0.5px solid rgba(60, 60, 67, 0.14);
+      background: rgba(249, 249, 251, 0.94);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #007aff;
+      flex-shrink: 0;
+    }
+
+    .ios-mail-toolbar svg {
+      width: 19px;
+      height: 19px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.65;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      display: block;
+    }
+
+    .ios-home-bar {
+      height: 22px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 7px;
+      background: rgba(249, 249, 251, 0.94);
+      flex-shrink: 0;
+    }
+
+    .ios-home-bar span {
+      width: 134px;
+      height: 5px;
+      border-radius: 999px;
+      background: #111114;
+    }
+
+    body.is-embed.is-phone-embed .mail-nav-bar {
+      padding: 4px 18px 9px;
+    }
+
+    body.is-embed.is-phone-embed .mail-envelope-head {
+      padding: 12px 18px 11px;
+      gap: 9px;
+    }
+
+    body.is-embed.is-phone-embed .mail-subject {
+      font-size: 16.5px;
+    }
+
+    body.is-embed.is-phone-embed .mail-canvas {
+      flex: 1;
+      padding: 15px 18px 14px;
+      gap: 14px;
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+
+    body.is-embed.is-phone-embed .mail-canvas::-webkit-scrollbar {
+      display: none;
+    }
+
+    body.is-embed.is-phone-embed .mail-hero {
+      gap: 3px;
+    }
+
+    body.is-embed.is-phone-embed .mail-hero-title {
+      font-size: 14px;
+    }
+
+    body.is-embed.is-phone-embed .mail-hero-lead {
+      font-size: 12.5px;
+      line-height: 1.44;
+    }
+
+    body.is-embed.is-phone-embed .mail-details {
+      border-top: 0.5px solid rgba(60, 60, 67, 0.12);
+    }
+
+    body.is-embed.is-phone-embed .mail-detail-row {
+      padding: 9px 0;
+      font-size: 12px;
+      grid-template-columns: 74px minmax(0, 1fr);
+      gap: 8px;
+    }
+
+    body.is-embed.is-phone-embed .mail-footer {
+      display: none;
+    }
+
+    @media (max-width: 440px) {
+      .visitor-email-stage {
+        padding: 0 8px;
+      }
+
+      .mail-envelope-head,
+      .mail-canvas,
+      .mail-footer {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .mail-detail-row {
+        grid-template-columns: 92px minmax(0, 1fr);
+      }
+    }
 </style>
 </head>
 
 <body>
-  <main id="app"></main>
-
-  <!-- Subtle external role switcher (Press 'H' to hide for clean screenshots) -->
-  <div class="studio-dock" id="studio-dock" role="toolbar" aria-label="Role Interface Switcher">
+  <!-- Quiet top switcher for portfolio review (Press 'H' to hide) -->
+  <div class="studio-dock" id="studio-dock" role="toolbar" aria-label="Workspace Switcher">
+    <span class="studio-dock-label">View</span>
     <button type="button" data-login-tab="admin" onclick="switchLoginRole('admin')">Admin</button>
     <button type="button" data-login-tab="employee" onclick="switchLoginRole('employee')">Employee</button>
-    <button type="button" data-login-tab="guard" onclick="switchLoginRole('guard')">Security Guard</button>
-    <button type="button" data-login-tab="guest" onclick="switchLoginRole('guest')">Visitor</button>
+    <button type="button" data-login-tab="guard" onclick="switchLoginRole('guard')">Gate Console</button>
+    <span class="dock-sep" aria-hidden="true"></span>
+    <button type="button" data-login-tab="guest" onclick="switchLoginRole('guest')">Visitor Email</button>
     <span class="dock-sep" aria-hidden="true"></span>
     <button type="button" class="dock-reset" onclick="resetDemoData()" title="Restore default visits">Reset</button>
-    <button type="button" onclick="toggleDock()" title="Hide bar (Press H)">Hide (H)</button>
+    <button type="button" onclick="toggleDock()" title="Hide switcher (Press H)">Hide</button>
   </div>
+
+  <main id="app"></main>
 
   <dialog id="modal"></dialog>
   <div id="toast" class="toast" aria-hidden="true"><i></i><span></span></div>
@@ -4317,6 +5594,14 @@
     }
 
     function createSeedVisits() {
+      const minsAgo = m => new Date(Date.now() - m * 60000).toISOString();
+      const seedEntries = {
+        'NV-2401': [{ day: today, in: minsAgo(240), out: minsAgo(135), itemsStatus: 'items', items: [{ name: 'Calibration gauge', qty: 1, serial: 'AX-8821' }], outcomes: ['returned'], note: '' }],
+        'NV-2402': [{ day: today, in: minsAgo(95), itemsStatus: 'items', items: [{ name: 'Dell Latitude laptop', qty: 1, serial: 'DL-4410' }] }],
+        'NV-2407': [{ day: today, in: minsAgo(70), itemsStatus: 'items', items: [{ name: 'Optical power meter', qty: 1, serial: 'ZS-210' }] }],
+        'NV-2410': [{ day: today, in: minsAgo(115), itemsStatus: 'items', items: [{ name: 'Torque sensor kit', qty: 1, serial: 'BR-904' }] }],
+        'NV-2411': [{ day: today, in: minsAgo(40), itemsStatus: 'none', items: [] }]
+      };
       return [
         ['Ira Shah', 'Axis Tooling', '08:30', 'Inspection lab', 3, 'nordic-p1', 'np-p1', 'Gate 01 · North Entry', 'Diksha Shinde', 'approved', 'ira@axistooling.com'],
         ['Rohan Das', 'Atlas Instruments', '09:15', 'Assembly hall', 2, 'nordic-p1', 'np-p1', 'Gate 02 · Material Bay', 'Vikram Nair', 'approved', 'rohan@atlasinst.in'],
@@ -4333,38 +5618,60 @@
         ['Nandini Joshi', 'Siemens Digital', '14:30', 'Conference Room B', 0, 'nordic-p1', 'np-p1', 'Gate 01 · North Entry', 'Vikram Nair', 'pending', 'nandini@siemens.com'],
         ['Karan Malhotra', 'Festo Industrial', '15:20', 'Assembly hall', 1, 'nordic-p1', 'np-p1', 'Gate 01 · North Entry', 'Diksha Shinde', 'approved', 'karan@festo.in'],
         ['Tanya Deshpande', 'Keyence Optics', '16:30', 'Metrology lab', 0, 'nordic-p1', 'np-p1', 'Gate 01 · North Entry', 'Diksha Shinde', 'pending', 'tanya@keyence.co.in']
-      ].map(([name, org, time, zone, state, tenant, plantId, gateName, host, opsApproval, email], i) => ({
-        name, org, time, zone, state, tenant, plantId, gate: gateName, host, opsApproval, email,
-        id: 'NV-' + (2401 + i),
-        nda: true,
-        ppe: !['Meeting room', 'Conference Room A', 'Boardroom 02'].includes(zone),
-        purpose: zone === 'Metrology lab' ? 'Calibration review' : (zone.includes('Room') || zone.includes('Boardroom') ? 'Vendor review & room booking' : 'Supplier visit'),
-        date: today
-      }));
+      ].map(([name, org, time, zone, state, tenant, plantId, gateName, host, opsApproval, email], i) => {
+        const id = 'NV-' + (2401 + i);
+        return {
+          name, org, time, zone, state, tenant, plantId, gate: gateName, host, opsApproval, email,
+          id,
+          nda: true,
+          ppe: !['Meeting room', 'Conference Room A', 'Conference Room B', 'Boardroom 02'].includes(zone),
+          purpose: zone === 'Metrology lab' ? 'Calibration review' : (zone.includes('Room') || zone.includes('Boardroom') ? 'Vendor review & room booking' : 'Supplier visit'),
+          date: today,
+          ...(seedEntries[id] ? { entries: seedEntries[id] } : {})
+        };
+      });
     }
 
     function createSeedRequests() {
-      return [{
-        id: 'RQ-101',
-        name: 'Riya Menon',
-        org: 'Helix Instruments',
-        contact: 'riya@example.com',
-        host: 'Diksha Shinde',
-        purpose: 'Review calibration samples',
-        date: today,
-        time: '10:45',
-        stage: 'pending',
-        zone: 'Metrology lab',
-        plantId: 'np-p1',
-        nda: true,
-        ppe: true,
-        tenant: 'nordic-p1'
-      }];
+      return [
+        {
+          id: 'RQ-101',
+          name: 'Riya Menon',
+          org: 'Helix Instruments',
+          contact: 'riya.menon@helixinstruments.in',
+          host: 'Diksha Shinde',
+          purpose: 'Review calibration samples',
+          date: today,
+          time: '10:45',
+          stage: 'pending',
+          zone: 'Metrology lab',
+          plantId: 'np-p1',
+          nda: true,
+          ppe: true,
+          tenant: 'nordic-p1'
+        },
+        {
+          id: 'RQ-102',
+          name: 'Suresh Kulkarni',
+          org: 'Bharat Forge',
+          contact: 'suresh.k@bharatforge.com',
+          host: 'Vikram Nair',
+          purpose: 'Fixture tolerance walk-through',
+          date: today,
+          time: '15:00',
+          stage: 'pending',
+          zone: 'Assembly hall',
+          plantId: 'np-p1',
+          nda: true,
+          ppe: true,
+          tenant: 'nordic-p1'
+        }
+      ];
     }
 
     let visits = createSeedVisits();
     let requests = createSeedRequests();
-    let registerDay = today, inbox = false, opsMode = false, opsTabFilter = 'pending', opsSelectedId = 'NV-2404', reviewId = '', guestRequestId = '';
+    let registerDay = today, inbox = false, opsMode = false, opsTabFilter = 'pending', opsSelectedId = 'NV-2404', reviewId = '', guestRequestId = '', guestVisitorId = 'NV-2403';
 
     const requestLabels = {
       pending: 'Awaiting host review',
@@ -4378,7 +5685,7 @@
     const __isEmbedSandbox = __embedParams.get('embed') === '1';
 
     try {
-      const stored = __isEmbedSandbox ? null : JSON.parse(localStorage.getItem('nordic-appointments-v5'));
+      const stored = __isEmbedSandbox ? null : JSON.parse(localStorage.getItem('nordic-appointments-v7'));
       if (stored && Array.isArray(stored.visits) && Array.isArray(stored.requests)) {
         visits = stored.visits;
         requests = stored.requests;
@@ -4410,7 +5717,7 @@
         });
         return;
       }
-      try { localStorage.removeItem('nordic-appointments-v5'); } catch { }
+      try { localStorage.removeItem('nordic-appointments-v6'); } catch { }
       today = localDay(new Date());
       registerDay = today;
       tenants = createSeedTenants();
@@ -4423,7 +5730,8 @@
       reviewId = '';
       guestRequestId = '';
       selected = 'NV-2403';
-      visitorId = selected;
+      visitorId = 'NV-2403';
+      guestVisitorId = 'NV-2403';
       filter = 'All visits';
       query = '';
       gateFilter = 'Arrivals';
@@ -4582,7 +5890,7 @@
               : precheckPending ? 'Room confirmed'
                 : 'Requested slot';
         return '<section class="phone">' +
-          '<div class="col-header-row"><span class="cap">' + esc(t.company) + '</span><span class="id-badge">' + r.id + '</span></div>' +
+          '<div class="col-header-row"><span class="cap">' + esc(t.company) + '</span><span class="status-chip ' + (roomDeclined || r.stage === 'declined' ? 'st-declined' : passReady ? 'st-2' : 'st-0') + '">' + esc(requestLabels[r.stage] || 'Submitted') + '</span></div>' +
           '<h1>' + esc(headline) + '</h1>' +
           '<div class="phone-hero"><div><span class="cap">' + esc(heroCap) + '</span>' +
           '<strong>' + esc(r.stage === 'withdrawn' ? r.time : r.proposedTime || r.time) + '</strong>' +
@@ -4728,43 +6036,27 @@
         const emp = t.employees.find(e => e.id === activeEmpId) || t.employees[0];
         const empPlant = plantById(t, emp.plantId);
         const myVisits = tVisits.filter(v => v.host === emp.name);
-        const myReqs = requests.filter(r => r.tenant === activeTenantId && r.host === emp.name);
+        const myDayVisits = myVisits.filter(v => within(v, registerDay));
+        const myReqs = requests.filter(r => r.tenant === activeTenantId && r.host === emp.name && r.stage === 'pending');
         const myPendingOps = myVisits.filter(v => v.opsApproval === 'pending').length;
         return '<nav class="rail" aria-label="Employee Portal Navigation">' +
           '<div class="rail-brand"><div><img src="assets/nordic-one-logo.png" alt="NordicONE" class="rail-brand-logo"></div></div>' +
-          '<button class="nav-item" aria-pressed="' + (empTab === 'visits') + '" onclick="empTab=\'visits\';tabletDetailOpen=false;render()">' + icon('users') + 'My visitors<em>' + myVisits.length + '</em></button>' +
-          '<button class="nav-item" aria-pressed="' + (empTab === 'requests') + '" onclick="empTab=\'requests\';tabletDetailOpen=false;render()">' + icon('calendar') + 'My requests<em>' + myReqs.length + '</em></button>' +
-          '<button class="nav-item" aria-pressed="' + (empTab === 'ops') + '" onclick="empTab=\'ops\';tabletDetailOpen=false;render()">' + icon('building') + 'Room Ops status<em' + (myPendingOps ? ' class="is-pending-badge"' : '') + '>' + myPendingOps + '</em></button>' +
-          '<div class="rail-group">Actions</div>' +
-          '<button class="nav-item" onclick="invite(\'' + esc(emp.name) + '\')">' + icon('incoming') + 'Invite visitor</button>' +
+          '<button class="nav-item" aria-pressed="' + (empTab === 'visits') + '" onclick="empTab=\'visits\';tabletDetailOpen=false;render()">' + icon('users') + 'My visitors<em>' + myDayVisits.length + '</em></button>' +
+          '<button class="nav-item" aria-pressed="' + (empTab === 'ops') + '" onclick="empTab=\'ops\';tabletDetailOpen=false;render()">' + icon('building') + 'Room clearances<em' + (myPendingOps ? ' class="is-pending-badge"' : '') + '>' + myPendingOps + '</em></button>' +
           '<div class="rail-tail"><div class="rail-avatar">' + esc(emp.code) + '</div><div class="rail-tail-meta"><b>' + esc(emp.name) + '</b><small>' + esc(emp.role) + ' · ' + esc(empPlant.code) + '</small></div></div>' +
           '</nav>';
       }
 
       if (loginRole === 'guard') {
+        const overstayCount = scopedGateVisits.filter(v => isOverstay(v)).length;
         return '<nav class="rail" aria-label="Security Guard Navigation">' +
           '<div class="rail-brand"><div><img src="assets/nordic-one-logo.png" alt="NordicONE" class="rail-brand-logo"></div></div>' +
           '<div class="rail-group">Gate Queue</div>' +
           '<button class="nav-item" aria-pressed="' + (gateFilter === 'Arrivals') + '" onclick="gateFilter=\'Arrivals\';tabletDetailOpen=false;render()">' + icon('incoming') + 'Arrivals<em>' + arrCount + '</em></button>' +
           '<button class="nav-item" aria-pressed="' + (gateFilter === 'On site') + '" onclick="gateFilter=\'On site\';tabletDetailOpen=false;render()">' + icon('site') + 'On site<em>' + siteCount + '</em></button>' +
-          '<button class="nav-item" aria-pressed="' + (gateFilter === 'Gate log') + '" onclick="gateFilter=\'Gate log\';tabletDetailOpen=false;render()">' + icon('exit') + 'Gate log<em>' + logCount + '</em></button>' +
-          '<div class="rail-group">Scanner</div>' +
-          '<button class="nav-item" onclick="scanPass()">' + icon('qr') + 'Scan QR pass</button>' +
-          '<button class="nav-item" onclick="logWalkIn()">' + icon('incoming') + 'Log walk-in</button>' +
+          (overstayCount ? '<button class="nav-item" aria-pressed="' + (gateFilter === 'Overstays') + '" onclick="gateFilter=\'Overstays\';tabletDetailOpen=false;render()">' + icon('calendar') + 'Overstays<em class="is-pending-badge">' + overstayCount + '</em></button>' : '') +
+          '<button class="nav-item" aria-pressed="' + (gateFilter === 'Checked out') + '" onclick="gateFilter=\'Checked out\';tabletDetailOpen=false;render()">' + icon('exit') + 'Checked out<em>' + logCount + '</em></button>' +
           '<div class="rail-tail"><div class="rail-avatar">JR</div><div class="rail-tail-meta"><b>Gate Officer</b><small>' + esc(validGateFilter !== 'all' ? validGateFilter : (activePlant ? activePlant.name : 'All plant gates')) + '</small></div></div>' +
-          '</nav>';
-      }
-
-      if (loginRole === 'guest') {
-        const v = tVisits.find(x => x.id === visitorId) || tVisits[0];
-        const myVisits = v ? tVisits.filter(x => x.name === v.name) : [];
-        return '<nav class="rail" aria-label="Guest Portal Navigation">' +
-          '<div class="rail-brand"><div><img src="assets/nordic-one-logo.png" alt="NordicONE" class="rail-brand-logo"></div></div>' +
-          '<button class="nav-item" aria-pressed="' + (guestPortalTab === 'pass') + '" onclick="guestPortalTab=\'pass\';setRole(\'guest\')">' + icon('qr') + 'My visits &amp; pass<em>' + myVisits.length + '</em></button>' +
-          '<button class="nav-item" aria-pressed="' + (guestPortalTab === 'request') + '" onclick="guestPortalTab=\'request\';setRole(\'guest\')">' + icon('calendar') + 'Request visit</button>' +
-          '<div class="rail-group">Mobile</div>' +
-          '<button class="nav-item" onclick="setRole(\'visitor\')">' + icon('incoming') + 'Mobile pass view</button>' +
-          '<div class="rail-tail"><div class="rail-avatar">' + (v ? esc(initials(v)) : 'GU') + '</div><div class="rail-tail-meta"><b>' + (v ? esc(v.name) : 'External Guest') + '</b><small>' + (v ? esc(v.org) : 'Visitor access portal') + '</small></div></div>' +
           '</nav>';
       }
 
@@ -4774,19 +6066,14 @@
 
       return '<nav class="rail" aria-label="Admin Dashboard Navigation">' +
         '<div class="rail-brand"><div><img src="assets/nordic-one-logo.png" alt="NordicONE" class="rail-brand-logo"></div></div>' +
-        '<button class="nav-item" aria-pressed="' + (onHostMode && !inbox && !opsMode && filter === 'All visits') + '" onclick="chooseFilter(0)">' + icon('grid') + 'Overview<em>' + tVisits.filter(v => within(v, registerDay)).length + '</em></button>' +
-        '<button class="nav-item" aria-pressed="' + (onHostMode && inbox) + '" onclick="showInbox()">' + icon('calendar') + 'Requests<em>' + pendingReqs + '</em></button>' +
+        '<button class="nav-item" aria-pressed="' + (onHostMode && !opsMode) + '" onclick="chooseFilter(0)">' + icon('grid') + 'Visitor register<em>' + tVisits.filter(v => within(v, registerDay)).length + '</em></button>' +
         '<button class="nav-item" aria-pressed="' + (onHostMode && opsMode) + '" onclick="openOpsQueue()">' + icon('building') + 'Room &amp; Ops<em' + (pendingOps ? ' class="is-pending-badge"' : '') + '>' + pendingOps + '</em></button>' +
-        '<div class="rail-group">Register</div>' +
-        '<button class="nav-item" aria-pressed="' + (onHostMode && !inbox && !opsMode && filter === 'Expected') + '" onclick="chooseFilter(1)">' + icon('incoming') + 'Expected<em>' + tVisits.filter(v => within(v, registerDay) && match(v, 'Expected')).length + '</em></button>' +
-        '<button class="nav-item" aria-pressed="' + (onHostMode && !inbox && !opsMode && filter === 'On site') + '" onclick="chooseFilter(2)">' + icon('site') + 'On site<em>' + tVisits.filter(v => within(v, registerDay) && match(v, 'On site')).length + '</em></button>' +
-        '<button class="nav-item" aria-pressed="' + (onHostMode && !inbox && !opsMode && filter === 'Checked out') + '" onclick="chooseFilter(3)">' + icon('exit') + 'Checked out<em>' + tVisits.filter(v => within(v, registerDay) && match(v, 'Checked out')).length + '</em></button>' +
         '<div class="rail-group">Perimeter</div>' +
-        '<button class="nav-item" aria-pressed="' + onGateMode + '" onclick="setRole(\'gate\')">' + icon('site') + 'Gate terminal<em>' + allClearedArrCount + '</em></button>' +
-        '<button class="nav-item" onclick="scanPass()">' + icon('qr') + 'Scan QR pass</button>' +
+        '<button class="nav-item" aria-pressed="' + onGateMode + '" onclick="setRole(\'gate\')">' + icon('gate') + 'Gate console<em>' + allClearedArrCount + '</em></button>' +
         '<div class="rail-group">Organization</div>' +
-'<button class="nav-item" aria-pressed="' + (onSetupMode && setupTab === 'plants') + '" onclick="openSetup(\'plants\')">' + icon('gate') + 'Plants &amp; gates<em>' + t.plants.length + '</em></button>' +
+        '<button class="nav-item" aria-pressed="' + (onSetupMode && setupTab === 'plants') + '" onclick="openSetup(\'plants\')">' + icon('building') + 'Plants &amp; gates<em>' + t.plants.length + '</em></button>' +
         '<button class="nav-item" aria-pressed="' + (onSetupMode && setupTab === 'employees') + '" onclick="openSetup(\'employees\')">' + icon('users') + 'Employees<em>' + t.employees.length + '</em></button>' +
+        '<button class="nav-item" aria-pressed="' + (onSetupMode && setupTab === 'companies') + '" onclick="openSetup(\'companies\')">' + icon('grid') + 'Companies<em>' + tenants.length + '</em></button>' +
         '<div class="rail-tail"><div class="rail-avatar">' + esc(t.hostCode) + '</div><div class="rail-tail-meta"><b>' + esc(t.host) + '</b><small>Facility Admin · ' + t.plants.length + ' plants</small></div></div>' +
         '</nav>';
     }
@@ -4797,27 +6084,28 @@
       const r = list.find(x => x.id === reviewId) || list.find(x => x.stage === 'pending') || list[0];
       if (r) reviewId = r.id;
 
-      return '<div class="app-window">' + companyDock() + rail('host') + '<section class="workspace-sheet">' +
+      return '<div class="app-window">' + rail('host') + '<section class="workspace-sheet">' +
         '<header class="sheet-header"><div class="sheet-title-wrap"><h1 class="sheet-title">Appointment requests</h1><span class="sheet-tenant-tag">' + esc(t.company) + '</span></div>' +
-        '<div class="sheet-actions"><button class="pill-btn dark" onclick="invite()">＋ Invite visitor</button></div></header>' +
+        '<div class="sheet-actions"><button type="button" class="pill-btn dark" onclick="invite()">Invite visitor</button></div></header>' +
         '<div class="sheet-split has-tablet-nav ' + (tabletDetailOpen ? 'is-detail-open' : '') + '" style="border-top:1px solid var(--line);">' +
         '<div class="split-col-left"><div class="col-header-row"><div class="col-heading-tabs"><span class="col-heading-title">Inbound queue</span><span class="col-heading-sub">' + list.length + ' total</span></div></div>' +
         '<div class="pill-list">' +
         (list.map(x => '<button class="visit-pill-row ' + (x.id === reviewId ? 'active' : '') + '" onclick="reviewRequest(\'' + x.id + '\')">' +
           '<div class="row-main"><div class="row-avatar">' + esc(initials(x)) + '</div><div class="row-text"><strong>' + esc(x.name) + '</strong><small>' + esc(x.org) + ' · ' + esc(requestStatusFor(x, 'staff')) + '</small></div></div>' +
-          '<div class="row-right"><span class="row-time">' + x.time + '</span><span class="status-chip ' + (x.stage === 'approved' ? 'st-2' : x.stage === 'declined' ? 'st-declined' : 'st-0') + '">' + esc(requestLabels[x.stage]) + '</span></div></button>').join('') || '<p class="request-note">No inbound requests for this facility.</p>') +
+          '<div class="row-right"><span class="row-time">' + x.time + '</span><span class="status-dot-only" title="' + esc(requestLabels[x.stage]) + '"><i class="dot ' + (x.stage === 'approved' ? 'green' : x.stage === 'declined' ? 'red' : 'orange') + '"></i></span></div></button>').join('') || '<p class="request-note">No inbound requests for this facility.</p>') +
         '</div></div>' +
         '<aside class="split-col-right">' +
         '<button type="button" class="pill-btn mobile-back-btn" onclick="closeTabletDetail()">← Back to requests</button>' +
-        (r ? '<div class="record-top"><span class="cap">Request</span><span class="id-badge">' + r.id + '</span></div>' +
+        (r ? '<div class="record-top"><span class="cap">Request details</span><span class="status-chip ' + (r.stage === 'approved' ? 'st-2' : r.stage === 'declined' ? 'st-declined' : 'st-0') + '"><i class="dot ' + (r.stage === 'approved' ? 'green' : r.stage === 'declined' ? 'red' : 'orange') + '"></i>' + esc(requestLabels[r.stage]) + '</span></div>' +
           '<div class="profile"><div class="initials">' + esc(initials(r)) + '</div><div><h2>' + esc(r.name) + '</h2><p>' + esc(r.org) + ' · ' + esc(r.contact) + '</p></div></div>' +
           '<div class="crm-kv-list">' +
           crmRow('calendar', 'Requested', esc(range(r) + ' · ' + r.time)) +
+          crmRow('users', 'Host', esc(r.host)) +
           crmRow('grid', 'Purpose', esc(r.purpose)) +
           (r.proposedDate ? crmRow('calendar', 'Suggested', esc(readable(r.proposedDate) + ' · ' + r.proposedTime)) : '') +
           '</div>' + nearby(r) +
           (r.stage === 'pending'
-            ? accessSettings(r) + '<button class="pill-btn dark full" style="height:36px;" onclick="hostDecision(\'approve\')">Approve &amp; send to Room Ops</button><div class="choices"><button class="pill-btn" onclick="suggestTime()">Suggest time</button><button class="pill-btn" onclick="hostDecision(\'decline\')">Decline</button></div>'
+            ? accessSettings(r) + '<button class="pill-btn dark full" style="height:38px;" onclick="hostDecision(\'approve\')">Approve &amp; send to Room Ops</button><div class="choices"><button class="pill-btn" onclick="suggestTime()">Suggest time</button><button class="pill-btn" onclick="hostDecision(\'decline\')">Decline</button></div>'
             : (r.stage === 'approved' && r.visitId && get(r.visitId).opsApproval === 'pending'
               ? '<div class="ops-banner"><strong>Awaiting room approval · Room &amp; Space Ops</strong><p>Room confirmation is required before the visitor can complete pre-check.</p><button type="button" class="pill-btn dark" style="margin-top:8px;" onclick="openOpsQueue(\'' + r.visitId + '\')">Open in Room &amp; Ops →</button></div>'
               : '<div class="ops-banner"><strong>' + esc(requestLabels[r.stage]) + '</strong><p>' + esc(requestStatusFor(r, 'staff')) + '</p></div>'))
@@ -4870,26 +6158,30 @@
       if (!r || r.stage !== 'proposed') return;
       if (accept) scheduleRequest(r); else r.stage = 'withdrawn';
       save(); render();
-      announce(accept ? 'Confirmed new slot — sent to Room Ops' : 'Proposed time declined');
+      announce(accept ? 'Confirmed new slot, sent to Room Ops' : 'Proposed time declined');
     }
 
     function openPrecheck() {
       const r = requests.find(x => x.id === guestRequestId);
       if (!r?.visitId) return;
       visitorId = r.visitId;
+      guestVisitorId = r.visitId;
       if (loginRole === 'guest' && role === 'guest') { guestPortalTab = 'pass'; render(); }
       else setRole('visitor');
     }
 
     const save = () => {
       if (__isEmbedSandbox) return;
-      try { localStorage.setItem('nordic-appointments-v5', JSON.stringify({ visits, requests, guestRequestId, activeTenantId, tenants })); } catch { }
+      try { localStorage.setItem('nordic-appointments-v7', JSON.stringify({ visits, requests, guestRequestId, activeTenantId, tenants })); } catch { }
     };
 
     const urlParams = __embedParams;
+    const __isPhoneEmbed = urlParams.get('phone') === '1';
+    const __isScanDemo = urlParams.get('scan') === '1';
     if (__isEmbedSandbox) {
       document.body.classList.add('is-embed');
-      if (urlParams.get('phone') === '1') document.body.classList.add('is-phone-embed');
+      if (__isPhoneEmbed) document.body.classList.add('is-phone-embed');
+      if (__isScanDemo) document.body.classList.add('is-scan-demo');
     }
 
     window.__demoReset = function () {
@@ -4930,7 +6222,7 @@
     const pad = n => String(n).padStart(2, '0');
     const filters = ['All visits', 'Expected', 'On site', 'Checked out'];
     const match = (v, f) => f === 'All visits' || (f === 'Expected' ? v.state < 2 && v.reply !== 'declined' : labels[v.state] === f);
-    const initials = v => v.name.trim().split(/\s+/).slice(0, 2).map(x => x[0]).join('');
+    const initials = v => (typeof v === 'string' ? v : (v?.name || '')).trim().split(/\s+/).filter(Boolean).slice(0, 2).map(x => x[0]).join('').toUpperCase();
 
     const icons = {
       grid: 'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
@@ -4954,6 +6246,24 @@
       return '<span class="status-chip ' + cls + '"><i class="dot ' + dotCls + '"></i>' + labelFor(v) + '</span>';
     }
 
+    function statusDot(v) {
+      const disc = v.state === 3 && hasDiscrepancy(v);
+      const dotCls = (v.reply === 'declined' || v.opsApproval === 'declined') ? 'red' : (disc || v.opsApproval === 'pending' || v.state === 0) ? 'orange' : (v.state === 1 ? 'blue' : v.state === 2 ? 'green' : 'slate');
+      const lbl = labelFor(v);
+      return '<span class="status-dot-only" title="' + esc(lbl) + '" aria-label="' + esc(lbl) + '"><i class="dot ' + dotCls + '" aria-hidden="true"></i><span class="sr-only">' + esc(lbl) + '</span></span>';
+    }
+
+    function statusLegend(list) {
+      const hasDeclined = Array.isArray(list) && list.some(v => v.reply === 'declined' || v.opsApproval === 'declined');
+      return '<div class="emp-status-legend" aria-label="Status color legend">' +
+        '<span class="emp-legend-item"><i class="dot green" aria-hidden="true"></i>On site</span>' +
+        '<span class="emp-legend-item"><i class="dot blue" aria-hidden="true"></i>Pass ready</span>' +
+        '<span class="emp-legend-item"><i class="dot orange" aria-hidden="true"></i>Pending / Ops</span>' +
+        '<span class="emp-legend-item"><i class="dot slate" aria-hidden="true"></i>Checked out</span>' +
+        (hasDeclined ? '<span class="emp-legend-item"><i class="dot red" aria-hidden="true"></i>Declined</span>' : '') +
+        '</div>';
+    }
+
     function progress(v) {
       return '<ol class="progress" aria-label="Visit progress">' + labels.map((l, i) =>
         '<li class="' + (i <= v.state ? 'done ' : '') + (i === v.state ? 'current' : '') + '">' +
@@ -4964,24 +6274,32 @@
       return '<div class="crm-kv-row"><span class="crm-kv-k">' + icon(icoKey) + label + '</span><span class="crm-kv-v">' + val + '</span></div>';
     }
 
+    function reqSummary(v) {
+      const parts = [];
+      if (v.nda) parts.push('NDA');
+      if (v.ppe) parts.push('Safety briefing');
+      return parts.length ? parts.join(' · ') : 'Standard entry';
+    }
+
     function facts(v) {
       const t = currentTenant();
       const p = plantById(t, v.plantId);
       return '<div class="crm-kv-list">' +
-        crmRow('calendar', 'When', esc(range(v) + ' · ' + v.time)) +
+        crmRow('calendar', 'When', esc(range(v) + ' · ' + v.time + ' IST')) +
         (loginRole === 'employee' ? '' : crmRow('users', 'Host', esc(v.host || t.host))) +
         crmRow('gate', 'Location', esc((v.gate || p.gates[0]) + ' · ' + v.zone)) +
         crmRow('grid', 'Purpose', esc(v.purpose)) +
+        crmRow('building', 'Entry rules', esc(reqSummary(v))) +
         '</div>';
     }
 
     function checks(v) {
       const opsCls = v.opsApproval === 'approved' ? 'is-ok' : v.opsApproval === 'declined' ? 'is-bad' : 'is-warn';
-      const opsTxt = v.opsApproval === 'approved' ? '✓ Room' : v.opsApproval === 'declined' ? '✕ Room declined' : '⏳ Room pending';
+      const opsTxt = v.opsApproval === 'approved' ? 'Room cleared' : v.opsApproval === 'declined' ? 'Room declined' : 'Room pending';
       const ndaCls = !v.nda ? '' : v.state === 0 ? 'is-warn' : 'is-ok';
-      const ndaTxt = !v.nda ? 'NDA n/a' : v.state === 0 ? 'NDA pending' : '✓ NDA';
+      const ndaTxt = !v.nda ? 'NDA n/a' : v.state === 0 ? 'NDA pending' : 'NDA signed';
       const ppeCls = !v.ppe ? '' : v.state === 0 ? 'is-warn' : 'is-ok';
-      const ppeTxt = !v.ppe ? 'Safety n/a' : v.state === 0 ? 'Safety pending' : '✓ Safety';
+      const ppeTxt = !v.ppe ? 'Safety n/a' : v.state === 0 ? 'Safety pending' : 'Safety confirmed';
       return '<div class="crm-comp-pills">' +
         '<span class="crm-comp-pill ' + opsCls + '">' + opsTxt + '</span>' +
         '<span class="crm-comp-pill ' + ndaCls + '">' + ndaTxt + '</span>' +
@@ -5002,6 +6320,8 @@
         role = 'gate';
         history.replaceState(null, '', '#guard');
       } else if (lr === 'guest') {
+        const curVisits = sorted();
+        if (selected && curVisits.some(x => x.id === selected)) guestVisitorId = selected;
         role = 'guest';
         history.replaceState(null, '', '#guest');
       }
@@ -5095,106 +6415,21 @@
 
     function vizSection() {
       const dayList = sorted().filter(v => within(v, registerDay) && v.reply !== 'declined');
-      const upcomingList = dayList.filter(v => v.state < 2);
-      const cExp = upcomingList.length;
-      const cSite = dayList.filter(v => v.state === 2).length;
-      const cOut = dayList.filter(v => v.state === 3).length;
       const cTotal = dayList.length;
-      const upcomingReady = upcomingList.filter(v => v.state === 1 && v.opsApproval === 'approved').length;
-      const upcomingPct = cExp ? Math.round((upcomingReady / cExp) * 100) : 100;
+      const cExp = dayList.filter(v => v.state < 2).length;
+      const cSite = dayList.filter(v => v.state === 2).length;
+      const cOps = dayList.filter(v => v.opsApproval === 'pending').length;
+      const cOut = dayList.filter(v => v.state === 3).length;
 
-      const pctExp = cTotal ? (cExp / cTotal) * 100 : 0;
-      const pctSite = cTotal ? (cSite / cTotal) * 100 : 0;
-      const pctOut = cTotal ? (cOut / cTotal) * 100 : 0;
-      const segHtml = cTotal > 0
-        ? (cExp ? '<span class="stage-seg t-expected' + (filter === 'All visits' || filter === 'Expected' ? '' : ' is-dim') + '" style="width:' + pctExp.toFixed(2) + '%" title="Expected: ' + cExp + '"></span>' : '') +
-          (cSite ? '<span class="stage-seg t-onsite' + (filter === 'All visits' || filter === 'On site' ? '' : ' is-dim') + '" style="width:' + pctSite.toFixed(2) + '%" title="On site: ' + cSite + '"></span>' : '') +
-          (cOut ? '<span class="stage-seg t-out' + (filter === 'All visits' || filter === 'Checked out' ? '' : ' is-dim') + '" style="width:' + pctOut.toFixed(2) + '%" title="Checked out: ' + cOut + '"></span>' : '')
-        : '';
-
-      // Scheduled arrival windows (open-ended outer windows labeled accurately)
-      const buckets = [
-        { label: 'Before 10', min: 0, max: 10 },
-        { label: '10–12', min: 10, max: 12 },
-        { label: '12–14', min: 12, max: 14 },
-        { label: '14–16', min: 14, max: 16 },
-        { label: '16+', min: 16, max: 24 }
-      ].map((b, idx) => {
-        const items = dayList.filter(v => {
-          const hr = Number(v.time.slice(0, 2));
-          return hr >= b.min && hr < b.max;
-        });
-        return { ...b, idx, count: items.length, hasSelected: items.some(v => v.id === selected) };
-      });
-
-      const maxSlot = Math.max(4, ...buckets.map(b => b.count));
-      const selectedIdx = buckets.findIndex(b => b.hasSelected);
-      const peakIdx = buckets.reduce((best, b, i) => (b.count > buckets[best].count ? i : best), 0);
-      const hiIdx = selectedIdx >= 0 ? selectedIdx : peakIdx;
-
-      const xCenters = [66, 130, 194, 258, 322];
-      const barW = 40;
-      const yTop = 22, yBase = 104, maxH = yBase - yTop;
-
-      const gridLines = [0, 0.5, 1].map(ratio => {
-        const y = Math.round(yBase - ratio * maxH);
-        const val = Math.round(ratio * maxSlot);
-        return '<line x1="28" y1="' + y + '" x2="352" y2="' + y + '" stroke="#ECECEE" stroke-dasharray="3 3" />' +
-          '<text x="20" y="' + (y + 3.5) + '" text-anchor="end" fill="#8C919B" font-size="10" font-family="Google Sans Flex, sans-serif">' + val + '</text>';
-      }).join('');
-
-      const barEls = buckets.map((b, i) => {
-        const cx = xCenters[i];
-        const x = cx - barW / 2;
-        const fillH = b.count > 0 ? Math.max(12, Math.round((b.count / maxSlot) * maxH)) : 4;
-        const yFill = yBase - fillH;
-        const isHi = i === hiIdx && b.count > 0;
-        const capH = Math.max(0, yFill - yTop);
-        const barFill = isHi ? 'url(#nvBarGrad)' : (b.count > 0 ? '#EAF2FA' : '#F3F4F6');
-
-        let el = '<g class="hourly-bar-hit" role="button" tabindex="0" aria-label="' + b.label + ' window: ' + b.count + (b.count === 1 ? ' arrival' : ' arrivals') + '" onclick="focusSlot(' + i + ')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();focusSlot(' + i + ');}">' +
-          '<title>' + b.label + ' · ' + b.count + (b.count === 1 ? ' arrival' : ' arrivals') + '</title>';
-        if (capH > 4) {
-          el += '<rect x="' + x + '" y="' + yTop + '" width="' + barW + '" height="' + capH + '" rx="6" fill="url(#nvHatch)" />';
-        }
-        el += '<rect x="' + x + '" y="' + yFill + '" width="' + barW + '" height="' + fillH + '" rx="6" fill="' + barFill + '" />';
-        if (isHi) {
-          el += '<circle cx="' + cx + '" cy="' + yFill + '" r="3.2" fill="#FFFFFF" stroke="#E84C22" stroke-width="2" />';
-          const chipW = 74;
-          const chipX = Math.max(30, Math.min(352 - chipW, cx - chipW / 2));
-          const chipY = Math.max(0, yFill - 24);
-          el += '<rect x="' + chipX + '" y="' + chipY + '" width="' + chipW + '" height="18" rx="6" fill="#18181B" />' +
-            '<text x="' + (chipX + chipW / 2) + '" y="' + (chipY + 12) + '" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="600" font-family="Google Sans Flex, sans-serif">' + b.count + (b.count === 1 ? ' arrival' : ' arrivals') + '</text>';
-        }
-        el += '<text x="' + cx + '" y="121" text-anchor="middle" fill="' + (isHi ? '#111111' : '#8C919B') + '" font-size="10" font-weight="' + (isHi ? '600' : '500') + '" font-family="Google Sans Flex, sans-serif">' + b.label + '</text></g>';
-        return el;
-      }).join('');
-
-      return '<section class="viz-grid">' +
-        '<article class="viz-card">' +
-        '<div>' +
-        '<div class="viz-card-head"><span class="viz-card-title">Daily Visitor Snapshot</span><button type="button" class="viz-icon-btn" onclick="chooseFilter(0)" title="Show all visits">↗</button></div>' +
-        '<div class="viz-hero-row"><span class="viz-hero-num">' + cTotal + '</span><span class="viz-hero-sub">Across all stages</span></div>' +
+      return '<section class="ops-summary-strip" aria-label="Daily facility filters">' +
+        '<div class="ops-kpi-row" role="tablist" aria-label="Filter visits by status">' +
+          '<button type="button" class="ops-kpi-btn ' + (filter === 'All visits' ? 'is-active' : '') + '" onclick="chooseFilter(0)"><span class="ops-kpi-lbl">All visits</span><span class="ops-kpi-num">' + cTotal + '</span></button>' +
+          '<button type="button" class="ops-kpi-btn ' + (filter === 'Expected' ? 'is-active' : '') + '" onclick="chooseFilter(1)"><span class="ops-kpi-lbl"><i class="dot blue"></i>Expected</span><span class="ops-kpi-num">' + cExp + '</span></button>' +
+          '<button type="button" class="ops-kpi-btn ' + (filter === 'On site' ? 'is-active' : '') + '" onclick="chooseFilter(2)"><span class="ops-kpi-lbl"><i class="dot green"></i>On site</span><span class="ops-kpi-num">' + cSite + '</span></button>' +
+          '<button type="button" class="ops-kpi-btn" onclick="openOpsQueue()"><span class="ops-kpi-lbl"><i class="dot orange"></i>Awaiting Ops</span><span class="ops-kpi-num">' + cOps + '</span></button>' +
+          '<button type="button" class="ops-kpi-btn ' + (filter === 'Checked out' ? 'is-active' : '') + '" onclick="chooseFilter(3)"><span class="ops-kpi-lbl"><i class="dot slate"></i>Checked out</span><span class="ops-kpi-num">' + cOut + '</span></button>' +
         '</div>' +
-        '<div>' +
-        '<div class="snapshot-callouts">' +
-        '<button type="button" class="snapshot-stem-btn ' + (filter === 'Expected' ? 'is-active' : '') + '" onclick="chooseFilter(1)"><span class="snapshot-stem-dot" style="background:#64748b;"></span><span class="snapshot-stem-num">' + cExp + '</span><span class="snapshot-stem-label">Expected</span></button>' +
-        '<button type="button" class="snapshot-stem-btn ' + (filter === 'On site' ? 'is-active' : '') + '" onclick="chooseFilter(2)"><span class="snapshot-stem-dot" style="background:#1c222b;"></span><span class="snapshot-stem-num">' + cSite + '</span><span class="snapshot-stem-label">On site</span></button>' +
-        '<button type="button" class="snapshot-stem-btn ' + (filter === 'Checked out' ? 'is-active' : '') + '" onclick="chooseFilter(3)"><span class="snapshot-stem-dot" style="background:#cbd5e1;"></span><span class="snapshot-stem-num">' + cOut + '</span><span class="snapshot-stem-label">Checked out</span></button>' +
-        '</div>' +
-        '<div class="stage-bar" role="img" aria-label="Expected ' + cExp + ', On site ' + cSite + ', Checked out ' + cOut + '">' + segHtml + '</div>' +
-        '</div></article>' +
-        '<article class="viz-card">' +
-        '<div class="viz-card-head"><span class="viz-card-title">Scheduled arrivals</span><button type="button" class="viz-trend-pill" onclick="chooseFilter(1)" title="View upcoming arrivals">' + (cExp ? upcomingPct + '% upcoming ready' : 'No upcoming arrivals') + '</button></div>' +
-        '<div class="viz-hero-row"><span class="viz-hero-num">' + upcomingReady + '</span><span class="viz-hero-sub">of ' + cExp + ' upcoming arrivals pass-ready</span></div>' +
-        '<div class="hourly-chart-wrap">' +
-        '<svg class="hourly-svg" viewBox="0 0 360 128" aria-label="Scheduled arrivals by time window">' +
-        '<defs>' +
-        '<linearGradient id="nvHatch" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#dfe5ee" /><stop offset="100%" stop-color="#eef2f7" /></linearGradient>' +
-        '<linearGradient id="nvBarGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E84C22"/><stop offset="100%" stop-color="#F2724B"/></linearGradient>' +
-        '</defs>' +
-        gridLines + barEls +
-        '</svg></div></article></section>';
+      '</section>';
     }
 
     function stateBand(v) {
@@ -5228,21 +6463,21 @@
 
     function host() {
       const t = currentTenant();
-      return '<div class="app-window">' + companyDock() + rail('host') + '<section class="workspace-sheet">' +
+      return '<div class="app-window">' + rail('host') + '<section class="workspace-sheet">' +
         '<header class="sheet-header">' +
-        '<div class="sheet-title-wrap"><h1 class="sheet-title">Visitor Overview</h1><span class="sheet-tenant-tag">' + esc(t.company) + '</span></div>' +
-        '<div class="sheet-actions"><button type="button" class="pill-btn dark" onclick="invite()">＋ Invite visitor</button></div>' +
+        '<div class="sheet-title-wrap"><h1 class="sheet-title">Visitor Register</h1><span class="sheet-tenant-tag">' + esc(t.company) + '</span></div>' +
+        '<div class="sheet-actions"><button type="button" class="pill-btn dark" onclick="invite()">Invite visitor</button></div>' +
         '</header>' +
+        vizSection() +
         '<div class="toolbar-row"><div class="toolbar-pills">' +
-        '<button type="button" class="pill-btn" onclick="chooseFilter(0)">' + icon('grid') + esc(filter) + '</button>' +
         dateControl() +
         '</div>' +
-        '<label class="search-pill">' + icon('search') + '<input type="search" aria-label="Search visitors" placeholder="Find visitor or ID" value="' + esc(query) + '" oninput="query=this.value;rows()"></label>' +
+        '<label class="search-pill">' + icon('search') + '<input type="search" aria-label="Search visitors" placeholder="Search visitor, company, or room" value="' + esc(query) + '" oninput="query=this.value;rows()"></label>' +
         '</div>' +
-        vizSection() +
         '<div class="sheet-split has-tablet-nav ' + (tabletDetailOpen ? 'is-detail-open' : '') + '">' +
         '<div class="split-col-left">' +
-        '<div class="col-header-row"><div class="col-heading-tabs"><span class="col-heading-title">Visitors</span><span class="col-heading-sub">Access zones</span></div><span class="col-meta-tag">Arrival · Status</span></div>' +
+        '<div class="col-header-row"><div class="col-heading-tabs"><span class="col-heading-title">Visitors</span><span class="col-heading-sub">' + esc(shortReadable(registerDay)) + '</span></div><span class="col-meta-tag">Arrival · Status</span></div>' +
+        '<div id="rows-legend"></div>' +
         '<div class="pill-list" id="rows"></div>' +
         '</div>' +
         '<aside class="split-col-right" id="record" aria-label="Selected visit"></aside>' +
@@ -5251,7 +6486,6 @@
 
     function selectRow(id) {
       selected = id;
-      visitorId = id;
       tabletDetailOpen = true;
       const split = $('.sheet-split.has-tablet-nav');
       if (split) split.classList.add('is-detail-open');
@@ -5266,26 +6500,17 @@
     }
 
     function rows() {
-      const list = sorted().filter(v => within(v, registerDay) && match(v, filter) && (v.name + ' ' + v.org + ' ' + v.id + ' ' + v.zone + ' ' + (v.host || '') + ' ' + (v.gate || '')).toLowerCase().includes(query.toLowerCase().trim()));
+      const list = sorted().filter(v => within(v, registerDay) && match(v, filter) && (v.name + ' ' + v.org + ' ' + v.zone + ' ' + (v.host || '') + ' ' + (v.gate || '')).toLowerCase().includes(query.toLowerCase().trim()));
       if (!list.some(v => v.id === selected) && list.length) selected = list[0].id;
+      const leg = $('#rows-legend');
+      if (leg) leg.innerHTML = statusLegend(list);
       $('#rows').innerHTML = list.map(v =>
         '<button type="button" id="row-' + v.id + '" class="visit-pill-row ' + (selected === v.id ? 'active' : '') + '" onclick="selectRow(\'' + v.id + '\')">' +
         '<div class="row-main"><div class="row-avatar">' + esc(initials(v)) + '</div><div class="row-text"><strong>' + esc(v.name) + '</strong><small>' + esc(v.org) + ' · ' + esc(v.zone) + '</small></div></div>' +
-        '<div class="row-right"><span class="row-time">' + v.time + '</span>' + status(v) + '</div>' +
+        '<div class="row-right"><span class="row-time">' + v.time + '</span>' + statusDot(v) + '</div>' +
         '</button>'
       ).join('') || '<div class="setup-box" style="text-align:center;padding:24px 16px;"><p class="request-note" style="margin:0 0 10px;">No matching visits for this date or filter.</p><button type="button" class="pill-btn dark" onclick="query=\'\';chooseFilter(0)">Show all visits</button></div>';
       $('#record').innerHTML = list.length ? ('<button type="button" class="pill-btn mobile-back-btn" onclick="closeTabletDetail()">← Back to visitors</button>' + record(get(selected))) : '<p class="request-note">Select a visitor to view details.</p>';
-    }
-
-    function topTiles(v) {
-      const doneChecks = (v.opsApproval === 'approved' ? 1 : 0) + (v.nda ? 1 : 0) + (v.safety ? 1 : 0);
-      const gateShort = gateLabelFor(v).split(' · ')[0];
-      return '<div class="crm-mini-tiles">' +
-        '<div class="crm-mini-tile"><span class="crm-tile-ico is-blue">#</span><strong>' + esc(v.id) + '</strong><span>pass id</span></div>' +
-        '<div class="crm-mini-tile"><span class="crm-tile-ico is-amber">' + icon('calendar') + '</span><strong>' + esc(v.time) + '</strong><span>arrival</span></div>' +
-        '<div class="crm-mini-tile"><span class="crm-tile-ico is-green">' + icon('gate') + '</span><strong>' + esc(gateShort) + '</strong><span>entry gate</span></div>' +
-        '<div class="crm-mini-tile"><span class="crm-tile-ico ' + (doneChecks === 3 ? 'is-green' : 'is-orange') + '">✓</span><strong>' + doneChecks + '/3</strong><span>checks</span></div>' +
-      '</div>';
     }
 
     function visitTimeline(v) {
@@ -5296,30 +6521,45 @@
       const gateDone = v.state >= 2;
       const exitDone = v.state === 3;
       const lastEntry = v.entries && v.entries.length ? v.entries[v.entries.length - 1] : null;
+      const gateTime = lastEntry && lastEntry.out
+        ? clock(lastEntry.out) + ' IST'
+        : lastEntry && lastEntry.in
+          ? clock(lastEntry.in) + ' IST'
+          : v.time + ' IST';
       return '<div class="crm-timeline">' +
-        '<div class="crm-tl-item is-done"><span class="crm-tl-node">✓</span><div class="crm-tl-text"><strong>Host invitation created</strong><small>' + esc(v.host || t.host) + ' · ' + esc(v.zone) + '</small></div><span class="crm-tl-time">' + esc(range(v)) + '<small>Confirmed</small></span></div>' +
-        '<div class="crm-tl-item ' + (opsDone ? 'is-done' : opsBad ? 'is-bad' : 'is-now') + '"><span class="crm-tl-node">' + (opsDone ? '✓' : opsBad ? '✕' : '') + '</span><div class="crm-tl-text"><strong>Room &amp; Space Ops</strong><small>' + (opsDone ? esc(v.zone) + ' cleared' : opsBad ? 'Room request declined' : 'Awaiting room clearance for ' + esc(v.zone)) + '</small></div><span class="crm-tl-time">' + (opsDone ? 'Cleared' : opsBad ? 'Declined' : 'In review') + '<small>' + esc(v.time) + ' IST</small></span></div>' +
-        '<div class="crm-tl-item ' + (passDone ? 'is-done' : (opsDone && v.state === 0 ? 'is-now' : '')) + '"><span class="crm-tl-node">' + (passDone ? '✓' : '') + '</span><div class="crm-tl-text"><strong>Visitor pre-check &amp; pass</strong><small>' + (passDone ? 'NDA &amp; safety confirmed · ' + esc(v.id) + ' active' : opsDone ? 'Awaiting visitor NDA &amp; safety' : 'Locked until room clears') + '</small></div><span class="crm-tl-time">' + (passDone ? 'Ready' : opsDone ? 'Pending' : 'Held') + '</span></div>' +
-        '<div class="crm-tl-item ' + (exitDone ? 'is-done' : gateDone ? 'is-now' : '') + '"><span class="crm-tl-node">' + (exitDone ? '✓' : '') + '</span><div class="crm-tl-text"><strong>' + (exitDone ? 'Checked out at gate' : gateDone ? 'Checked in · On site' : 'Gate verification') + '</strong><small>' + (exitDone ? (hasDiscrepancy(v) ? 'Item discrepancy logged in gate history' : 'Returned all items &amp; exited cleanly') : gateDone ? 'Photo ID verified · ' + esc(gateLabelFor(v).split(' · ')[0]) : 'Photo ID &amp; carried items at ' + esc(gateLabelFor(v).split(' · ')[0])) + '</small></div><span class="crm-tl-time">' + (lastEntry && lastEntry.out ? esc(lastEntry.out) : lastEntry && lastEntry.in ? esc(lastEntry.in) : esc(v.time)) + '</span></div>' +
+        '<div class="crm-tl-item is-done"><span class="crm-tl-node">✓</span><div class="crm-tl-text"><strong>Host invitation created</strong><small>' + esc(v.host || t.host) + ' · ' + esc(v.zone) + '</small></div><span class="crm-tl-time">' + esc(shortReadable(v.date)) + '<small>Confirmed</small></span></div>' +
+        '<div class="crm-tl-item ' + (opsDone ? 'is-done' : opsBad ? 'is-bad' : 'is-now') + '"><span class="crm-tl-node">' + (opsDone ? '✓' : opsBad ? '✕' : '') + '</span><div class="crm-tl-text"><strong>Room &amp; Space Ops</strong><small>' + (opsDone ? esc(v.zone) + ' cleared' : opsBad ? 'Room request declined' : 'Awaiting clearance for ' + esc(v.zone)) + '</small></div><span class="crm-tl-time">' + (opsDone ? 'Cleared' : opsBad ? 'Declined' : 'In review') + '<small>' + esc(v.time) + ' IST</small></span></div>' +
+        '<div class="crm-tl-item ' + (passDone ? 'is-done' : (opsDone && v.state === 0 ? 'is-now' : '')) + '"><span class="crm-tl-node">' + (passDone ? '✓' : '') + '</span><div class="crm-tl-text"><strong>Visitor pre-check</strong><small>' + (passDone ? 'Entry terms acknowledged' : opsDone ? 'Awaiting visitor acknowledgment' : 'Unlocks after room approval') + '</small></div><span class="crm-tl-time">' + (passDone ? 'Completed' : opsDone ? 'Pending' : 'Held') + '</span></div>' +
+        '<div class="crm-tl-item ' + (exitDone ? 'is-done' : gateDone ? 'is-now' : '') + '"><span class="crm-tl-node">' + (exitDone ? '✓' : '') + '</span><div class="crm-tl-text"><strong>' + (exitDone ? 'Checked out at gate' : gateDone ? 'Checked in · On site' : 'Gate arrival') + '</strong><small>' + (exitDone ? (hasDiscrepancy(v) ? 'Item discrepancy logged in gate history' : 'Returned all items &amp; exited cleanly') : gateDone ? 'Photo ID verified · ' + esc(gateLabelFor(v).split(' · ')[0]) : 'Photo ID &amp; belongings check at ' + esc(gateLabelFor(v).split(' · ')[0])) + '</small></div><span class="crm-tl-time">' + esc(gateTime) + '</span></div>' +
       '</div>';
     }
 
     function record(v) {
       return '<div class="record-top"><span class="cap">Visit details</span>' + status(v) + '</div>' +
         '<div class="profile"><div class="initials">' + esc(initials(v)) + '</div><div><h2>' + esc(v.name) + '</h2><p>' + esc(v.org) + '</p></div></div>' +
-        topTiles(v) +
-        approvalStepper(v) +
         (v.opsApproval === 'pending'
-          ? '<div class="ops-banner"><strong>Awaiting room approval · Room &amp; Space Ops</strong><p>Room confirmation is required before the visitor can complete pre-check.</p>' + (loginRole === 'admin' ? '<button type="button" class="pill-btn dark" style="margin-top:8px;" onclick="openOpsQueue(\'' + v.id + '\')">Review in Room &amp; Ops →</button>' : '') + '</div>'
+          ? '<div class="ops-banner"><strong>Awaiting room approval · Room &amp; Space Ops</strong><p>Room confirmation is required before the visitor can complete pre-check.</p>' + (loginRole === 'admin' ? '<button type="button" class="pill-btn dark" onclick="openOpsQueue(\'' + v.id + '\')">Review in Room &amp; Ops</button>' : '') + '</div>'
           : v.opsApproval === 'declined'
             ? '<div class="ops-banner is-bad"><strong>Room &amp; Space Ops declined</strong></div>'
             : hasDiscrepancy(v)
               ? '<div class="ops-banner is-warn"><strong>Checked out with an item discrepancy</strong><p>' + esc(v.entries?.at(-1)?.note || 'See gate history below.') + '</p></div>'
               : '') +
         facts(v) +
-        visitTimeline(v) +
-        ledger(v) +
-        (v.opsApproval === 'approved' && v.reply === 'pending' ? '<button class="pill-btn full" onclick="reviewMail(selected)">View invitation email ↗</button>' : '');
+        '<details class="visit-fold"><summary>Visit timeline</summary>' + visitTimeline(v) + '</details>' +
+        ledger(v);
+    }
+
+    function timeToMins(t) {
+      const [h, m] = String(t || '00:00').split(':').map(Number);
+      return (h || 0) * 60 + (m || 0);
+    }
+
+    function previewOpsRoom(id, zone) {
+      const v = visits.find(x => x.id === id);
+      if (!v) return;
+      v.zone = zone;
+      save();
+      render();
     }
 
     function hostOpsQueue() {
@@ -5340,11 +6580,11 @@
       if (v) opsSelectedId = v.id;
       const p = v ? plantById(t, v.plantId) : t.plants[0];
       const sameDayBookings = v ? visits.filter(x => x.tenant === activeTenantId && x.id !== v.id && within(x, v.date) && x.opsApproval === 'approved') : [];
-      const roomConflict = v ? sameDayBookings.find(b => b.zone === v.zone && b.time === v.time) : null;
-      const roomOpts = ['Conference Room A', 'Boardroom 02', 'Meeting room', 'Metrology lab', 'Assembly hall', 'Inspection lab'];
+      const roomConflict = v ? sameDayBookings.find(b => b.zone === v.zone && Math.abs(timeToMins(b.time) - timeToMins(v.time)) < 60) : null;
+      const roomOpts = ['Conference Room A', 'Conference Room B', 'Boardroom 02', 'Meeting room', 'Metrology lab', 'Assembly hall', 'Inspection lab'];
       if (v && !roomOpts.includes(v.zone)) roomOpts.unshift(v.zone);
 
-      return '<div class="app-window">' + companyDock() + rail('host') + '<section class="workspace-sheet">' +
+      return '<div class="app-window">' + rail('host') + '<section class="workspace-sheet">' +
         '<header class="sheet-header">' +
         '<div class="sheet-title-wrap"><h1 class="sheet-title">Room &amp; Space Ops</h1><span class="sheet-tenant-tag">' + esc(opsLead.name) + ' · ' + esc(t.company) + '</span></div>' +
         '<div class="sheet-actions">' +
@@ -5356,43 +6596,42 @@
         '<div class="sheet-split has-tablet-nav ' + (tabletDetailOpen ? 'is-detail-open' : '') + '" style="border-top:1px solid var(--line);">' +
         '<div class="split-col-left">' +
         '<div class="col-header-row"><div class="col-heading-tabs"><span class="col-heading-title">Space requests</span><span class="col-heading-sub">' + list.length + ' shown</span></div><span class="col-meta-tag">Time · Status</span></div>' +
+        statusLegend(list) +
         '<div class="pill-list">' +
-        (list.map(x => '<button type="button" class="visit-pill-row ' + (v && x.id === v.id ? 'active' : '') + '" onclick="opsSelectedId=\'' + x.id + '\';tabletDetailOpen=true;render()">' +
+        (list.map(x => '<button type="button" class="visit-pill-row ' + (v && x.id === v.id ? 'active' : '') + '" onclick="opsSelectedId=\'' + x.id + '\';selected=\'' + x.id + '\';tabletDetailOpen=true;render()">' +
           '<div class="row-main"><div class="row-avatar">' + esc(initials(x)) + '</div><div class="row-text"><strong>' + esc(x.name) + '</strong><small>' + esc(x.zone) + ' · Host: ' + esc(x.host || t.host) + '</small></div></div>' +
-          '<div class="row-right"><span class="row-time">' + x.time + '</span>' + status(x) + '</div></button>').join('') || '<p class="request-note" style="padding:16px;">No ' + opsTabFilter + ' room bookings.</p>') +
+          '<div class="row-right"><span class="row-time">' + x.time + '</span>' + statusDot(x) + '</div></button>').join('') || '<p class="request-note" style="padding:16px;">No ' + opsTabFilter + ' room bookings.</p>') +
         '</div></div>' +
         '<aside class="split-col-right">' +
         '<button type="button" class="pill-btn mobile-back-btn" onclick="closeTabletDetail()">← Back to requests</button>' +
         (v ? '<div class="record-top"><span class="cap">Space clearance</span>' + status(v) + '</div>' +
           '<div class="profile"><div class="initials">' + esc(initials(v)) + '</div><div><h2>' + esc(v.name) + '</h2><p>' + esc(v.org) + '</p></div></div>' +
-          topTiles(v) +
-          approvalStepper(v) +
           '<div class="crm-kv-list">' +
-          crmRow('calendar', 'When', esc(range(v) + ' · ' + v.time)) +
+          crmRow('calendar', 'When', esc(range(v) + ' · ' + v.time + ' IST')) +
           crmRow('users', 'Host', esc(v.host || t.host)) +
           crmRow('gate', 'Gate', esc(v.gate || p.gates[0])) +
           crmRow('grid', 'Purpose', esc(v.purpose)) +
           '</div>' +
-          '<div style="margin-top:10px;">' +
+          '<div>' +
           '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">' +
-          '<span class="cap">Room / Access zone</span>' +
+          '<span class="cap">Assigned room / zone</span>' +
           (roomConflict
-            ? '<span class="crm-comp-pill is-warn">Conflict at ' + v.time + '</span>'
-            : '<span class="crm-comp-pill is-ok">✓ Clear at ' + v.time + '</span>') +
+            ? '<span class="crm-comp-pill is-warn">Overlaps ' + esc(roomConflict.time) + ' (' + esc(roomConflict.name.split(' ')[0]) + ')</span>'
+            : '<span class="crm-comp-pill is-ok">Available at ' + v.time + '</span>') +
           '</div>' +
-          '<select id="ops-room-select" style="width:100%;height:40px;">' +
+          '<select id="ops-room-select" style="width:100%;height:40px;" onchange="previewOpsRoom(\'' + v.id + '\',this.value)">' +
           roomOpts.map(z => '<option' + (z === v.zone ? ' selected' : '') + '>' + esc(z) + '</option>').join('') +
           '</select>' +
           (sameDayBookings.length
-            ? '<details style="margin-top:10px;font-size:12px;color:#64748b;"><summary style="cursor:pointer;font-weight:500;color:#475569;">Same-day schedule (' + sameDayBookings.length + ')</summary>' +
+            ? '<details class="visit-fold" style="margin-top:12px;"><summary>Same-day cleared rooms (' + sameDayBookings.length + ')</summary>' +
               '<div class="crm-timeline" style="margin-top:8px;">' + sameDayBookings.slice(0, 4).map(b =>
-                '<div class="crm-tl-item is-done"><span class="crm-tl-node">✓</span><div class="crm-tl-text"><strong>' + esc(b.zone) + '</strong><small>' + esc(b.name) + '</small></div><span class="crm-tl-time">' + b.time + '</span></div>'
+                '<div class="crm-tl-item is-done"><span class="crm-tl-node">✓</span><div class="crm-tl-text"><strong>' + esc(b.zone) + '</strong><small>' + esc(b.name) + '</small></div><span class="crm-tl-time">' + b.time + ' IST</span></div>'
               ).join('') + '</div></details>'
             : '') +
           '</div>' +
           (v.opsApproval === 'pending'
-            ? '<div style="display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:14px;"><button type="button" class="pill-btn dark" style="height:44px;justify-content:center;" onclick="opsDecision(\'' + v.id + '\',\'approved\')">✓ Approve room booking</button><button type="button" class="pill-btn" style="height:44px;color:var(--red-ink);border-color:#fecaca;" onclick="opsDecision(\'' + v.id + '\',\'declined\')">Decline</button></div>'
-            : '<div style="margin-top:14px;"><button type="button" class="pill-btn" style="height:40px;" onclick="opsDecision(\'' + v.id + '\',\'pending\')">Reopen review</button></div>')
+            ? '<div style="display:grid;grid-template-columns:1fr auto;gap:10px;"><button type="button" class="pill-btn dark" style="height:42px;justify-content:center;" onclick="opsDecision(\'' + v.id + '\',\'approved\')">Approve room booking</button><button type="button" class="pill-btn" style="height:42px;color:var(--red-ink);border-color:#fecaca;" onclick="opsDecision(\'' + v.id + '\',\'declined\')">Decline</button></div>'
+            : '<div><button type="button" class="pill-btn" style="height:38px;" onclick="opsDecision(\'' + v.id + '\',\'pending\')">Reopen review</button></div>')
           : '<p class="request-note">Select a request to review space clearance.</p>') +
         '</aside></div></section></div>';
     }
@@ -5402,10 +6641,10 @@
       const roomSel = $('#ops-room-select');
       if (roomSel && roomSel.value) v.zone = roomSel.value;
       v.opsApproval = decision;
-      if (decision === 'approved') selected = visitorId = v.id;
+      if (decision === 'approved') selected = visitorId = guestVisitorId = v.id;
       save(); render();
       announce(decision === 'approved'
-        ? (v.state === 0 ? 'Room approved — visitor can now complete pre-check' : 'Room booking approved')
+        ? (v.state === 0 ? 'Room approved. Visitor can now complete pre-check.' : 'Room booking approved')
         : 'Room booking declined');
     }
 
@@ -5419,7 +6658,7 @@
           if (!wrap) return;
           let err = '';
           if (!el.disabled && el.validity && !el.validity.valid) {
-            if (el.validity.valueMissing) err = 'Required — enter a value to continue.';
+            if (el.validity.valueMissing) err = 'Required. Enter a value to continue.';
             else if (el.validity.typeMismatch && el.type === 'email') err = 'Enter a valid work email (e.g. name@company.com).';
             else if (el.validity.rangeUnderflow && el.type === 'date') err = 'Choose today or a future date.';
             else err = el.validationMessage || 'Check this field value.';
@@ -5531,7 +6770,7 @@
       const note = $('#autofill-status');
       if (note) {
         note.hidden = false;
-        note.innerHTML = 'Copied previous visit details: <strong>' + esc(match.purpose) + '</strong> · ' + esc(match.zone) + ' · Host: ' + esc(match.host || t.host) + ' — review before submitting.';
+        note.innerHTML = 'Copied previous visit details: <strong>' + esc(match.purpose) + '</strong> · ' + esc(match.zone) + ' · Host: ' + esc(match.host || t.host) + '. Review before submitting.';
       }
     }
 
@@ -5620,76 +6859,200 @@
       const t = currentTenant();
       const p = plantById(t, v.plantId);
       const gateLabel = v.gate || p.gates[0];
+      const [gateNum, gateSub] = gateLabel.split(' · ');
+      const hostName = v.host || t.host;
+
       if (v.opsApproval !== 'approved') {
-        return '<section class="phone">' +
-          '<div class="col-header-row"><span class="cap">' + esc(t.company) + '</span><span class="id-badge">' + v.id + '</span></div>' +
-          '<h1>' + (v.opsApproval === 'declined' ? 'Visit hold' : 'Room confirmation pending') + '</h1>' +
-          '<div class="phone-hero"><div><span class="cap">Host: ' + esc(v.host || t.host) + '</span><strong>' + v.time + '</strong><p>' + range(v) + ' · ' + esc(v.zone) + '</p></div>' + stateGlyph(0) + '</div>' +
-          '<div class="ops-banner ' + (v.opsApproval === 'declined' ? 'is-bad' : '') + '"><strong>' + (v.opsApproval === 'declined' ? 'Room booking declined' : 'Pending room confirmation') + '</strong>' +
-          '<p>' + esc(nextStepFor(v, 'guest')) + '</p></div>' +
-          '<details class="visit-fold" open><summary>Visit details</summary>' + facts(v) + '</details></section>';
-      }
-      if (['pending', 'declined'].includes(v.reply)) return rsvpInner(v);
-      let action = '';
-      if (v.state === 0) {
-        action = '<div class="phone-hero"><div><span class="cap">Scheduled arrival · IST</span><strong>' + v.time + '</strong><p>' + range(v) + ' · ' + esc(gateLabel) + '</p></div>' + stateGlyph(0) + '</div>' +
-          '<p class="request-note" style="margin:0 0 10px;">Complete your pre-check to get your pass.</p>' +
-          '<form onsubmit="confirmVisit(event)"><div class="cap" style="margin-bottom:8px;">Before you arrive</div>' +
-          (v.nda ? '<label class="check"><input type="checkbox" required>I agree to keep plant drawings and processes confidential.</label>' : '') +
-          (v.ppe ? '<label class="check"><input type="checkbox" required>I will wear safety shoes and stay with my host on the shop floor.</label>' : '') +
-          '<button class="pill-btn accent full" style="height:40px;margin-top:10px;">Confirm &amp; issue gate pass →</button></form>';
-      } else if (v.state === 1) {
-        const gateNumMatch = gateLabel.match(/Gate\s+([A-Za-z0-9]+)/i);
-        const gateCode = gateNumMatch ? gateNumMatch[1] : '01';
-        const gateSub = gateLabel.split(' · ')[1] || p.name;
-        action = '<article class="pass-ticket">' +
-          '<div class="pass-route">' +
-            '<div class="pass-route-col"><strong>' + esc(t.short || p.code) + '</strong><span>' + esc(v.org) + '</span></div>' +
-            '<div class="pass-route-mid"><span class="pass-route-line">▸</span><span>Email pass</span></div>' +
-            '<div class="pass-route-col is-right"><strong>GATE ' + esc(gateCode) + '</strong><span>' + esc(gateSub) + '</span></div>' +
-          '</div>' +
-          '<div class="pass-strip">' +
-            '<div class="pass-strip-cell"><span>Arrival</span><strong>' + esc(v.time) + '</strong></div>' +
-            '<div class="pass-strip-cell"><span>Zone</span><strong>' + esc(v.zone.split(' ')[0]) + '</strong></div>' +
-            '<div class="pass-strip-cell"><span>Pass ID</span><strong>' + esc(v.id) + '</strong></div>' +
-            '<div class="pass-strip-cell"><span>Status</span><strong>Ready</strong></div>' +
-          '</div>' +
-          '<div class="pass-meta-row">' +
-            '<div><span>Visitor</span><strong>' + esc(v.name) + '</strong></div>' +
-            '<div><span>Host</span><strong>' + esc(v.host || t.host) + '</strong></div>' +
-            '<div><span>Purpose</span><strong>' + esc(v.purpose) + '</strong></div>' +
-          '</div>' +
-          '<div class="pass-perf"></div>' +
-          '<div class="pass-qr-foot"><div class="qr-well">' + qr(v.id) + '</div>' +
-          '<p>Bring photo ID · Present QR at ' + esc(gateLabel) + '</p></div></article>';
-      } else {
-        const last = v.entries?.at(-1);
-        const disc = v.state === 3 && hasDiscrepancy(v);
-        action = '<div class="phone-hero"><div><span class="cap">Visit status</span><h2>' + esc(labelFor(v)) + '</h2><p>' + esc(nextStepFor(v, 'guest')) + '</p></div>' + stateGlyph(v.state) + '</div>' +
-          (disc && last?.note ? '<div class="ops-banner is-warn" style="margin-top:10px;"><strong>Recorded item exception</strong><p>' + esc(last.note) + '</p></div>' : '');
+        return '<div class="mail-action-box">' +
+          '<h3>' + (v.opsApproval === 'declined' ? 'Room booking unavailable' : 'Waiting for room confirmation') + '</h3>' +
+          '<p>' + esc(nextStepFor(v, 'guest')) + '</p>' +
+        '</div>';
       }
 
-      return '<section class="phone">' +
-        (v.state === 1
-          ? '<div style="margin:-14px -14px 12px;padding:12px 14px;background:#14181f;color:#ffffff;display:flex;align-items:center;justify-content:space-between;">' +
-              '<div><strong style="display:block;font-size:14px;font-weight:600;line-height:1.2;">Mailbox</strong><small style="font-size:11px;color:#94a3b8;">Welcome back, ' + esc(v.name.split(' ')[0]) + '</small></div>' +
-              '<span style="width:28px;height:28px;border-radius:50%;background:#E84C22;color:#ffffff;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;">' + esc(initials(v)) + '</span>' +
+      if (['pending', 'declined'].includes(v.reply)) return rsvpInner(v);
+
+      if (v.state === 1) {
+        return '<article class="wallet-pass" aria-label="Gate QR pass">' +
+          '<div class="wallet-top">' +
+            '<div class="wallet-header">' +
+              '<span class="wallet-site">' + esc(p.name) + '</span>' +
+              '<span class="wallet-state">' + esc(v.id) + '</span>' +
             '</div>' +
-            '<div style="margin-bottom:10px;"><span style="display:block;font-size:10.5px;color:#64748b;font-weight:500;">Invitation email</span>' +
-            '<h1 style="margin:2px 0 0;font-size:20px;line-height:1.15;">Your entry pass <span style="color:#64748b;font-weight:500;">is ready</span></h1></div>'
-          : '<div class="col-header-row"><span class="cap">' + esc(t.company) + '</span><span class="id-badge">' + readable(v.date) + '</span></div>' +
-            '<h1>' + (v.state === 0 ? 'Pre-check-in' : v.state === 2 ? 'Checked in' : 'Visit complete') + '</h1>') +
-        action +
-        (v.state === 1 ? '' : '<details class="visit-fold" ' + (v.state >= 2 ? 'open' : '') + '><summary>Visit details</summary>' +
-        '<div style="padding-bottom:8px;"><strong>' + esc(v.name) + '</strong><br><small style="color:var(--muted);">' + esc(v.org) + '</small></div>' +
-        facts(v) + '</details>') + '</section>';
+            '<div class="wallet-hero-row">' +
+              '<div class="wallet-time-block">' +
+                '<div class="wallet-time">' + esc(v.time) + '<small>IST</small></div>' +
+                '<span class="wallet-date">' + esc((v.date === today ? 'Today · ' : '') + shortReadable(v.date)) + '</span>' +
+              '</div>' +
+              '<div class="wallet-gate-block">' +
+                '<strong>' + esc(gateNum || gateLabel) + '</strong>' +
+                (gateSub ? '<span>' + esc(gateSub) + '</span>' : '') +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="wallet-perf" aria-hidden="true"></div>' +
+          '<div class="wallet-qr-section">' +
+            '<div class="wallet-qr-well">' +
+              qr(v.id) +
+              (__isScanDemo ? '<div class="wallet-scan-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="wallet-scan-hud" aria-hidden="true"><div class="wallet-scan-beam"></div></div>' : '') +
+            '</div>' +
+            (__isScanDemo
+              ? '<span class="wallet-scan-status">Scanning at ' + esc(gateNum || 'Gate 01') + '</span>'
+              : '<span class="wallet-ref">Present with photo ID</span>') +
+          '</div>' +
+          '<div class="wallet-foot">' +
+            '<div class="wallet-cell"><span>Visitor</span><strong>' + esc(v.name) + '</strong></div>' +
+            '<div class="wallet-cell"><span>Zone</span><strong>' + esc(v.zone) + '</strong></div>' +
+            '<div class="wallet-cell"><span>Host</span><strong>' + esc(hostName) + '</strong></div>' +
+          '</div>' +
+        '</article>';
+      }
+
+      if (v.state === 0) {
+        return '<form class="mail-action-box" onsubmit="confirmVisit(event)">' +
+          '<h3>Before you arrive</h3>' +
+          '<p>Confirm these site guidelines to unlock your QR gate pass.</p>' +
+          (v.nda ? '<label class="mail-check"><input type="checkbox" required><span>I agree to keep plant drawings and processes confidential.</span></label>' : '') +
+          (v.ppe ? '<label class="mail-check"><input type="checkbox" required><span>I will wear safety footwear and stay with my host in production areas.</span></label>' : '') +
+          '<div class="mail-btn-group"><button type="submit" class="mail-cta primary">Confirm &amp; get gate pass</button></div>' +
+        '</form>';
+      }
+
+      const last = v.entries?.at(-1);
+      const disc = v.state === 3 && hasDiscrepancy(v);
+      return '<div class="mail-action-box">' +
+        '<h3>' + esc(labelFor(v)) + '</h3>' +
+        '<p>' + esc(nextStepFor(v, 'guest')) + '</p>' +
+        (disc && last?.note ? '<p style="color:#b45309;font-weight:500;">Exit note: ' + esc(last.note) + '</p>' : '') +
+      '</div>';
+    }
+
+    function visitorEmailView() {
+      const t = currentTenant();
+      const tVisits = sorted();
+      const v = tVisits.find(x => x.id === guestVisitorId) || tVisits[0];
+      if (!v) return '<div class="visitor-email-stage"><article class="mail-client-shell"><div class="mail-canvas"><p class="mail-hero-lead">No visitor invitation found.</p></div></article></div>';
+      guestVisitorId = v.id;
+      visitorId = v.id;
+      const p = plantById(t, v.plantId);
+      const gateLabel = v.gate || p.gates[0];
+      const gateShort = gateLabel.split(' · ')[0];
+      const hostName = v.host || t.host;
+      const hostEmp = t.employees.find(e => e.name === hostName) || t.employees[0];
+      const firstName = v.name.split(' ')[0];
+      const visitorEmail = v.email || 'visitor@company.com';
+
+      let subject = 'Gate pass · ' + p.name;
+      let heroStart = 'Hi ' + firstName + ',';
+      let lead = hostName + ' is expecting you for ' + v.purpose.toLowerCase() + '. Present this pass with photo ID at ' + gateShort + '.';
+
+      if (v.opsApproval === 'pending') {
+        subject = 'Visit scheduled: awaiting room confirmation · ' + p.name;
+        heroStart = 'Hi ' + firstName + ',';
+        lead = hostName + ' scheduled your visit for ' + v.purpose.toLowerCase() + '. Your QR gate pass will arrive once the room is confirmed.';
+      } else if (v.opsApproval === 'declined') {
+        subject = 'Visit update: room unavailable · ' + p.name;
+        heroStart = 'Hi ' + firstName + ',';
+        lead = 'Your scheduled room wasn’t available for this slot. ' + hostName + ' will follow up shortly with a new room or time.';
+      } else if (v.reply === 'pending') {
+        subject = 'Invitation: Visit with ' + hostName + ' · ' + shortReadable(v.date);
+        heroStart = 'Hi ' + firstName + ',';
+        lead = hostName + ' invited you to ' + p.name + ' for ' + v.purpose.toLowerCase() + '. Confirm below to unlock your gate pass.';
+      } else if (v.reply === 'declined') {
+        subject = 'Invitation declined · ' + p.name;
+        heroStart = 'Hi ' + firstName + ',';
+        lead = 'We let ' + hostName + ' know you won’t be able to make it. Reply to this email anytime to pick a new date.';
+      } else if (v.state === 0) {
+        subject = 'Pre-check required · ' + p.name;
+        heroStart = 'Hi ' + firstName + ',';
+        lead = 'Your room is confirmed with ' + hostName + '. Complete the brief pre-check below to receive your QR gate pass.';
+      } else if (v.state === 2) {
+        subject = 'Checked in at ' + gateShort + ' · ' + p.name;
+        heroStart = 'Welcome on site, ' + firstName + '.';
+        lead = 'You checked in at ' + gateShort + '. Please check out at the same gate desk when you wrap up with ' + hostName + '.';
+      } else if (v.state === 3) {
+        subject = 'Visit receipt · ' + p.name;
+        heroStart = 'Thanks for visiting, ' + firstName + '.';
+        lead = 'Your check-out at ' + gateShort + ' is complete. We hope your ' + v.purpose.toLowerCase() + ' with ' + hostName + ' went well.';
+      }
+
+      const bringText = ['Photo ID', v.nda ? 'NDA signed' : '', v.ppe ? 'Safety footwear' : ''].filter(Boolean).join(' · ');
+      const backChev = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
+      const navArrows = '<span class="mail-nav-arrows" aria-hidden="true">' +
+        '<svg class="is-muted" viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></svg>' +
+        '<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>' +
+      '</span>';
+
+      const iosStatusBar = __isPhoneEmbed
+        ? '<div class="ios-status-bar" aria-hidden="true">' +
+            '<span class="ios-status-time">9:41</span>' +
+            '<span class="ios-dynamic-island"></span>' +
+            '<span class="ios-status-icons">' +
+              '<svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="0.8"/><rect x="4.5" y="5" width="3" height="6" rx="0.8"/><rect x="9" y="2.5" width="3" height="8.5" rx="0.8"/><rect x="13.5" y="0" width="3" height="11" rx="0.8"/></svg>' +
+              '<svg width="15" height="11" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.2a9.5 9.5 0 0 1 13 0"/><path d="M4.2 7a5.6 5.6 0 0 1 7.6 0"/><circle cx="8" cy="10.2" r="1.2" fill="currentColor" stroke="none"/></svg>' +
+              '<svg width="24" height="11" viewBox="0 0 25 12" fill="none"><rect x="0.75" y="0.75" width="20.5" height="10.5" rx="3" stroke="currentColor" stroke-width="1.2" opacity="0.4"/><rect x="2.5" y="2.5" width="16.5" height="7" rx="1.6" fill="currentColor"/><path d="M23 4.2v3.6a1.4 1.4 0 0 0 0-3.6Z" fill="currentColor" opacity="0.45"/></svg>' +
+            '</span>' +
+          '</div>'
+        : '';
+      const iosMailToolbar = __isPhoneEmbed
+        ? '<div class="ios-mail-toolbar" aria-hidden="true">' +
+            '<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/></svg>' +
+            '<svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>' +
+            '<svg viewBox="0 0 24 24"><path d="M9 14l-5-5 5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>' +
+            '<svg viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>' +
+            '<svg viewBox="0 0 24 24"><path d="M11 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>' +
+          '</div>'
+        : '';
+      const iosHomeBar = __isPhoneEmbed ? '<div class="ios-home-bar" aria-hidden="true"><span></span></div>' : '';
+
+      return '<div class="visitor-email-stage">' +
+        '<article class="mail-client-shell" aria-label="Visitor invitation email">' +
+          iosStatusBar +
+          '<div class="mail-nav-bar">' +
+            '<span class="mail-back-cue">' + backChev + 'Inbox</span>' +
+            (__isPhoneEmbed ? navArrows : '<span class="mail-inbox-addr">' + esc(visitorEmail) + '</span>') +
+          '</div>' +
+          '<header class="mail-envelope-head">' +
+            '<div class="mail-sender-row">' +
+              '<div class="mail-sender-left">' +
+                '<span class="mail-sender-avatar" aria-hidden="true">' + esc(initials(hostName)) + '</span>' +
+                '<div class="mail-sender-meta">' +
+                  '<strong>' + esc(hostName) + '</strong>' +
+                  '<small>To: ' + esc(v.name) + ' · ' + esc(v.org) + '</small>' +
+                '</div>' +
+              '</div>' +
+              '<span class="mail-sent-time">' + esc(v.date === today ? '9:38 AM' : shortReadable(v.date)) + '</span>' +
+            '</div>' +
+            '<h1 class="mail-subject">' + esc(subject) + '</h1>' +
+          '</header>' +
+          '<div class="mail-canvas">' +
+            '<div class="mail-hero">' +
+              '<p class="mail-hero-lead">' + esc(heroStart + ' ' + lead) + '</p>' +
+            '</div>' +
+            visitorBody(v) +
+            '<div class="mail-details">' +
+              '<div class="mail-detail-row"><span class="mail-detail-k">Bring</span><span class="mail-detail-v">' + esc(bringText) + '</span></div>' +
+              '<div class="mail-detail-row"><span class="mail-detail-k">Meeting</span><span class="mail-detail-v">' + esc(v.purpose + ' · ' + v.zone) + '</span></div>' +
+            '</div>' +
+          '</div>' +
+          '<footer class="mail-footer">' +
+            'Running late or need to reschedule? Simply reply to this email to reach <strong>' + esc(hostName) + '</strong>' + (hostEmp?.email ? ' (' + esc(hostEmp.email) + ')' : '') + '.' +
+          '</footer>' +
+          iosMailToolbar +
+          iosHomeBar +
+        '</article>' +
+      '</div>';
     }
 
     function visitor() {
-      const t = currentTenant();
-      const v = get(visitorId);
-      const p = plantById(t, v.plantId);
-      return '<div class="phone-stage"><div class="phone-frame"><div class="phone-dark-bar"><img src="assets/nordic-one-logo.png" alt="NordicONE" class="phone-brand-logo"><small>' + esc(p.code) + '</small></div>' + visitorBody(v) + '</div></div>';
+      return visitorEmailView();
+    }
+
+    function onEmployeeSearch(input) {
+      const pos = input.selectionStart ?? input.value.length;
+      query = input.value;
+      render();
+      const el = $('#emp-search');
+      if (el) { el.focus(); el.setSelectionRange(pos, pos); }
     }
 
     function employee() {
@@ -5698,65 +7061,74 @@
       activeEmpId = emp.id;
       const empPlant = plantById(t, emp.plantId);
       const q = (query || '').trim().toLowerCase();
-      const matchQ = x => !q || (x.name + ' ' + x.org + ' ' + x.id + ' ' + (x.zone || '')).toLowerCase().includes(q);
-      const myVisits = sorted().filter(v => v.host === emp.name && matchQ(v));
+      const matchQ = x => !q || (x.name + ' ' + x.org + ' ' + (x.zone || '') + ' ' + (x.purpose || '')).toLowerCase().includes(q);
+      const allMyVisits = sorted().filter(v => v.host === emp.name && matchQ(v));
+      const myVisits = allMyVisits.filter(v => within(v, registerDay));
       const myReqs = requests.filter(r => r.tenant === activeTenantId && r.host === emp.name && matchQ(r));
-      const onSiteGuest = myVisits.find(v => v.state === 2);
-      const activeV = myVisits.find(x => x.id === selected) || myVisits[0];
-      if (empTab === 'visits' && activeV) selected = activeV.id;
+      const opsList = allMyVisits.slice().sort((a, b) => {
+        const rank = x => x.opsApproval === 'pending' ? 0 : x.opsApproval === 'declined' ? 2 : 1;
+        return rank(a) - rank(b) || a.time.localeCompare(b.time);
+      });
+      const activeList = empTab === 'ops' ? opsList : myVisits;
+      const activeV = activeList.find(x => x.id === selected) || activeList[0];
+      if ((empTab === 'visits' || empTab === 'ops') && activeV) selected = activeV.id;
       const activeR = myReqs.find(x => x.id === reviewId) || myReqs[0];
       if (empTab === 'requests' && activeR) reviewId = activeR.id;
+
+      const pageTitle = empTab === 'requests' ? 'Inbound Requests' : empTab === 'ops' ? 'Room Clearances' : 'My Visitors';
 
       let leftHtml = '', rightHtml = '';
       if (empTab === 'ops') {
         const opsLead = spaceOpsContact(t);
-        const stepFor = x => x.state >= 2 ? 4 : x.opsApproval === 'approved' ? 3 : 2;
-        leftHtml = '<div class="col-header-row"><div class="col-heading-tabs"><span class="col-heading-title">Room &amp; Space Ops status</span><span class="col-heading-sub">' + myVisits.filter(v => v.opsApproval === 'pending').length + ' pending</span></div><span class="col-meta-tag">Pipeline · Zone</span></div>' +
-          '<div class="pill-list" style="gap:10px;">' +
-          (myVisits.map(v => {
-            const st = stepFor(v), pct = st === 4 ? 100 : st === 3 ? 68 : 34, ok = v.opsApproval === 'approved';
-            const pObj = plantById(t, v.plantId);
-            return '<button type="button" class="pipeline-card ' + (activeV && v.id === activeV.id ? 'active' : '') + '" onclick="selected=\'' + v.id + '\';tabletDetailOpen=true;render()">' +
-              '<div class="pipeline-meta"><span>' + esc(pObj.code) + '</span><span>|</span><span>' + esc(v.gate || pObj.gates[0]) + '</span><span>|</span><span>' + esc(v.time) + '</span><span>|</span><span>' + esc(v.id) + '</span></div>' +
-              '<div class="pipeline-main"><span class="pipeline-id">' + esc(v.name.split(' ')[0]) + ' <span class="pipeline-step-badge">' + st + '</span></span>' +
-              '<div class="pipeline-track"><span class="pipeline-track-fill ' + (ok ? 'is-ok' : '') + '" style="width:' + pct + '%"></span><span class="pipeline-track-dot ' + (ok ? 'is-ok' : '') + '" style="left:' + pct + '%"></span></div>' +
-              '<span class="pipeline-zone">' + esc(v.zone) + '</span></div>' +
-              '<div class="pipeline-foot"><span>' + esc(v.name) + ' · ' + esc(v.org) + '</span><span>' + esc(labelFor(v)) + '</span></div></button>';
-          }).join('') || '<p class="request-note">No room requests submitted yet.</p>') +
+        const pendingCnt = opsList.filter(v => v.opsApproval === 'pending').length;
+        leftHtml = '<div class="col-header-row"><div class="col-heading-tabs"><span class="col-heading-title">Room &amp; Space Ops status</span><span class="col-heading-sub">' + pendingCnt + ' pending · ' + opsList.length + ' total</span></div><span class="col-meta-tag">Arrival · Status</span></div>' +
+          statusLegend(opsList) +
+          '<div class="pill-list">' +
+          (opsList.map(v => '<button type="button" class="visit-pill-row ' + (activeV && v.id === activeV.id ? 'active' : '') + '" onclick="selected=\'' + v.id + '\';tabletDetailOpen=true;render()">' +
+            '<div class="row-main"><div class="row-avatar">' + esc(initials(v)) + '</div><div class="row-text"><strong>' + esc(v.name) + '</strong><small>' + esc(v.zone) + ' · ' + esc(v.org) + '</small></div></div>' +
+            '<div class="row-right"><span class="row-time">' + v.time + '</span>' + statusDot(v) + '</div></button>').join('') || '<p class="request-note">No room requests submitted yet.</p>') +
           '</div>';
-        rightHtml = activeV ? '<div class="record-top"><span class="cap">Space Ops notification</span><span class="id-badge">' + activeV.id + '</span></div>' +
+        rightHtml = activeV ? '<div class="record-top"><span class="cap">Room clearance</span>' + status(activeV) + '</div>' +
+          '<div class="profile"><div class="initials">' + esc(initials(activeV)) + '</div><div><h2>' + esc(activeV.name) + '</h2><p>' + esc(activeV.org) + '</p></div></div>' +
           '<div class="ops-banner ' + (activeV.opsApproval === 'approved' ? 'is-ok' : activeV.opsApproval === 'declined' ? 'is-bad' : '') + '">' +
-          '<strong>' + (activeV.opsApproval === 'approved' ? '✓ Room approved by ' + esc(opsLead.name) : activeV.opsApproval === 'declined' ? 'Room booking declined' : 'Notified ' + esc(opsLead.name) + ' (' + esc(opsLead.email) + ')') + '</strong>' +
+          '<strong>' + (activeV.opsApproval === 'approved' ? 'Room cleared by ' + esc(opsLead.name) : activeV.opsApproval === 'declined' ? 'Room booking declined' : 'Awaiting clearance from ' + esc(opsLead.name)) + '</strong>' +
           '<p>' + esc(nextStepFor(activeV, 'staff')) + '</p></div>' +
-          facts(activeV) + checks(activeV) : '<p class="request-note">Select an invite.</p>';
+          facts(activeV) +
+          '<details class="visit-fold"><summary>Visit timeline</summary>' + visitTimeline(activeV) + '</details>' : '<p class="request-note">Select a visit to check clearance status.</p>';
       } else if (empTab === 'requests') {
-        leftHtml = '<div class="col-header-row"><div class="col-heading-tabs"><span class="col-heading-title">Inbound requests for ' + esc(emp.name) + '</span><span class="col-heading-sub">' + myReqs.length + ' total</span></div></div>' +
+        leftHtml = '<div class="col-header-row"><div class="col-heading-tabs"><span class="col-heading-title">Inbound requests</span><span class="col-heading-sub">' + myReqs.length + ' total</span></div></div>' +
           '<div class="pill-list">' +
           (myReqs.map(x => '<button type="button" class="visit-pill-row ' + (activeR && x.id === activeR.id ? 'active' : '') + '" onclick="reviewId=\'' + x.id + '\';tabletDetailOpen=true;render()">' +
             '<div class="row-main"><div class="row-avatar">' + esc(initials(x)) + '</div><div class="row-text"><strong>' + esc(x.name) + '</strong><small>' + esc(x.org) + ' · ' + esc(requestStatusFor(x, 'staff')) + '</small></div></div>' +
-            '<div class="row-right"><span class="row-time">' + x.time + '</span><span class="status-chip ' + (x.stage === 'approved' ? 'st-2' : x.stage === 'declined' ? 'st-declined' : 'st-0') + '">' + esc(requestLabels[x.stage]) + '</span></div></button>').join('') || '<p class="request-note">No inbound requests assigned to ' + esc(emp.name) + '.</p>') +
+            '<div class="row-right"><span class="row-time">' + x.time + '</span><span class="status-dot-only" title="' + esc(requestLabels[x.stage]) + '"><i class="dot ' + (x.stage === 'approved' ? 'green' : x.stage === 'declined' ? 'red' : 'orange') + '"></i></span></div></button>').join('') || '<p class="request-note">No inbound requests assigned to ' + esc(emp.name) + '.</p>') +
           '</div>';
-        rightHtml = activeR ? '<div class="record-top"><span class="cap">Host decision</span><span class="id-badge">' + activeR.id + '</span></div>' +
+        rightHtml = activeR ? '<div class="record-top"><span class="cap">Host decision</span><span class="status-chip ' + (activeR.stage === 'approved' ? 'st-2' : activeR.stage === 'declined' ? 'st-declined' : 'st-0') + '"><i class="dot ' + (activeR.stage === 'approved' ? 'green' : activeR.stage === 'declined' ? 'red' : 'orange') + '"></i>' + esc(requestLabels[activeR.stage]) + '</span></div>' +
           '<div class="profile"><div class="initials">' + esc(initials(activeR)) + '</div><div><h2>' + esc(activeR.name) + '</h2><p>' + esc(activeR.org) + '</p></div></div>' +
-          '<dl class="facts"><div><dt>Date</dt><dd>' + esc(requestRange(activeR)) + ' · ' + esc(activeR.proposedTime || activeR.time) + '</dd></div><div><dt>Purpose</dt><dd>' + esc(activeR.purpose) + '</dd></div></dl>' +
-          (activeR.stage === 'pending' ? accessSettings(activeR) + '<button class="pill-btn dark full" style="height:36px;" onclick="hostDecision(\'approve\')">Approve &amp; send to Room Ops</button><div class="choices"><button class="pill-btn" onclick="suggestTime()">Suggest time</button><button class="pill-btn" onclick="hostDecision(\'decline\')">Decline</button></div>' : '<div class="ops-banner"><strong>' + esc(requestLabels[activeR.stage]) + '</strong><p>' + esc(requestStatusFor(activeR, 'staff')) + '</p></div>') : '<p class="request-note">Select a request.</p>';
+          '<div class="crm-kv-list">' +
+          crmRow('calendar', 'Date', esc(requestRange(activeR) + ' · ' + (activeR.proposedTime || activeR.time) + ' IST')) +
+          crmRow('grid', 'Purpose', esc(activeR.purpose)) +
+          '</div>' +
+          (activeR.stage === 'pending' ? accessSettings(activeR) + '<button class="pill-btn dark full" style="height:38px;" onclick="hostDecision(\'approve\')">Approve &amp; send to Room Ops</button><div class="choices"><button class="pill-btn" onclick="suggestTime()">Suggest time</button><button class="pill-btn" onclick="hostDecision(\'decline\')">Decline</button></div>' : '<div class="ops-banner"><strong>' + esc(requestLabels[activeR.stage]) + '</strong><p>' + esc(requestStatusFor(activeR, 'staff')) + '</p></div>') : '<p class="request-note">Select a request.</p>';
       } else {
-        leftHtml = '<div class="col-header-row"><div class="col-heading-tabs"><span class="col-heading-title">My invited &amp; scheduled guests</span><span class="col-heading-sub">' + myVisits.length + ' visitors</span></div><span class="col-meta-tag">Room · Status</span></div>' +
+        leftHtml = '<div class="col-header-row"><div class="col-heading-tabs"><span class="col-heading-title">Invited &amp; scheduled guests</span><span class="col-heading-sub">' + myVisits.length + (myVisits.length === 1 ? ' visitor' : ' visitors') + '</span></div><span class="col-meta-tag">Arrival · Status</span></div>' +
+          statusLegend(myVisits) +
           '<div class="pill-list">' +
           (myVisits.map(v => '<button type="button" class="visit-pill-row ' + (activeV && v.id === activeV.id ? 'active' : '') + '" onclick="selected=\'' + v.id + '\';tabletDetailOpen=true;render()">' +
             '<div class="row-main"><div class="row-avatar">' + esc(initials(v)) + '</div><div class="row-text"><strong>' + esc(v.name) + '</strong><small>' + esc(v.org) + ' · ' + esc(v.zone) + '</small></div></div>' +
-            '<div class="row-right"><span class="row-time">' + v.time + '</span>' + status(v) + '</div></button>').join('') || '<p class="request-note">No visitors scheduled under ' + esc(emp.name) + ' yet.</p>') +
+            '<div class="row-right"><span class="row-time">' + v.time + '</span>' + statusDot(v) + '</div></button>').join('') ||
+            '<div class="setup-box" style="text-align:center;padding:24px 16px;"><p class="request-note" style="margin:0 0 10px;">No guests scheduled for ' + esc(shortReadable(registerDay)) + '.</p>' +
+            (registerDay !== today ? '<button type="button" class="pill-btn dark" onclick="changeDay(today)">Jump to today</button>' : '') + '</div>') +
           '</div>';
-        rightHtml = activeV ? record(activeV) + (activeV.state < 2 && activeV.reply !== 'declined' ? '<div class="action-stack" style="margin-top:10px;"><button type="button" class="pill-btn" style="color:var(--red-ink);border-color:var(--red-line);" onclick="cancelInvite(\'' + activeV.id + '\')">Withdraw invitation</button></div>' : '') : '<p class="request-note">Invite a visitor to get started.</p>';
+        rightHtml = activeV ? record(activeV) + (activeV.state < 2 && activeV.reply !== 'declined' ? '<div class="action-stack"><button type="button" class="pill-btn" style="color:var(--red-ink);border-color:var(--red-line);" onclick="cancelInvite(\'' + activeV.id + '\')">Withdraw invitation</button></div>' : '') : '<p class="request-note">Invite a visitor or choose another date.</p>';
       }
 
-      return '<div class="app-window">' + companyDock() + rail('employee') + '<section class="workspace-sheet">' +
+      return '<div class="app-window">' + rail('employee') + '<section class="workspace-sheet">' +
         '<header class="sheet-header">' +
-        '<div class="sheet-title-wrap"><h1 class="sheet-title">Welcome, ' + esc(emp.name.split(' ')[0]) + '</h1><span class="sheet-tenant-tag">' + esc(emp.role) + ' · ' + esc(empPlant.name) + '</span></div>' +
-        '<div class="sheet-actions"><button type="button" class="pill-btn dark" onclick="invite(\'' + esc(emp.name) + '\')">＋ Invite visitor</button></div>' +
+        '<div class="sheet-title-wrap"><h1 class="sheet-title">' + pageTitle + '</h1><span class="sheet-tenant-tag">' + esc(emp.name) + ' · ' + esc(empPlant.name) + '</span></div>' +
+        '<div class="sheet-actions"><button type="button" class="pill-btn dark" onclick="invite(\'' + esc(emp.name) + '\')">Invite visitor</button></div>' +
         '</header>' +
         '<div class="toolbar-row"><div class="toolbar-pills">' + dateControl() + '</div>' +
-        '<label class="search-pill">' + icon('search') + '<input type="search" aria-label="Search visitors" placeholder="Find visitor or ID" value="' + esc(query) + '" oninput="query=this.value;render()"></label>' +
+        '<label class="search-pill">' + icon('search') + '<input id="emp-search" type="search" aria-label="Search visitors" placeholder="Search visitor, company, or room" value="' + esc(query) + '" oninput="onEmployeeSearch(this)"></label>' +
         '</div>' +
         '<div class="sheet-split has-tablet-nav ' + (tabletDetailOpen ? 'is-detail-open' : '') + '" style="border-top:1px solid var(--line);">' +
         '<div class="split-col-left">' + leftHtml + '</div>' +
@@ -5782,44 +7154,7 @@
     }
 
     function guestPortal() {
-      const t = currentTenant();
-      const tVisits = sorted();
-      const v = tVisits.find(x => x.id === visitorId) || tVisits[0];
-      if (v && guestPortalTab === 'pass') visitorId = v.id;
-      const p = v ? plantById(t, v.plantId) : t.plants[0];
-      const myVisits = v ? tVisits.filter(x => x.name === v.name) : [];
-      const myGuestReqs = requests.filter(r => r.tenant === activeTenantId && (r.id === guestRequestId || (v && r.name === v.name)) && r.stage !== 'approved');
-
-      return '<div class="app-window">' + companyDock() + rail('guest') + '<section class="workspace-sheet">' +
-        '<header class="sheet-header">' +
-        '<div class="sheet-title-wrap"><h1 class="sheet-title">' + (v ? 'Welcome, ' + esc(v.name.split(' ')[0]) : 'Welcome') + '</h1><span class="sheet-tenant-tag">' + esc(v ? v.org : t.company) + '</span></div>' +
-        '<div class="sheet-actions"><button type="button" class="pill-btn dark" onclick="guestPortalTab=\'request\';guestRequestId=\'\';render()">＋ Request appointment</button></div>' +
-        '</header>' +
-        '<div class="sheet-split" style="border-top:1px solid var(--line);">' +
-        '<div class="split-col-left">' +
-        '<div class="col-header-row"><div class="col-heading-tabs"><span class="col-heading-title">My scheduled visits</span><span class="col-heading-sub">' + myVisits.length + ' active</span></div><span class="col-meta-tag">Status</span></div>' +
-        '<div class="pill-list">' +
-        (myVisits.map(x => '<button type="button" class="visit-pill-row ' + (guestPortalTab === 'pass' && x.id === v.id ? 'active' : '') + '" onclick="guestPortalTab=\'pass\';visitorId=\'' + x.id + '\';render()">' +
-          '<div class="row-main"><div class="row-avatar">' + esc(initials(x)) + '</div><div class="row-text"><strong>' + esc(x.purpose) + '</strong><small>' + esc(x.zone) + ' · Host: ' + esc(x.host || t.host) + '</small></div></div>' +
-          '<div class="row-right"><span class="row-time">' + x.time + '</span>' + status(x) + '</div></button>').join('') || '<p class="request-note">No upcoming visits under your account yet.</p>') +
-        myGuestReqs.map(r => '<button type="button" class="visit-pill-row ' + (guestPortalTab === 'request' && guestRequestId === r.id ? 'active' : '') + '" onclick="guestPortalTab=\'request\';guestRequestId=\'' + r.id + '\';render()">' +
-          '<div class="row-main"><div class="row-avatar">' + esc(initials(r)) + '</div><div class="row-text"><strong>' + esc(r.purpose) + '</strong><small>' + readable(r.date) + ' · ' + esc(requestStatusFor(r, 'guest')) + '</small></div></div>' +
-          '<div class="row-right"><span class="status-chip st-0"><i class="dot orange"></i>' + esc(requestLabels[r.stage]) + '</span></div></button>').join('') +
-        '</div>' +
-        (v ? '<div class="setup-box" style="margin-top:14px;">' +
-          '<span class="cap">Next step</span>' +
-          '<p class="request-note" style="margin:6px 0 8px;color:var(--ink);font-weight:500;">' + esc(nextStepFor(v, 'guest')) + '</p>' +
-          '<div style="margin-top:6px;">' + checks(v) + '</div>' +
-          '<dl class="facts" style="margin-top:8px;">' +
-          '<div><dt>Entry gate</dt><dd>' + esc(p.name + ' · ' + (v.gate || p.gates[0])) + '</dd></div>' +
-          '<div><dt>Requirement</dt><dd>Valid photo ID at ' + esc(v.gate || p.gates[0]) + '</dd></div>' +
-          '</dl></div>' : '') +
-        '</div>' +
-        '<aside class="split-col-right" style="background:#FAFAFB;">' +
-        '<div class="phone-frame is-embedded"><div class="phone-dark-bar"><span>' + esc(t.company) + '</span><small>' + esc(p.code) + '</small></div>' +
-        (guestPortalTab === 'request' ? requestBody() : (v ? visitorBody(v) : '<p class="request-note" style="padding:20px;">No visit selected.</p>')) +
-        '</div></aside>' +
-        '</div></section></div>';
+      return visitorEmailView();
     }
 
     function isOverstay(v) {
@@ -5861,7 +7196,7 @@
             const entryIn = v.entries?.at(-1)?.in;
             const overstay = isOverstay(v);
             return '<div class="crm-muster-row">' +
-              '<div class="crm-muster-left"><div class="row-avatar">' + esc(initials(v)) + '</div><div class="row-text"><strong>' + esc(v.name) + ' <span style="color:#848e9e;font-weight:500;">· ' + esc(v.id) + '</span></strong><small>' + esc(v.org) + ' · ' + esc(v.zone) + ' · ' + esc(v.host || t.host) + '</small></div></div>' +
+              '<div class="crm-muster-left"><div class="row-avatar">' + esc(initials(v)) + '</div><div class="row-text"><strong>' + esc(v.name) + '</strong><small>' + esc(v.org) + ' · ' + esc(v.zone) + ' · Host: ' + esc(v.host || t.host) + '</small></div></div>' +
               '<div class="crm-muster-right"><span class="crm-comp-pill ' + (overstay ? 'is-bad' : 'is-ok') + '">' + esc(entryIn ? clock(entryIn) : v.time) + (overstay ? ' · Overstay' : ' · On site') + '</span></div>' +
               '</div>';
           }).join('') + '</div>'
@@ -5937,11 +7272,8 @@
       if (v) selected = v.id;
 
       const arrCount = scopedVisits.filter(v => within(v, today) && v.state < 2 && v.opsApproval === 'approved' && v.reply !== 'declined').length;
-      const expectedTodayCount = scopedVisits.filter(v => within(v, today) && v.state < 2 && v.reply !== 'declined').length;
-      const pendingRoomCount = Math.max(0, expectedTodayCount - arrCount);
       const siteCount = scopedVisits.filter(v => v.state === 2).length;
       const overstayCount = scopedVisits.filter(v => isOverstay(v)).length;
-      const hostEmp = v ? t.employees.find(e => e.name === (v.host || t.host)) : null;
 
       const gateStatusCls = v
         ? (isOverstay(v) || v.opsApproval === 'declined' || v.reply === 'declined' ? 'is-bad'
@@ -5949,9 +7281,12 @@
             : (v.state === 1 || v.state === 2 || v.state === 3) ? 'is-ok' : '')
         : '';
 
-      return '<div class="app-window">' + companyDock() + rail('gate') + '<section class="workspace-sheet">' +
+      return '<div class="app-window">' + rail('gate') + '<section class="workspace-sheet">' +
         '<header class="sheet-header">' +
-        '<div class="sheet-title-wrap"><h1 class="sheet-title">Gate Console</h1>' +
+        '<div class="sheet-title-wrap">' +
+        (loginRole === 'admin' ? '<button type="button" class="pill-btn" onclick="chooseFilter(0)" style="height:30px;padding:0 12px;">← Register</button>' : '') +
+        '<h1 class="sheet-title">Gate Console</h1>' +
+        '<span class="sheet-tenant-tag">' + esc(activePlant ? activePlant.name : t.company) + '</span>' +
         '<select class="select-pill" aria-label="Active gate" style="height:32px;font-size:12.5px;" onchange="gateGateFilter=this.value;tabletDetailOpen=false;render()">' +
         '<option value="all"' + (gateGateFilter === 'all' ? ' selected' : '') + '>All gates (' + gateChoices.length + ')</option>' +
         gateChoices.map(g => '<option value="' + esc(g) + '"' + (gateGateFilter === g ? ' selected' : '') + '>' + esc(g) + '</option>').join('') +
@@ -5961,9 +7296,9 @@
         '</div></header>' +
         '<div class="gate-primary-dock">' +
         '<button type="button" class="pill-btn dark gate-cta-scan" onclick="scanPass()">' + icon('qr') + 'Scan QR pass</button>' +
-        '<button type="button" class="pill-btn gate-cta-walkin" onclick="logWalkIn()">＋ Log walk-in</button>' +
+        '<button type="button" class="pill-btn gate-cta-walkin" onclick="logWalkIn()">Log walk-in</button>' +
         '<form class="gate-command-lookup" onsubmit="lookup(event)">' +
-        '<label class="search-pill">' + icon('search') + '<input name="q" aria-label="Enter Pass ID or visitor name" required placeholder="Type Pass ID (NV-2403) or visitor name…"></label>' +
+        '<label class="search-pill">' + icon('search') + '<input name="q" aria-label="Search visitor or gate pass" required placeholder="Search visitor name, company, or gate ref…"></label>' +
         '<button class="pill-btn gate-lookup-btn">Find</button>' +
         '</form></div>' +
         '<div class="gate-command-bar">' +
@@ -5971,49 +7306,34 @@
         '<button type="button" class="gate-queue-tab ' + (gateFilter === 'Arrivals' ? 'is-active' : '') + '" onclick="gateFilter=\'Arrivals\';tabletDetailOpen=false;render()">Arrivals <span class="gate-queue-count">' + arrCount + '</span></button>' +
         '<button type="button" class="gate-queue-tab ' + (gateFilter === 'On site' ? 'is-active' : '') + '" onclick="gateFilter=\'On site\';tabletDetailOpen=false;render()">On site <span class="gate-queue-count">' + siteCount + '</span></button>' +
         (overstayCount ? '<button type="button" class="gate-queue-tab is-alert ' + (gateFilter === 'Overstays' ? 'is-active' : '') + '" onclick="gateFilter=\'Overstays\';tabletDetailOpen=false;render()">Overstays <span class="gate-queue-count">' + overstayCount + '</span></button>' : '') +
-        '<button type="button" class="gate-queue-tab ' + (gateFilter === 'History' ? 'is-active' : '') + '" onclick="gateFilter=\'History\';tabletDetailOpen=false;render()">Checked out</button>' +
+        '<button type="button" class="gate-queue-tab ' + (gateFilter === 'Checked out' ? 'is-active' : '') + '" onclick="gateFilter=\'Checked out\';tabletDetailOpen=false;render()">Checked out</button>' +
         '</div></div>' +
         '<div role="status" id="lookupmsg"></div>' +
         '<div class="sheet-split has-tablet-nav ' + (tabletDetailOpen ? 'is-detail-open' : '') + '" style="border-top:1px solid var(--line);">' +
         '<div class="split-col-left">' +
-        '<div class="col-header-row"><div class="col-heading-tabs"><span class="col-heading-title">' + esc(gateFilter) + ' queue</span><span class="col-heading-sub">' + list.length + ' records</span></div><span class="col-meta-tag">Gate · Status</span></div>' +
+        '<div class="col-header-row"><div class="col-heading-tabs"><span class="col-heading-title">' + esc(gateFilter) + ' queue</span><span class="col-heading-sub">' + list.length + ' records</span></div><span class="col-meta-tag">Arrival · Status</span></div>' +
+        statusLegend(list) +
         '<div class="pill-list">' +
         (list.map(x => '<button type="button" id="gate-row-' + x.id + '" class="visit-pill-row ' + (x.id === selected ? 'active' : '') + '" onclick="selectGateRow(\'' + x.id + '\')">' +
-          '<div class="row-main"><div class="row-avatar">' + esc(initials(x)) + '</div><div class="row-text"><strong>' + esc(x.name) + '</strong><small>' + esc(x.org) + ' · ' + esc(gateLabelFor(x)) + '</small></div></div>' +
-          '<div class="row-right"><span class="row-time">' + x.time + '</span>' + (isOverstay(x) ? '<span class="status-chip st-declined">Overstay</span>' : status(x)) + '</div></button>').join('') ||
+          '<div class="row-main"><div class="row-avatar">' + esc(initials(x)) + '</div><div class="row-text"><strong>' + esc(x.name) + '</strong><small>' + esc(x.org) + ' · ' + esc(x.zone) + '</small></div></div>' +
+          '<div class="row-right"><span class="row-time">' + x.time + '</span>' + (isOverstay(x) ? '<span class="status-dot-only" title="Overstay (> 4h)"><i class="dot red"></i></span>' : statusDot(x)) + '</div></button>').join('') ||
           '<div class="setup-box" style="text-align:center;padding:20px 14px;"><p class="request-note" style="margin:0 0 8px;">No visitors in ' + esc(gateFilter.toLowerCase()) + ' for ' + esc(activeGateLabel) + '.</p>' +
           (gateFilter === 'Overstays' ? '<button type="button" class="pill-btn" onclick="gateFilter=\'On site\';render()">View all on-site visitors</button>' : (gateGateFilter !== 'all' || gatePlantFilter !== 'all' ? '<button type="button" class="pill-btn" onclick="gatePlantFilter=\'all\';gateGateFilter=\'all\';render()">Show all plants &amp; gates</button>' : '')) +
           '</div>') +
         '</div></div>' +
         '<aside class="split-col-right gate-record">' +
         '<button type="button" class="pill-btn mobile-back-btn" onclick="closeTabletDetail()">← Back to ' + esc(gateFilter.toLowerCase()) + '</button>' +
-        (v ? '<div class="record-top"><span class="cap">Gate record</span><span class="id-badge">' + v.id + '</span></div>' +
+        (v ? '<div class="record-top"><span class="cap">Gate action</span>' + status(v) + '</div>' +
           '<div class="profile"><div class="initials">' + esc(initials(v)) + '</div><div><h2>' + esc(v.name) + '</h2><p>' + esc(v.org) + ' · ' + esc(v.zone) + '</p></div></div>' +
           (isOverstay(v)
             ? '<div class="gate-status-strip is-bad"><div><strong>Overstay (&gt; 4h policy) · Still on site</strong><p>Contact visitor or host (' + esc(v.host || t.host) + ') to confirm checkout.</p></div></div>'
-            : '<div class="gate-status-strip ' + gateStatusCls + '"><div><strong>' + esc(labelFor(v)) + '</strong><p>' + esc(nextStepFor(v, 'staff')) + '</p></div></div>') +
-          '<div class="crm-seg-wrap" aria-label="Gate check-in steps">' +
-            '<div class="crm-seg-labels">' +
-              '<span class="crm-seg-lbl is-done"><i></i>Pass</span>' +
-              '<span class="crm-seg-lbl ' + (v.state >= 2 ? 'is-done' : 'is-now') + '"><i></i>Photo ID</span>' +
-              '<span class="crm-seg-lbl ' + (v.state >= 2 ? 'is-done' : '') + '"><i></i>Items</span>' +
-              '<span class="crm-seg-lbl ' + (v.state === 3 ? 'is-done' : v.state === 2 ? 'is-now' : '') + '"><i></i>' + (v.state === 3 ? 'Exited' : 'Access') + '</span>' +
-            '</div>' +
-            '<div class="crm-seg-bars">' +
-              '<span class="crm-seg-bar is-done"></span>' +
-              '<span class="crm-seg-bar ' + (v.state >= 2 ? 'is-done' : 'is-now') + '"></span>' +
-              '<span class="crm-seg-bar ' + (v.state >= 2 ? 'is-done' : '') + '"></span>' +
-              '<span class="crm-seg-bar ' + (v.state === 3 ? 'is-done' : v.state === 2 ? 'is-now' : '') + '"></span>' +
-            '</div>' +
-          '</div>' +
+            : '') +
           entryPanel(v) +
-          topTiles(v) +
           '<div class="crm-kv-list">' +
-            (v.phone ? crmRow('users', 'Phone', esc(v.phone)) : '') +
+            crmRow('calendar', 'Scheduled', esc(v.time + ' IST · ' + gateLabelFor(v).split(' · ')[0])) +
             crmRow('users', 'Host / Escort', esc(v.host || t.host)) +
-            crmRow('building', 'Plant', esc(plantById(t, v.plantId).name)) +
+            crmRow('building', 'Entry rules', esc(reqSummary(v))) +
           '</div>' +
-          visitTimeline(v) +
           ledger(v)
           : '<p class="request-note">Select a visitor or scan a pass.</p>') +
         '</aside></div></section></div>';
@@ -6021,94 +7341,92 @@
 
     function setup() {
       const t = currentTenant();
-      let leftHtml = '', rightHtml = '', ctaLabel = '', ctaAction = '';
+      let leftHtml = '', rightHtml = '', ctaLabel = '', ctaAction = '', pageTitle = 'Plants & Gates';
 
       if (setupTab === 'companies') {
-        ctaLabel = '＋ Add company';
+        pageTitle = 'Companies';
+        ctaLabel = 'Add company';
         ctaAction = 'openAddCompanyModal()';
         const c = tenants.find(x => x.id === setupCompanyId) || t;
-        leftHtml = '<div class="col-header-row"><div class="col-heading-tabs"><span class="col-heading-title">Companies</span><span class="col-heading-sub">' + tenants.length + ' active</span></div><span class="col-meta-tag">Plants · Gates</span></div>' +
+        leftHtml = '<div class="col-header-row"><div class="col-heading-tabs"><span class="col-heading-title">Companies</span><span class="col-heading-sub">' + tenants.length + ' configured</span></div><span class="col-meta-tag">Plants · Workspace</span></div>' +
           '<div class="pill-list">' +
           tenants.map(x => '<button type="button" class="visit-pill-row ' + (x.id === c.id ? 'active' : '') + '" onclick="setupCompanyId=\'' + x.id + '\';render()">' +
-            '<div class="row-main"><div class="row-avatar">' + esc(x.short) + '</div><div class="row-text"><strong>' + esc(x.company) + '</strong><small>Admin: ' + esc(x.host) + ' · ' + x.employees.length + ' employees</small></div></div>' +
-            '<div class="row-right"><span class="row-zone-chip">' + x.plants.length + (x.plants.length === 1 ? ' plant' : ' plants') + '</span><span class="status-chip ' + (x.id === activeTenantId ? 'st-2' : 'st-1') + '"><i class="dot ' + (x.id === activeTenantId ? 'green' : 'blue') + '"></i>' + (x.id === activeTenantId ? 'Active' : tenantGateCount(x) + ' gates') + '</span></div></button>').join('') +
+            '<div class="row-main"><div class="row-avatar">' + esc(x.short) + '</div><div class="row-text"><strong>' + esc(x.company) + '</strong><small>Admin: ' + esc(x.host) + ' · ' + x.employees.length + ' staff</small></div></div>' +
+            '<div class="row-right"><span class="setup-meta-text ' + (x.id === activeTenantId ? 'is-active' : '') + '">' + x.plants.length + (x.plants.length === 1 ? ' plant' : ' plants') + (x.id === activeTenantId ? ' · Active' : '') + '</span></div></button>').join('') +
           '</div>';
-        rightHtml = '<div class="record-top"><span class="cap">Organization profile</span><span class="id-badge">' + esc(c.short) + '</span></div>' +
+        rightHtml = '<div class="record-top"><span class="cap">Organization profile</span><span class="setup-meta-text">' + esc(c.short) + '</span></div>' +
           '<div class="profile"><div class="initials">' + esc(c.short) + '</div><div><h2>' + esc(c.company) + '</h2><p>' + c.plants.length + ' plants · ' + tenantGateCount(c) + ' entry gates · ' + c.employees.length + ' employees</p></div></div>' +
           '<div class="setup-box"><span class="cap">Plants &amp; entry gates</span><div class="gate-chip-list">' +
           c.plants.map(p => '<span class="gate-chip">' + esc(p.name) + ' · ' + p.gates.length + ' gates</span>').join('') +
           '</div></div>' +
-          '<dl class="facts" style="margin-top:12px;">' +
-          '<div><dt>Primary admin</dt><dd>' + esc(c.host) + '</dd></div>' +
-          '<div><dt>Default plant</dt><dd>' + esc(c.site) + '</dd></div>' +
-          '</dl>' +
-          '<div class="action-stack" style="margin-top:14px;">' +
-          (c.id !== activeTenantId ? '<button type="button" class="pill-btn dark" onclick="switchTenant(\'' + c.id + '\')">Switch workspace ↗</button>' : '<button type="button" class="pill-btn dark" onclick="activeTenantId=\'' + c.id + '\';openSetup(\'plants\')">Manage plants &amp; gates →</button>') +
+          '<div class="crm-kv-list">' +
+          crmRow('users', 'Primary admin', esc(c.host)) +
+          crmRow('building', 'Default plant', esc(c.site)) +
+          '</div>' +
+          '<div class="action-stack">' +
+          (c.id !== activeTenantId ? '<button type="button" class="pill-btn dark" onclick="switchTenant(\'' + c.id + '\')">Switch workspace</button>' : '<button type="button" class="pill-btn dark" onclick="activeTenantId=\'' + c.id + '\';openSetup(\'plants\')">Manage plants &amp; gates</button>') +
           '</div>';
       } else if (setupTab === 'employees') {
-        ctaLabel = '＋ Add employee';
+        pageTitle = 'Employees';
+        ctaLabel = 'Add employee';
         ctaAction = 'openAddEmployeeModal()';
         const emp = t.employees.find(e => e.id === setupEmpId) || t.employees[0];
         if (emp) setupEmpId = emp.id;
-        leftHtml = '<div class="col-header-row"><div class="col-heading-tabs"><span class="col-heading-title">Employees &amp; Hosts</span><span class="col-heading-sub">' + t.employees.length + ' staff</span></div><span class="col-meta-tag">Plant · Role</span></div>' +
+        leftHtml = '<div class="col-header-row"><div class="col-heading-tabs"><span class="col-heading-title">Employees &amp; Hosts</span><span class="col-heading-sub">' + t.employees.length + ' staff</span></div><span class="col-meta-tag">Role</span></div>' +
           '<div class="pill-list">' +
           t.employees.map(e => {
             const p = plantById(t, e.plantId);
             return '<button type="button" class="visit-pill-row ' + (emp && e.id === emp.id ? 'active' : '') + '" onclick="setupEmpId=\'' + e.id + '\';render()">' +
-              '<div class="row-main"><div class="row-avatar">' + esc(e.code) + '</div><div class="row-text"><strong>' + esc(e.name) + '</strong><small>' + esc(e.role) + ' · ' + esc(p.name) + '</small></div></div>' +
-              '<div class="row-right"><span class="row-zone-chip">' + esc(e.zone) + '</span><span class="status-chip ' + (e.role === 'Facility Admin' ? 'st-2' : 'st-1') + '"><i class="dot ' + (e.role === 'Facility Admin' ? 'green' : 'blue') + '"></i>' + (e.role === 'Facility Admin' ? 'Admin' : 'Host') + '</span></div></button>';
+              '<div class="row-main"><div class="row-avatar">' + esc(e.code) + '</div><div class="row-text"><strong>' + esc(e.name) + '</strong><small>' + esc(p.name) + ' · ' + esc(e.zone) + '</small></div></div>' +
+              '<div class="row-right"><span class="setup-meta-text ' + (e.role === 'Facility Admin' ? 'is-active' : '') + '">' + (e.role === 'Facility Admin' ? 'Admin' : 'Host') + '</span></div></button>';
           }).join('') +
           '</div>';
-        rightHtml = emp ? ('<div class="record-top"><span class="cap">Employee record</span><span class="id-badge">' + esc(emp.code) + '</span></div>' +
-          '<div class="profile"><div class="initials">' + esc(emp.code) + '</div><div><h2>' + esc(emp.name) + '</h2><p>' + esc(emp.role) + '</p></div></div>' +
-          '<dl class="facts">' +
-          '<div><dt>Work email</dt><dd>' + esc(emp.email) + '</dd></div>' +
-          '<div><dt>Default zone</dt><dd>' + esc(emp.zone) + '</dd></div>' +
-          '<div><dt>Assigned plant</dt><dd><select class="select-pill" style="height:26px;font-size:11.5px;" onchange="reassignEmpPlant(\'' + emp.id + '\',this.value)">' +
+        rightHtml = emp ? ('<div class="record-top"><span class="cap">Employee record</span><span class="setup-meta-text">' + esc(emp.role) + '</span></div>' +
+          '<div class="profile"><div class="initials">' + esc(emp.code) + '</div><div><h2>' + esc(emp.name) + '</h2><p>' + esc(emp.email) + '</p></div></div>' +
+          '<div class="crm-kv-list">' +
+          crmRow('building', 'Default zone', esc(emp.zone)) +
+          crmRow('gate', 'Assigned plant', '<select class="select-pill" style="height:28px;font-size:12px;" onchange="reassignEmpPlant(\'' + emp.id + '\',this.value)">' +
           t.plants.map(p => '<option value="' + p.id + '"' + (p.id === emp.plantId ? ' selected' : '') + '>' + esc(p.name) + '</option>').join('') +
-          '</select></dd></div></dl>' +
-          '<div class="action-stack" style="margin-top:14px;">' +
+          '</select>') +
+          '</div>' +
+          '<div class="action-stack">' +
           (emp.role !== 'Facility Admin' ? '<button type="button" class="pill-btn dark" onclick="setPrimaryAdmin(\'' + emp.id + '\')">Set as Facility Admin</button>' : '') +
           (t.employees.length > 1 ? '<button type="button" class="pill-btn" style="color:var(--red-ink);border-color:var(--red-line);" onclick="removeEmployee(\'' + emp.id + '\')">Remove employee</button>' : '') +
           '</div>') : '<p class="request-note">No employees configured.</p>';
       } else {
-        ctaLabel = '＋ Add plant';
+        pageTitle = 'Plants & Gates';
+        ctaLabel = 'Add plant';
         ctaAction = 'openAddPlantModal()';
         const p = plantById(t, setupPlantId);
         if (p) setupPlantId = p.id;
-        leftHtml = '<div class="col-header-row"><div class="col-heading-tabs"><span class="col-heading-title">Plants &amp; Facilities</span><span class="col-heading-sub">' + t.plants.length + ' sites · ' + tenantGateCount(t) + ' gates</span></div><span class="col-meta-tag">Gates · Staff</span></div>' +
+        leftHtml = '<div class="col-header-row"><div class="col-heading-tabs"><span class="col-heading-title">Plants &amp; Facilities</span><span class="col-heading-sub">' + t.plants.length + ' sites · ' + tenantGateCount(t) + ' gates</span></div><span class="col-meta-tag">Gates</span></div>' +
           '<div class="pill-list">' +
           t.plants.map(x => {
             const staffCount = t.employees.filter(e => e.plantId === x.id).length;
             return '<button type="button" class="visit-pill-row ' + (p && x.id === p.id ? 'active' : '') + '" onclick="setupPlantId=\'' + x.id + '\';render()">' +
-              '<div class="row-main"><div class="row-avatar">' + esc(x.code.slice(0, 3)) + '</div><div class="row-text"><strong>' + esc(x.name) + '</strong><small>' + x.gates.length + (x.gates.length === 1 ? ' entry gate' : ' entry gates') + ' · ' + staffCount + ' employees</small></div></div>' +
-              '<div class="row-right"><span class="row-zone-chip">' + esc(x.code) + '</span><span class="status-chip st-2"><i class="dot green"></i>Online</span></div></button>';
+              '<div class="row-main"><div class="row-avatar">' + esc(x.code.slice(0, 3)) + '</div><div class="row-text"><strong>' + esc(x.name) + '</strong><small>' + staffCount + ' employees · ' + esc(x.code) + '</small></div></div>' +
+              '<div class="row-right"><span class="setup-meta-text">' + x.gates.length + (x.gates.length === 1 ? ' gate' : ' gates') + '</span></div></button>';
           }).join('') +
           '</div>';
-        rightHtml = p ? ('<div class="record-top"><span class="cap">Facility &amp; entry gates</span><span class="id-badge">' + esc(p.code) + '</span></div>' +
+        rightHtml = p ? ('<div class="record-top"><span class="cap">Facility &amp; entry gates</span><span class="setup-meta-text">' + esc(p.code) + '</span></div>' +
           '<div class="profile"><div class="initials">' + esc(p.code.slice(0, 2)) + '</div><div><h2>' + esc(p.name) + '</h2><p>' + esc(t.company) + '</p></div></div>' +
           '<div class="setup-box"><span class="cap">Configured entry gates (' + p.gates.length + ')</span>' +
           '<div class="gate-chip-list">' +
-          p.gates.map((g, idx) => '<span class="gate-chip"><i class="dot green"></i>' + esc(g) + (p.gates.length > 1 ? ' <button type="button" class="gate-chip-del" onclick="removeGateFromPlant(\'' + p.id + '\',' + idx + ')" title="Remove gate" aria-label="Remove ' + esc(g) + '">✕</button>' : '') + '</span>').join('') +
+          p.gates.map((g, idx) => '<span class="gate-chip">' + esc(g) + (p.gates.length > 1 ? ' <button type="button" class="gate-chip-del" onclick="removeGateFromPlant(\'' + p.id + '\',' + idx + ')" title="Remove gate" aria-label="Remove ' + esc(g) + '">×</button>' : '') + '</span>').join('') +
           '</div>' +
           '<form class="inline-add-row" onsubmit="addGateToPlant(event,\'' + p.id + '\')">' +
           '<input name="gateName" required maxlength="45" placeholder="Add entry gate (e.g. Gate 03 · VIP Entry)">' +
-          '<button class="pill-btn dark">＋ Add gate</button></form></div>' +
-          '<div class="action-stack" style="margin-top:14px;">' +
-          '<button type="button" class="pill-btn" onclick="gatePlantFilter=\'' + p.id + '\';setRole(\'gate\')">Open in Gate terminal ↗</button>' +
+          '<button class="pill-btn dark">Add gate</button></form></div>' +
+          '<div class="action-stack">' +
+          '<button type="button" class="pill-btn" onclick="gatePlantFilter=\'' + p.id + '\';setRole(\'gate\')">Open in Gate console</button>' +
           '</div>') : '<p class="request-note">Select a plant.</p>';
       }
 
-      return '<div class="app-window">' + companyDock() + rail('setup') + '<section class="workspace-sheet">' +
+      return '<div class="app-window">' + rail('setup') + '<section class="workspace-sheet">' +
         '<header class="sheet-header">' +
-        '<div class="sheet-title-wrap"><h1 class="sheet-title">Organization Setup</h1><span class="sheet-tenant-tag">' + esc(t.company) + '</span></div>' +
+        '<div class="sheet-title-wrap"><h1 class="sheet-title">' + pageTitle + '</h1><span class="sheet-tenant-tag">' + esc(t.company) + '</span></div>' +
         '<div class="sheet-actions"><button type="button" class="pill-btn dark" onclick="' + ctaAction + '">' + ctaLabel + '</button></div>' +
         '</header>' +
-        '<div class="toolbar-row"><div class="toolbar-pills">' +
-        '<button type="button" class="pill-btn ' + (setupTab === 'companies' ? 'dark' : '') + '" onclick="openSetup(\'companies\')">Companies (' + tenants.length + ')</button>' +
-        '<button type="button" class="pill-btn ' + (setupTab === 'plants' ? 'dark' : '') + '" onclick="openSetup(\'plants\')">Plants &amp; gates (' + t.plants.length + ')</button>' +
-        '<button type="button" class="pill-btn ' + (setupTab === 'employees' ? 'dark' : '') + '" onclick="openSetup(\'employees\')">Employees (' + t.employees.length + ')</button>' +
-        '</div></div>' +
         '<div class="sheet-split" style="border-top:1px solid var(--line);">' +
         '<div class="split-col-left">' + leftHtml + '</div>' +
         '<aside class="split-col-right">' + rightHtml + '</aside>' +
@@ -6331,7 +7649,7 @@
         '<label class="choice-card"><input type="radio" name="declaration" value="items" onchange="setItemModeValue(this.value)">Record items</label>' +
         '<label class="choice-card"><input type="radio" name="declaration" value="unrecorded" onchange="setItemModeValue(this.value)">Skipped</label>' +
         '</div>' +
-        '<div hidden id="items-panel" style="margin-top:10px;"><div id="item-rows"></div><button type="button" class="pill-btn" onclick="addItem()">＋ Add item</button></div>' +
+        '<div hidden id="items-panel" style="margin-top:10px;"><div id="item-rows"></div><button type="button" class="pill-btn" onclick="addItem()">Add item</button></div>' +
         '<div class="crm-req-chips" style="margin-top:12px;">' +
         '<label class="crm-req-pill"><input type="checkbox" name="idmatch" required>Photo ID verified</label>' +
         '<label class="crm-req-pill"><input type="checkbox" name="briefing" required>NDA &amp; safety confirmed</label>' +
@@ -6431,16 +7749,20 @@
     }
 
     function rsvpInner(v) {
-      const t = currentTenant();
-      const hostName = v.host || t.host;
-      return '<section class="phone"><div class="col-header-row"><span class="cap">' + esc(t.company) + '</span><span class="id-badge">Invitation</span></div>' +
-        '<h1>' + (v.reply === 'declined' ? 'Invitation declined' : 'You’re invited') + '</h1>' +
-        '<div class="phone-hero"><div><span class="cap">Host: ' + esc(hostName) + '</span><strong>' + v.time + '</strong><p>' + range(v) + ' · IST</p></div>' + stateGlyph(0) + '</div>' +
-        '<h2>' + esc(v.name) + '</h2>' + facts(v) +
-        (v.reply === 'pending'
-          ? '<div class="action-stack"><button class="pill-btn accent full" onclick="replyToInvite(true)">Accept invitation</button><button class="pill-btn full" onclick="replyToInvite(false)">Decline</button></div>'
-          : '<p class="pending">Invitation declined.</p>') +
-        '</section>';
+      if (v.reply === 'pending') {
+        return '<div class="mail-action-box">' +
+          '<h3>Confirm your attendance</h3>' +
+          '<p>Let your host know if you can make this visit. Once accepted, you can complete pre-check to receive your QR gate pass.</p>' +
+          '<div class="mail-btn-group">' +
+            '<button type="button" class="mail-cta primary" onclick="replyToInvite(true)">Accept invitation</button>' +
+            '<button type="button" class="mail-cta secondary" onclick="replyToInvite(false)">Decline</button>' +
+          '</div>' +
+        '</div>';
+      }
+      return '<div class="mail-action-box">' +
+        '<h3>Invitation declined</h3>' +
+        '<p>Your host has been notified. Reply to this email anytime if you need to schedule a new time.</p>' +
+      '</div>';
     }
 
     function syncDay() {
@@ -6471,7 +7793,7 @@
       if (v.state === 2) {
         const last = v.entries?.at(-1), items = last?.items || [];
         const noItemsMsg = !last || last.itemsStatus === 'unrecorded'
-          ? 'Belongings were not recorded at entry — verify at exit.'
+          ? 'Belongings were not recorded at entry. Verify at exit.'
           : 'No items declared at entry.';
         return '<form onsubmit="exitGate(event)">' +
           '<div class="cap" style="margin-top:8px;">Exit reconciliation</div>' +
@@ -6482,20 +7804,20 @@
             : '<p class="request-note">' + noItemsMsg + '</p>') +
           '<label class="field">Exit note <small>(required for discrepancy)</small><input name="note" maxlength="250" placeholder="Item, quantity and disposition"></label>' +
           '<p role="status" id="exit-error" style="color:var(--red-ink);font-size:12px;"></p>' +
-          '<button class="pill-btn dark full" style="height:38px;margin-top:8px;">Confirm check-out →</button></form>';
+          '<button class="pill-btn dark full" style="height:38px;margin-top:8px;">Confirm check-out</button></form>';
       }
       const lastExit = v.entries?.at(-1);
       const hadDiscrepancy = hasDiscrepancy(v);
       const exitDetails = lastExit && (lastExit.items?.length || lastExit.note)
         ? '<div class="inline-exit-summary ' + (hadDiscrepancy ? 'is-warn' : '') + '">' +
           '<strong>' + (hadDiscrepancy ? 'Exit discrepancy record' : 'Exit record') + (lastExit.out ? ' · ' + clock(lastExit.out) + ' IST' : '') + '</strong>' +
-          (lastExit.items?.length ? '<ul>' + lastExit.items.map((it, j) => '<li>' + esc(it.name) + ' × ' + it.qty + (it.serial ? ' · ' + esc(it.serial) : '') + (lastExit.outcomes ? ' — <strong>' + (lastExit.outcomes[j] === 'returned' ? 'Returned' : 'Discrepancy') + '</strong>' : '') + '</li>').join('') + '</ul>' : '') +
+          (lastExit.items?.length ? '<ul>' + lastExit.items.map((it, j) => '<li>' + esc(it.name) + ' × ' + it.qty + (it.serial ? ' · ' + esc(it.serial) : '') + (lastExit.outcomes ? ': <strong>' + (lastExit.outcomes[j] === 'returned' ? 'Returned' : 'Discrepancy') + '</strong>' : '') + '</li>').join('') + '</ul>' : '') +
           (lastExit.note ? '<p style="margin:6px 0 0;"><strong>Note:</strong> ' + esc(lastExit.note) + '</p>' : '') +
           '</div>'
         : '';
       return (hadDiscrepancy
         ? '<div class="ops-banner is-warn" style="margin-top:8px;"><strong>Checked out · Item discrepancy logged</strong></div>'
-        : '<div class="ops-banner is-ok" style="margin-top:8px;"><strong>✓ Checked out' + (lastExit?.out ? ' · ' + clock(lastExit.out) + ' IST' : '') + '</strong></div>') + exitDetails;
+        : '<div class="ops-banner is-ok" style="margin-top:8px;"><strong>Checked out' + (lastExit?.out ? ' · ' + clock(lastExit.out) + ' IST' : '') + '</strong></div>') + exitDetails;
     }
 
     function openGatePrecheckModal(id) {
@@ -6504,12 +7826,12 @@
       const t = currentTenant();
       const gateName = gateLabelFor(v);
       const firstName = v.name.split(' ')[0];
-      openDialog('Gate-side pre-check · ' + v.id,
-        '<div class="profile" style="margin-bottom:10px;"><div class="initials">' + esc(initials(v)) + '</div><div><h2>' + esc(v.name) + '</h2><p>' + esc(v.org) + ' · ' + esc(v.zone) + '</p></div></div>' +
-        '<dl class="facts" style="margin-bottom:12px;">' +
-        '<div><dt>Confirming officer</dt><dd>Gate Officer · ' + esc(gateName) + '</dd></div>' +
-        '<div><dt>Host</dt><dd>' + esc(v.host || t.host) + '</dd></div>' +
-        '</dl>' +
+      openDialog('Gate-side pre-check',
+        '<div class="profile" style="margin-bottom:12px;"><div class="initials">' + esc(initials(v)) + '</div><div><h2>' + esc(v.name) + '</h2><p>' + esc(v.org) + ' · ' + esc(v.zone) + '</p></div></div>' +
+        '<div class="crm-kv-list" style="margin-bottom:14px;">' +
+        crmRow('gate', 'Confirming officer', 'Gate Officer · ' + esc(gateName)) +
+        crmRow('users', 'Host', esc(v.host || t.host)) +
+        '</div>' +
         '<form id="gate-precheck-form">' +
         '<div class="cap" style="margin-bottom:6px;">Required acknowledgments</div>' +
         (v.nda ? '<label class="check"><input type="checkbox" name="ndaAck" required>Visitor reviewed and acknowledged plant confidentiality terms on gate tablet.</label>' : '') +
@@ -6532,7 +7854,7 @@
       v.precheckBy = 'Gate Officer · ' + gateLabelFor(v);
       selected = v.id;
       save(); render();
-      announce('Gate-side pre-check completed for ' + v.name + ' — ready for check-in');
+      announce('Gate-side pre-check completed for ' + v.name + '. Ready for check-in.');
     }
 
     function setItemModeValue(val) {
@@ -6561,25 +7883,17 @@
       selected = v.id;
       const firstName = v.name.split(' ')[0];
       const gateName = gateLabelFor(v);
-      openDialog('Gate check-in · ' + v.id,
-        '<div class="profile" style="margin-bottom:12px;"><div class="initials">' + esc(initials(v)) + '</div><div><h2>' + esc(v.name) + '</h2><p>' + esc(v.org) + ' · ' + esc(v.zone) + ' · ' + esc(gateName) + '</p></div></div>' +
+      openDialog('Gate check-in',
+        '<div class="profile" style="margin-bottom:14px;"><div class="initials">' + esc(initials(v)) + '</div><div><h2>' + esc(v.name) + '</h2><p>' + esc(v.org) + ' · ' + esc(v.zone) + ' · ' + esc(gateName) + '</p></div></div>' +
         '<form onsubmit="enterGate(event)">' +
-        '<div style="margin-bottom:12px;"><div class="cap" style="margin-bottom:6px;">1. Verify QR / Pass ID</div>' +
-        '<div style="display:flex;gap:8px;align-items:center;">' +
-        '<input id="checkin-passcode" name="passCode" required placeholder="Type ' + esc(v.id) + ' or scan QR" style="flex:1;height:38px;text-transform:uppercase;">' +
-        '<button type="button" class="pill-btn" style="height:38px;white-space:nowrap;" onclick="const inp=$(\'#checkin-passcode\');inp.value=\'' + esc(v.id) + '\';$(\'#checkin-qr-view\').hidden=false;$(\'#checkin-error\').textContent=\'\';">' + icon('qr') + 'Scan QR</button>' +
-        '</div>' +
-        '<div id="checkin-qr-view" hidden style="margin-top:8px;padding:12px;border-radius:14px;background:#14181f;color:#ffffff;display:flex;align-items:center;gap:12px;">' +
-          '<div style="width:68px;height:68px;background:#ffffff;border-radius:10px;padding:5px;flex-shrink:0;display:flex;align-items:center;justify-content:center;">' + qr(v.id) + '</div>' +
-          '<div style="min-width:0;"><strong style="display:block;font-size:12.5px;color:#34d399;">✓ QR pass verified</strong><span style="display:block;font-size:12px;color:#cbd5e1;margin-top:2px;">' + esc(v.id) + ' · ' + esc(v.name) + '</span><small style="display:block;font-size:11px;color:#94a3b8;margin-top:2px;">' + esc(gateName) + '</small></div>' +
-        '</div></div>' +
-        '<label class="check check-primary"><input id="checkin-idmatch" name="idmatch" type="checkbox" required>2. Photo ID matches visitor</label>' +
-        '<div class="cap">Declare belongings</div>' +
+        '<label class="field" style="margin-bottom:10px;">Government / company ID checked<select name="idType"><option>Aadhaar / National ID</option><option>Driving License</option><option>Passport</option><option>Company Employee ID</option></select></label>' +
+        '<label class="check check-primary"><input id="checkin-idmatch" name="idmatch" type="checkbox" required>Photo ID matches visitor and clearance is valid</label>' +
+        '<div class="cap" style="margin-top:12px;">Carried belongings</div>' +
         '<div class="choice-grid">' +
-        '<label class="choice-card"><input type="radio" name="declaration" value="none" required onchange="setItemModeValue(this.value)">No items carried</label>' +
+        '<label class="choice-card"><input type="radio" name="declaration" value="none" checked required onchange="setItemModeValue(this.value)">No items carried</label>' +
         '<label class="choice-card"><input type="radio" name="declaration" value="items" required onchange="setItemModeValue(this.value)">Record items</label>' +
         '</div>' +
-        '<div hidden id="items-panel" style="margin-top:10px;"><div id="item-rows"></div><button type="button" class="pill-btn" onclick="addItem()">＋ Add item</button></div>' +
+        '<div hidden id="items-panel" style="margin-top:10px;"><div id="item-rows"></div><button type="button" class="pill-btn" onclick="addItem()">Add item</button></div>' +
         '<label class="field" style="margin-top:12px;">Vehicle number <small>(optional)</small><input name="vehicle" maxlength="32" placeholder="MH-12-AB-4821 or On foot"></label>' +
         '<p role="status" id="checkin-error" style="color:var(--red-ink);font-size:12px;"></p>' +
         '<button class="pill-btn accent full" style="height:40px;margin-top:10px;">Check in ' + esc(firstName) + ' →</button></form>');
@@ -6590,12 +7904,6 @@
     function enterGate(e) {
       e.preventDefault(); syncDay();
       const v = get(selected), f = new FormData(e.target);
-      const enteredCode = (f.get('passCode') || '').trim().toUpperCase();
-      if (enteredCode !== v.id.toUpperCase()) {
-        const err = $('#checkin-error');
-        if (err) err.textContent = 'Pass ID / QR code does not match ' + v.id + '. Scan QR or enter the code from the visitor\'s email pass.';
-        return;
-      }
       if (v.state !== 1 || v.opsApproval !== 'approved' || !within(v, today) || ['pending', 'declined'].includes(v.reply) || !f.has('idmatch')) return;
       const decl = f.get('declaration');
       const names = f.getAll('itemName'), qty = f.getAll('quantity'), serial = f.getAll('serial');
@@ -6611,9 +7919,10 @@
         return;
       }
       const vehicle = String(f.get('vehicle') || '').trim();
+      const idType = String(f.get('idType') || 'Photo ID').trim();
       const nowIso = new Date().toISOString();
       const gateName = gateLabelFor(v);
-      (v.entries ||= []).push({ day: today, in: nowIso, vehicle, itemsStatus: decl, items: decl === 'items' ? items : [] });
+      (v.entries ||= []).push({ day: today, in: nowIso, vehicle, idType, itemsStatus: decl, items: decl === 'items' ? items : [] });
       v.state = 2; gateFilter = 'On site'; save(); if (modal.open) modal.close(); render();
       const msg = v.name + ' checked in at ' + gateName + ' at ' + clock(nowIso) + ' IST.';
       announce(msg);
@@ -6682,7 +7991,7 @@
     async function scanPass() {
       stopScanner();
       const session = scanSession;
-      openDialog('Scan visitor pass', '<video id="feed" autoplay muted playsinline></video><p id="scanmsg" class="request-note" role="status">Starting camera…</p><form class="lookup" id="manualscan"><label class="search-pill"><input name="code" required aria-label="Pass code" placeholder="Scan or enter pass ID (e.g. NV-2403)"></label><button class="pill-btn dark">Verify</button></form>');
+      openDialog('Scan visitor pass', '<video id="feed" autoplay muted playsinline></video><p id="scanmsg" class="request-note" role="status">Starting camera…</p><form class="lookup" id="manualscan"><label class="search-pill"><input name="code" required aria-label="Visitor name or gate ref" placeholder="Enter visitor name or gate ref"></label><button class="pill-btn dark">Verify</button></form>');
       $('#manualscan').onsubmit = e => { e.preventDefault(); const id = new FormData(e.target).get('code'); modal.close(); findPass(id); };
       const msg = $('#scanmsg'), video = $('#feed');
       try {
@@ -6699,13 +8008,13 @@
             if (session !== scanSession || !modal.open) return;
             if (codes.length) { modal.close(); stopScanner(); findPass(codes[0].rawValue); return; }
             setTimeout(frame, 160);
-          } catch { stopScanner(); msg.textContent = 'Camera reading stopped. Scan with a USB reader or enter the pass ID.'; }
+          } catch { stopScanner(); msg.textContent = 'Camera reading stopped. Scan with a USB reader or enter the visitor name below.'; }
         }
         frame();
       } catch {
         if (session === scanSession) {
           stopScanner(); video.hidden = true;
-          msg.textContent = 'Camera scanning is unavailable here. Enter pass ID below or use a USB QR reader.';
+          msg.textContent = 'Camera scanning is unavailable here. Search by visitor name or gate ref below.';
           $('#manualscan input').focus();
         }
       }
@@ -6762,7 +8071,7 @@
           ? 'Redirect ' + esc(v.name) + ' to <strong>' + esc(gateLabelFor(v)) + '</strong>.'
           : isPendingOps
             ? 'Contact Room &amp; Space Ops to approve <strong>' + esc(v.zone) + '</strong> before granting entry.'
-            : 'Ask the visitor to confirm their pass ID or check with their host.';
+            : 'Ask the visitor to confirm their name or gate reference with their host.';
         const switchBtn = isWrongGate
           ? '<button type="button" class="pill-btn dark" style="align-self:flex-start;margin-top:4px;" onclick="gateGateFilter=\'' + esc(gateLabelFor(v)) + '\';selected=\'' + v.id + '\';render()">Switch console to ' + esc(gateLabelFor(v)) + ' ↗</button>'
           : '';
@@ -6787,6 +8096,19 @@
     }
 
     render();
+    if (urlParams.get('modal') === 'invite') {
+      invite('Vikram Nair');
+      const form = $('#inviteform');
+      if (form) {
+        const setVal = (n, val) => { const el = form.elements[n]; if (el) el.value = val; };
+        setVal('email', 'kabir@vertexsys.in');
+        setVal('name', 'Kabir Sethi');
+        setVal('org', 'Vertex Systems');
+        setVal('purpose', 'Calibration review');
+        setVal('time', '11:00');
+        setVal('zone', 'Conference Room A');
+      }
+    }
   </script>
 </body>
 

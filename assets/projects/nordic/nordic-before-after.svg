@@ -105,7 +105,7 @@
       <rect x="12" y="12" width="26" height="26" rx="3" fill="#38bdf8"/>
       <polygon points="25,18 31,30 19,30" fill="#0f172a"/>
       <text x="48" y="28" class="font-sans" font-size="12px" font-weight="800" fill="#ffffff">NORDIC <tspan fill="#38bdf8">ONE</tspan> PLATFORM SHELL</text>
-      <text x="48" y="44" class="font-sans" font-size="9px" fill="#94a3b8">LEVEL 1: UNIFIED ACCESS — Single Sign-On (SSO) · ⌘K Search · Global Launcher</text>
+      <text x="48" y="44" class="font-sans" font-size="9px" fill="#94a3b8">LEVEL 1: UNIFIED ACCESS · Single Sign-On (SSO) · ⌘K Search · Global Launcher</text>
       <rect x="420" y="14" width="75" height="22" rx="3" fill="#10b981"/>
       <text x="457" y="28" text-anchor="middle" class="font-sans" font-size="9px" font-weight="700" fill="#ffffff">1 AUTH TOKEN</text>
     </g>
