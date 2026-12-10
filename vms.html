@@ -3810,7 +3810,7 @@
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: #f97316;
+      background: var(--vms-accent);
       display: inline-block;
     }
 
@@ -4938,9 +4938,9 @@
     }
 
     .vms-s7-role-tag.is-orange {
-      background: rgba(232, 76, 34, 0.1);
-      border-color: rgba(232, 76, 34, 0.25);
-      color: #C93D16;
+      background: rgba(255, 149, 0, 0.12);
+      border-color: rgba(255, 149, 0, 0.35);
+      color: var(--vms-accent-text);
     }
 
     .vms-s7-role-tag.is-green {
@@ -8308,11 +8308,12 @@
     /* ==========================================================================
        APPLE EDITORIAL FOUNDATION WITH MINIMAL CASE-STUDY ORANGE ACCENT
        Canvas: #ffffff · Surface: #f5f5f7 · Ink: #1d1d1f / #515154 / #86868b
-       Editorial Accent: #e04819 (strictly on sparse case-study chrome only;
+       Editorial Accent: #FF9500 (fills) · #C93400 (text) (strictly on sparse case-study chrome only;
        zero accent leakage onto embedded product UI or mini-interfaces)
        ========================================================================== */
     :root {
-      --vms-accent: #e04819;
+      --vms-accent: #FF9500;
+      --vms-accent-text: #C93400;
     }
 
     body.soft-ui {
@@ -8328,7 +8329,7 @@
     }
 
     .back-link:hover {
-      color: var(--vms-accent) !important;
+      color: var(--vms-accent-text) !important;
     }
 
     .ixd-statement,
@@ -8355,7 +8356,7 @@
     }
 
     .vms-sec-num {
-      color: var(--vms-accent) !important;
+      color: var(--vms-accent-text) !important;
       font-variant-numeric: tabular-nums;
     }
 
@@ -8379,7 +8380,7 @@
       font-weight: 500 !important;
       letter-spacing: 0.04em !important;
       text-transform: uppercase;
-      color: var(--vms-accent) !important;
+      color: var(--vms-accent-text) !important;
       line-height: 1.3 !important;
     }
 
@@ -8447,11 +8448,11 @@
     .vms-arch-step.is-active::before {
       background: var(--vms-accent);
       border-color: var(--vms-accent);
-      box-shadow: 0 0 0 4px rgba(224, 72, 25, 0.14);
+      box-shadow: 0 0 0 4px rgba(255, 149, 0, 0.16);
     }
 
     .vms-arch-step.is-active .vms-arch-num {
-      color: var(--vms-accent);
+      color: var(--vms-accent-text);
     }
 
     .vms-arch-step.is-active .vms-arch-state {
@@ -8464,7 +8465,261 @@
     }
 
     .vms-arch-foot a:hover {
-      color: var(--vms-accent);
+      color: var(--vms-accent-text);
+    }
+
+    /* Macro → micro handoff: the horizontal flow under Section 03 exits right-to-left,
+       then on the next scroll the sticky rail steps drop in one below the other. */
+    /* Align the rail's "01 Host" with Stage 01's "01 Host · Invite sent": lift the rail by its
+       head height (40px + 18px margin) + the step's top padding offset, so the head sits in the space above */
+    @media (min-width: 1081px) {
+      .vms-journey-shell > .vms-arch-rail {
+        margin-top: -64px;
+      }
+    }
+
+    /* Vertical rail: a thin vertical pill per step (matches the horizontal pills); orange = reached, grey = ahead */
+    .vms-arch-rail .vms-arch-track {
+      display: none;
+    }
+
+    .vms-arch-rail .vms-arch-step::before {
+      left: 6px;
+      top: 3px;
+      bottom: 3px;
+      width: 6px;
+      height: auto;
+      border: 0;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.1);
+      box-shadow: none;
+      transform: none;
+    }
+
+    .vms-arch-rail .vms-arch-step.is-done::before,
+    .vms-arch-rail .vms-arch-step.is-active::before {
+      background: var(--vms-accent);
+      box-shadow: none;
+      transform: none;
+    }
+
+    /* Shared by the strip and the rail (different subtrees), so it lives on <main> */
+    #main-content {
+      --vms-macro-ease: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .vms-macro-strip {
+      position: relative;
+      margin-top: clamp(28px, 3.4vw, 44px);
+    }
+
+    /* Pin: Section 03 head + flow hold on screen while the reader scrolls through the runway */
+    .vms-macro-runway {
+      display: none;
+    }
+
+    #main-content.has-macro .vms-macro-pin {
+      position: sticky;
+      top: max(24px, calc(50vh - 240px));
+    }
+
+    #main-content.has-macro .vms-macro-runway {
+      display: block;
+      height: 70vh;
+    }
+
+    /* Same label as the rail head, so both states read as one component */
+    .vms-macro-head {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 18px;
+      transition: opacity 220ms ease;
+    }
+
+    .vms-macro-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .vms-macro-line {
+      position: absolute;
+      /* runs dot-to-dot in its own lane above the text (12px dots at left:0, top:4px → centre 6px/10px) */
+      left: 6px;
+      right: calc(20% - 6px);
+      top: 9px;
+      height: 2px;
+      border-radius: 2px;
+      background: rgba(0, 0, 0, 0.09);
+      transform-origin: left center;
+      transition: opacity 260ms ease 180ms, transform 420ms var(--vms-macro-ease) 120ms;
+    }
+
+    .vms-macro-fill {
+      position: absolute;
+      inset: 0;
+      background: var(--vms-accent);
+    }
+
+    /* Horizontal flow: a thin orange pill per handoff (same as the Stage 03 card), text beneath */
+    .vms-macro-row .vms-arch-step {
+      padding: 18px 20px 6px 0;
+      border-radius: 0;
+    }
+
+    .vms-macro-row .vms-arch-step::before {
+      left: 0;
+      right: 4px;
+      top: 0;
+      width: auto;
+      height: 6px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--vms-accent);
+      box-shadow: none;
+      transform: none;
+    }
+
+    .vms-macro-line {
+      display: none;
+    }
+
+    .vms-macro-row .vms-arch-step:hover {
+      background: transparent;
+    }
+
+    /* All five handoffs show at once, at full strength */
+    .vms-macro-row .vms-arch-step.is-done {
+      opacity: 1;
+    }
+
+    /* Row steps keep the rail's own states (dim upcoming, dark done, orange active) */
+    .vms-macro-row .vms-arch-step {
+      transition: opacity 260ms var(--vms-macro-ease), transform 260ms var(--vms-macro-ease), background-color 220ms ease;
+      transition-delay: calc(140ms + var(--i, 0) * 50ms), calc(140ms + var(--i, 0) * 50ms), 0ms;
+    }
+
+    .vms-macro-hint {
+      display: block;
+      margin-top: 14px;
+      font-size: 12px;
+      color: #86868b;
+      transition: opacity 200ms ease;
+    }
+
+    /* Exit: right-to-left along x (05 leaves first) */
+    #main-content.is-strip-out .vms-macro-row .vms-arch-step {
+      opacity: 0;
+      transform: translateX(-24px);
+      pointer-events: none;
+      transition-delay: calc(var(--r, 0) * 50ms);
+    }
+
+    #main-content.is-strip-out .vms-macro-line {
+      opacity: 0;
+      transform: scaleX(0);
+      transition-delay: 0ms;
+    }
+
+    #main-content.is-strip-out .vms-macro-hint,
+    #main-content.is-strip-out .vms-macro-head {
+      opacity: 0;
+    }
+
+    /* Rail waits hidden until the strip has gone */
+    #main-content.has-macro:not(.is-rail-in) .vms-arch-rail .vms-arch-step,
+    #main-content.has-macro:not(.is-rail-in) .vms-arch-rail-head,
+    #main-content.has-macro:not(.is-rail-in) .vms-arch-track,
+    #main-content.has-macro:not(.is-rail-in) .vms-arch-foot {
+      /* visibility, not opacity: an opacity change here would start a transition on entry,
+         and transitions override the staggered drop-in animation below */
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Enter: one below the other, top to bottom (01 first), dropping in on -y */
+    #main-content.has-macro.is-rail-in .vms-arch-rail-head {
+      animation: vmsRailDrop 320ms var(--vms-macro-ease) 220ms backwards;
+    }
+
+    #main-content.has-macro.is-rail-in .vms-arch-rail .vms-arch-step {
+      animation: vmsRailDrop 340ms var(--vms-macro-ease) backwards;
+      animation-delay: calc(300ms + var(--i, 0) * 80ms);
+    }
+
+    #main-content.has-macro.is-rail-in .vms-arch-track {
+      transform-origin: top center;
+      animation: vmsRailTrack 620ms var(--vms-macro-ease) 300ms backwards;
+    }
+
+    #main-content.has-macro.is-rail-in .vms-arch-foot {
+      animation: vmsRailDrop 300ms var(--vms-macro-ease) 760ms backwards;
+    }
+
+    /* Stage 01 joins the rail: heading, then the demo block, ease in from the right (+x → 0).
+       Hidden with visibility (not opacity) for the same transition-vs-animation reason as the rail. */
+    #main-content.has-macro:not(.is-rail-in) #stage-01 > .vms-stage-head,
+    #main-content.has-macro:not(.is-rail-in) #stage-01 > .vms-decisions-stack {
+      visibility: hidden;
+    }
+
+    #main-content.has-macro.is-rail-in #stage-01 > .vms-stage-head {
+      animation: vmsStageIn 460ms var(--vms-macro-ease) 280ms backwards;
+    }
+
+    #main-content.has-macro.is-rail-in #stage-01 > .vms-decisions-stack {
+      animation: vmsStageIn 460ms var(--vms-macro-ease) 420ms backwards;
+    }
+
+    @keyframes vmsStageIn {
+      from {
+        opacity: 0;
+        transform: translateX(24px);
+      }
+    }
+
+    @keyframes vmsRailDrop {
+      from {
+        opacity: 0;
+        transform: translateY(-14px);
+      }
+    }
+
+    @keyframes vmsRailTrack {
+      from {
+        opacity: 0;
+        transform: scaleY(0);
+      }
+    }
+
+    @keyframes vmsRailFade {
+      from {
+        opacity: 0;
+      }
+    }
+
+    /* Reduced motion: same sequence, opacity only */
+    @media (prefers-reduced-motion: reduce) {
+      #main-content.is-strip-out .vms-macro-row .vms-arch-step,
+      #main-content.is-strip-out .vms-macro-line {
+        transform: none;
+      }
+
+      #main-content.has-macro.is-rail-in .vms-arch-rail-head,
+      #main-content.has-macro.is-rail-in .vms-arch-rail .vms-arch-step,
+      #main-content.has-macro.is-rail-in .vms-arch-track,
+      #main-content.has-macro.is-rail-in .vms-arch-foot,
+      #main-content.has-macro.is-rail-in #stage-01 > .vms-stage-head,
+      #main-content.has-macro.is-rail-in #stage-01 > .vms-decisions-stack {
+        animation-name: vmsRailFade;
+      }
+    }
+
+    @media (max-width: 1080px) {
+      .vms-macro-strip {
+        display: none;
+      }
     }
 
     /* 3. Embedded Product Status Labels: Pure Semantic Product Tones (Zero Portfolio Accent) */
@@ -8697,7 +8952,7 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 11.5px !important;
       font-variant-numeric: tabular-nums;
-      color: var(--vms-accent) !important;
+      color: var(--vms-accent-text) !important;
     }
 
     .vms-s6-caption-card h3 {
@@ -8710,6 +8965,79 @@
       font-size: 13.5px !important;
       line-height: 1.55 !important;
       color: #6e6e73 !important;
+    }
+
+    /* Stage 03 responsibility split in the case-study stepper language (matches the Section 03 macro flow) */
+    .vms-split-flow {
+      gap: 26px !important;
+    }
+
+    .vms-split-head {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    /* Bars, one orange tint: each check is a bar with its name inside, its note directly beneath */
+    .vms-split-steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .vms-split-step {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .vms-split-step .vms-arch-num {
+      display: none;
+    }
+
+    /* Thin pill bar on top (solid orange), name + note beneath */
+    .vms-split-step::before {
+      content: "";
+      display: block;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--vms-accent);
+      margin-bottom: 6px;
+    }
+
+    .vms-split-step {
+      gap: 2px !important;
+      padding-right: 8px;
+    }
+
+    .vms-split-step .vms-arch-state {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #1d1d1f;
+    }
+
+    .vms-split-step .vms-arch-note {
+      font-size: 12px;
+      color: #86868b;
+    }
+
+    /* card styles reset text-transform; keep the label identical to "SYSTEM ARCHITECTURE" */
+    .vms-split-head .vms-arch-rail-eyebrow {
+      font-size: 11px !important;
+      font-weight: 500 !important;
+      letter-spacing: 0.07em !important;
+      text-transform: uppercase !important;
+      color: #1d1d1f !important;
+    }
+
+    .vms-split-head .vms-arch-rail-sub {
+      font-size: 12px !important;
+      color: #86868b !important;
     }
 
     /* 6. Stage 03 Horizontal Bar + Borderless Entry Paths */
@@ -8990,7 +9318,7 @@
     }
 
     .vms-footer-kicker {
-      color: var(--vms-accent) !important;
+      color: var(--vms-accent-text) !important;
     }
 
     /* ==========================================================================
@@ -9311,6 +9639,8 @@
          03. SYSTEM ARCHITECTURE & 5-STAGE USER JOURNEY (Sticky Left Spine)
          ====================================================================== -->
     <section class="vms-section vms-section--divided vms-journey-intro wrap" id="context">
+      <!-- Pinned while the reader scrolls the runway below: the flow fills 01→05, then hands off to the rail -->
+      <div class="vms-macro-pin" id="vms-macro-pin">
       <div class="vms-sec-head" style="margin-bottom: 8px;">
         <div>
           <div class="vms-sec-kicker">
@@ -9325,6 +9655,21 @@
           Shadowing rotating 8-hour security shifts showed the real problem was split authority: hosts booked rooms Facility Ops had not cleared, guards handled paperwork at the barrier, and paper equipment logs broke at shift change. Follow one visit across all five handoffs below.
         </p>
       </div>
+
+      <!-- Macro flow: the rail's 5 steps are cloned here (JS) as one horizontal flow; on scroll it exits
+           right-to-left and the sticky rail below drops in top-to-bottom -->
+      <div class="vms-macro-strip" id="vms-macro-strip" aria-hidden="true">
+        <div class="vms-macro-head">
+          <span class="vms-arch-rail-eyebrow">System Architecture</span>
+          <span class="vms-arch-rail-sub">One record · 5 handoffs</span>
+        </div>
+        <div class="vms-macro-row" id="vms-macro-row">
+          <span class="vms-macro-line"><span class="vms-macro-fill" id="vms-macro-fill"></span></span>
+        </div>
+        <span class="vms-macro-hint">Scroll to follow one visit through all 5 handoffs ↓</span>
+      </div>
+      </div>
+      <div class="vms-macro-runway" id="vms-macro-runway" aria-hidden="true"></div>
     </section>
 
     <div class="vms-journey-shell wrap" id="journey-shell">
@@ -9577,51 +9922,34 @@
           <div class="vms-decisions-stack">
             <!-- 2-Role Horizontal Segmented Bar Split (Visitor Before Arrival vs Guard In-Person) -->
             <article class="vms-decision-card is-d2-split">
-              <div class="vms-hbar-card" aria-label="Responsibility split between Visitor mobile before arrival and Security Guard in person at Gate 01">
+              <!-- Responsibility split in the case-study theme: thin orange pill per check, name and note beneath -->
+              <div class="vms-hbar-card vms-split-flow" aria-label="Responsibility split between Visitor mobile before arrival and Security Guard in person at Gate 01">
                 <!-- Row 1: Visitor mobile · Before arrival -->
-                <div class="vms-hbar-row">
-                  <div class="vms-hbar-head">
-                    <div>
-                      <span class="vms-hbar-name">Visitor</span>
-                      <span class="vms-hbar-sub">mobile</span>
-                    </div>
-                    <span class="vms-hbar-total">Before arrival</span>
+                <div class="vms-split-row">
+                  <div class="vms-split-head">
+                    <span class="vms-arch-rail-eyebrow">Visitor</span>
+                    <span class="vms-arch-rail-sub">Mobile · before arrival</span>
                   </div>
-                  <div class="vms-hbar-track">
-                    <div class="vms-hbar-seg" style="flex:1;background:#f4f4f6;color:#1d1d1f;">RSVP</div>
-                    <div class="vms-hbar-seg" style="flex:1.35;background:#d6d6d8;color:#1d1d1f;">NDA</div>
-                    <div class="vms-hbar-seg" style="flex:1.35;background:#b1b1b2;color:#1d1d1f;">Safety</div>
-                    <div class="vms-hbar-seg" style="flex:1.2;background:#e8e8eb;color:#1d1d1f;">Pass &amp; gate</div>
-                  </div>
-                  <div class="vms-hbar-legend">
-                    <span class="vms-hbar-legend-item"><span class="vms-hbar-dot" style="background:#f4f4f6;"></span>Accept invite</span>
-                    <span class="vms-hbar-legend-item"><span class="vms-hbar-dot" style="background:#d6d6d8;"></span>Confidentiality</span>
-                    <span class="vms-hbar-legend-item"><span class="vms-hbar-dot" style="background:#b1b1b2;"></span>PPE notice</span>
-                    <span class="vms-hbar-legend-item"><span class="vms-hbar-dot" style="background:#e8e8eb;"></span>Gate &amp; QR</span>
-                  </div>
+                  <ol class="vms-split-steps">
+                    <li class="vms-split-step"><span class="vms-arch-num">01</span><strong class="vms-arch-state">RSVP</strong><span class="vms-arch-note">Accept invite</span></li>
+                    <li class="vms-split-step"><span class="vms-arch-num">02</span><strong class="vms-arch-state">NDA</strong><span class="vms-arch-note">Confidentiality</span></li>
+                    <li class="vms-split-step"><span class="vms-arch-num">03</span><strong class="vms-arch-state">Safety</strong><span class="vms-arch-note">PPE notice</span></li>
+                    <li class="vms-split-step"><span class="vms-arch-num">04</span><strong class="vms-arch-state">Pass &amp; gate</strong><span class="vms-arch-note">Gate &amp; QR</span></li>
+                  </ol>
                 </div>
 
                 <!-- Row 2: Guard Gate 01 · In-person -->
-                <div class="vms-hbar-row">
-                  <div class="vms-hbar-head">
-                    <div>
-                      <span class="vms-hbar-name">Guard</span>
-                      <span class="vms-hbar-sub">Gate 01</span>
-                    </div>
-                    <span class="vms-hbar-total">In-person</span>
+                <div class="vms-split-row">
+                  <div class="vms-split-head">
+                    <span class="vms-arch-rail-eyebrow">Guard</span>
+                    <span class="vms-arch-rail-sub">Gate 01 · in person</span>
                   </div>
-                  <div class="vms-hbar-track">
-                    <div class="vms-hbar-seg" style="flex:1.4;background:#8e8e8f;color:#1d1d1f;">Photo ID</div>
-                    <div class="vms-hbar-seg" style="flex:1.5;background:#a4a4a4;color:#1d1d1f;">Carried items</div>
-                    <div class="vms-hbar-seg" style="flex:1;background:#c6c6c9;color:#1d1d1f;">Vehicle</div>
-                    <div class="vms-hbar-seg" style="flex:0.95;background:#f2f2f4;color:#1d1d1f;">Fallback</div>
-                  </div>
-                  <div class="vms-hbar-legend">
-                    <span class="vms-hbar-legend-item"><span class="vms-hbar-dot" style="background:#8e8e8f;"></span>ID match</span>
-                    <span class="vms-hbar-legend-item"><span class="vms-hbar-dot" style="background:#a4a4a4;"></span>Qty &amp; serial</span>
-                    <span class="vms-hbar-legend-item"><span class="vms-hbar-dot" style="background:#c6c6c9;"></span>Plate no.</span>
-                    <span class="vms-hbar-legend-item"><span class="vms-hbar-dot" style="background:#f2f2f4;"></span>Tablet pre-check</span>
-                  </div>
+                  <ol class="vms-split-steps">
+                    <li class="vms-split-step"><span class="vms-arch-num">01</span><strong class="vms-arch-state">Photo ID</strong><span class="vms-arch-note">ID match</span></li>
+                    <li class="vms-split-step"><span class="vms-arch-num">02</span><strong class="vms-arch-state">Carried items</strong><span class="vms-arch-note">Qty &amp; serial</span></li>
+                    <li class="vms-split-step"><span class="vms-arch-num">03</span><strong class="vms-arch-state">Vehicle</strong><span class="vms-arch-note">Plate no.</span></li>
+                    <li class="vms-split-step"><span class="vms-arch-num">04</span><strong class="vms-arch-state">Fallback</strong><span class="vms-arch-note">Tablet pre-check</span></li>
+                  </ol>
                 </div>
               </div>
 
@@ -10021,6 +10349,55 @@
         }
       }
 
+      // Macro → micro handoff: the rail's 5 steps are cloned into a horizontal row under Section 03.
+      // Scrolling past it, the row exits right-to-left (is-strip-out); a little further, the sticky
+      // rail steps drop in top-to-bottom (is-rail-in). Both reverse on scroll up. CSS does the motion.
+      var mainEl = document.getElementById('main-content');
+      var macroStrip = document.getElementById('vms-macro-strip');
+      var macroRow = document.getElementById('vms-macro-row');
+      var journeyShell = document.getElementById('journey-shell');
+      var macroPin = document.getElementById('vms-macro-pin');
+      var macroRunway = document.getElementById('vms-macro-runway');
+      var macroOn = false;
+
+      if (macroRow && archSteps.length) {
+        archSteps.forEach(function (step, i) {
+          step.style.setProperty('--i', i);
+          var clone = step.cloneNode(true);
+          clone.classList.remove('is-active');
+          clone.classList.add('is-done');
+          clone.removeAttribute('aria-current');
+          clone.setAttribute('tabindex', '-1');
+          clone.style.setProperty('--i', i);
+          clone.style.setProperty('--r', archSteps.length - 1 - i);
+          macroRow.appendChild(clone);
+        });
+      }
+
+      function syncMacroOn() {
+        macroOn = !!(mainEl && macroStrip && macroRow && macroPin && macroRunway && journeyShell && getComputedStyle(macroStrip).display !== 'none');
+        if (mainEl) {
+          mainEl.classList.toggle('has-macro', macroOn);
+          if (!macroOn) mainEl.classList.remove('is-strip-out', 'is-rail-in');
+        }
+      }
+
+      function updateMacro() {
+        if (!macroOn) return;
+        var vh = window.innerHeight;
+        // Pin progress 0→1 across the runway (the pin is sticky inside #context while the runway scrolls by)
+        var runwayRect = macroRunway.getBoundingClientRect();
+        var pinH = macroPin.offsetHeight;
+        var stickyTop = parseFloat(getComputedStyle(macroPin).top) || 0;
+        var pinProgress = Math.max(0, Math.min(1, (stickyTop - (runwayRect.top - pinH)) / Math.max(1, runwayRect.height)));
+        // The whole flow shows at once while pinned; near the end the row exits right-to-left
+        // and the rail drops in as the journey comes up
+        var out = pinProgress >= 0.86;
+        var railIn = out && journeyShell.getBoundingClientRect().top < vh * 0.72;
+        mainEl.classList.toggle('is-strip-out', out);
+        mainEl.classList.toggle('is-rail-in', railIn);
+      }
+
       var scrollTicking = false;
       function handleScroll() {
         if (scrollTicking) return;
@@ -10041,14 +10418,16 @@
             }
           }
           updateArchRail(activeIdx);
+          updateMacro();
           scrollTicking = false;
         });
       }
 
+      function refresh() { syncMacroOn(); handleScroll(); }
       window.addEventListener('scroll', handleScroll, { passive: true });
-      window.addEventListener('resize', handleScroll);
-      window.addEventListener('load', handleScroll);
-      handleScroll();
+      window.addEventListener('resize', refresh);
+      window.addEventListener('load', refresh);
+      refresh();
 
       // 2. Exact-scale responsive framing for embedded live prototype screens
       var screenViewports = Array.prototype.slice.call(document.querySelectorAll('.vms-screen-viewport'));

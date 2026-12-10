@@ -8004,6 +8004,92 @@
     }
 
     .wallet-qr-meta { margin-top: 14px; }
+
+    /* Room review › "Rooms already approved today": inset like the "Requested for" card above
+       (earlier layers left side padding at 0, so the checks and times sat on the card edges) */
+    aside.split-col-right .visit-fold {
+      padding: 0 var(--inset, 16px) !important;
+    }
+
+    aside.split-col-right .visit-fold > summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 46px;
+      margin: 0 !important;
+      padding: 0 !important;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-1);
+    }
+
+    aside.split-col-right .visit-fold > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    aside.split-col-right .visit-fold > summary::after {
+      content: "";
+      flex: none;
+      width: 7px;
+      height: 7px;
+      margin-right: 2px;
+      border-right: 1.5px solid var(--text-3);
+      border-bottom: 1.5px solid var(--text-3);
+      transform: translateY(-2px) rotate(45deg);
+      transition: transform 0.2s ease;
+    }
+
+    aside.split-col-right .visit-fold[open] > summary::after {
+      transform: translateY(2px) rotate(-135deg);
+    }
+
+    aside.split-col-right .visit-fold .crm-timeline {
+      margin: 0 !important;
+      padding: 14px 0 16px !important;
+      background: transparent !important;
+      border: 0 !important;
+      border-top: 1px solid var(--line-neutral) !important;
+      border-radius: 0 !important;
+    }
+
+    /* Room name and time sit on the 22px check circle's centre line */
+    aside.split-col-right .visit-fold .crm-tl-text strong,
+    aside.split-col-right .visit-fold .crm-tl-time {
+      line-height: 22px !important;
+    }
+
+    aside.split-col-right .visit-fold .crm-tl-text small {
+      margin-top: 0 !important;
+    }
+
+    /* Plants & Gates › "Configured entry gates": .cap's 16px outside-card inset doubled the card's own
+       padding, so the label sat 16px right of its chips and input */
+    .setup-box .cap {
+      margin-left: 0 !important;
+    }
+
+    /* Wallet pass footer: on a phone the Zone and Host values were cut to "Metrology…" / "Diksha Shi…";
+       let them wrap to a second line instead of hiding the room and host names */
+    .wallet-cell strong {
+      white-space: normal !important;
+      overflow: visible !important;
+      text-overflow: clip !important;
+      overflow-wrap: anywhere;
+      line-height: 1.3;
+    }
+
+    /* View dock on phones: it scrolls sideways, so labels must stay on one line
+       ("Gate Console" and "Visitor Email" were wrapping into two-line squashed pills) */
+    @media (max-width: 600px) {
+      .studio-dock button,
+      .studio-dock .dock-sep {
+        flex: none;
+        white-space: nowrap;
+      }
+    }
 </style>
 </head>
 
@@ -9310,6 +9396,12 @@
       document.querySelectorAll('[data-login-tab]').forEach(btn => {
         btn.setAttribute('aria-pressed', btn.dataset.loginTab === loginRole ? 'true' : 'false');
       });
+      // On phones the dock scrolls sideways: bring the active view into the middle (dock only, page doesn't move)
+      const dockEl = document.getElementById('studio-dock');
+      const activeTab = dockEl && dockEl.querySelector('[data-login-tab][aria-pressed="true"]');
+      if (activeTab && dockEl.scrollWidth > dockEl.clientWidth) {
+        dockEl.scrollLeft = activeTab.offsetLeft - (dockEl.clientWidth - activeTab.offsetWidth) / 2;
+      }
       app.innerHTML = role === 'host'
         ? (opsMode ? hostOpsQueue() : inbox ? hostRequests() : host())
         : role === 'employee'
