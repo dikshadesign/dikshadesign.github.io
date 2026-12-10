@@ -8992,6 +8992,135 @@
     .vms-footer-kicker {
       color: var(--vms-accent) !important;
     }
+
+    /* ==========================================================================
+       Case-study mini interfaces in the product's language:
+       white surfaces with 1px hairlines (no grey holding cards, no shadows),
+       sentence-case labels, Apple-scale type, neutral greys, system status colours.
+       ========================================================================== */
+    :root {
+      --mini-line: #e8e8ed;
+      --mini-text-1: #1d1d1f;
+      --mini-text-2: #424245;
+      --mini-text-3: #6e6e73;
+      --mini-fill: #f5f5f7;
+    }
+
+    /* Outer mini screens: white with a hairline edge */
+    .vms-live-widget,
+    .vms-hbar-card,
+    .vms-gate-scope-unified,
+    .vms-sys-safety-card,
+    .vms-shift-panel,
+    .vms-s8-reflection {
+      background: #ffffff !important;
+      border: 1px solid var(--mini-line) !important;
+      border-radius: 20px !important;
+      box-shadow: none !important;
+    }
+
+    /* Inner groups: white with a hairline, 12px corners, no shadow */
+    .vms-lw-surface,
+    .vms-shift-card,
+    .vms-lw-alert-row,
+    .vms-gate-scope-unified [class*="card"],
+    .vms-gate-scope-unified [class*="panel"],
+    .vms-sys-safety-card [class*="card"],
+    .vms-sys-safety-card [class*="alert"],
+    .vms-sys-muster-table {
+      background: #ffffff !important;
+      border: 1px solid var(--mini-line) !important;
+      border-radius: 12px !important;
+      box-shadow: none !important;
+    }
+
+    /* Selected / active items inside a mini screen use the control fill, not a card */
+    .vms-gate-scope-unified [aria-pressed="true"],
+    .vms-gate-scope-unified .is-active,
+    .vms-lw-tab.is-active {
+      background: var(--mini-fill) !important;
+      border-color: transparent !important;
+      box-shadow: none !important;
+    }
+
+    /* Labels: sentence case, no tracking, quiet grey */
+    .vms-live-widget *,
+    .vms-hbar-card *,
+    .vms-gate-scope-unified *,
+    .vms-sys-safety-card *,
+    .vms-shift-panel * {
+      text-transform: none !important;
+      letter-spacing: normal !important;
+    }
+
+    .vms-lw-step-label,
+    .vms-shift-time,
+    .vms-mini-wallet-eyebrow,
+    .vms-lw-sub,
+    .vms-lw-id {
+      font-size: 12px !important;
+      font-weight: 500 !important;
+      color: var(--mini-text-3) !important;
+    }
+
+    .vms-lw-name,
+    .vms-hbar-name {
+      color: var(--mini-text-1) !important;
+      font-weight: 600 !important;
+    }
+
+    .vms-lw-avatar {
+      background: linear-gradient(180deg, #a5abb8 0%, #858994 100%) !important;
+      color: #ffffff !important;
+    }
+
+    .vms-lw-id {
+      background: #ffffff !important;
+      border: 1px solid var(--mini-line) !important;
+      box-shadow: none !important;
+    }
+
+    /* Stepper labels stay plain text */
+    .vms-lw-pill {
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+
+    /* Chart: light grey scale with a hairline on the lightest steps */
+    .vms-hbar-seg {
+      box-shadow: inset 0 0 0 1px var(--mini-line) !important;
+      color: var(--mini-text-1) !important;
+      font-weight: 500 !important;
+    }
+
+    .vms-hbar-dot {
+      box-shadow: inset 0 0 0 1px #d2d2d7;
+    }
+
+    .vms-hbar-total { color: var(--mini-text-3) !important; }
+
+    /* Shift handover: the connector between entry and checkout as a hairline */
+    .vms-shift-card-top { border-color: var(--mini-line) !important; }
+
+    /* Flat: no shadows anywhere inside the mini interfaces */
+    .vms-live-widget *,
+    .vms-hbar-card *,
+    .vms-gate-scope-unified *,
+    .vms-sys-safety-card *,
+    .vms-shift-panel * {
+      box-shadow: none !important;
+    }
+
+    .vms-gate-scope-unified > * > div:has(> button),
+    .vms-gate-scope-unified [class*="blocked"],
+    .vms-gate-scope-unified [class*="queue"] {
+      border: 1px solid var(--mini-line) !important;
+      border-radius: 12px !important;
+    }
+
+
+
 </style>
 </head>
 
@@ -9459,16 +9588,16 @@
                     <span class="vms-hbar-total">Before arrival</span>
                   </div>
                   <div class="vms-hbar-track">
-                    <div class="vms-hbar-seg" style="flex:1;background:#e8e8ed;color:#1d1d1f;">RSVP</div>
-                    <div class="vms-hbar-seg" style="flex:1.35;background:#aeaeb2;color:#ffffff;">NDA</div>
-                    <div class="vms-hbar-seg" style="flex:1.35;background:#636366;color:#ffffff;">Safety</div>
-                    <div class="vms-hbar-seg" style="flex:1.2;background:#d2d2d7;color:#1d1d1f;">Pass &amp; gate</div>
+                    <div class="vms-hbar-seg" style="flex:1;background:#f4f4f6;color:#1d1d1f;">RSVP</div>
+                    <div class="vms-hbar-seg" style="flex:1.35;background:#d6d6d8;color:#1d1d1f;">NDA</div>
+                    <div class="vms-hbar-seg" style="flex:1.35;background:#b1b1b2;color:#1d1d1f;">Safety</div>
+                    <div class="vms-hbar-seg" style="flex:1.2;background:#e8e8eb;color:#1d1d1f;">Pass &amp; gate</div>
                   </div>
                   <div class="vms-hbar-legend">
-                    <span class="vms-hbar-legend-item"><span class="vms-hbar-dot" style="background:#e8e8ed;"></span>Accept invite</span>
-                    <span class="vms-hbar-legend-item"><span class="vms-hbar-dot" style="background:#aeaeb2;"></span>Confidentiality</span>
-                    <span class="vms-hbar-legend-item"><span class="vms-hbar-dot" style="background:#636366;"></span>PPE notice</span>
-                    <span class="vms-hbar-legend-item"><span class="vms-hbar-dot" style="background:#d2d2d7;"></span>Gate &amp; QR</span>
+                    <span class="vms-hbar-legend-item"><span class="vms-hbar-dot" style="background:#f4f4f6;"></span>Accept invite</span>
+                    <span class="vms-hbar-legend-item"><span class="vms-hbar-dot" style="background:#d6d6d8;"></span>Confidentiality</span>
+                    <span class="vms-hbar-legend-item"><span class="vms-hbar-dot" style="background:#b1b1b2;"></span>PPE notice</span>
+                    <span class="vms-hbar-legend-item"><span class="vms-hbar-dot" style="background:#e8e8eb;"></span>Gate &amp; QR</span>
                   </div>
                 </div>
 
@@ -9482,16 +9611,16 @@
                     <span class="vms-hbar-total">In-person</span>
                   </div>
                   <div class="vms-hbar-track">
-                    <div class="vms-hbar-seg" style="flex:1.4;background:#1d1d1f;color:#ffffff;">Photo ID</div>
-                    <div class="vms-hbar-seg" style="flex:1.5;background:#48484a;color:#ffffff;">Carried items</div>
-                    <div class="vms-hbar-seg" style="flex:1;background:#8e8e93;color:#ffffff;">Vehicle</div>
-                    <div class="vms-hbar-seg" style="flex:0.95;background:#e5e5ea;color:#1d1d1f;">Fallback</div>
+                    <div class="vms-hbar-seg" style="flex:1.4;background:#8e8e8f;color:#1d1d1f;">Photo ID</div>
+                    <div class="vms-hbar-seg" style="flex:1.5;background:#a4a4a4;color:#1d1d1f;">Carried items</div>
+                    <div class="vms-hbar-seg" style="flex:1;background:#c6c6c9;color:#1d1d1f;">Vehicle</div>
+                    <div class="vms-hbar-seg" style="flex:0.95;background:#f2f2f4;color:#1d1d1f;">Fallback</div>
                   </div>
                   <div class="vms-hbar-legend">
-                    <span class="vms-hbar-legend-item"><span class="vms-hbar-dot" style="background:#1d1d1f;"></span>ID match</span>
-                    <span class="vms-hbar-legend-item"><span class="vms-hbar-dot" style="background:#48484a;"></span>Qty &amp; serial</span>
-                    <span class="vms-hbar-legend-item"><span class="vms-hbar-dot" style="background:#8e8e93;"></span>Plate no.</span>
-                    <span class="vms-hbar-legend-item"><span class="vms-hbar-dot" style="background:#e5e5ea;"></span>Tablet pre-check</span>
+                    <span class="vms-hbar-legend-item"><span class="vms-hbar-dot" style="background:#8e8e8f;"></span>ID match</span>
+                    <span class="vms-hbar-legend-item"><span class="vms-hbar-dot" style="background:#a4a4a4;"></span>Qty &amp; serial</span>
+                    <span class="vms-hbar-legend-item"><span class="vms-hbar-dot" style="background:#c6c6c9;"></span>Plate no.</span>
+                    <span class="vms-hbar-legend-item"><span class="vms-hbar-dot" style="background:#f2f2f4;"></span>Tablet pre-check</span>
                   </div>
                 </div>
               </div>
