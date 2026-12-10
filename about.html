@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About · Diksha Shinde</title>
+  <meta name="description" content="Diksha Shinde — Interaction &amp; Industrial Designer, NID Madhya Pradesh (2024). Experience, collaborations, education and skills.">
+
+  <script src="design-system/gate.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&display=swap">
+  <link rel="stylesheet" href="design-system/design-system.css">
+
+  <style>
+    body { background: var(--color-canvas); color: var(--color-ink-primary); }
+    .cv { max-width: 1040px; margin: 0 auto; padding: clamp(24px, 5vw, 56px) 16px clamp(56px, 8vw, 96px); }
+    .cv-head { padding-bottom: clamp(28px, 4vw, 44px); border-bottom: 1px solid var(--color-border-hairline); }
+    .cv-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--color-accent-primary); margin: 24px 0 12px; }
+    .cv-h1 { font-size: clamp(32px, 4.6vw, 56px); line-height: 1.08; letter-spacing: -.035em; font-weight: 700; margin: 0 0 16px; }
+    .cv-lead { font-size: clamp(15px, 1.3vw, 18px); line-height: 1.65; color: var(--color-ink-secondary); max-width: 720px; margin: 0 0 24px; }
+    .cv-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: var(--radius-pill); border: 1px solid var(--color-border-subtle); background: var(--color-canvas-wash); color: var(--color-ink-primary); font-size: 13px; font-weight: 600; text-decoration: none; transition: background .15s ease, border-color .15s ease; }
+    .pill:hover { border-color: var(--color-ink-primary); }
+    .pill--primary { background: var(--color-ink-primary); color: var(--color-white); border-color: var(--color-ink-primary); }
+    .pill--primary:hover { background: var(--color-accent-primary); border-color: var(--color-accent-primary); }
+    .pill:focus-visible { outline: 2px solid var(--color-accent-primary); outline-offset: 2px; }
+
+    .cv-section { display: grid; grid-template-columns: 220px 1fr; gap: clamp(16px, 4vw, 48px); padding: clamp(32px, 5vw, 52px) 0; border-bottom: 1px solid var(--color-border-hairline); }
+    .cv-label { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--color-ink-muted); margin: 4px 0 0; }
+    .cv-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 28px; }
+    .role-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .role-org { font-size: 18px; font-weight: 650; letter-spacing: -.01em; margin: 0; }
+    .role-date { font-size: 12.5px; color: var(--color-ink-muted); white-space: nowrap; }
+    .role-title { font-size: 14px; color: var(--color-accent-primary); font-weight: 600; margin: 4px 0 8px; }
+    .role-desc { font-size: 15px; line-height: 1.65; color: var(--color-ink-secondary); margin: 0; max-width: 680px; }
+    .now { display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 2px 8px; border-radius: var(--radius-pill); background: var(--color-accent-soft); color: var(--color-accent-primary); margin-left: 8px; vertical-align: middle; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { padding: 6px 14px; border-radius: var(--radius-pill); background: var(--color-canvas-wash); border: 1px solid var(--color-border-hairline); font-size: 13px; color: var(--color-ink-secondary); }
+    .chip-group + .chip-group { margin-top: 20px; }
+    .chip-group h3 { font-size: 13px; font-weight: 600; margin: 0 0 10px; color: var(--color-ink-primary); }
+
+    .cv-name { font-size: 15px; font-weight: 600; color: var(--color-ink-muted); margin: 0 0 20px; }
+    .proof { list-style: none; padding: 0; margin: 0 0 28px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .proof li { padding: 6px 14px; border-radius: var(--radius-pill); border: 1px solid var(--color-border-hairline); font-size: 13px; color: var(--color-ink-secondary); }
+    .proof b { color: var(--color-ink-primary); font-weight: 650; }
+    .hl { gap: 16px; }
+    .hl .role-desc { margin-top: 2px; }
+    .impact { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 1.6; color: var(--color-ink-secondary); max-width: 680px; }
+    @media (max-width: 720px) { .cv-section { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="cv">
+    <header class="cv-head">
+      <nav aria-label="Breadcrumbs">
+        <a href="index.html" class="back-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          <span>Back to homepage</span>
+        </a>
+      </nav>
+      <p class="cv-eyebrow">Hello,</p>
+      <h1 class="cv-h1">I’m Diksha.</h1>
+      <p class="cv-lead">
+        A designer from Mumbai who can’t look at a door handle, a dashboard or a checkout screen without wondering why it works
+        the way it does. I studied industrial design at NID Madhya Pradesh and spent my first years making physical things:
+        car accessories, furniture, toys for kids who needed them to work differently.
+      </p>
+      <p class="cv-lead">
+        These days I design workflows for software at Nordic Design House, and I’m moving fully into interaction design.
+        It turns out the questions are the same: who’s using this, and what will they try first?
+      </p>
+      <div class="cv-actions">
+        <a class="pill pill--primary" href="assets/Diksha-Shinde-CV.pdf" download>Download CV ↓</a>
+        <a class="pill" href="mailto:dikshashinde1104@gmail.com">dikshashinde1104@gmail.com ↗</a>
+        <a class="pill" href="tel:+918962360131">+91 89623 60131</a>
+        <a class="pill" href="index.html#work">Selected work</a>
+        <!-- TODO: add Behance / LinkedIn URLs -->
+      </div>
+    </header>
+
+    <section class="cv-section" aria-labelledby="into">
+      <h2 class="cv-label" id="into">What I’m into right now</h2>
+      <!-- TODO(Diksha): swap in your real interests -->
+      <p class="role-desc">Micro-interactions, motion that explains things, Blender experiments, sketching on the go, interfaces for people who aren’t “tech people”, and anything that makes a hard task feel easy.</p>
+    </section>
+
+    <section class="cv-section" aria-labelledby="values">
+      <h2 class="cv-label" id="values">How I Work</h2>
+      <ul class="cv-list">
+        <li><p class="role-org">Watch first</p><p class="role-desc">I design from what people actually do, not what a brief assumes.</p></li>
+        <li><p class="role-org">Build it to be made</p><p class="role-desc">If it can’t be manufactured or built, it isn’t finished.</p></li>
+        <li><p class="role-org">Design for everyone</p><p class="role-desc">Designing for children with disabilities taught me that access is the starting point, not an extra.</p></li>
+        <li><p class="role-org">Work in the room</p><p class="role-desc">The best calls happen next to engineers and vendors, not in handoff files.</p></li>
+      </ul>
+    </section>
+
+        <section class="cv-section" aria-labelledby="skills">
+      <h2 class="cv-label" id="skills">Skills &amp; Tools</h2>
+      <div>
+        <div class="chip-group"><h3>Interaction &amp; Process</h3><div class="chips">
+          <span class="chip">Interaction Design</span><span class="chip">User Flows &amp; Wireframing</span><span class="chip">UI Design</span><span class="chip">Prototyping</span><span class="chip">Motion Design</span><span class="chip">User Research</span><span class="chip">Design Thinking</span>
+        </div></div>
+        <div class="chip-group"><h3>Product &amp; Making</h3><div class="chips">
+          <span class="chip">Sketching</span><span class="chip">Physical Prototyping</span><span class="chip">Design for Manufacture</span>
+        </div></div>
+        <div class="chip-group"><h3>Tools</h3><div class="chips">
+          <span class="chip">Figma</span><span class="chip">Adobe Creative Suite</span><span class="chip">Blender</span><span class="chip">Rhinoceros 3D</span><span class="chip">KeyShot</span><span class="chip">AutoCAD</span>
+        </div></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
