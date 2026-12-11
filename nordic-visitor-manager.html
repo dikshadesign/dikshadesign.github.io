@@ -2837,13 +2837,13 @@
     }
     .rail-brand-logo {
       width: 100%;
-      max-width: 108px; /* brand should not out-shout the work on screen */
+      max-width: 128px; /* brand should not out-shout the work on screen */
       height: auto;
       display: block;
       object-fit: contain;
     }
     .phone-brand-logo {
-      height: 13px;
+      height: 15px;
       width: auto;
       display: block;
       object-fit: contain;
@@ -8098,7 +8098,8 @@
         white-space: nowrap;
       }
     }
-</style>
+    .ops-slot-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  </style>
 </head>
 
 <body>
@@ -8438,6 +8439,8 @@
     }
 
     let today = localDay(new Date());
+    // Case-study prototype: the "now" line is pinned to a fixed demo time, not the real clock, so it always shows.
+    const DEMO_NOW = '10:40';
 
     /* Multi-company / multi-plant / multi-gate / employee definitions */
     function createSeedTenants() {
@@ -9622,8 +9625,8 @@
       const hours = [];
       for (let h = START; h < END; h++) hours.push('<span class="rtl-hour' + (h % 2 ? ' is-band' : '') + '">' + pad(h) + '</span>');
 
-      const nowM = timeToMins(clock(Date.now()));
-      const showNow = day === today && nowM > START * 60 && nowM < END * 60;
+      const nowM = timeToMins(DEMO_NOW);
+      const showNow = day === today;
       const inUse = dayBookings.filter(x => { const m = timeToMins(x.time); return nowM >= m && nowM < m + bookingMins; }).length;
 
       const rows = rooms.map(room => {
@@ -9652,7 +9655,7 @@
 
       return '<section class="rtl" aria-label="Room bookings today">' +
         '<div class="rtl-row rtl-head"><span class="rtl-room rtl-day">' + esc(shortReadable(day)) + '</span><div class="rtl-track rtl-hours">' + hours.join('') +
-          (showNow ? '<span class="rtl-now-tip" style="left:' + pct(nowM) + '%">' + clock(Date.now()) + ' · ' + inUse + ' in use</span>' : '') + '</div></div>' +
+          (showNow ? '<span class="rtl-now-tip" style="left:' + pct(nowM) + '%">' + DEMO_NOW + ' · ' + inUse + ' in use</span>' : '') + '</div></div>' +
         '<div class="rtl-body">' + rows +
           (showNow ? '<i class="rtl-now" style="left:calc(var(--rtl-room-w) + (100% - var(--rtl-room-w)) * ' + (pct(nowM) / 100).toFixed(4) + ')" aria-hidden="true"></i>' : '') + '</div>' +
         '<div class="rtl-key"><span><i class="rtl-swatch is-approved"></i>Approved</span><span><i class="rtl-swatch is-waiting"></i>Waiting for approval</span><span><i class="rtl-swatch is-clash"></i>Overlap</span></div>' +
@@ -9660,6 +9663,14 @@
     }
 
     function minsToTime(m) { return pad(Math.floor(m / 60) % 24) + ':' + pad(m % 60); }
+
+    function moveOpsSlot(id, time) {
+      const v = visits.find(x => x.id === id);
+      if (!v) return;
+      v.time = time;
+      save(); render();
+      announce('Booking moved to ' + time + ' IST');
+    }
 
     function previewOpsRoom(id, zone) {
       const v = visits.find(x => x.id === id);
@@ -9691,6 +9702,11 @@
       const BOOKING_MINS = 60;
       const windowOf = x => x.time + '–' + minsToTime(timeToMins(x.time) + BOOKING_MINS);
       const roomConflict = v ? sameDayBookings.find(b => b.zone === v.zone && Math.abs(timeToMins(b.time) - timeToMins(v.time)) < BOOKING_MINS) : null;
+      // One alternative: the next free 60-min slot in the same room after this one, on the half hour, before 18:00.
+      let nextFree = null;
+      if (v) for (let m = timeToMins(v.time) + BOOKING_MINS; m + BOOKING_MINS <= 18 * 60; m += 30) {
+        if (!sameDayBookings.some(b => b.zone === v.zone && Math.abs(timeToMins(b.time) - m) < BOOKING_MINS)) { nextFree = m; break; }
+      }
       const roomOpts = ['Conference Room A', 'Conference Room B', 'Boardroom 02', 'Meeting room', 'Metrology lab', 'Assembly hall', 'Inspection lab'];
       if (v && !roomOpts.includes(v.zone)) roomOpts.unshift(v.zone);
 
@@ -9721,9 +9737,12 @@
           '<label class="field u-mt-0 u-mb-3">Room<select class="u-w-full lg" id="ops-room-select" onchange="previewOpsRoom(\'' + v.id + '\',this.value)">' +
           roomOpts.map(z => '<option' + (z === v.zone ? ' selected' : '') + '>' + esc(z) + '</option>').join('') +
           '</select></label>' +
-          (roomConflict
+          '<div class="ops-slot-row">' + (roomConflict
             ? '<span class="crm-comp-pill is-warn">Clashes with ' + esc(roomConflict.name) + ' · ' + windowOf(roomConflict) + '</span>'
             : '<span class="crm-comp-pill is-ok">Free for ' + windowOf(v) + '</span>') +
+          (v.opsApproval === 'pending' && nextFree !== null
+            ? '<button type="button" class="pill-btn sm" onclick="moveOpsSlot(\'' + v.id + '\',\'' + minsToTime(nextFree) + '\')" aria-label="Move booking to ' + minsToTime(nextFree) + '">' + minsToTime(nextFree) + '–' + minsToTime(nextFree + BOOKING_MINS) + '</button>'
+            : '') + '</div>' +
           (v.opsApproval === 'pending'
             ? '<div class="ops-decision-actions"><button type="button" class="pill-btn dark lg u-center" onclick="opsDecision(\'' + v.id + '\',\'approved\')">Approve booking</button><button type="button" class="pill-btn danger lg" onclick="opsDecision(\'' + v.id + '\',\'declined\')">Decline</button></div>'
             : '<div class="ops-decision-actions"><button type="button" class="pill-btn" onclick="opsDecision(\'' + v.id + '\',\'pending\')">Reopen review</button></div>') +
@@ -11130,7 +11149,7 @@
     // The register is read by the clock: a "now" line sits before the first visit still to come today.
     function nowLine(list, i) {
       if (registerDay !== today) return '';
-      const now = clock(Date.now());
+      const now = DEMO_NOW;
       const isFirstUpcoming = list[i].time > now && (i === 0 || list[i - 1].time <= now);
       return isFirstUpcoming ? '<div class="now-line" aria-label="Current time ' + now + ' IST"><span>' + now + '</span></div>' : '';
     }

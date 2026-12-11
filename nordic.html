@@ -7809,6 +7809,9 @@
   <link rel="stylesheet" href="design-system/journey-nav-editorial.css">
   <link rel="stylesheet" href="design-system/screen-lock.css">
   <script src="design-system/screen-lock.js" defer></script>
+  <!-- Phone-only short version of the case study (see design-system/case-brief.*) -->
+  <link rel="stylesheet" href="design-system/case-brief.css">
+  <script>(function(){try{if(window.matchMedia('(max-width: 760px)').matches&&sessionStorage.getItem('cs-full')!=='1')document.documentElement.classList.add('m-short')}catch(e){}})();</script>
 </head>
 
 <body class="soft-ui">
@@ -7832,11 +7835,12 @@
       </nav>
       <div class="hero-compact-content">
         <h1 id="hero-heading" class="hero-compact-h1">Designed a Connected Industrial software ecosystem</h1>
-        <p class="hero-compact-subtitle">Nordic ONE · I led interaction design and shipped UI implementation for
+        <p class="hero-compact-subtitle">Nordic ONE · I was the interaction designer and shipped the UI implementation for
           Nordic's flagship machine vision platform. Bringing four standalone inspection applications together through a
           consistent, intuitive experience</p>
         <div class="hero-compact-disciplines">Industrial Interaction Design · Enterprise UX · Systems Thinking ·
           Prototyping &amp; Implementation</div>
+        <p class="m-short-note"><span class="material-symbols-outlined ms-icon" aria-hidden="true">smartphone</span><span><strong>Short version</strong> · a 2-minute read made for phones. The full case study is on desktop.</span></p>
       </div>
     </div>
 
@@ -7872,13 +7876,13 @@
 
             <div class="spec-meta-cell">
               <div class="spec-label"><span class="material-symbols-outlined ms-icon" aria-hidden="true">person</span>Role</div>
-              <span class="spec-primary">Lead Interaction Designer</span>
+              <span class="spec-primary">Interaction Designer</span>
               <span class="spec-secondary">UX, usability testing &amp; frontend code</span>
             </div>
 
             <div class="spec-meta-cell">
               <div class="spec-label"><span class="material-symbols-outlined ms-icon" aria-hidden="true">groups</span>Team</div>
-              <span class="spec-primary">Me · 1 Developer · CEO</span>
+              <span class="spec-primary">Me · 2 Developers · CEO</span>
               <span class="spec-secondary">Direct collaboration through factory runs</span>
             </div>
           </div>
@@ -7901,6 +7905,43 @@
     </section>
 
     <!-- Sticky Project Journey Navigation Bar (Inline Horizontal Progress Spine) -->
+
+    <!-- Phone-only short version: replaces the long sections below on small screens -->
+    <section class="m-brief wrap" id="m-brief" aria-label="Short version of this case study">
+      <div class="sec-label"><span class="sec-num">02</span><span class="sec-title">Key screens</span></div>
+      <div class="m-brief-shots">
+        <figure class="m-brief-shot">
+          <div class="m-brief-frame"><img src="assets/projects/nordic/m/part-setup.webp" alt="Nordic ONE part setup workflow" loading="lazy" decoding="async"></div>
+          <figcaption><strong>Guided part setup</strong>An 8-step guided workflow replaced trial-and-error part configuration.</figcaption>
+        </figure>
+        <figure class="m-brief-shot">
+          <div class="m-brief-frame"><img src="assets/projects/nordic/m/qa-metrology.webp" alt="Nordic ONE metrology screen for QA engineers" loading="lazy" decoding="async"></div>
+          <figcaption><strong>Role-adaptive screens</strong>Operators, QA engineers and managers each see only what their task needs.</figcaption>
+        </figure>
+        <figure class="m-brief-shot">
+          <div class="m-brief-frame"><img src="assets/projects/nordic/m/platform.webp" alt="Nordic ONE running on a laptop" loading="lazy" decoding="async"></div>
+          <figcaption><strong>One connected platform</strong>Hardware Setup, Calibration, Metrology, Model Trainer and Live Inspection share one consistent system.</figcaption>
+        </figure>
+      </div>
+      <div class="sec-label"><span class="sec-num">03</span><span class="sec-title">Impact</span></div>
+      <ul class="m-brief-points">
+        <li><strong>3.5+ hrs → 30–40 min</strong><span>End-to-end part onboarding and calibration.</span></li>
+        <li><strong>Locked tolerances</strong><span>Approved calibration profiles can’t be changed mid-shift.</span></li>
+        <li><strong>Design to implementation</strong><span>I built functional UI components alongside engineering.</span></li>
+      </ul>
+      <div class="sec-label"><span class="sec-num">04</span><span class="sec-title">Reflection</span></div>
+      <p class="m-brief-quote">Complexity in industrial software is often necessary. The challenge is deciding when to expose it, how to organise it and who needs access to it.</p>
+      <div class="m-brief-cta">
+        <span class="material-symbols-outlined ms-icon" aria-hidden="true">desktop_windows</span>
+        <h2>Full case study on desktop</h2>
+        <p>On a laptop or desktop, the full version covers the UX audit, the information architecture, role-based access and the factory-floor flow.</p>
+        <div class="m-brief-actions">
+          <button type="button" class="m-brief-share" data-brief-share>Share link</button>
+          <button type="button" class="m-brief-full" data-brief-full>Read the full version here</button>
+        </div>
+      </div>
+    </section>
+
     <nav class="journey-top-bar" id="top-nav" aria-label="Project Journey Navigation">
       <div class="wrap journey-top-inner">
 
@@ -10367,6 +10408,7 @@
       syncPill();
     })();
   </script>
+  <script src="design-system/case-brief.js" defer></script>
 </body>
 
 </html>

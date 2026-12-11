@@ -9476,9 +9476,203 @@
 
 
 
-</style>
-  <link rel="stylesheet" href="design-system/screen-lock.css">
-  <script src="design-system/screen-lock.js" defer></script>
+
+    /* Slim Apple bezels: thin black glass edge + 1px hairline frame, concentric screen radii */
+    .vms-hw-macbook-lid {
+      padding: 4px 4px 5px;
+      border-radius: 12px 12px 3px 3px;
+      box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.18), 0 0 0 1px rgba(20, 24, 31, 0.22), 0 18px 34px -18px rgba(24, 20, 14, 0.3);
+    }
+    .vms-hw-macbook-lid::before { top: 4px; width: 40px; height: 5px; border-radius: 0 0 4px 4px; }
+    .vms-hw-macbook-screen { border-radius: 8px 8px 2px 2px; }
+    .vms-hw-macbook-base { height: 10px; }
+    .vms-hb-crop-laptop .vms-hw-macbook-lid { padding: 3px 3px 4px 0; }
+    .vms-hb-crop-laptop .vms-hw-macbook-screen { border-radius: 0 9px 2px 0; }
+    .vms-hw-ipad {
+      padding: 6px;
+      border-radius: 20px;
+      box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.18), 0 0 0 1px rgba(20, 24, 31, 0.24), 0 24px 44px -18px rgba(28, 22, 16, 0.32);
+    }
+    .vms-hw-ipad--compact { padding: 5px; border-radius: 16px; }
+    .vms-hw-ipad-screen { border-radius: 14px; }
+    .vms-hw-ipad--compact .vms-hw-ipad-screen { border-radius: 11px; }
+    .vms-hw-ipad::before { display: none; }
+    .vms-hw-iphone {
+      padding: 4px;
+      border-radius: 36px;
+      box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.16), 0 0 0 1px #b9b4aa, 14px 26px 48px -16px rgba(15, 23, 42, 0.32);
+    }
+    .vms-hw-iphone-screen { border-radius: 32px; }
+    .vms-hw-iphone-btn-l, .vms-hw-iphone-btn-r { width: 2px; }
+    .vms-hw-iphone-btn-l { left: -3px; }
+    .vms-hw-iphone-btn-r { right: -3px; }
+    .vms-entry-phone-frame {
+      padding: 5px;
+      border-radius: 46px;
+      box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.16), 0 0 0 1px #4c4f57, 0 28px 60px -20px rgba(15, 23, 42, 0.2);
+    }
+    .vms-entry-phone-frame .vms-screen-viewport { border-radius: 41px; }
+    .vms-entry-phone-frame::before { left: -3px; width: 2px; }
+    .vms-entry-phone-frame::after { right: -3px; width: 2px; }
+    .vms-tablet-mockup {
+      padding: 7px;
+      border-radius: 22px;
+      box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.18), 0 0 0 1px rgba(20, 24, 31, 0.24), 0 26px 52px -20px rgba(10, 12, 18, 0.22);
+    }
+    .vms-tablet-mockup::before, .vms-tablet-mockup::after, .vms-tablet-camera { display: none; }
+    .vms-tablet-screen { border-radius: 15px; box-shadow: none; }
+    .vms-tablet-screen #s6-guard-viewport { border-radius: 15px !important; }
+    @media (max-width: 960px) {
+      .vms-tablet-mockup { padding: 5px; border-radius: 15px; }
+      .vms-tablet-screen, .vms-tablet-screen #s6-guard-viewport { border-radius: 10px !important; }
+    }
+    .vms-hb-mini-tablet {
+      padding: 4px;
+      border-radius: 13px;
+      box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.18), 0 0 0 1px rgba(255, 255, 255, 0.08), 0 18px 38px rgba(0, 0, 0, 0.42);
+    }
+    .vms-hb-mini-tablet::before { display: none; }
+    .vms-hb-mini-tablet-screen { border-radius: 9px; }
+
+    /* Invite-sent flow: chips are pills; button success = brief tick, then the normal button returns */
+    .vms-mini-chip { border-radius: 999px !important; }
+    .vms-lw-btn.is-ticked,
+    .vms-mini-checkin-btn.is-ticked {
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      background: #1d1d1f !important;
+      color: #ffffff !important;
+    }
+    .vms-lw-btn.is-ticked svg,
+    .vms-mini-checkin-btn.is-ticked svg { animation: vmsTickIn 0.22s cubic-bezier(0.23, 1, 0.32, 1); }
+    @keyframes vmsTickIn { from { opacity: 0; transform: scale(0.6); } }
+  
+    /* ==========================================================================
+       Invite-sent widget (#d1-live-widget) aligned to the Nordic Visitor app standard:
+       Google Sans Flex · 36px pill buttons (14/500) · dot + text status · 12/600 section labels
+       ========================================================================== */
+    #d1-live-widget,
+    #d1-live-widget button {
+      font-family: "Google Sans Flex", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif !important;
+      letter-spacing: -0.011em;
+      -webkit-font-smoothing: antialiased;
+    }
+    #d1-live-widget .vms-lw-avatar {
+      width: 36px !important; height: 36px !important;
+      background: #eef1f6 !important; color: #545d6b !important;
+      font-size: 12.5px !important; font-weight: 500 !important;
+      box-shadow: none !important;
+    }
+    #d1-live-widget .vms-lw-name { font-size: 15px !important; font-weight: 600 !important; color: #1d1d1f !important; }
+    #d1-live-widget .vms-lw-sub { font-size: 12px !important; font-weight: 500 !important; color: #6e6e73 !important; }
+    #d1-live-widget .vms-lw-id {
+      display: inline-flex !important; align-items: center; height: 24px; padding: 0 10px !important;
+      border: 0 !important; border-radius: 999px !important; background: #f5f5f7 !important;
+      font-size: 12px !important; font-weight: 500 !important; color: #424245 !important;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Status = coloured dot + text, no box (matches .status-chip in the app) */
+    #d1-live-widget .vms-lw-pill,
+    #d1-live-widget .vms-lw-badge {
+      display: inline-flex !important; align-items: center; gap: 7px !important;
+      padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important;
+      font-size: 12.5px !important; font-weight: 500 !important; color: #424245 !important;
+      box-shadow: none !important; animation: none;
+    }
+    #d1-live-widget .vms-lw-pill::before,
+    #d1-live-widget .vms-lw-badge::before {
+      content: "" !important; display: block !important; flex: none;
+      width: 7px; height: 7px; border-radius: 50%; background: #c7c7cc;
+    }
+    #d1-live-widget .is-ok::before { background: #34C759; }
+    #d1-live-widget .is-wait::before { background: #FF9500; }
+    #d1-live-widget .vms-lw-badge.is-bad::before { background: #FF3B30; }
+    #d1-live-widget .vms-lw-pill.is-bad { color: #86868b !important; }
+    #d1-live-widget .vms-lw-stepper { gap: 10px !important; flex-wrap: wrap; }
+    #d1-live-widget .vms-lw-arr { color: #c7c7cc !important; font-size: 12px !important; }
+
+    #d1-live-widget .vms-lw-alert-row {
+      background: #f5f5f7 !important; border: 0 !important; border-radius: 12px !important;
+      padding: 10px 12px !important; gap: 10px !important; min-height: 0 !important;
+    }
+    #d1-live-widget .vms-lw-alert-text { font-size: 13.5px !important; font-weight: 500 !important; color: #1d1d1f !important; }
+    #d1-live-widget .vms-lw-alert-icon {
+      width: 20px !important; height: 20px !important; border-radius: 50% !important;
+      background: #e8e8ed !important; color: #6e6e73 !important;
+    }
+    #d1-live-widget .vms-lw-alert-row.is-cleared .vms-lw-alert-icon { background: #34C759 !important; color: #ffffff !important; }
+
+    /* Role surfaces */
+    #d1-live-widget .vms-lw-surface {
+      border: 1px solid #e8e8ed !important; border-radius: 14px !important;
+      padding: 14px 16px !important; box-shadow: none !important; background: #ffffff !important;
+    }
+    #d1-live-widget .vms-lw-step-label {
+      display: block; margin-bottom: 8px !important;
+      font-size: 12px !important; font-weight: 600 !important; color: #6e6e73 !important;
+      text-transform: none !important; letter-spacing: 0 !important;
+    }
+    #d1-live-widget .vms-lw-surface-head { gap: 12px; margin-bottom: 10px !important; }
+    #d1-live-widget .vms-lw-surface-head > span:first-child { font-size: 14px !important; font-weight: 500 !important; color: #1d1d1f !important; }
+    #d1-live-widget .vms-mini-field {
+      background: #f5f5f7 !important; border: 0 !important; border-radius: 10px !important;
+      padding: 10px 12px !important; min-height: 0 !important;
+      font-size: 13.5px !important; font-weight: 500 !important; color: #1d1d1f !important;
+    }
+    #d1-live-widget .vms-mini-field-sub {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 12.5px !important; font-weight: 500 !important; color: #424245 !important;
+    }
+    #d1-live-widget .vms-mini-field-sub::before { content: "" !important; width: 7px; height: 7px; border-radius: 50%; background: #34C759 !important; }
+    #d1-live-widget .vms-mini-actions { display: flex; align-items: center; gap: 8px !important; margin-top: 12px !important; flex-wrap: wrap; }
+    #d1-live-widget .vms-mini-actions > span:not(.vms-mini-decline) { font-size: 12px !important; font-weight: 500; color: #6e6e73 !important; }
+
+    /* Buttons = app .pill-btn: 36px, 0 16px, 14/500, full pill */
+    #d1-live-widget .vms-lw-btn,
+    #d1-live-widget .vms-mini-checkin-btn,
+    #d1-live-widget .vms-mini-decline {
+      display: inline-flex !important; align-items: center; justify-content: center;
+      height: 36px !important; min-height: 36px; padding: 0 16px !important; width: auto !important;
+      border: 0 !important; border-radius: 999px !important;
+      font-size: 14px !important; font-weight: 500 !important; line-height: 1 !important; letter-spacing: -0.011em !important;
+      white-space: nowrap; box-shadow: none !important;
+    }
+    #d1-live-widget .vms-lw-btn,
+    #d1-live-widget .vms-mini-checkin-btn { background: #1d1d1f !important; color: #ffffff !important; }
+    #d1-live-widget .vms-lw-btn:hover,
+    #d1-live-widget .vms-mini-checkin-btn:hover { background: #333336 !important; }
+    #d1-live-widget .vms-lw-btn.is-pressed,
+    #d1-live-widget .vms-mini-checkin-btn.is-pressed { transform: scale(0.97) !important; }
+    #d1-live-widget .vms-mini-decline { background: #f5f5f7 !important; color: #1d1d1f !important; }
+
+    /* Gate console: chips are 28px pills, button sits on the same row */
+    #d1-live-widget .vms-mini-gate-bar {
+      display: flex !important; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px !important;
+      background: none !important; border: 0 !important; padding: 0 !important;
+    }
+    #d1-live-widget .vms-mini-gate-chips { display: flex; flex-wrap: wrap; gap: 6px !important; }
+    #d1-live-widget .vms-mini-chip {
+      display: inline-flex !important; align-items: center; height: 28px; padding: 0 12px !important;
+      border: 0 !important; border-radius: 999px !important; background: #f5f5f7 !important;
+      font-size: 12.5px !important; font-weight: 500 !important; color: #1d1d1f !important;
+    }
+    #d1-live-widget .vms-mini-chip.is-verified { background: #1d1d1f !important; color: #ffffff !important; }
+
+    /* QR pass (dark): same type scale, status stays readable on black */
+    #d1-live-widget .vms-mini-wallet { border-radius: 14px !important; padding: 14px 16px !important; }
+    #d1-live-widget .vms-mini-wallet-eyebrow { font-size: 11px !important; font-weight: 600 !important; color: rgba(255, 255, 255, 0.6) !important; letter-spacing: 0 !important; text-transform: none !important; }
+    #d1-live-widget .vms-mini-wallet-gate { font-size: 15px !important; font-weight: 600 !important; color: #ffffff !important; }
+    #d1-live-widget .vms-mini-wallet-sub { font-size: 12px !important; font-weight: 500 !important; color: rgba(255, 255, 255, 0.6) !important; }
+    #d1-live-widget .vms-mini-wallet .vms-lw-badge { margin-top: 6px; }
+    #d1-live-widget .vms-mini-wallet .vms-lw-badge.is-ok { color: #30D158 !important; }
+    #d1-live-widget .vms-mini-wallet .vms-lw-badge.is-ok::before { background: #30D158; }
+    #d1-live-widget .vms-mini-wallet .vms-lw-badge.is-wait { color: #FF9F0A !important; }
+  </style>
+  <!-- Phone-only short version of the case study (see design-system/case-brief.*) -->
+  <link rel="stylesheet" href="design-system/case-brief.css">
+  <script>(function(){try{if(window.matchMedia('(max-width: 760px)').matches&&sessionStorage.getItem('cs-full')!=='1')document.documentElement.classList.add('m-short')}catch(e){}})();</script>
 </head>
 
 <body class="soft-ui">
@@ -9502,9 +9696,10 @@
       </nav>
       <div class="hero-compact-content">
         <h1 id="hero-heading" class="hero-compact-h1">Managing Factory Visits from Invitation to Checkout</h1>
-        <p class="hero-compact-subtitle">I led interaction design for Nordic Visitor across three manufacturing plants. The system aligns employee invitations, facility room clearances, zero-login visitor email passes, and gate security checks around one shared visit record.</p>
+        <p class="hero-compact-subtitle">I was the interaction designer for Nordic Visitor across three manufacturing plants. The system aligns employee invitations, facility room clearances, zero-login visitor email passes, and gate security checks around one shared visit record.</p>
         <div class="hero-compact-disciplines">Industrial Interaction Design · Multi-Role UX · Systems Thinking ·
           Interactive Prototyping</div>
+        <p class="m-short-note"><span class="material-symbols-outlined ms-icon" aria-hidden="true">smartphone</span><span><strong>Short version</strong> · a 2-minute read made for phones. The full case study is on desktop.</span></p>
       </div>
     </div>
 
@@ -9590,13 +9785,13 @@
 
             <div class="spec-meta-cell">
               <div class="spec-label"><span class="material-symbols-outlined ms-icon" aria-hidden="true">schedule</span>Timeline</div>
-              <span class="spec-primary">4 Months</span>
+              <span class="spec-primary">9 Days</span>
               <span class="spec-secondary">Workflow architecture &amp; interactive prototype</span>
             </div>
 
             <div class="spec-meta-cell">
               <div class="spec-label"><span class="material-symbols-outlined ms-icon" aria-hidden="true">person</span>Role</div>
-              <span class="spec-primary">Lead Interaction Designer</span>
+              <span class="spec-primary">Interaction Designer</span>
               <span class="spec-secondary">End-to-end UX &amp; interactive prototyping</span>
             </div>
 
@@ -9629,6 +9824,43 @@
     <!-- ======================================================================
          02. IMPACT (Full-Width Directly After Overview)
          ====================================================================== -->
+
+    <!-- Phone-only short version: replaces the long sections below on small screens -->
+    <section class="m-brief wrap" id="m-brief" aria-label="Short version of this case study">
+      <div class="sec-label"><span class="sec-num">02</span><span class="sec-title">Key screens</span></div>
+      <div class="m-brief-shots">
+        <figure class="m-brief-shot">
+          <div class="m-brief-frame"><img src="assets/projects/vms/m/gate.webp" alt="Gate Console: arrivals queue with Anika Rao selected for photo ID and equipment check" width="1280" height="800" loading="lazy" decoding="async"></div>
+          <figcaption><strong>Gate Console</strong>Guards match photo ID and log carried items from one arrivals queue, shift after shift.</figcaption>
+        </figure>
+        <figure class="m-brief-shot is-phone">
+          <div class="m-brief-frame"><img src="assets/projects/vms/m/pass.webp" alt="Visitor email on iPhone with a QR gate pass for Plant 01" width="780" height="1688" loading="lazy" decoding="async"></div>
+          <figcaption><strong>Zero-login email pass</strong>Visitors get a Wallet-style QR pass by email. No account, no app.</figcaption>
+        </figure>
+        <figure class="m-brief-shot">
+          <div class="m-brief-frame"><img src="assets/projects/vms/m/rooms.webp" alt="Room bookings: day timeline of rooms with pending and approved bookings" width="1280" height="800" loading="lazy" decoding="async"></div>
+          <figcaption><strong>Room bookings</strong>Space Ops clears the room before a pass is released, with clashes flagged on one timeline.</figcaption>
+        </figure>
+      </div>
+      <div class="sec-label"><span class="sec-num">03</span><span class="sec-title">Impact</span></div>
+      <ul class="m-brief-points">
+        <li><strong>Zero onboarding</strong><span>No visitor login portal. An email invitation with a QR pass was enough.</span></li>
+        <li><strong>Single queue</strong><span>Scheduling stays host-led, so every visit has an accountable internal host.</span></li>
+        <li><strong>Physical accountability</strong><span>Photo ID is checked at the gate, not uploaded and stored.</span></li>
+      </ul>
+      <div class="sec-label"><span class="sec-num">04</span><span class="sec-title">Reflection</span></div>
+      <p class="m-brief-quote">Designing for industrial environments isn’t always about digitising more. It’s about understanding who holds responsibility, what information they need, and when control should pass from one person to another.</p>
+      <div class="m-brief-cta">
+        <span class="material-symbols-outlined ms-icon" aria-hidden="true">desktop_windows</span>
+        <h2>Full case study on desktop</h2>
+        <p>On a laptop or desktop, the full version walks through the live prototype, all five handoffs from invite to checkout, and the decision behind each screen.</p>
+        <div class="m-brief-actions">
+          <button type="button" class="m-brief-share" data-brief-share>Share link</button>
+          <button type="button" class="m-brief-full" data-brief-full>Read the full version here</button>
+        </div>
+      </div>
+    </section>
+
     <section class="vms-section vms-section--divided wrap" id="impact">
       <div class="vms-sec-head" style="margin-bottom: 24px;">
         <div>
@@ -10519,6 +10751,20 @@
           d1Timers.push(setTimeout(fn, ms));
         }
 
+        // Standard button feedback: brief tick in place, then back to the normal button. State lives in the badges.
+        function d1Tick(btn, label) {
+          btn.style.minWidth = btn.offsetWidth + 'px';
+          btn.classList.add('is-ticked');
+          btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+          btn.setAttribute('aria-label', label + ', done');
+          d1Delay(function () {
+            btn.classList.remove('is-ticked');
+            btn.textContent = label;
+            btn.removeAttribute('aria-label');
+            btn.style.minWidth = '';
+          }, 1000);
+        }
+
         d1Viewport.addEventListener('wheel', function () { d1UserScrolled = true; }, { passive: true });
         d1Viewport.addEventListener('touchstart', function () { d1UserScrolled = true; }, { passive: true });
 
@@ -10566,15 +10812,15 @@
           if (d1Reel) d1Reel.classList.add('is-locked');
           if (d1OpsCard) d1OpsCard.classList.add('vms-lw-downstream');
           if (d1HostBadge) { d1HostBadge.className = 'vms-lw-badge is-wait'; d1HostBadge.textContent = 'Draft invite'; }
-          d1SendBtn.classList.remove('is-approved', 'is-pressed');
+          d1SendBtn.classList.remove('is-approved', 'is-pressed', 'is-ticked'); d1SendBtn.style.minWidth = '';
           d1SendBtn.textContent = 'Send invite';
           d1OpsBadge.className = 'vms-lw-badge is-wait';
           d1OpsBadge.textContent = 'Awaiting invite';
           if (d1PassBadge) { d1PassBadge.className = 'vms-lw-badge is-wait'; d1PassBadge.textContent = 'QR held for room'; }
           if (d1GateBadge) { d1GateBadge.className = 'vms-lw-badge is-bad'; d1GateBadge.textContent = 'Entry blocked'; }
-          d1ApproveBtn.classList.remove('is-approved', 'is-pressed');
+          d1ApproveBtn.classList.remove('is-approved', 'is-pressed', 'is-ticked'); d1ApproveBtn.style.minWidth = '';
           d1ApproveBtn.textContent = 'Approve room booking';
-          if (d1GrantBtn) { d1GrantBtn.classList.remove('is-granted', 'is-pressed'); d1GrantBtn.textContent = 'Grant access'; }
+          if (d1GrantBtn) { d1GrantBtn.classList.remove('is-granted', 'is-pressed', 'is-ticked'); d1GrantBtn.style.minWidth = ''; d1GrantBtn.textContent = 'Grant access'; }
           if (d1IdChip) { d1IdChip.classList.remove('is-verified'); d1IdChip.textContent = 'Photo ID match'; }
           if (d1AlertRow && d1AlertIcon && d1AlertText) {
             d1AlertRow.classList.remove('is-cleared');
@@ -10611,8 +10857,10 @@
           if (d1Granted) return;
           d1Granted = true;
           setD1Stepper(2);
-          if (d1GrantBtn) { d1GrantBtn.classList.add('is-granted'); d1GrantBtn.textContent = '✓ Access granted'; }
-          if (d1IdChip) { d1IdChip.classList.add('is-verified'); d1IdChip.textContent = '✓ Photo ID match'; }
+          if (d1GrantBtn) d1Tick(d1GrantBtn, 'Grant access');
+          if (d1GateBadge) { d1GateBadge.className = 'vms-lw-badge is-ok'; d1GateBadge.textContent = 'Checked in'; }
+          // Loop: hold the finished state for 3s, then replay (renderD1Initial clears this timer on manual replay).
+          d1Delay(playD1Sequence, 3000);
         }
 
         function triggerD1ApproveAndScroll() {
@@ -10622,8 +10870,7 @@
           if (d1Reel) d1Reel.classList.remove('is-locked');
           d1OpsBadge.className = 'vms-lw-badge is-ok';
           d1OpsBadge.textContent = 'Room approved';
-          d1ApproveBtn.classList.add('is-approved');
-          d1ApproveBtn.textContent = '✓ Approved';
+          d1Tick(d1ApproveBtn, 'Approve room booking');
 
           if (d1AlertRow && d1AlertIcon && d1AlertText) {
             d1AlertRow.classList.add('is-cleared');
@@ -10638,7 +10885,7 @@
             if (!d1GuestCard) return;
             smoothScrollD1(d1GuestCard.offsetTop - 8, 950, function () {
               setD1Stepper(2);
-              if (d1PassBadge) { d1PassBadge.className = 'vms-lw-badge is-ok is-popping'; d1PassBadge.textContent = '✓ QR received'; }
+              if (d1PassBadge) { d1PassBadge.className = 'vms-lw-badge is-ok is-popping'; d1PassBadge.textContent = 'QR received'; }
             });
           }, 380);
 
@@ -10662,8 +10909,7 @@
           d1Sent = true;
           setD1Stepper(0);
           if (d1HostBadge) { d1HostBadge.className = 'vms-lw-badge is-ok'; d1HostBadge.textContent = 'Invite sent'; }
-          d1SendBtn.classList.add('is-approved');
-          d1SendBtn.textContent = '✓ Invite sent';
+          d1Tick(d1SendBtn, 'Send invite');
           if (d1OpsCard) d1OpsCard.classList.remove('vms-lw-downstream');
           d1OpsBadge.className = 'vms-lw-badge is-wait';
           d1OpsBadge.textContent = 'Pending';
@@ -10707,8 +10953,7 @@
           if (!d1Sent) {
             d1Sent = true;
             if (d1HostBadge) { d1HostBadge.className = 'vms-lw-badge is-ok'; d1HostBadge.textContent = 'Invite sent'; }
-            d1SendBtn.classList.add('is-approved');
-            d1SendBtn.textContent = '✓ Invite sent';
+            d1Tick(d1SendBtn, 'Send invite');
           }
           triggerD1ApproveAndScroll();
         });
@@ -10858,6 +11103,7 @@
       }
     })();
   </script>
+  <script src="design-system/case-brief.js" defer></script>
 </body>
 
 </html>

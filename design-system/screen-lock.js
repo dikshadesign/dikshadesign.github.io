@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  var SELECTOR = 'img[src*="assets/projects/nordic/"], iframe[src*="nordic-visitor-manager"]';
+  var SELECTOR = 'img[src*="assets/projects/nordic/"]';
   // Scaled embed wrappers: the overlay must sit outside them or it gets scaled too.
   var SCALED = '.home-screen-viewport, .vms-screen-viewport, .vms-screen-iframe, .home-screen-iframe';
   // Hand-built HTML product mockups (VMS + Nordic tolerance panel): lock the whole block, keep the surrounding text.
