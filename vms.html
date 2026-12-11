@@ -8,8 +8,6 @@
   <meta name="description"
     content="Industrial Interaction Design case study for Nordic Visitor: connecting employee invitations, room approvals, zero-login visitor email passes, and gate checks across multiple manufacturing plants.">
 
-  <!-- Site Access Gate (Password: 8962) -->
-  <script src="design-system/gate.js"></script>
   <!-- Shared Portfolio Family Typography: Google Sans Flex + Material Symbols Outlined -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -8761,6 +8759,18 @@
       color: #6e6e73 !important;
     }
 
+    /* Sidebar: back link, step titles only */
+    .vms-arch-rail .vms-arch-back { display: inline-block; margin: 0 0 20px; padding-left: 26px; font-size: 13px; font-weight: 500; color: #515154; text-decoration: none; }
+    .vms-arch-rail .vms-arch-back:hover { color: #1d1d1f; }
+    .vms-arch-rail .vms-arch-note { display: none !important; }
+    /* Stage 01: widget starts level with the stage heading and grows downward as the flow plays */
+    #stage-01 { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); column-gap: 44px; align-items: start; }
+    #stage-01 > .vms-stage-head { grid-column: 1; grid-row: 1; }
+    #stage-01 > .vms-decisions-stack, #stage-01 > .vms-decisions-stack > .vms-decision-card { display: contents !important; }
+    #stage-01 .vms-decision-card > div:first-child { grid-column: 1; grid-row: 2; }
+    #stage-01 #d1-live-widget { grid-column: 2; grid-row: 1 / span 2; align-self: start; }
+    #stage-01 .vms-stage-head { max-width: none !important; }
+    @media (max-width: 960px) { #stage-01 { display: block; } #stage-01 #d1-live-widget { margin-top: 24px; } }
     /* 4. Stage 01 Mini-Interface Cascade: Authentic Neutral Product UI Only */
     .vms-live-widget {
       background: #f5f5f7 !important;
@@ -9105,7 +9115,7 @@
       padding-top: 4px !important;
       font-size: 12.5px !important;
       font-weight: 500 !important;
-      color: #86868b !important;
+      color: var(--vms-accent-text) !important;
       letter-spacing: -0.005em;
     }
 
@@ -9267,6 +9277,23 @@
       border-bottom: 1px solid rgba(0, 0, 0, 0.05) !important;
       font-variant-numeric: tabular-nums;
     }
+
+    /* One type scale for both safety cards: title 14 · body 13 · meta 12, one family */
+    .vms-sys-safety-grid,
+    .vms-sys-safety-grid * { font-family: inherit !important; }
+    .vms-sys-safety-grid .vms-sys-col-head > span { font-size: 14px !important; font-weight: 600 !important; color: #1d1d1f !important; }
+    .vms-sys-safety-grid .vms-sys-col-head code,
+    .vms-sys-safety-grid .vms-sys-muster-table th,
+    .vms-sys-safety-grid .vms-sys-safety-meta { font-size: 12px !important; font-weight: 500 !important; color: #86868b !important; }
+    .vms-sys-safety-grid .vms-sys-overstay-alert,
+    .vms-sys-safety-grid .vms-sys-overstay-alert strong,
+    .vms-sys-safety-grid .vms-sys-muster-table td { font-size: 13px !important; }
+    .vms-sys-safety-grid .vms-sys-overstay-alert strong { font-weight: 600 !important; }
+    .vms-sys-safety-grid .vms-sys-muster-table td strong { font-weight: 600 !important; }
+    .vms-sys-safety-grid .vms-sys-overdue { color: #b91c1c !important; font-weight: 500 !important; }
+    .vms-sys-safety-grid .vms-s5-btn-dark,
+    .vms-sys-safety-grid .vms-s5-btn-ghost { height: 34px !important; font-size: 12.5px !important; font-weight: 500 !important; }
+    .vms-sys-safety-grid .vms-s5-seg-btn { font-size: 12px !important; }
 
     /* 8. Stage 05 Shift Panel, Outcome Reflection & Editorial Footer */
     .vms-shift-panel {
@@ -9450,6 +9477,8 @@
 
 
 </style>
+  <link rel="stylesheet" href="design-system/screen-lock.css">
+  <script src="design-system/screen-lock.js" defer></script>
 </head>
 
 <body class="soft-ui">
@@ -9612,7 +9641,7 @@
           </h2>
         </div>
         <p class="vms-sec-aside">
-          Cutting redundant portals and keeping security checks tied to physical reality simplified every role from host invitation through shift-end checkout.
+          Rather than digitising every touchpoint, I focused on removing unnecessary steps and keeping security decisions where they made the most sense.
         </p>
       </div>
 
@@ -9620,17 +9649,17 @@
         <div class="vms-outcome-card">
           <span class="vms-outcome-metric">Zero Onboarding</span>
           <strong>No visitor login portal</strong>
-          <p>Quarterly suppliers skip app downloads. A clean invitation email with an embedded QR pass removes friction completely.</p>
+          <p>For suppliers visiting once every few months, creating an account added little value. A direct email invitation with an embedded QR pass was enough.</p>
         </div>
         <div class="vms-outcome-card">
           <span class="vms-outcome-metric">Single Queue</span>
           <strong>No inbound self-requests</strong>
-          <p>Keeping digital scheduling host-invited eliminated a second triage queue and prevented unvetted plant bookings.</p>
+          <p>Keeping scheduling host-led removed an additional approval queue and ensured every visit had an accountable internal host.</p>
         </div>
         <div class="vms-outcome-card">
           <span class="vms-outcome-metric">Physical Accountability</span>
           <strong>No mobile photo ID uploads</strong>
-          <p>Avoids storing sensitive ID scans and keeps face-to-document verification where it belongs: at Gate 01.</p>
+          <p>Identity verification remained at the gate, where guards could match visitors against their physical documents without storing sensitive ID scans.</p>
         </div>
       </div>
     </section>
@@ -9652,7 +9681,7 @@
           </h2>
         </div>
         <p class="vms-sec-aside">
-          Shadowing rotating 8-hour security shifts showed the real problem was split authority: hosts booked rooms Facility Ops had not cleared, guards handled paperwork at the barrier, and paper equipment logs broke at shift change. Follow one visit across all five handoffs below.
+          Observing 8-hour security shifts showed the problem wasn&rsquo;t paperwork &mdash; it was fragmented ownership. One shared visit record now travels with the visitor across every handoff. Follow a single visit through all five below.
         </p>
       </div>
 
@@ -9675,9 +9704,9 @@
     <div class="vms-journey-shell wrap" id="journey-shell">
       <!-- Sticky Left Vertical System Architecture Spine -->
       <aside class="vms-arch-rail" aria-label="Five-stage system architecture navigation">
+        <a href="index.html" class="vms-arch-back">← Back to homepage</a>
         <div class="vms-arch-rail-head">
           <span class="vms-arch-rail-eyebrow">System Architecture</span>
-          <span class="vms-arch-rail-sub">One record · 5 handoffs</span>
         </div>
 
         <nav class="vms-arch-list" id="vms-arch-nav">
@@ -9726,15 +9755,11 @@
               <span class="vms-arch-num">05</span>
               <span class="vms-arch-owner">Exit Shift</span>
             </div>
-            <strong class="vms-arch-state">Reconciled exit</strong>
-            <span class="vms-arch-note">Next shift confirms every item returned.</span>
+            <strong class="vms-arch-state">Equipment reconciliation</strong>
+            <span class="vms-arch-note">Next shift verifies equipment and documents exceptions.</span>
           </a>
         </nav>
 
-        <div class="vms-arch-foot">
-          <a href="#hero-heading">↑ Overview</a>
-          <a href="#outcome">Outcome ↓</a>
-        </div>
       </aside>
 
       <!-- Right Column: 5 Sequential User Journey Deep-Dives -->
@@ -10119,11 +10144,11 @@
                   </div>
                   <div class="vms-sys-overstay-alert">
                     <strong>Overstay (&gt; 4h) · Still on site</strong>
-                    <span>Rohan Das (NV-2402 · Gate 02) passed the 4-hour window. Ping host Vikram Nair or log exit.</span>
+                    <span>Rohan Das (NV-2402 · Gate 02) passed the 4-hour window. Call host Vikram Nair or log exit.</span>
                   </div>
                   <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:auto;">
-                    <span style="font-size:12.5px;color:#525866;">Auto-surfaces in Gate Console after 4h.</span>
-                    <button type="button" class="vms-s5-btn-dark" id="sys-overstay-ping">Ping host Vikram Nair</button>
+                    <span class="vms-sys-safety-meta">Auto-surfaces in Gate Console after 4h.</span>
+                    <div style="display:flex;gap:8px;"><button type="button" class="vms-s5-btn-ghost">Log exit</button><button type="button" class="vms-s5-btn-dark" id="sys-overstay-ping">Call host</button></div>
                   </div>
                 </div>
 
@@ -10141,21 +10166,21 @@
                       <tr>
                         <th>Visitor</th>
                         <th>Zone · Gate</th>
-                        <th>In (IST)</th>
+                        <th>Host</th>
                       </tr>
                     </thead>
                     <tbody id="sys-muster-tbody">
                       <tr>
                         <td><strong>Rohan Das</strong></td>
                         <td>Assembly hall · Gate 02</td>
-                        <td>09:15 <span style="color:#b91c1c;font-weight:600;">(&gt; 4h)</span></td>
+                        <td>Vikram Nair <span class="vms-sys-overdue">· Overstay</span></td>
                       </tr>
                     </tbody>
                   </table>
 
                   <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;">
-                    <span style="font-size:12px;color:#64748b;" id="sys-muster-note">Scoped to Gate 02 · Live CSV export in Gate Console</span>
-                    <button type="button" class="vms-s5-btn-ghost" id="sys-muster-export" style="height:34px;font-size:12px;">Download muster CSV ↓</button>
+                    <span class="vms-sys-safety-meta" id="sys-muster-note">Guards tick off each visitor at the assembly point</span>
+                    <button type="button" class="vms-s5-btn-ghost" id="sys-muster-export">Start roll call</button>
                   </div>
                 </div>
               </div>
@@ -10168,13 +10193,13 @@
           <div class="vms-stage-head">
             <div class="vms-sec-kicker">
               <span class="vms-sec-num">05</span>
-              <span>Exit Shift · Reconciled exit</span>
+              <span>Exit Shift · Equipment Reconciliation</span>
             </div>
             <h2 class="ixd-statement" id="stage-05-heading">
               The visitor checked out. <strong>The laptop stayed.</strong>
             </h2>
             <p class="vms-stage-lead">
-              Attaching carried equipment directly to the visit preserves asset accountability across rotating 8-hour security shifts, so the evening guard reconciles every serial logged at morning entry.
+              A visitor&rsquo;s exit doesn&rsquo;t necessarily mean every item they brought in has left the premises. How could we maintain equipment accountability when security personnel change mid-visit?
             </p>
           </div>
 
@@ -10182,8 +10207,8 @@
             <article class="vms-decision-card">
               <div>
                 <span class="vms-decision-num">Shift A → Shift B</span>
-                <h3 class="vms-decision-title">Carry equipment records across shifts.</h3>
-                <p class="vms-decision-body">When a morning guard logs a calibration laptop at entry, the serial number stays linked to the visit. At checkout, the evening guard sees the item immediately and either confirms return or records an exit note. During walkthroughs, we also replaced the generic green checkout confirmation with an amber warning whenever an item stays on site so the guard's immediate feedback matches the gate log.</p>
+                <h3 class="vms-decision-title">One record, across two shifts.</h3>
+                <p class="vms-decision-body">By linking equipment to the visit rather than a guard&rsquo;s entry register, the incoming guard can reconcile every item without relying on verbal handovers.<br><br>During walkthroughs, I identified another gap: a green checkout confirmation concealed equipment exceptions. Introducing an amber warning made retained equipment immediately distinguishable from a fully reconciled exit.</p>
               </div>
 
               <div class="vms-shift-panel" aria-label="Shift A entry to Shift B checkout equipment record for NV-2403">
@@ -10247,18 +10272,18 @@
             <span>Outcome &amp; Reflection</span>
           </div>
           <h2 class="ixd-statement">
-            Validated end-to-end <strong>through interactive prototyping.</strong>
+            End-to-end ownership, <strong>without overlapping responsibilities.</strong>
           </h2>
         </div>
         <p class="vms-sec-aside">
-          Testing the full multi-role experience as a working prototype let hosts, facility staff, and security leads walk through approvals, passes, and gate exceptions firsthand.
+          An interactive prototype brought the entire visitor journey together, allowing hosts, facility staff and security leads to validate their individual responsibilities and the handoffs between them.
         </p>
       </div>
 
       <div class="vms-s8-stack">
         <!-- Single Lead Reflection -->
         <div class="vms-s8-reflection">
-          <strong>What this project taught me:</strong> In industrial software, interaction design is defined by authority boundaries: who has the context to clear a room, what belongs in a zero-login email rather than another portal, and what must be verified physically at the gate. Next for rollout: connecting live employee directories and pairing Gate 01 check-in with physical visitor badge printing.
+          <strong>What this project taught me</strong><br>Designing for industrial environments isn&rsquo;t always about digitising more. It&rsquo;s about understanding who holds responsibility, what information they need, and when control should pass from one person to another.<br><br>Some interactions belonged in a simple email, others required a dedicated interface, and some were better left to physical verification. Recognising these boundaries shaped the system more than any individual screen.
         </div>
 
         <!-- Final Outcome Showcase (Previous Hero MacBook Pro + Titanium iPhone Duo) -->
@@ -10588,8 +10613,6 @@
           setD1Stepper(2);
           if (d1GrantBtn) { d1GrantBtn.classList.add('is-granted'); d1GrantBtn.textContent = '✓ Access granted'; }
           if (d1IdChip) { d1IdChip.classList.add('is-verified'); d1IdChip.textContent = '✓ Photo ID match'; }
-          if (d1GateBadge) { d1GateBadge.className = 'vms-lw-badge is-ok is-popping'; d1GateBadge.textContent = 'Checked in · On site'; }
-          if (d1AlertText) d1AlertText.textContent = 'Checked in · Kabir Sethi on site at Gate 01';
         }
 
         function triggerD1ApproveAndScroll() {
@@ -10787,12 +10810,6 @@
       }
 
       var overstayPing = document.getElementById('sys-overstay-ping');
-      if (overstayPing) {
-        overstayPing.addEventListener('click', function () {
-          overstayPing.classList.add('is-sent');
-          overstayPing.textContent = '✓ Host notified · Escalation logged';
-        });
-      }
 
       var musterLocalBtn = document.getElementById('sys-muster-local');
       var musterAllBtn = document.getElementById('sys-muster-all');
@@ -10800,8 +10817,8 @@
       var musterNote = document.getElementById('sys-muster-note');
       var musterExport = document.getElementById('sys-muster-export');
 
-      var musterRowsLocal = '<tr><td><strong>Rohan Das</strong></td><td>Assembly hall · Gate 02</td><td>09:15 <span style="color:#b91c1c;font-weight:600;">(&gt; 4h)</span></td></tr>';
-      var musterRowsAll = musterRowsLocal + '<tr><td><strong>Anika Rao</strong></td><td>Metrology lab · Gate 01</td><td>10:30</td></tr>';
+      var musterRowsLocal = '<tr><td><strong>Rohan Das</strong></td><td>Assembly hall · Gate 02</td><td>Vikram Nair <span class="vms-sys-overdue">· Overstay</span></td></tr>';
+      var musterRowsAll = musterRowsLocal + '<tr><td><strong>Anika Rao</strong></td><td>Metrology lab · Gate 01</td><td>Diksha Shinde</td></tr>';
 
       function setMusterScope(all) {
         if (musterLocalBtn) {
@@ -10813,17 +10830,11 @@
           musterAllBtn.setAttribute('aria-selected', all ? 'true' : 'false');
         }
         if (musterTbody) musterTbody.innerHTML = all ? musterRowsAll : musterRowsLocal;
-        if (musterNote) musterNote.textContent = all ? 'All Nordic Precision sites · 2 visitors on site · Live CSV export in Gate Console' : 'Scoped to Gate 02 · Material Bay · Live CSV export in Gate Console';
+        if (musterNote) musterNote.textContent = all ? 'All sites · 2 visitors to account for at assembly points' : 'Guards tick off each visitor at the assembly point';
       }
 
       if (musterLocalBtn) musterLocalBtn.addEventListener('click', function () { setMusterScope(false); });
       if (musterAllBtn) musterAllBtn.addEventListener('click', function () { setMusterScope(true); });
-      if (musterExport) {
-        musterExport.addEventListener('click', function () {
-          musterExport.textContent = '✓ CSV snapshot ready';
-          setTimeout(function () { musterExport.textContent = 'Download muster CSV ↓'; }, 2000);
-        });
-      }
 
       // 6. Click-to-Copy Email
       var copyBtn = document.getElementById('vms-copy-email');

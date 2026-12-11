@@ -7094,6 +7094,14 @@
     .field input,
     .field select,
     #ops-room-select { min-height: var(--control-h) !important; padding: 0 var(--space-3) !important; }
+    /* restore the chevron the background/padding shorthands above wipe out */
+    .field select,
+    #ops-room-select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2352525B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+      background-repeat: no-repeat !important;
+      background-position: right 12px center !important;
+      padding-right: 36px !important;
+    }
     .invite-grid-2 { gap: var(--space-3) !important; margin-bottom: var(--space-3) !important; }
     .choice-grid { gap: var(--space-2) !important; }
     .choice-card,
@@ -9033,7 +9041,7 @@
         (gatePlantFilter === 'all' || v.plantId === gatePlantFilter) &&
         (validGateFilter === 'all' || (v.gate || plantById(t, v.plantId).gates[0]) === validGateFilter)
       );
-      const arrCount = scopedGateVisits.filter(v => within(v, today) && v.state < 2 && v.opsApproval === 'approved' && v.reply !== 'declined').length;
+      const arrCount = scopedGateVisits.filter(v => within(v, today) && v.state <= 2 && v.opsApproval === 'approved' && v.reply !== 'declined').length;
       const allClearedArrCount = tVisits.filter(v => within(v, today) && v.state < 2 && v.opsApproval === 'approved' && v.reply !== 'declined').length;
       const siteCount = scopedGateVisits.filter(v => v.state === 2).length;
       const logCount = scopedGateVisits.filter(v => v.state === 3 || (v.entries && v.entries.length) || v.opsApproval === 'declined').length;
@@ -10381,7 +10389,7 @@
         (gateGateFilter === 'all' || gateLabelFor(v) === gateGateFilter)
       );
       const list = scopedVisits.filter(v =>
-        gateFilter === 'Arrivals' ? within(v, today) && v.state < 2 && v.opsApproval === 'approved' && v.reply !== 'declined'
+        gateFilter === 'Arrivals' ? within(v, today) && v.state <= 2 && v.opsApproval === 'approved' && v.reply !== 'declined'
           : gateFilter === 'On site' ? v.state === 2
             : gateFilter === 'Overstays' ? isOverstay(v)
               : (v.state === 3 || (v.entries && v.entries.length) || v.opsApproval === 'declined')
@@ -10389,7 +10397,7 @@
       const v = list.find(x => x.id === selected) || list[0];
       if (v) selected = v.id;
 
-      const arrCount = scopedVisits.filter(v => within(v, today) && v.state < 2 && v.opsApproval === 'approved' && v.reply !== 'declined').length;
+      const arrCount = scopedVisits.filter(v => within(v, today) && v.state <= 2 && v.opsApproval === 'approved' && v.reply !== 'declined').length;
       const siteCount = scopedVisits.filter(v => v.state === 2).length;
       const overstayCount = scopedVisits.filter(v => isOverstay(v)).length;
 
@@ -11125,19 +11133,6 @@
       const now = clock(Date.now());
       const isFirstUpcoming = list[i].time > now && (i === 0 || list[i - 1].time <= now);
       return isFirstUpcoming ? '<div class="now-line" aria-label="Current time ' + now + ' IST"><span>' + now + '</span></div>' : '';
-    }
-
-    // Case-study scan demo: after the sweep, the pass shows the visitor's side of check-in, then resets.
-    if (__isScanDemo) {
-      let checked = false;
-      setInterval(() => {
-        checked = !checked;
-        const pass = document.querySelector('.wallet-pass');
-        if (!pass) return;
-        pass.classList.toggle('is-checked', checked);
-        const status = pass.querySelector('.wallet-scan-status');
-        if (status) status.textContent = checked ? 'Pass accepted' : 'Scanning at Gate 01';
-      }, 3000);
     }
 
     function clock(ts) { return new Date(ts).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' }); }

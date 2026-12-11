@@ -4,9 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About · Diksha Shinde</title>
-  <meta name="description" content="Diksha Shinde — Interaction &amp; Industrial Designer, NID Madhya Pradesh (2024). Experience, collaborations, education and skills.">
+  <meta name="description" content="Diksha Shinde — interaction designer with an industrial design background (NID Madhya Pradesh), exploring the relationship between people, products and technology.">
 
-  <script src="design-system/gate.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&display=swap">
@@ -14,11 +13,14 @@
 
   <style>
     body { background: var(--color-canvas); color: var(--color-ink-primary); }
-    .cv { max-width: 1040px; margin: 0 auto; padding: clamp(24px, 5vw, 56px) 16px clamp(56px, 8vw, 96px); }
+    .cv { width: calc(100vw - clamp(32px, 6vw, 120px)); max-width: none; margin: 0 auto; padding: clamp(24px, 5vw, 56px) 0 clamp(56px, 8vw, 96px); }
+    .cv-section { grid-template-columns: clamp(180px, 22vw, 320px) 1fr !important; }
+    .cv-intro { grid-template-columns: minmax(0, 1fr) clamp(220px, 26vw, 420px) !important; }
+    .ph-row { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) !important; }
     .cv-head { padding-bottom: clamp(28px, 4vw, 44px); border-bottom: 1px solid var(--color-border-hairline); }
     .cv-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--color-accent-primary); margin: 24px 0 12px; }
     .cv-h1 { font-size: clamp(32px, 4.6vw, 56px); line-height: 1.08; letter-spacing: -.035em; font-weight: 700; margin: 0 0 16px; }
-    .cv-lead { font-size: clamp(15px, 1.3vw, 18px); line-height: 1.65; color: var(--color-ink-secondary); max-width: 720px; margin: 0 0 24px; }
+    .cv-lead { font-size: clamp(15px, 1.3vw, 18px); line-height: 1.65; color: var(--color-ink-secondary); max-width: 760px; margin: 0 0 24px; }
     .cv-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .pill { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: var(--radius-pill); border: 1px solid var(--color-border-subtle); background: var(--color-canvas-wash); color: var(--color-ink-primary); font-size: 13px; font-weight: 600; text-decoration: none; transition: background .15s ease, border-color .15s ease; }
     .pill:hover { border-color: var(--color-ink-primary); }
@@ -47,7 +49,16 @@
     .hl { gap: 16px; }
     .hl .role-desc { margin-top: 2px; }
     .impact { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 1.6; color: var(--color-ink-secondary); max-width: 680px; }
-    @media (max-width: 720px) { .cv-section { grid-template-columns: 1fr; } }
+
+    .cv-intro { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: clamp(20px, 4vw, 48px); align-items: start; margin-bottom: 0; }
+    .cv-sub { font-size: clamp(18px, 1.8vw, 22px); line-height: 1.45; letter-spacing: -.01em; font-weight: 500; color: var(--color-ink-primary); max-width: 760px; margin: 0 0 28px; }
+    .ph { display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; background: var(--color-canvas-wash); border: 1px dashed var(--color-border-subtle); color: var(--color-ink-muted); font-size: 12px; }
+    .ph--portrait { aspect-ratio: 4 / 5; }
+    .ph--wide { aspect-ratio: 21 / 9; margin: clamp(32px, 5vw, 52px) 0 0; }
+    .ph-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
+    img.ph { border: 0; }
+    @media (max-width: 720px) { .cv-intro { grid-template-columns: 1fr !important; } .ph--portrait { max-width: 260px; } }
+    @media (max-width: 720px) { .cv-section { grid-template-columns: 1fr !important; } }
   </style>
 </head>
 <body>
@@ -59,41 +70,54 @@
           <span>Back to homepage</span>
         </a>
       </nav>
-      <p class="cv-eyebrow">Hello,</p>
-      <h1 class="cv-h1">I’m Diksha.</h1>
-      <p class="cv-lead">
-        A designer from Mumbai who can’t look at a door handle, a dashboard or a checkout screen without wondering why it works
-        the way it does. I studied industrial design at NID Madhya Pradesh and spent my first years making physical things:
-        car accessories, furniture, toys for kids who needed them to work differently.
-      </p>
-      <p class="cv-lead">
-        These days I design workflows for software at Nordic Design House, and I’m moving fully into interaction design.
-        It turns out the questions are the same: who’s using this, and what will they try first?
-      </p>
-      <div class="cv-actions">
-        <a class="pill pill--primary" href="assets/Diksha-Shinde-CV.pdf" download>Download CV ↓</a>
-        <a class="pill" href="mailto:dikshashinde1104@gmail.com">dikshashinde1104@gmail.com ↗</a>
-        <a class="pill" href="tel:+918962360131">+91 89623 60131</a>
-        <a class="pill" href="index.html#work">Selected work</a>
-        <!-- TODO: add Behance / LinkedIn URLs -->
+      <div class="cv-intro">
+        <div>
+          <p class="cv-eyebrow">Hello,</p>
+          <h1 class="cv-h1">I’m Diksha!</h1>
+          <p class="cv-sub">An interaction designer with an industrial design background, exploring the relationship between people, products and technology.</p>
+        <p class="cv-lead">A graduate of Industrial Design from NID Madhya Pradesh, my journey has taken me from designing physical products to building digital experiences and complex software systems.</p>
+        <p class="cv-lead">Working across these mediums has shaped how I approach design. I’m drawn to understanding how things work, how people interact with them, and how thoughtful design can make everyday experiences more intuitive.</p>
+        <p class="cv-lead">My work focuses on simplifying complex workflows, creating meaningful interactions and designing for real-world use. I enjoy working at the intersection of design and technology, staying involved from the first sketch to the final implementation.</p>
+        <p class="cv-lead">Beyond work, I enjoy exploring new places, taking on unfamiliar challenges and discovering the little details that make everyday objects and experiences interesting. I’m happiest when I’m learning something new or making something with my hands.</p>
+        <div class="cv-actions">
+          <a class="pill pill--primary" href="assets/Diksha-Shinde-CV.pdf" download>Download CV ↓</a>
+          <a class="pill" href="mailto:dikshashinde1104@gmail.com">dikshashinde1104@gmail.com ↗</a>
+          <a class="pill" href="tel:+918962360131">+91 89623 60131</a>
+          <a class="pill" href="index.html#work">Selected work</a>
+          <!-- TODO: add Behance / LinkedIn URLs -->
+        </div>
+        </div>
+        <!-- PHOTO SLOT: portrait. Replace the div with <img class="ph" src="assets/about/portrait.jpg" alt="Diksha Shinde"> -->
+        <div class="ph ph--portrait" aria-hidden="true"><span>Portrait</span></div>
       </div>
     </header>
 
     <section class="cv-section" aria-labelledby="into">
       <h2 class="cv-label" id="into">What I’m into right now</h2>
-      <!-- TODO(Diksha): swap in your real interests -->
-      <p class="role-desc">Micro-interactions, motion that explains things, Blender experiments, sketching on the go, interfaces for people who aren’t “tech people”, and anything that makes a hard task feel easy.</p>
+      <div>
+        <p class="role-desc">From experimenting with 3D, motion design and creative coding to travelling, cooking and growing plants — I enjoy exploring different ways to create, learn and unwind.</p>
+        <!-- PHOTO SLOTS: swap each div for <img class="ph" src="..." alt="..."> -->
+        <div class="ph-row">
+          <div class="ph" aria-hidden="true"><span>Photo</span></div>
+          <div class="ph" aria-hidden="true"><span>Photo</span></div>
+          <div class="ph" aria-hidden="true"><span>Photo</span></div>
+        </div>
+      </div>
     </section>
 
     <section class="cv-section" aria-labelledby="values">
-      <h2 class="cv-label" id="values">How I Work</h2>
+      <h2 class="cv-label" id="values">The values behind my work</h2>
       <ul class="cv-list">
-        <li><p class="role-org">Watch first</p><p class="role-desc">I design from what people actually do, not what a brief assumes.</p></li>
-        <li><p class="role-org">Build it to be made</p><p class="role-desc">If it can’t be manufactured or built, it isn’t finished.</p></li>
-        <li><p class="role-org">Design for everyone</p><p class="role-desc">Designing for children with disabilities taught me that access is the starting point, not an extra.</p></li>
-        <li><p class="role-org">Work in the room</p><p class="role-desc">The best calls happen next to engineers and vendors, not in handoff files.</p></li>
+        <li><p class="role-org">Curiosity</p><p class="role-desc">I enjoy questioning why things work the way they do, even when the answers seem obvious.</p></li>
+        <li><p class="role-org">Clarity</p><p class="role-desc">I believe good design makes complexity understandable rather than simply hiding it.</p></li>
+        <li><p class="role-org">Adaptability</p><p class="role-desc">I’m comfortable moving between physical products, digital interfaces and technical implementation. The problem determines the medium.</p></li>
+        <li><p class="role-org">Ownership</p><p class="role-desc">I care about what happens beyond the design file. Understanding how something is built is an essential part of my design process.</p></li>
+        <li><p class="role-org">Collaboration</p><p class="role-desc">I believe better decisions emerge when people with different perspectives work together. I value open conversations, constructive feedback and learning from those around me.</p></li>
       </ul>
     </section>
+
+    <!-- PHOTO SLOT: wide image (studio, making, travel) -->
+    <div class="ph ph--wide" aria-hidden="true"><span>Wide photo</span></div>
 
         <section class="cv-section" aria-labelledby="skills">
       <h2 class="cv-label" id="skills">Skills &amp; Tools</h2>

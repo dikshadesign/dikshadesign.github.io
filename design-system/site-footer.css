@@ -1,0 +1,87 @@
+/* Shared site footer (see site-footer.js). Neutral ink scale, accent only on focus. */
+footer.sf {
+  display: block !important;
+  width: calc(100vw - clamp(32px, 6vw, 120px)) !important;
+  max-width: none !important;
+  margin: clamp(64px, 8vw, 120px) auto 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  font-family: var(--font-sans, "Google Sans Flex", system-ui, sans-serif);
+  color: #1d1d1f;
+}
+.sf .sf-inner {
+  background: #f5f5f7;
+  border-radius: 24px;
+  padding: clamp(32px, 5vw, 64px) clamp(24px, 5vw, 64px) clamp(20px, 3vw, 28px);
+  margin-bottom: clamp(16px, 3vw, 32px);
+}
+.sf .sf-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  padding-bottom: clamp(32px, 5vw, 56px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+.sf .sf-copy { max-width: 620px; }
+.sf .sf-kicker {
+  margin: 0 0 12px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #86868b !important;
+}
+.sf .sf-title {
+  margin: 0 0 14px !important;
+  font-size: clamp(36px, 5vw, 64px) !important;
+  line-height: 1.02 !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.035em !important;
+  color: #0a0a0a !important;
+}
+.sf .sf-note {
+  margin: 0 !important;
+  font-size: 16px !important;
+  line-height: 1.6 !important;
+  color: #515154 !important;
+}
+.sf .sf-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.sf .sf-email,
+.sf .sf-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 46px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font: 500 15px/1 inherit;
+  font-family: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.sf .sf-email { background: #1d1d1f; color: #fff !important; border: 1px solid #1d1d1f; }
+.sf .sf-email:hover { background: #000; }
+.sf .sf-copy-btn { background: #fff; color: #1d1d1f; border: 1px solid rgba(0, 0, 0, 0.12); }
+.sf .sf-copy-btn:hover { border-color: #1d1d1f; }
+.sf .sf-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-top: 20px;
+  font-size: 13px;
+  color: #86868b;
+}
+.sf .sf-links { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.sf .sf-links a { color: #515154 !important; text-decoration: none; font-weight: 500; }
+.sf .sf-links a:hover { color: #1d1d1f !important; }
+.sf a:focus-visible, .sf button:focus-visible { outline: 2px solid #ff5a1f; outline-offset: 3px; }
+@media (max-width: 640px) {
+  .sf .sf-actions { width: 100%; }
+  .sf .sf-email { flex: 1 1 auto; justify-content: center; }
+}

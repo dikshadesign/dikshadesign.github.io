@@ -8,8 +8,6 @@
   <meta name="description"
     content="Industrial Interaction Design case study for Nordic ONE: transforming complex machine vision, production, planning, and quality engineering prototypes into clear, connected workflows.">
 
-  <!-- Site Access Gate (Password: 8962) -->
-  <script src="design-system/gate.js"></script>
   <!-- Preconnect + single-source Inter (rsms.me) matching typography.css to prevent font swap -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -6315,6 +6313,135 @@
       }
     }
 
+    /* Operator card: text left, smaller screenshot on the right */
+    #slot-nordic-img-02a .rbac-dark-cell.is-wide { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "num shot" "foot shot"; column-gap: 28px; align-content: center; align-items: start; }
+    #slot-nordic-img-02a .rbac-dark-cell.is-wide .rbac-bezel { grid-area: shot; margin: 0 !important; }
+    #slot-nordic-img-02a .rbac-dark-cell.is-wide .rbac-dark-num { grid-area: num; align-self: end; }
+    #slot-nordic-img-02a .rbac-dark-cell.is-wide .rbac-dark-foot { grid-area: foot; }
+    @media (max-width: 860px) { #slot-nordic-img-02a .rbac-dark-cell.is-wide { grid-template-columns: 1fr; grid-template-areas: "shot" "num" "foot"; } #slot-nordic-img-02a .rbac-dark-cell.is-wide .rbac-bezel { margin-bottom: 16px !important; } }
+    .rbac-intro-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+    .rbac-intro-split > .rbac-dark-cell { padding: 0 !important; background: transparent !important; border: 0 !important; justify-content: flex-start !important; }
+    .rbac-intro-split + .sec-content .rbac-dark-grid { margin-top: 40px !important; }
+    @media (max-width: 860px) { .rbac-intro-split { grid-template-columns: 1fr; gap: 28px; } }
+    /* Captions under every role screen: one consistent block, full image width */
+    #challenge .rbac-dark-cell .rbac-dark-num { margin: 0 0 6px !important; font-size: 12px !important; font-weight: 600 !important; letter-spacing: 0.06em !important; color: #86868b !important; }
+    #challenge .rbac-dark-cell .rbac-dark-foot { display: block !important; padding: 0 !important; margin: 0 !important; }
+    #challenge .rbac-dark-cell .rbac-dark-title { font-size: 18px !important; font-weight: 500 !important; letter-spacing: -0.015em !important; line-height: 1.3 !important; color: #0a0a0a !important; margin: 0 0 6px !important; }
+    #challenge .rbac-dark-cell .rbac-dark-desc { max-width: 60ch !important; margin: 0 !important; font-size: 14.5px !important; line-height: 1.58 !important; color: #525866 !important; }
+    #challenge .rbac-bezel { margin-bottom: 18px !important; }
+    .rbac-group-label { margin: 40px 0 0 !important; font-size: 12px !important; line-height: 1.4 !important; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #86868b; }
+    .rbac-dark-num { color: #86868b !important; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    /* Live production / scalability / reflection: same tokens as the 04 decision cards (soft panel, 16px, 500 titles) */
+    .nx-kicker { margin: 0 0 2px; font-size: 12.5px; font-weight: 500; color: #64748b; }
+    .nx-live { margin-top: 72px; }
+    /* page-wide p rules outrank these classes; pin the card text sizes */
+    .nx-live .nx-kicker, .nx-live .nx-ui-label { font-size: 12.5px !important; line-height: 1.4 !important; }
+    .nx-live .nx-desc { font-size: 14.5px !important; line-height: 1.58 !important; }
+    .nx-live .nx-note { font-size: 12.5px !important; line-height: 1.4 !important; margin-top: 4px !important; }
+    .nx-live .nx-steps, .nx-live .nx-closing { font-size: 13.5px !important; line-height: 1.5 !important; }
+    .nx-live .nx-closing { margin-top: 16px !important; }
+    .nx-shot { width: auto; max-width: 100%; max-height: 270px; height: auto; display: block; margin: 0 auto; border-radius: 12px; }
+    /* No grey card: text sits on the page, each visual gets the same soft panel at the same height */
+    .nx-live .nx-card { background: transparent !important; padding: 0 !important; border-radius: 0 !important; }
+    .nx-live .nx-pair { gap: 40px !important; }
+    .nx-live .nx-shot-wrap { border-radius: 16px; overflow: hidden; }
+    .nx-live .nx-shot-wrap > .nx-shot, .nx-live .nx-ui { background: #fff !important; border: 1px solid #e2e4e8 !important; border-radius: 16px !important; height: 300px !important; max-height: none !important; }
+    .nx-live .nx-shot-wrap > .nx-shot { width: 100% !important; object-fit: contain; padding: 12px; box-sizing: border-box; }
+    .nx-live .nx-ui { flex: none !important; padding: 18px 22px !important; justify-content: center; }
+    .nx-live .nx-badge { background: var(--soft-panel) !important; }
+    .nx-live .nx-kicker { text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600 !important; font-size: 12px !important; }
+    .nx-live .nx-card { gap: 4px !important; }
+    .nx-live .nx-steps { margin-top: 12px !important; }
+    .nx-live .nx-card h4 { font-size: 19px !important; }
+    .nx-live .nx-dim { border-bottom-color: rgba(0,0,0,0.06) !important; }
+    .nx-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+    .nx-card { background: var(--soft-panel); border-radius: 16px; padding: 22px 24px; display: flex; flex-direction: column; gap: 6px; }
+    .nx-card h4 { margin: 0; font-size: 16.5px; font-weight: 500; letter-spacing: -0.015em; color: #0a0a0a; }
+    .nx-desc { margin: 0 0 10px; font-size: 14.5px; line-height: 1.58; color: #525866; }
+    .nx-ui { background: #fff; border-radius: 12px; padding: 14px; flex: 1; display: flex; flex-direction: column; gap: 10px; }
+    .nx-defect { position: relative; border-radius: 8px; overflow: hidden; background: #0a0a0a; aspect-ratio: 16 / 8; }
+    .nx-defect img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .nx-defect-ring { position: absolute; left: 22%; top: 55%; width: 24px; height: 24px; border: 2px solid #ffffff; border-radius: 50%; }
+    .nx-defect-tag { position: absolute; left: 44%; top: 28%; background: #262c36; color: #fff; font-size: 12px; font-weight: 500; padding: 3px 10px; border-radius: 6px; }
+    .nx-okng { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .nx-okng span { text-align: center; padding: 9px; border-radius: 8px; border: 1px solid #e2e4e8; font-size: 14px; font-weight: 500; color: #64748b; }
+    .nx-okng span.is-on { background: #262c36; border-color: #262c36; color: #fff; }
+    .nx-note { margin: 0; font-size: 12.5px; color: #64748b; display: flex; align-items: center; justify-content: center; gap: 4px; }
+    .nx-part { display: flex; justify-content: space-between; align-items: center; font-size: 14.5px; font-weight: 500; color: #0a0a0a; }
+    .nx-badge { font-size: 12px; font-weight: 500; color: #525866; background: var(--soft-panel); padding: 3px 10px; border-radius: 6px; }
+    .nx-ui-label { margin: 4px 0 0; font-size: 12.5px; font-weight: 500; color: #64748b; }
+    .nx-dim { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #eef0f3; font-size: 13.5px; color: #525866; }
+    .nx-dim b { display: inline-flex; align-items: center; gap: 4px; font-weight: 500; color: #0a0a0a; font-variant-numeric: tabular-nums; }
+    .nx-ui .ms-icon { font-size: 14px; color: #94a3b8; }
+    .nx-steps { margin: 8px 0 0; font-size: 13.5px; color: #525866; }
+    .nx-steps span { color: #94a3b8; margin: 0 6px; }
+    .nx-closing { margin: 24px 0 0; font-size: 15px; color: #525866; }
+    .nx-laptop { display: flex; justify-content: flex-end; overflow: hidden; border-radius: var(--soft-radius, 16px); background: linear-gradient(180deg, #CECACB 0%, #CFCDCE 40%, #D6D4D5 82%, #C7C3C4 84.5%, #D4D0D1 86%, #D3CFD0 100%); }
+    .nx-laptop img { max-height: 480px; width: auto; max-width: 100%; display: block; }
+    .nx-three { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 0; }
+    .nx-three > div { padding: 16px 20px !important; }
+    #scalability .nx-body { margin-top: 18px; font-size: 14.5px !important; line-height: 1.58 !important; color: #525866; }
+    .nx-three > div { background: var(--soft-panel); border-radius: 16px; padding: 22px 24px; }
+    .nx-three strong { display: block; font-size: 16.5px; font-weight: 500; letter-spacing: -0.015em; color: #0a0a0a; margin-bottom: 4px; }
+    .nx-three span { font-size: 14.5px; line-height: 1.58; color: #525866; }
+    .nx-body { margin: 24px 0 0; max-width: 860px; }
+    .nx-evolve { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr); gap: 14px; align-items: stretch; }
+    .nx-before, .nx-after { background: var(--soft-panel); border-radius: 16px; padding: 22px 24px; display: flex; flex-direction: column; gap: 12px; }
+    .nx-before-shots { display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 14px; flex: 1 1 0; min-height: 0; }
+    .nx-before-shots figure { display: flex; flex-direction: column; min-height: 0; }
+    .nx-before-shots figure { margin: 0; }
+    .nx-before-shots img { width: 100%; flex: 1; min-height: 90px; height: 0; object-fit: cover; object-position: left top; display: block; border-radius: 8px; filter: grayscale(1); opacity: .75; }
+    .nx-before-shots figcaption { margin-top: 4px; font-size: 12.5px; color: #64748b; }
+    .nx-after img { width: 100%; height: auto; display: block; border-radius: 10px; }
+    #outcome .nx-kicker { font-size: 12.5px !important; line-height: 1.4 !important; margin: 0 !important; }
+    #outcome .nx-before-shots figcaption { font-size: 12.5px !important; }
+    .nx-areas-line { margin: 0 !important; font-size: 13.5px !important; color: #0a0a0a; }
+    .nx-areas-line span { color: #94a3b8; margin: 0 4px; }
+    @media (max-width: 860px) { .nx-evolve { grid-template-columns: 1fr; } }
+    .nx-evolve > .nx-kicker { margin-bottom: 10px; }
+    .nx-tools, .nx-areas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .nx-areas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .nx-tools span, .nx-areas span { background: #fff; border-radius: 10px; padding: 11px; text-align: center; font-size: 14px; color: #525866; }
+    .nx-down { text-align: center; color: #94a3b8; margin: 10px 0; }
+    .nx-one { background: #fff; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+    .nx-one-head { display: flex; justify-content: space-between; align-items: baseline; }
+    .nx-one-head strong { font-size: 16.5px; font-weight: 500; letter-spacing: -0.015em; color: #0a0a0a; }
+    .nx-one-head span { font-size: 12.5px; color: #64748b; }
+    .nx-one .nx-areas span { background: var(--soft-panel); color: #0a0a0a; }
+    .nx-one .nx-note { justify-content: flex-start; }
+    .nx-reflect { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+    .nx-reflect > div { background: var(--soft-panel); border-radius: 16px; padding: 22px 24px; }
+    .nx-reflect h3 { margin: 0 0 8px; font-size: 16.5px; font-weight: 500; letter-spacing: -0.015em; color: #0a0a0a; }
+    .nx-reflect p:not(.nx-kicker) { margin: 0 0 10px; font-size: 14.5px; line-height: 1.58; color: #525866; }
+    .nx-reflect p:last-child { margin-bottom: 0; }
+    #outcome .nx-reflect p:not(.nx-kicker) { font-size: 14.5px !important; line-height: 1.58 !important; }
+    #outcome .nx-reflect .nx-kicker { margin-bottom: 6px !important; }
+    @media (max-width: 860px) {
+      .nx-pair, .nx-reflect, .nx-three { grid-template-columns: 1fr; }
+      .nx-tools, .nx-areas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    /* Outcome: tiny "before" strip, bare after image, learnings as the visual weight of the ending */
+    #outcome .nx-evolve { display: flex !important; flex-direction: column; gap: 20px; }
+    #outcome .nx-before, #outcome .nx-after { background: transparent !important; padding: 0 !important; border-radius: 0 !important; }
+    #outcome .nx-before { flex-direction: row !important; align-items: center; gap: 16px !important; }
+    #outcome .nx-before-shots { display: flex !important; gap: 8px !important; flex: none !important; }
+    #outcome .nx-before-shots figure { display: block !important; }
+    #outcome .nx-before-shots img { width: 88px !important; height: 52px !important; flex: none !important; min-height: 0 !important; border-radius: 6px; border: 1px solid #e2e4e8; }
+    #outcome .nx-after { order: -1; }
+    #outcome .nx-outcome-split .nx-reflect > div:first-child { border-top: 0; padding-top: 0 !important; }
+    #outcome .nx-after-shot { border-radius: 16px; overflow: hidden; }
+    #outcome .nx-after img { border-radius: 16px; height: auto !important; max-width: 1040px; }
+    #outcome .nx-reflect { margin-top: 72px !important; gap: 48px !important; }
+    #outcome .nx-reflect > div { background: transparent !important; padding: 24px 0 0 !important; border-radius: 0 !important; border-top: 1px solid #e2e4e8; }
+    #outcome .nx-reflect h3 { font-size: 15px !important; color: #64748b !important; margin-bottom: 14px !important; }
+    #outcome .nx-reflect p.nx-lead { font-size: clamp(20px, 1.9vw, 26px) !important; line-height: 1.35 !important; letter-spacing: -0.02em; color: #0a0a0a !important; font-weight: 500; margin-bottom: 18px !important; }
+    /* Learnings left, before/after visual right */
+    #outcome .nx-outcome-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 56px; align-items: end; margin-top: 8px; }
+    #outcome .nx-outcome-split .nx-reflect { grid-template-columns: 1fr !important; margin-top: 0 !important; gap: 40px !important; }
+    #outcome .nx-outcome-split .nx-after img { max-width: 100%; }
+    @media (max-width: 960px) { #outcome .nx-outcome-split { grid-template-columns: 1fr; } }
     /* Bento Grid Boxes for 07 Design Outcome (0px sharp Swiss grid) */
     #outcome .sec-content {
       min-width: 0;
@@ -6658,6 +6785,17 @@
     .flow-seg:hover {
       filter: brightness(0.96);
     }
+
+    .flow-breakdown-card .flow-time-track { height: 24px; border-radius: 8px; background: #e9ebef; overflow: hidden; }
+    .flow-breakdown-card .flow-time-fill { height: 100%; border-radius: 8px; }
+    .flow-breakdown-card .flow-steps { margin: 0; font-size: 14px; color: #1d1d1f; line-height: 1.7; }
+    .flow-breakdown-card .flow-step-arrow { color: #86868b; margin: 0 6px; font-size: 12px; }
+    .flow-breakdown-card .flow-divider { border: 0; border-top: 1px solid rgba(0,0,0,0.08); margin: 0; }
+    .flow-breakdown-card .flow-summary { display: flex; align-items: center; gap: 20px; }
+    .flow-breakdown-card .flow-summary-num { font-size: 26px; font-weight: 600; color: #0a0a0a; letter-spacing: -0.02em; white-space: nowrap; }
+    .flow-breakdown-card .flow-summary strong { display: block; font-size: 15px; font-weight: 600; color: #1d1d1f; }
+    .flow-breakdown-card .flow-summary span { font-size: 13.5px; color: #6e6e73; }
+    .flow-footnote { margin: 14px 0 0; font-size: 12.5px; color: #86868b; }
 
     .flow-legend {
       display: flex;
@@ -7668,6 +7806,9 @@
       display: block !important;
     }
   </style>
+  <link rel="stylesheet" href="design-system/journey-nav-editorial.css">
+  <link rel="stylesheet" href="design-system/screen-lock.css">
+  <script src="design-system/screen-lock.js" defer></script>
 </head>
 
 <body class="soft-ui">
@@ -7786,7 +7927,7 @@
             <span class="nav-connector" aria-hidden="true"><span class="nav-connector-fill" data-seg="1"></span></span>
             <a href="#role" class="journey-pill" data-step="2">UX Audit</a>
             <span class="nav-connector" aria-hidden="true"><span class="nav-connector-fill" data-seg="2"></span></span>
-            <a href="#part-setup" class="journey-pill" data-step="3">Guided Flows</a>
+            <a href="#part-setup" class="journey-pill" data-step="3">Design Decisions</a>
             <span class="nav-connector" aria-hidden="true"><span class="nav-connector-fill" data-seg="3"></span></span>
             <a href="#metrology-setup" class="journey-pill" data-step="4">Workspace UI</a>
             <span class="nav-connector" aria-hidden="true"><span class="nav-connector-fill" data-seg="4"></span></span>
@@ -7805,7 +7946,7 @@
         <span class="sec-num">02</span>
         <span class="sec-title">Impact</span>
       </div>
-      <div class="ixd-statement" style="margin-top: 0; margin-bottom: 32px;"><div>From fragmented builds to <strong>measurable shop-floor impact.</strong></div></div>
+      <div class="ixd-statement" style="margin-top: 0; margin-bottom: 32px;"><div>From fragmented engineering builds to <strong>predictable shop-floor workflows.</strong></div></div>
       <div class="sec-content">
         <div class="impact-duo-wrapper" aria-label="Contribution and Result Highlights">
           <div class="impact-card text-reveal" style="--tr-delay: 0ms; transition-duration: 0.85s;">
@@ -7813,15 +7954,12 @@
               <span class="impact-badge-dot" aria-hidden="true"></span>
               <span>01 · My Contribution</span>
             </div>
-            <h3 class="impact-heading">From Prototype to Working Code</h3>
+            <h3 class="impact-heading">Bridging design and engineering.</h3>
             <div class="impact-body">
               <ul class="impact-list">
-                <li><strong>Field Workflow Audit:</strong> Mapped calibration dead ends and visual noise across raw
-                  engineering builds.</li>
-                <li><strong>Guided Architecture:</strong> Designed the 8-step setup wizard, Dual Sidebar tools, and
-                  role-based density rules.</li>
-                <li><strong>Production Code:</strong> Built shipping UI components and calibration logic directly
-                  alongside engineering.</li>
+                <li><strong>Workflow Audit:</strong> Tested existing engineering prototypes to identify calibration dead ends, fragmented controls and unnecessary cognitive load.</li>
+                <li><strong>Interaction Architecture:</strong> Translated complex engineering parameters into an 8-step guided workflow, task-specific navigation and role-adaptive interfaces.</li>
+                <li><strong>Design to Implementation:</strong> Extended my contribution beyond design, building functional UI components and implementing calibration workflows alongside engineering.</li>
               </ul>
             </div>
           </div>
@@ -7840,25 +7978,23 @@
               <span class="impact-badge-dot" aria-hidden="true"></span>
               <span>02 · Result &amp; Impact</span>
             </div>
-            <h3 class="impact-heading">Predictable Setup &amp; Protected Shifts</h3>
+            <h3 class="impact-heading">Faster calibration. Protected production.</h3>
 
             <div class="impact-metrics-row" aria-label="Key outcome metrics">
               <div class="impact-stat">
-                <span class="impact-stat-num"><span class="stat-muted">3.5 hrs</span> <span class="accent-signal">→ 30 min</span></span>
-                <span class="impact-stat-label">End-to-end calibration</span>
+                <span class="impact-stat-num"><span class="stat-muted">3.5+ hrs</span> <span class="accent-signal">→ 30–40 min</span></span>
+                <span class="impact-stat-label">End-to-end part onboarding and calibration</span>
               </div>
               <div class="impact-stat">
-                <span class="impact-stat-num"><span class="accent-signal">0</span> edits</span>
-                <span class="impact-stat-label">Specs locked mid-shift</span>
+                <span class="impact-stat-num"><span class="accent-signal">Locked</span> tolerances</span>
+                <span class="impact-stat-label">Protected during live production</span>
               </div>
             </div>
 
             <div class="impact-body">
               <ul class="impact-list">
-                <li><strong>Guided Part Setup &amp; Calibration:</strong> Cut onboarding from 3.5+ hrs of
-                  trial-and-error to ~15 min for part setup and ~30 min end-to-end calibration.</li>
-                <li><strong>Protected Live Production:</strong> Approved profiles freeze tolerances automatically so
-                  floor operators cannot alter calibration mid-shift.</li>
+                <li><strong>Predictable Part Setup:</strong> Replaced trial-and-error configuration with a structured calibration workflow, making new part onboarding faster and more predictable.</li>
+                <li><strong>Protected Live Production:</strong> Approved calibration profiles remain locked during production, preventing unauthorised changes to inspection tolerances mid-shift.</li>
               </ul>
             </div>
           </div>
@@ -8355,9 +8491,10 @@
         <span class="sec-num">03</span>
         <span class="sec-title">UX Audit</span>
       </div>
-      <div class="ixd-statement" style="margin-top: 0; margin-bottom: 12px;">
-        <div>Turning engineering controls into <strong>guided workflows.</strong></div>
+      <div class="ixd-statement" style="margin-top: 0; margin-bottom: 14px;">
+        <div>Engineering tools that <strong>expected users to think like engineers.</strong></div>
       </div>
+      <p style="margin-top: 0; margin-bottom: 24px;">The existing prototypes were developed independently by different engineers. Testing them revealed a recurring problem: the interfaces exposed technical capabilities without guiding users through the tasks they needed to complete.</p>
 
       <div class="ux-stack-deck" id="ux-audit-deck">
         <article class="ux-stack-card" style="--stack-i: 0;">
@@ -8367,8 +8504,8 @@
           </div>
           <div class="ux-stack-body">
             <span class="ux-stack-tag">01 / 03 · Desktop prototype</span>
-            <h3 class="ux-stack-title">Failures showed the error, not the next step</h3>
-            <p class="ux-stack-desc">When setup failed, the interface exposed raw parameter logs without showing what needed attention or how to recover.</p>
+            <h3 class="ux-stack-title">Errors without a path to recovery.</h3>
+            <p class="ux-stack-desc">When setup failed, raw parameter logs exposed what went wrong but offered little guidance on where to intervene or how to recover.</p>
           </div>
         </article>
 
@@ -8379,8 +8516,8 @@
           </div>
           <div class="ux-stack-body">
             <span class="ux-stack-tag">02 / 03 · Web interface</span>
-            <h3 class="ux-stack-title">15+ controls appeared without a clear order</h3>
-            <p class="ux-stack-desc">Operators had to decide which vision parameters to configure first, with no guided sequence through setup.</p>
+            <h3 class="ux-stack-title">15+ controls, no clear starting point.</h3>
+            <p class="ux-stack-desc">Vision parameters competed for attention on a single screen, leaving users to determine the correct configuration sequence themselves.</p>
           </div>
         </article>
 
@@ -8391,8 +8528,8 @@
           </div>
           <div class="ux-stack-body">
             <span class="ux-stack-tag">03 / 03 · Pipeline editor</span>
-            <h3 class="ux-stack-title">Inspection recipes had to be assembled manually</h3>
-            <p class="ux-stack-desc">Users connected engineering blocks themselves, while independently built screens left the wider workflow fragmented across tools.</p>
+            <h3 class="ux-stack-title">Technical flexibility at the cost of usability.</h3>
+            <p class="ux-stack-desc">Users had to assemble inspection recipes by connecting engineering blocks manually. Independently developed interfaces further fragmented the workflow across tools.</p>
           </div>
         </article>
       </div>
@@ -8401,12 +8538,12 @@
     <section class="section wrap" id="part-setup">
       <div class="sec-label">
         <span class="sec-num">04</span>
-        <span class="sec-title">Guided Flows</span>
+        <span class="sec-title">Design Decisions</span>
       </div>
 
       <div class="sec-content">
         <!-- Design response transition -->
-        <div class="ixd-statement" style="margin-top: 0; margin-bottom: 28px;"><div>Turning raw engineering parameters into <strong>an 8-step guided setup.</strong></div></div>
+        <div class="ixd-statement" style="margin-top: 0; margin-bottom: 28px;"><div>Designing around <strong>how the shop floor actually operates.</strong></div></div>
 
         <figure class="fig" id="slot-nordic-vision-files" style="margin: 0 0 56px 0;">
           <div class="part-setup-editorial-showcase">
@@ -8445,23 +8582,23 @@
             <div class="part-setup-grid-2x2">
               <div class="part-setup-card">
                 <span class="part-setup-card-num">01</span>
-                <h3 class="part-setup-card-title">Guide users through setup</h3>
-                <p>The web interface exposed 15+ parameters without a clear sequence, and errors offered no clear next step. I organized Part Setup into an 8-step flow with a persistent sidebar, making progress and approval requirements visible.</p>
+                <h3 class="part-setup-card-title">Make technical setup accessible beyond specialists.</h3>
+                <p>Although part calibration is typically an engineering responsibility, floor managers often perform it in practice. I structured Part Setup into an 8-step guided workflow, making the configuration sequence, progress and approval requirements visible without compromising technical control.</p>
               </div>
               <div class="part-setup-card">
                 <span class="part-setup-card-num">02</span>
-                <h3 class="part-setup-card-title">Protect approved profiles</h3>
-                <p>The prototypes made it difficult to distinguish setup from live production. I designed approved tolerances to appear locked during live runs, reducing the risk of accidental changes.</p>
+                <h3 class="part-setup-card-title">Protect what has already been validated.</h3>
+                <p>The flexibility required during calibration becomes a risk during live production. Keeping approved tolerances locked during inspection establishes a clear boundary between configuring and operating the system, preventing accidental changes to validated parameters.</p>
               </div>
               <div class="part-setup-card">
                 <span class="part-setup-card-num">03</span>
-                <h3 class="part-setup-card-title">Organize navigation around tasks</h3>
-                <p>The earlier tools were built independently, leaving users to piece together related workflows. I added navigation between Part Setup, Live Inspection, Metrology, and Quality to make those work areas easier to find.</p>
+                <h3 class="part-setup-card-title">Organize navigation around the inspection lifecycle.</h3>
+                <p>The independently developed prototypes reflected their underlying engineering tools rather than a continuous user journey. I consolidated these into six distinct work areas: Hardware, Part Setup, Metrology, Model Trainer, Live Inspection and Quality. Since machine configuration remains largely constant across different parts, separating Hardware from Part Setup also eliminates repetitive configuration during part onboarding.</p>
               </div>
               <div class="part-setup-card">
                 <span class="part-setup-card-num">04</span>
-                <h3 class="part-setup-card-title">Adapt navigation to configured hardware</h3>
-                <p>Inspection stages depend on the cameras set up for a station. I made the bottom navigation respond to that configuration, so it reflects the stages available for the hardware in use.</p>
+                <h3 class="part-setup-card-title">Adapt the interface to the physical system.</h3>
+                <p>Not every machine has the same camera configuration or inspection capabilities. Rather than imposing a fixed navigation structure, the bottom navigation responds to the configured hardware, exposing only the work areas relevant to that machine.</p>
               </div>
             </div>
           </div>
@@ -8476,8 +8613,8 @@
       </div>
 
       <div class="sec-content">
-        <div class="ixd-statement" style="margin-top: 0; margin-bottom: 14px;"><div>Metrology setup, <strong>all in one unified workspace.</strong></div></div>
-        <p style="margin-top: 0; margin-bottom: 24px;">The layout keeps calibration steps, measurement tools, the inspection canvas, and saved results visible together.</p>
+        <div class="ixd-statement" style="margin-top: 0; margin-bottom: 14px;"><div>From a scrolling tool panel to <strong>a structured measurement workspace.</strong></div></div>
+        <p style="margin-top: 0; margin-bottom: 24px;">The original interface combined calibration instructions, technical parameters and measurement tools in a single scrolling panel. I separated these into dedicated work areas, keeping the part image central throughout the measurement process.</p>
 
         <!-- Long Sticky Scroll Runway: Left Before/After Stage + Right Point-by-Point Reveal -->
         <div class="metrology-scroll-runway" id="metrology-runway">
@@ -8512,20 +8649,16 @@
                 <div>
                   <ul class="change-ledger" id="metrology-pointers" style="max-width: none; margin: 0;">
                     <li class="metrology-pointer is-active" data-step="0">
-                      <strong>Fixed calibration steps:</strong> Keeps the user oriented through the measurement
-                      sequence.
+                      <strong>Sequential guidance:</strong> A persistent left sidebar separates calibration steps from measurement tools, keeping progress visible throughout setup.
                     </li>
                     <li class="metrology-pointer" data-step="1">
-                      <strong>Measurement results:</strong> Keeps saved dimensions and their status visible alongside
-                      the image.
+                      <strong>Persistent results:</strong> A dedicated right panel keeps saved dimensions and validation status visible without interrupting the measurement workflow.
                     </li>
                     <li class="metrology-pointer" data-step="2">
-                      <strong>Grouped measurement tools:</strong> Makes geometric tools easier to scan beside the
-                      canvas.
+                      <strong>Contextual tool panel:</strong> Geometric tools are grouped by function, with icons and descriptions that make technical operations easier to identify.
                     </li>
                     <li class="metrology-pointer" data-step="3">
-                      <strong>On-screen measurement overlay:</strong> Projects live dimension calipers and datum
-                      alignment brackets directly over the part silhouette.
+                      <strong>Central inspection canvas:</strong> Measurement overlays connect numerical dimensions directly to the physical geometry of the part.
                     </li>
                   </ul>
                 </div>
@@ -8534,71 +8667,49 @@
           </div>
         </div>
 
-        <!-- CALIBRATION BENCHMARK BREAKDOWN -->
-        <div class="flow-breakdown-card" aria-label="Calibration time comparison: Legacy setup vs Nordic ONE">
+        <!-- CALIBRATION BENCHMARK BREAKDOWN: time bar (length = duration) kept separate from the process steps -->
+        <div class="flow-breakdown-card" aria-label="Calibration time comparison: engineering-led vs interaction-led setup">
           <div class="flow-row">
             <div class="flow-row-head">
               <div class="flow-row-title">
-                <span class="flow-row-name">Legacy setup</span>
-                <span class="flow-row-sub">developer-assisted</span>
+                <span class="flow-row-name">Before · Engineering-led</span>
+                <span class="flow-row-sub">Developer-assisted configuration</span>
               </div>
               <span class="flow-row-total">3h 30m+</span>
             </div>
-            <div class="flow-bar" role="img" aria-label="Legacy setup breakdown across four friction stages totaling over 3 hours 30 minutes">
-              <div class="flow-seg" style="flex: 1.5; background: #e5e8ee; color: #334155;">Raw parameter config</div>
-              <div class="flow-seg" style="flex: 3.3; background: #64748b; color: #ffffff;">Trial-and-error calibration</div>
-              <div class="flow-seg" style="flex: 2.3; background: #94a3b8; color: #ffffff;">Manual pipeline assembly</div>
-              <div class="flow-seg" style="flex: 1.8; background: #cbd5e1; color: #1e293b;">Error debugging</div>
-            </div>
-            <div class="flow-legend">
-              <span class="flow-legend-item"><span class="flow-legend-swatch" style="background: #e5e8ee;"></span>Raw parameter config</span>
-              <span class="flow-legend-item"><span class="flow-legend-swatch" style="background: #64748b;"></span>Trial-and-error calibration</span>
-              <span class="flow-legend-item"><span class="flow-legend-swatch" style="background: #94a3b8;"></span>Manual pipeline assembly</span>
-              <span class="flow-legend-item"><span class="flow-legend-swatch" style="background: #cbd5e1;"></span>Error debugging</span>
-            </div>
+            <div class="flow-time-track" role="img" aria-label="Before: over 3 hours 30 minutes"><div class="flow-time-fill" style="width:100%; background:#94a3b8;"></div></div>
+            <p class="flow-steps">Interpret parameters <span class="flow-step-arrow" aria-hidden="true">→</span> Determine sequence <span class="flow-step-arrow" aria-hidden="true">→</span> Assemble logic <span class="flow-step-arrow" aria-hidden="true">→</span> Debug errors</p>
           </div>
-
+          <hr class="flow-divider">
           <div class="flow-row">
             <div class="flow-row-head">
               <div class="flow-row-title">
-                <span class="flow-row-name">Nordic ONE</span>
-                <span class="flow-row-sub">guided operator flow</span>
+                <span class="flow-row-name">After · Interaction-led</span>
+                <span class="flow-row-sub">Guided, role-aware configuration</span>
               </div>
-              <span class="flow-row-total is-accent">~30m</span>
+              <span class="flow-row-total is-accent">30–40 min</span>
             </div>
-            <div class="flow-bar" role="img" aria-label="Nordic ONE guided workflow breakdown totaling around 30 minutes">
-              <div class="flow-seg" style="flex: 1.3; background: #dce2ec; color: #1e293b;">Hardware Setup</div>
-              <div class="flow-seg" style="flex: 3.2; background: #262c36; color: #ffffff;">8-Step Part Setup</div>
-              <div class="flow-seg" style="flex: 2.3; background: #475569; color: #ffffff;">Metrology Calibration</div>
-              <div class="flow-seg" style="flex: 1.5; background: #94a3b8; color: #ffffff;">Profile Lock &amp; Live Run</div>
-            </div>
-            <div class="flow-legend">
-              <span class="flow-legend-item"><span class="flow-legend-swatch" style="background: #dce2ec;"></span>Hardware Setup</span>
-              <span class="flow-legend-item"><span class="flow-legend-swatch" style="background: #262c36;"></span>8-Step Part Setup <span class="flow-legend-time">~15m</span></span>
-              <span class="flow-legend-item"><span class="flow-legend-swatch" style="background: #475569;"></span>Metrology Calibration</span>
-              <span class="flow-legend-item"><span class="flow-legend-swatch" style="background: #94a3b8;"></span>Profile Lock &amp; Live Run</span>
-            </div>
+            <div class="flow-time-track" role="img" aria-label="After: 30 to 40 minutes"><div class="flow-time-fill" style="width:16.7%; background:#262c36;"></div></div>
+            <p class="flow-steps">Reuse hardware configuration <span class="flow-step-arrow" aria-hidden="true">→</span> Guided setup <span class="flow-step-arrow" aria-hidden="true">→</span> Calibrate <span class="flow-step-arrow" aria-hidden="true">→</span> Validate &amp; lock</p>
           </div>
         </div>
       </div>
     </section>
 
     <section class="section wrap rbac-full-drawer" id="challenge">
+      <!-- Intro left, operator screen right -->
+      <div class="rbac-intro-split">
+        <div>
       <div class="sec-label">
         <span class="sec-num">06</span>
         <span class="sec-title">Role-Based UX</span>
       </div>
-      <div class="sec-content">
         <div class="ixd-statement" style="margin-top: 0;">
-          <div>One system, <strong>shaped around different roles and work settings.</strong></div>
+          <div>One system, <strong>different responsibilities.</strong></div>
         </div>
 
-        <p>Shop-floor operators, optical QA engineers, and plant managers work in very different conditions. I adjusted
-          screen hierarchy, information density, and control size to fit each role, from gloved line monitoring and
-          hardware commissioning to precision metrology, model validation, and executive quality oversight.</p>
-
-        <!-- Dark Interactive Hairline Grid (Hover to reveal UI screenshot, Click to inspect full screen) -->
-        <div class="rbac-dark-grid" id="slot-nordic-img-02a" role="region" aria-label="Role-based interface screens">
+        <p>The same inspection system serves people with different responsibilities, technical expertise and working conditions. Rather than maintaining a uniform interface, I adapted the information hierarchy, interaction density and available controls to the task at hand.</p>
+        </div>
           <button type="button" class="rbac-dark-cell rbac-shot-btn"
             data-rbac-img="assets/projects/nordic/nordic-role-operator-live.png?v=2"
             data-rbac-title="01 · Shop-Floor Operator, Live Inspection"
@@ -8606,16 +8717,20 @@
             <div class="rbac-bezel"><img class="rbac-dark-bg" src="assets/projects/nordic/nordic-role-operator-live.png?v=2" alt=""
               loading="lazy"></div>
             <span class="rbac-dark-scrim" aria-hidden="true"></span>
-            <span class="rbac-dark-num">01</span>
+            <span class="rbac-dark-num">01 · Shop-floor operator</span>
             <div class="rbac-dark-foot">
               <div>
-                <h3 class="rbac-dark-title">Shop-Floor Operator</h3>
-                <p class="rbac-dark-desc">Live station feeds and one-tap OK/NG review, setup controls hidden.</p>
+                <h3 class="rbac-dark-title">Clarity during live production.</h3>
+                <p class="rbac-dark-desc">Live station feeds, prominent inspection states and direct OK/NG review keep attention on production rather than configuration.</p>
               </div>
               <span class="rbac-dark-arrow" aria-hidden="true">→</span>
             </div>
           </button>
+      </div>
+      <div class="sec-content">
 
+        <!-- Dark Interactive Hairline Grid (Hover to reveal UI screenshot, Click to inspect full screen) -->
+        <div class="rbac-dark-grid" id="slot-nordic-img-02a" role="region" aria-label="Role-driven interface screens">
           <button type="button" class="rbac-dark-cell rbac-shot-btn"
             data-rbac-img="assets/projects/nordic/nordic-role-qa-metrology.png?v=2"
             data-rbac-title="02 · Optical QA Engineer, Metrology Setup"
@@ -8623,11 +8738,11 @@
             <div class="rbac-bezel"><img class="rbac-dark-bg" src="assets/projects/nordic/nordic-role-qa-metrology.png?v=2" alt=""
               loading="lazy"></div>
             <span class="rbac-dark-scrim" aria-hidden="true"></span>
-            <span class="rbac-dark-num">02</span>
+            <span class="rbac-dark-num">02 · Optical QA engineer</span>
             <div class="rbac-dark-foot">
               <div>
-                <h3 class="rbac-dark-title">Optical QA Engineer</h3>
-                <p class="rbac-dark-desc">Dual-sidebar calibration, geometric calipers, and tolerance publishing.</p>
+                <h3 class="rbac-dark-title">Precision and technical control.</h3>
+                <p class="rbac-dark-desc">Contextual measurement tools and calibration guidance support precise dimensional validation.</p>
               </div>
               <span class="rbac-dark-arrow" aria-hidden="true">→</span>
             </div>
@@ -8640,69 +8755,80 @@
             <div class="rbac-bezel"><img class="rbac-dark-bg" src="assets/projects/nordic/nordic-role-manager-quality.png?v=2" alt=""
               loading="lazy"></div>
             <span class="rbac-dark-scrim" aria-hidden="true"></span>
-            <span class="rbac-dark-num">03</span>
+            <span class="rbac-dark-num">03 · Plant manager &amp; auditor</span>
             <div class="rbac-dark-foot">
               <div>
-                <h3 class="rbac-dark-title">Plant Manager &amp; Auditor</h3>
-                <p class="rbac-dark-desc">Read-safe Pareto defect trends, Cpk capability, and inspection evidence.</p>
+                <h3 class="rbac-dark-title">Visibility without complexity.</h3>
+                <p class="rbac-dark-desc">Quality trends, inspection evidence and process capability support oversight and investigation.</p>
               </div>
               <span class="rbac-dark-arrow" aria-hidden="true">→</span>
             </div>
           </button>
 
+        </div>
+
+        <p class="rbac-group-label">02 — Specialized engineering workspaces</p>
+        <div class="rbac-dark-grid" role="region" aria-label="Specialized engineering workspace screens">
           <button type="button" class="rbac-dark-cell rbac-shot-btn"
             data-rbac-img="assets/projects/nordic/nordic-hardware-setup.png"
             data-rbac-title="04 · Hardware Setup: Stations &amp; Cameras"
             aria-label="Inspect Hardware Setup screenshot">
             <div class="rbac-bezel"><img class="rbac-dark-bg" src="assets/projects/nordic/nordic-hardware-setup.png" alt="" loading="lazy"></div>
             <span class="rbac-dark-scrim" aria-hidden="true"></span>
-            <span class="rbac-dark-num">04</span>
+            <span class="rbac-dark-num">04 · Hardware setup</span>
             <div class="rbac-dark-foot">
               <div>
-                <h3 class="rbac-dark-title">Hardware Setup: Stations &amp; Cameras</h3>
-                <p class="rbac-dark-desc">Links cameras, lighting wavelength, strobe triggers, and station calibration
-                  in two guided steps.</p>
+                <h3 class="rbac-dark-title">Configure the machine once.</h3>
+                <p class="rbac-dark-desc">A dedicated commissioning workflow separates station, camera and lighting configuration from recurring part setup.</p>
               </div>
               <span class="rbac-dark-arrow" aria-hidden="true">→</span>
             </div>
           </button>
 
-          <button type="button" class="rbac-dark-cell is-wide rbac-shot-btn"
+          <button type="button" class="rbac-dark-cell rbac-shot-btn"
             data-rbac-img="assets/projects/nordic/nordic-model-trainer.png"
             data-rbac-title="05 · Model Trainer: Inference Sandbox"
             aria-label="Inspect Model Trainer Inference Sandbox screenshot">
             <div class="rbac-bezel"><img class="rbac-dark-bg" src="assets/projects/nordic/nordic-model-trainer.png" alt="" loading="lazy"></div>
             <span class="rbac-dark-scrim" aria-hidden="true"></span>
-            <span class="rbac-dark-num">05</span>
+            <span class="rbac-dark-num">05 · Model trainer</span>
             <div class="rbac-dark-foot">
               <div>
-                <h3 class="rbac-dark-title">Model Trainer: Inference Sandbox</h3>
-                <p class="rbac-dark-desc">Validates trained defect models side-by-side with heatmaps, anomaly scores,
-                  and verdict thresholds.</p>
+                <h3 class="rbac-dark-title">Build confidence before deployment.</h3>
+                <p class="rbac-dark-desc">Side-by-side image comparisons, defect annotations and model predictions support validation before live inspection.</p>
               </div>
               <span class="rbac-dark-arrow" aria-hidden="true">→</span>
             </div>
           </button>
         </div>
 
-        <!-- Feature Stories: Live Inspection & Production Safeguards -->
-        <div class="process-hairline-grid"
-          style="grid-template-columns: repeat(2, 1fr); gap: 40px; margin: 48px 0 0; border-top-color: #e6e9ef;">
-          <div class="process-hairline-item">
-            <span class="idx"><span class="material-symbols-outlined ms-icon" aria-hidden="true">fact_check</span>Live Inspection · Decision Loop</span>
-            <strong>Turning unfamiliar defects into reviewable decisions</strong>
-            <p>When the system encounters an unfamiliar defect, the operator reviews the image and marks it OK or NG.
-              That decision helps the system handle the same recurring defect in future inspections.</p>
-          </div>
-
-          <div class="process-hairline-item">
-            <span class="idx"><span class="material-symbols-outlined ms-icon" aria-hidden="true">lock</span>Live Production · Safeguard</span>
-            <strong>Protecting approved settings during production</strong>
-            <p>Once a part profile is approved, its tolerances stay locked during a live run. Operators can monitor
-              inspection results without accidentally changing the approved settings.</p>
+        <!-- Designing for live production: human-in-the-loop vs. error prevention -->
+        <div class="nx-live">
+          <div class="ixd-statement" style="margin-top: 0; margin-bottom: 24px;"><div>Designing for <strong>live production.</strong></div></div>
+          <div class="nx-pair">
+            <article class="nx-card">
+              <p class="nx-kicker">01 · Human-in-the-loop</p>
+              <h4>Knowing when to involve the operator.</h4>
+              <p class="nx-desc">Unfamiliar defects become simple OK/NG decisions, with feedback retained for future matches.</p>
+              <div class="nx-shot-wrap"><img class="nx-shot" src="assets/projects/nordic/nordic-defect-review.png" alt="Operator review of an unknown finding with OK and NG buttons" loading="lazy"></div>
+              <p class="nx-steps">Detect <span>→</span> Review <span>→</span> Retain feedback</p>
+            </article>
+            <article class="nx-card">
+              <p class="nx-kicker">02 · Error prevention</p>
+              <h4>Knowing when to restrict control.</h4>
+              <p class="nx-desc">Approved tolerances remain locked during live production, protecting validated inspection parameters.</p>
+              <div class="nx-ui">
+                <div class="nx-part"><strong>Part A · Rev A</strong><span class="nx-badge">Approved</span></div>
+                <p class="nx-ui-label">Validated dimensions</p>
+                <div class="nx-dim"><span>Vertical calibration</span><b>31.500 mm <span class="material-symbols-outlined ms-icon" aria-hidden="true">lock</span></b></div>
+                <div class="nx-dim"><span>Upper tolerance</span><b>+0.020 mm <span class="material-symbols-outlined ms-icon" aria-hidden="true">lock</span></b></div>
+                <div class="nx-dim"><span>Lower tolerance</span><b>−0.020 mm <span class="material-symbols-outlined ms-icon" aria-hidden="true">lock</span></b></div>
+                <p class="nx-note"><span class="material-symbols-outlined ms-icon" aria-hidden="true">lock</span>Parameters locked during live inspection</p>
+              </div>
+              <p class="nx-steps">Validate <span>→</span> Approve <span>→</span> Protect</p>
+            </article>
           </div>
         </div>
-
         <div class="rbac-lightbox" id="rbac-lightbox" role="dialog" aria-modal="true"
           aria-labelledby="rbac-lightbox-title">
           <div class="rbac-lightbox-dialog">
@@ -8914,33 +9040,20 @@
     </section>
     -->
 
-    <!-- SECTION: Challenges & Solutions Split (Left Image Slot + Right 2-Col Ledger) -->
+    <!-- SECTION: System scalability -->
     <section class="section wrap" id="scalability">
       <div class="cs-split-grid">
-        <div id="slot-nordic-scalability-img" style="width: 100%; display: flex; justify-content: flex-end; overflow: hidden; border: 1px solid #d5d1d2; background: linear-gradient(180deg, #CECACB 0%, #CFCDCE 40%, #D6D4D5 82%, #C7C3C4 84.5%, #D4D0D1 86%, #D3CFD0 100%);">
-          <img src="assets/projects/nordic/nordic-scalability-laptop.jpg" alt="Nordic ONE Quality Intelligence workspace on laptop" loading="lazy" style="max-height: 440px; width: auto; height: auto; display: block;">
+        <div class="nx-laptop" id="slot-nordic-scalability-img">
+          <img src="assets/projects/nordic/nordic-scalability-laptop.jpg" alt="Nordic ONE Quality Intelligence workspace on laptop" loading="lazy">
         </div>
-
         <div>
-          <div class="ixd-statement" style="margin-top: 0; margin-bottom: 24px;"><div>Scalable UX for <strong>complex industrial workflows.</strong></div></div>
-          <div class="cs-dual-cols">
-            <div class="cs-dual-col">
-              <span class="cs-col-label">Challenges</span>
-              <ul class="cs-list">
-                <li>High cognitive load from fragmented, engineer-built interfaces</li>
-                <li>Scaling dense workflows without slowing task completion</li>
-                <li>Unclear state visibility risking accidental live edits</li>
-              </ul>
-            </div>
-            <div class="cs-dual-col">
-              <span class="cs-col-label">How I solved them</span>
-              <ul class="cs-list">
-                <li>Guided step-by-step flows to standardize complex setup</li>
-                <li>Modular component systems &amp; consistent workspace patterns</li>
-                <li>Role-based density rules and clear read/edit permissions</li>
-              </ul>
-            </div>
+          <div class="ixd-statement" style="margin-top: 0; margin-bottom: 20px;"><div>Different workflows. <strong>One interaction language.</strong></div></div>
+          <div class="nx-three">
+            <div><strong>Shared navigation</strong><span>A familiar structure across work areas.</span></div>
+            <div><strong>Modular components</strong><span>Reusable controls and interaction patterns.</span></div>
+            <div><strong>Contextual workspaces</strong><span>Technical depth without unfamiliar layouts.</span></div>
           </div>
+          <p class="nx-body">As the software expanded from machine configuration to quality intelligence, shared interaction patterns allowed each workflow to retain its technical depth without introducing an entirely new interaction model.</p>
         </div>
       </div>
     </section>
@@ -8949,99 +9062,31 @@
     <section class="section wrap" id="outcome">
       <div class="sec-label">
         <span class="sec-num">07</span>
-        <span class="sec-title">Design Outcome</span>
+        <span class="sec-title">Outcome &amp; Reflection</span>
       </div>
       <div class="sec-content">
-        <div class="ixd-statement" style="margin-top: 0; margin-bottom: 24px;">
-          <div>Making complex workflows <strong>easier to follow.</strong></div>
-        </div>
-
-        <div class="outcome-bento">
-          <div class="outcome-box">
-            <div>
-              <div class="outcome-box-head">
-                <span class="outcome-box-num">01</span>
-                <span class="outcome-box-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></svg></span>
-              </div>
-              <h3 class="outcome-box-title">What I’d repeat</h3>
-              <p>Start by mapping the workflow across tools, then build shared patterns around the tasks people need to complete.</p>
-            </div>
+        <div class="nx-outcome-split">
+        <div class="nx-reflect">
+          <div>
+            <p class="nx-kicker">01 · Learning</p>
+            <h3>What this project taught me.</h3>
+            <p class="nx-lead">Complexity in industrial software is often necessary. The challenge is deciding when to expose it, how to organize it and who needs access to it.</p>
+            <p>Working across interaction design and frontend implementation helped me understand how physical constraints, engineering dependencies and human decisions shape the digital experience.</p>
           </div>
-
-          <div class="outcome-box is-warm">
-            <div>
-              <div class="outcome-box-head">
-                <span class="outcome-box-num">02</span>
-                <span class="outcome-box-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
-              </div>
-              <h3 class="outcome-box-title">What I’d evolve</h3>
-              <p>Bring shop-floor operators into validation earlier, alongside engineering, to test the flows in their actual working conditions.</p>
-            </div>
-          </div>
-
-          <div class="outcome-box is-wide">
-            <div>
-              <div class="outcome-box-head">
-                <span class="outcome-box-num">03</span>
-                <span class="outcome-box-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
-              </div>
-              <h3 class="outcome-box-title">What changed</h3>
-              <p>Nordic Vision moved from disconnected engineering screens toward guided setup, role-specific workspaces, and clearer controls during live production.</p>
-            </div>
-            <div class="outcome-flow-visual" aria-label="Unified Nordic ONE workflow stages">
-              <div class="flow-row-head">
-                <div class="flow-row-title">
-                  <span class="flow-row-name">Unified Nordic ONE flow</span>
-                  <span class="flow-row-sub">4 standalone tools consolidated</span>
-                </div>
-                <span class="flow-row-total">1 workspace</span>
-              </div>
-              <div class="flow-bar">
-                <div class="flow-seg" style="flex: 1.15; background: #dce2ec; color: #1e293b;">Hardware Setup</div>
-                <div class="flow-seg" style="flex: 1.45; background: #94a3b8; color: #ffffff;">Calibration</div>
-                <div class="flow-seg" style="flex: 1.45; background: #475569; color: #ffffff;">Model Training</div>
-                <div class="flow-seg" style="flex: 1.65; background: #262c36; color: #ffffff;">Live Inspection</div>
-              </div>
-              <div class="flow-legend">
-                <span class="flow-legend-item"><span class="flow-legend-swatch" style="background: #dce2ec;"></span>Hardware Setup</span>
-                <span class="flow-legend-item"><span class="flow-legend-swatch" style="background: #94a3b8;"></span>Calibration</span>
-                <span class="flow-legend-item"><span class="flow-legend-swatch" style="background: #475569;"></span>Model Training</span>
-                <span class="flow-legend-item"><span class="flow-legend-swatch" style="background: #262c36;"></span>Live Inspection</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="outcome-box is-hero">
-            <div class="outcome-hero-media">
-              <img src="assets/projects/nordic/nordic-outcome-detail.png" alt="Nordic ONE Quality Intelligence detail on laptop" loading="lazy">
-            </div>
-            <div class="outcome-hero-body">
-              <div>
-                <span class="outcome-box-idx">Summary</span>
-                <p>I worked across interaction design, walkthroughs, and frontend implementation for Nordic ONE. The work turned fragmented engineering interfaces into clearer hardware setup, calibration, model training, and live inspection workflows for factory teams.</p>
-              </div>
-              <div class="outcome-hero-meta">
-                <span>Interaction Design</span>
-                <span>·</span>
-                <span>Guided Walkthroughs</span>
-                <span>·</span>
-                <span>Frontend Implementation</span>
-              </div>
-            </div>
+          <div>
+            <p class="nx-kicker">02 · Next steps</p>
+            <h3>What I would evolve.</h3>
+            <p class="nx-lead">Involve shop-floor teams earlier in iterative testing, validating interaction decisions under actual production conditions alongside engineering.</p>
           </div>
         </div>
-
-        <!-- [ASSET: NORDIC-IMG-09] Final Nordic ONE Banner -->
-        <figure class="fig" id="slot-nordic-img-09" style="margin: 0;">
-          <img id="nordic-img-09" data-asset-id="NORDIC-IMG-09"
-            src="assets/projects/nordic/nordic-one-final-display.png"
-            alt="Nordic ONE platform overview showing Metrology Setup and Quality Intelligence" loading="lazy"
-            decoding="async" style="width: 100%; height: auto; display: block;">
-          <figcaption class="fig-cap">
-            <span>The Nordic ONE experience · Design direction</span>
-            <span>Guided setup, optical metrology, and quality intelligence in one workspace.</span>
-          </figcaption>
-        </figure>
+        <!-- Before → after with the real screens: three legacy tools collapse into one workspace -->
+        <div class="nx-evolve">
+          <div class="nx-after">
+            <div class="nx-after-shot"><img src="assets/projects/nordic/nordic-one-final-display.png" alt="Nordic ONE showing Metrology Setup and Quality Intelligence" loading="lazy"></div>
+            <p class="nx-areas-line">Hardware <span>·</span> Part Setup <span>·</span> Metrology <span>·</span> Model Trainer <span>·</span> Live Inspection <span>·</span> Quality</p>
+          </div>
+        </div>
+        </div>
       </div>
     </section>
 
@@ -9133,10 +9178,10 @@
         '#hero-heading': { num: '01', title: 'Project Brief' },
         '#impact': { num: '02', title: 'Impact' },
         '#role': { num: '03', title: 'UX Audit' },
-        '#part-setup': { num: '04', title: 'Guided Flows' },
+        '#part-setup': { num: '04', title: 'Design Decisions' },
         '#metrology-setup': { num: '05', title: 'Workspace UI' },
         '#challenge': { num: '06', title: 'Role-Based UX' },
-        '#outcome': { num: '07', title: 'Design Outcome' }
+        '#outcome': { num: '07', title: 'Outcome & Reflection' }
       };
 
       var curtain = document.createElement('div');

@@ -6,8 +6,6 @@
   <title>Diksha Shinde · Interaction &amp; Industrial Designer</title>
   <meta name="description" content="Diksha Shinde designs guided workflows for complex industrial software, physical products, and mobility.">
 
-  <!-- Site Access Gate (Password: 8962) -->
-  <script src="design-system/gate.js"></script>
 
   <!-- Shared Portfolio Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -191,7 +189,7 @@
       max-width: var(--max-w);
       margin: 0 auto;
       display: grid;
-      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      grid-template-columns: minmax(0, 1fr);
       gap: clamp(32px, 4.8vw, 72px);
       align-items: stretch;
     }
@@ -1210,7 +1208,16 @@
         transition: none !important;
       }
     }
+    /* Homepage v2 additions */
+    .work-intro { margin: 10px 0 0; max-width: 620px; font-size: 16px; line-height: 1.6; color: #525866; }
+    .work-tagline { margin: 6px 0 0; font-size: 17px; line-height: 1.4; font-weight: 500; color: #1d1d1f; letter-spacing: -0.01em; }
+    .work-tags { display: block; margin: 0 0 12px; font-size: 13px; color: #86868b; }
+    .footer-note { margin: 12px 0 0; max-width: 560px; font-size: 16px; line-height: 1.6; color: #525866; }
+    a.hero-secondary-note { text-decoration: none; color: inherit; }
+    a.hero-secondary-note:hover { color: #1d1d1f; }
   </style>
+  <link rel="stylesheet" href="design-system/screen-lock.css">
+  <script src="design-system/screen-lock.js" defer></script>
 </head>
 
 <body class="home-body">
@@ -1223,12 +1230,12 @@
     <div class="home-nav-inner">
       <a href="#about" class="home-brand">
         <span>Diksha Shinde</span>
-        <span class="home-brand-role">· IxD &amp; ID</span>
+        <span class="home-brand-role">· Interaction Designer</span>
       </a>
       <nav class="home-nav-links" aria-label="Primary navigation">
-        <a href="#work">Selected Work</a>
+        <a href="#work">Work</a>
         <a href="about.html">About</a>
-        <a href="design-system/index.html">Design System</a>
+        <a href="assets/Diksha-Shinde-CV.pdf" target="_blank" rel="noopener">Résumé</a>
       </nav>
       <a href="mailto:dikshashinde1104@gmail.com" class="home-nav-cta">Get in touch</a>
     </div>
@@ -1243,49 +1250,22 @@
       <!-- Left Column: Display Statement, Credentials, Studio Contact Sheet -->
       <div class="hero-left">
         <div class="hero-copy-block">
-          <p class="hero-eyebrow">Interaction &amp; Industrial Designer · National Institute of Design</p>
-          <h1 class="hero-headline">Turning complex engineering systems into calm workflows.</h1>
+          <p class="hero-eyebrow">Interaction Designer · NID Graduate</p>
+          <h1 class="hero-headline">Making complex systems feel intuitive.</h1>
           <p class="hero-lead">
-            Hey, I’m Diksha. Naturally curious and collaborative, I design across industrial software, physical products, and mobility to make specialized tools feel clear, inclusive, and effortless.
+            Hey, I’m Diksha. An interaction designer with roots in industrial design, working across physical and digital experiences. I’m drawn to complex problems, thoughtful interactions and making technology easier to work with.
           </p>
           <div class="hero-actions">
             <a href="#work" class="hero-primary-link">
-              <span>Selected work</span>
+              <span>Explore my work</span>
               <span class="hero-arrow-down" aria-hidden="true">↓</span>
             </a>
-            <span class="hero-secondary-note">6 case studies across software, hardware &amp; mobility</span>
+            <a href="about.html" class="hero-secondary-note">More about me ↗</a>
           </div>
         </div>
 
-        <div class="hero-meta-strip" aria-label="Background summary">
-          <div class="hero-meta-cell">
-            <span class="hero-meta-label">Experience</span>
-            <span class="hero-meta-value">Nordic · Tata Motors</span>
-          </div>
-          <div class="hero-meta-cell">
-            <span class="hero-meta-label">Education</span>
-            <span class="hero-meta-value">NID, Madhya Pradesh</span>
-          </div>
-          <div class="hero-meta-cell">
-            <span class="hero-meta-label">Focus</span>
-            <span class="hero-meta-value">Software · Hardware · Systems</span>
-          </div>
-        </div>
-
-        <div class="hero-sub-gallery" aria-label="Studio snapshots">
-          <div class="hero-sub-frame hero-photo-trigger" data-photo-idx="0" role="button" tabindex="0" aria-label="Inspect sketching photo">
-            <img src="assets/images/hero/hero-sub-photo-1.jpg" alt="Diksha sketching concepts on the move" loading="eager" decoding="async">
-          </div>
-          <div class="hero-sub-frame hero-sub-frame--portrait hero-photo-trigger" data-photo-idx="1" role="button" tabindex="0" aria-label="Inspect portrait photo">
-            <img src="assets/images/hero/hero-sub-photo-2.png" alt="Portrait of Diksha Shinde" loading="eager" decoding="async">
-          </div>
-        </div>
       </div>
 
-      <!-- Right Column: Clean Full-Height Monochrome Portrait -->
-      <div class="hero-right hero-photo-trigger" data-photo-idx="2" role="button" tabindex="0" aria-label="Inspect main portrait of Diksha Shinde">
-        <img src="assets/images/hero/hero-portrait-main.png" alt="Monochrome portrait of Diksha Shinde" loading="eager" decoding="async">
-      </div>
 
     </div>
   </section>
@@ -1297,24 +1277,15 @@
        Row 3: 2 squarish banners (AERA + Tata GLIDE)
        Row 4: 2 squarish banners (Nordic OS + Extra Work & Lab)
        ======================================================================== -->
-  <section class="work-section" id="work" aria-label="Selected case studies">
+  <section class="work-section" id="work" aria-label="Selected work">
     <div class="work-shell">
 
       <header class="work-header">
         <div class="work-header-left">
-          <span class="work-kicker">Selected Work</span>
-          <h2 class="work-title">Case Studies &amp; Systems</h2>
+          <h2 class="work-title">Selected work</h2>
+          <p class="work-intro">Exploring how design can bring clarity to complex systems, everyday interactions and real-world workflows.</p>
         </div>
 
-        <div class="work-filter-wrap">
-          <div class="work-segmented" role="group" aria-label="Filter projects by discipline">
-            <button type="button" class="work-filter-btn is-active" data-filter="all">All</button>
-            <button type="button" class="work-filter-btn" data-filter="software">Software</button>
-            <button type="button" class="work-filter-btn" data-filter="industrial">Industrial</button>
-            <button type="button" class="work-filter-btn" data-filter="mobility">Mobility</button>
-          </div>
-          <span class="work-count" id="work-filter-count">6 projects</span>
-        </div>
       </header>
 
       <div class="work-gallery" id="work-gallery">
@@ -1330,14 +1301,16 @@
                 <div class="work-meta-line">
                   <span class="work-num">01</span>
                   <span class="work-dot" aria-hidden="true">/</span>
-                  <span>Industrial Software · Computer Vision</span>
+                  <span>Industrial Software</span>
                 </div>
-                <h3 class="work-name" id="nordic-title">Nordic ONE</h3>
+                <h3 class="work-name" id="nordic-title">Nordic Vision</h3>
+                <p class="work-tagline">Simplifying the interaction, not the engineering.</p>
               </div>
               <div class="work-summary-group">
                 <p class="work-summary">
-                  Guiding factory operators through multi-step camera calibration, geometric metrology, and live defect inspection without exposing raw engineering parameters.
+                  Transforming fragmented engineering tools into a connected industrial inspection experience through guided workflows, adaptive interfaces and protected production controls.
                 </p>
+                <span class="work-tags">Interaction Design · Enterprise UX · Industrial Software</span>
                 <span class="work-cta">Read case study <span class="work-cta-arrow" aria-hidden="true">→</span></span>
               </div>
             </div>
@@ -1413,115 +1386,17 @@
                 <div class="work-meta-line">
                   <span class="work-num">02</span>
                   <span class="work-dot" aria-hidden="true">/</span>
-                  <span>Enterprise Software · Role-Based Access &amp; Gate UX</span>
+                  <span>Multi-Role Enterprise UX</span>
                 </div>
                 <h3 class="work-name" id="vms-title">Nordic Visitor</h3>
+                <p class="work-tagline">Designing across people, permissions and places.</p>
               </div>
               <div class="work-summary-group">
                 <p class="work-summary">
-                  Connecting employee invitations, room approvals, zero-login visitor email passes, and shift-to-shift gate accountability across manufacturing plants.
+                  Connecting hosts, visitors, facility teams and security personnel through a coordinated visitor management experience.
                 </p>
+                <span class="work-tags">Interaction Design · Multi-Role UX · Service Design</span>
                 <span class="work-cta">Read case study <span class="work-cta-arrow" aria-hidden="true">→</span></span>
-              </div>
-            </div>
-          </a>
-        </article>
-
-        <!-- 03 · AERA (2-Up Squarish Banner Left) -->
-        <article class="work-item" data-cat="industrial" data-layout="square">
-          <a href="aera.html" class="work-card" aria-labelledby="aera-title">
-            <div class="work-media work-media--square">
-              <img src="assets/projects/aera/aera-hero.png" alt="AERA ceiling-integrated air purifier hardware rendering" loading="lazy" decoding="async">
-            </div>
-            <div class="work-caption">
-              <div class="work-title-group">
-                <div class="work-meta-line">
-                  <span class="work-num">03</span>
-                  <span class="work-dot" aria-hidden="true">/</span>
-                  <span>Industrial Design · Airflow Architecture</span>
-                </div>
-                <h3 class="work-name" id="aera-title">AERA</h3>
-              </div>
-              <div class="work-summary-group">
-                <p class="work-summary">
-                  Designing how clean air moves through commercial interiors, balancing discreet ceiling integration with tactile filter serviceability.
-                </p>
-                <span class="work-cta">Read case study <span class="work-cta-arrow" aria-hidden="true">→</span></span>
-              </div>
-            </div>
-          </a>
-        </article>
-
-        <!-- 04 · Tata GLIDE (2-Up Squarish Banner Right) -->
-        <article class="work-item" data-cat="mobility" data-layout="square">
-          <a href="glide.html" class="work-card" aria-labelledby="glide-title">
-            <div class="work-media work-media--square">
-              <img src="assets/projects/glide/glide-hero.jpg" alt="Tata GLIDE modular electric mobility concept" loading="lazy" decoding="async">
-            </div>
-            <div class="work-caption">
-              <div class="work-title-group">
-                <div class="work-meta-line">
-                  <span class="work-num">04</span>
-                  <span class="work-dot" aria-hidden="true">/</span>
-                  <span>Mobility Concept · Tata Motors</span>
-                </div>
-                <h3 class="work-name" id="glide-title">Tata GLIDE</h3>
-              </div>
-              <div class="work-summary-group">
-                <p class="work-summary">
-                  Adaptable electric vehicle platform enabling local vendors to shift seamlessly between last-mile delivery and street retail.
-                </p>
-                <span class="work-cta">Read case study <span class="work-cta-arrow" aria-hidden="true">→</span></span>
-              </div>
-            </div>
-          </a>
-        </article>
-
-        <!-- 05 · Nordic OS (2-Up Squarish Banner Left) -->
-        <article class="work-item" data-cat="software" data-layout="square">
-          <a href="nordicos.html" class="work-card" aria-labelledby="nordicos-title">
-            <div class="work-media work-media--square work-media--studio-ui">
-              <img src="assets/projects/nordic/nordic-vision-files-standards.jpg" alt="Nordic OS design system tokens and component standards" loading="lazy" decoding="async">
-            </div>
-            <div class="work-caption">
-              <div class="work-title-group">
-                <div class="work-meta-line">
-                  <span class="work-num">05</span>
-                  <span class="work-dot" aria-hidden="true">/</span>
-                  <span>Design System · Industrial UI</span>
-                </div>
-                <h3 class="work-name" id="nordicos-title">Nordic OS</h3>
-              </div>
-              <div class="work-summary-group">
-                <p class="work-summary">
-                  Unified design tokens, state machines, and component standards engineered across industrial vision and plant applications.
-                </p>
-                <span class="work-cta">Explore system <span class="work-cta-arrow" aria-hidden="true">→</span></span>
-              </div>
-            </div>
-          </a>
-        </article>
-
-        <!-- 06 · Extra Work & Lab (2-Up Squarish Banner Right) -->
-        <article class="work-item" data-cat="industrial" data-layout="square">
-          <a href="extra-work.html" class="work-card" aria-labelledby="extra-title">
-            <div class="work-media work-media--square">
-              <img src="assets/projects/glide/glide-details.jpg" alt="Automotive form studies, physical CAD modeling, and tactile prototypes" loading="lazy" decoding="async">
-            </div>
-            <div class="work-caption">
-              <div class="work-title-group">
-                <div class="work-meta-line">
-                  <span class="work-num">06</span>
-                  <span class="work-dot" aria-hidden="true">/</span>
-                  <span>Explorations · Industrial &amp; CAD</span>
-                </div>
-                <h3 class="work-name" id="extra-title">Extra Work &amp; Lab</h3>
-              </div>
-              <div class="work-summary-group">
-                <p class="work-summary">
-                  Automotive form studies, physical CAD modeling, interface explorations, and tactile prototype experiments.
-                </p>
-                <span class="work-cta">Browse lab <span class="work-cta-arrow" aria-hidden="true">→</span></span>
               </div>
             </div>
           </a>
@@ -1538,19 +1413,21 @@
     <div class="footer-shell">
       <div class="footer-main">
         <div class="footer-copy">
-          <span class="footer-kicker">Let’s Connect</span>
-          <h2 class="footer-heading">Open to interaction and industrial design conversations.</h2>
+          <span class="footer-kicker">Get in touch</span>
+          <h2 class="footer-heading">Let’s connect.</h2>
+          <p class="footer-note">I’m interested in opportunities to design meaningful interactions, solve complex problems and build experiences that work in the real world.</p>
         </div>
         <div class="footer-actions">
           <a href="mailto:dikshashinde1104@gmail.com" class="footer-email-btn">dikshashinde1104@gmail.com ↗</a>
           <button type="button" class="footer-copy-btn" id="copy-email-btn" data-email="dikshashinde1104@gmail.com">Copy email</button>
+          <!-- TODO: add LinkedIn link here once the URL is ready -->
+          <a href="assets/Diksha-Shinde-CV.pdf" target="_blank" rel="noopener" class="footer-copy-btn">Résumé ↗</a>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>Diksha Shinde · Interaction &amp; Industrial Designer</span>
+        <span>Diksha Shinde · Interaction Designer · Designed &amp; built by me.</span>
         <div class="footer-bottom-links">
-          <a href="design-system/index.html">Design System ↗</a>
           <a href="#about" id="back-to-top-link">Back to top ↑</a>
         </div>
       </div>

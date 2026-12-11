@@ -1,0 +1,56 @@
+/* Confidential product screens (see screen-lock.js) */
+.sl-blur {
+  filter: blur(14px) saturate(0.6) !important;
+  pointer-events: none !important;
+  user-select: none !important;
+}
+.sl-host { overflow: hidden !important; container-type: inline-size; }
+.sl-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.08);
+  /* screen-space blur: stays strong even when an embed is scaled down */
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  pointer-events: none;
+}
+.sl-badge {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: rgba(10, 10, 10, 0.82);
+  color: #fff !important;
+  font: 500 13px/1 var(--font-sans, system-ui, sans-serif);
+  text-decoration: none !important;
+  white-space: nowrap;
+  backdrop-filter: blur(6px);
+  transition: background 0.15s ease;
+}
+.sl-badge:hover { background: #0a0a0a; }
+.sl-badge:focus-visible { outline: 2px solid #ff5a1f; outline-offset: 2px; }
+.sl-short { display: none; }
+@container (max-width: 340px) {
+  .sl-full { display: none; }
+  .sl-short { display: inline; }
+}
+@container (max-width: 150px) {
+  .sl-badge { padding: 7px; }
+  .sl-short { display: none; }
+}
+/* Click-to-enlarge previews would show the unblurred screen: keep them blurred too */
+#rbac-lightbox img, .home-photo-modal img[src*="assets/projects/"] { filter: blur(18px) !important; }
+
+/* HTML mockups: blur everything inside except the overlay */
+.sl-mock > :not(.sl-overlay) { filter: blur(9px) saturate(0.6); pointer-events: none; user-select: none; }
+
+/* Design annotations pinned on a screenshot stay readable above the lock */
+.sl-host .pinpoint-callout { z-index: 6 !important; }
+.part-setup-media-frame.sl-host { overflow: visible !important; }
+.part-setup-media-frame.sl-host > img.sl-blur { clip-path: inset(0 round 16px); }
