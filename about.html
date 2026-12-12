@@ -12,55 +12,38 @@
   <link rel="stylesheet" href="design-system/design-system.css">
 
   <style>
-    body { background: var(--color-canvas); color: var(--color-ink-primary); }
-    .cv { width: min(800px, calc(100vw - 48px)); max-width: none; margin: 0 auto; padding: clamp(24px, 5vw, 56px) 0 clamp(56px, 8vw, 96px); }
-    .cv-section { grid-template-columns: 1fr !important; }
-    .cv-intro { grid-template-columns: 1fr !important; }
-    .ph--portrait { max-width: 320px; }
-    .ph-row { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) !important; }
-    .cv-head { padding-bottom: clamp(28px, 4vw, 44px); border-bottom: 1px solid var(--color-border-hairline); }
-    .cv-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--color-accent-primary); margin: 24px 0 12px; }
-    .cv-h1 { font-size: clamp(32px, 4.6vw, 56px); line-height: 1.08; letter-spacing: -.035em; font-weight: 700; margin: 0 0 16px; }
-    .cv-lead { font-size: clamp(15px, 1.3vw, 18px); line-height: 1.65; color: var(--color-ink-secondary); max-width: 760px; margin: 0 0 24px; }
-    .cv-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: var(--radius-pill); border: 1px solid var(--color-border-subtle); background: var(--color-canvas-wash); color: var(--color-ink-primary); font-size: 13px; font-weight: 600; text-decoration: none; transition: background .15s ease, border-color .15s ease; }
-    .pill:hover { border-color: var(--color-ink-primary); }
-    .pill--primary { background: var(--color-ink-primary); color: var(--color-white); border-color: var(--color-ink-primary); }
-    .pill--primary:hover { background: var(--color-accent-primary); border-color: var(--color-accent-primary); }
-    .pill:focus-visible { outline: 2px solid var(--color-accent-primary); outline-offset: 2px; }
-
-    .cv-section { display: grid; grid-template-columns: 220px 1fr; gap: clamp(16px, 4vw, 48px); padding: clamp(32px, 5vw, 52px) 0; border-bottom: 1px solid var(--color-border-hairline); }
-    .cv-label { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--color-ink-muted); margin: 4px 0 0; }
-    .cv-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 28px; }
-    .role-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-    .role-org { font-size: 18px; font-weight: 650; letter-spacing: -.01em; margin: 0; }
-    .role-date { font-size: 12.5px; color: var(--color-ink-muted); white-space: nowrap; }
-    .role-title { font-size: 14px; color: var(--color-accent-primary); font-weight: 600; margin: 4px 0 8px; }
-    .role-desc { font-size: 15px; line-height: 1.65; color: var(--color-ink-secondary); margin: 0; max-width: 680px; }
-    .now { display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 2px 8px; border-radius: var(--radius-pill); background: var(--color-accent-soft); color: var(--color-accent-primary); margin-left: 8px; vertical-align: middle; }
+    /* Same tokens as index.html so About matches the homepage */
+    :root { --bg: #ffffff; --surface: #f5f5f7; --surface-hover: #ededf0; --ink: #1d1d1f; --ink-secondary: #515154; --ink-muted: #86868b; --line: rgba(0, 0, 0, 0.08); --radius-lg: 22px; --max-w: 1200px; --content-w: 800px; --gutter: clamp(20px, 4vw, 56px); --ease-out: cubic-bezier(0.22, 1, 0.36, 1); }
+    *, *::before, *::after { box-sizing: border-box; font-family: "Google Sans Flex", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important; }
+    html { background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
+    body { margin: 0; background: var(--bg); color: var(--ink); }
+    .cv { max-width: var(--content-w); margin: 0 auto; padding: clamp(32px, 5vh, 56px) var(--gutter) clamp(56px, 8vw, 96px); box-sizing: content-box; }
+    .cv-head { padding-bottom: clamp(28px, 4vw, 44px); }
+    .cv-intro { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: clamp(20px, 4vw, 48px); align-items: start; }
+    .cv-h1 { font-size: clamp(2rem, 3.4vw, 2.75rem); line-height: 1.05; letter-spacing: -0.038em; font-weight: 500; margin: 0 0 16px; }
+    .cv-sub { font-size: clamp(1.15rem, 1.6vw, 1.45rem); line-height: 1.45; letter-spacing: -0.01em; font-weight: 400; color: var(--ink-secondary); margin: 0 0 20px; }
+    .cv-lead { font-size: clamp(0.98rem, 1.15vw, 1.08rem); line-height: 1.62; color: var(--ink-secondary); margin: 0 0 16px; }
+    .cv-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+    .pill { display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 999px; background: var(--surface); color: var(--ink); font-size: 0.84rem; font-weight: 500; text-decoration: none; transition: background 0.2s ease; }
+    .pill:hover { background: var(--surface-hover); }
+    .pill--primary { background: var(--ink); color: #fff; }
+    .pill--primary:hover { background: #000; }
+    .pill:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+    .cv-section { display: grid; grid-template-columns: 1fr; gap: 20px; padding: clamp(32px, 5vw, 52px) 0; border-top: 1px solid var(--line); }
+    .cv-h2 { font-size: clamp(1.35rem, 2.2vw, 1.75rem); line-height: 1.2; letter-spacing: -0.025em; font-weight: 500; margin: 0; }
+    .cv-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); margin: 0; }
+    .cv-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 24px; }
+    .role-org { font-size: 1.05rem; font-weight: 500; letter-spacing: -0.01em; margin: 0 0 4px; }
+    .role-desc { font-size: 0.98rem; line-height: 1.62; color: var(--ink-secondary); margin: 0; }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-    .chip { padding: 6px 14px; border-radius: var(--radius-pill); background: var(--color-canvas-wash); border: 1px solid var(--color-border-hairline); font-size: 13px; color: var(--color-ink-secondary); }
+    .chip { padding: 6px 14px; border-radius: 999px; background: var(--surface); font-size: 0.85rem; color: var(--ink-secondary); }
     .chip-group + .chip-group { margin-top: 20px; }
-    .chip-group h3 { font-size: 13px; font-weight: 600; margin: 0 0 10px; color: var(--color-ink-primary); }
-
-    .cv-name { font-size: 15px; font-weight: 600; color: var(--color-ink-muted); margin: 0 0 20px; }
-    .proof { list-style: none; padding: 0; margin: 0 0 28px; display: flex; flex-wrap: wrap; gap: 8px; }
-    .proof li { padding: 6px 14px; border-radius: var(--radius-pill); border: 1px solid var(--color-border-hairline); font-size: 13px; color: var(--color-ink-secondary); }
-    .proof b { color: var(--color-ink-primary); font-weight: 650; }
-    .hl { gap: 16px; }
-    .hl .role-desc { margin-top: 2px; }
-    .impact { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 1.6; color: var(--color-ink-secondary); max-width: 680px; }
-
-    .cv-intro { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: clamp(20px, 4vw, 48px); align-items: start; margin-bottom: 0; }
-    .cv-sub { font-size: clamp(18px, 1.8vw, 22px); line-height: 1.45; letter-spacing: -.01em; font-weight: 500; color: var(--color-ink-primary); max-width: 760px; margin: 0 0 28px; }
-    .ph { display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; background: var(--color-canvas-wash); border: 1px dashed var(--color-border-subtle); color: var(--color-ink-muted); font-size: 12px; }
+    .chip-group h3 { font-size: 0.9rem; font-weight: 500; margin: 0 0 10px; color: var(--ink); }
+    .ph { display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-lg); background: var(--surface); color: var(--ink-muted); font-size: 12px; }
     .ph--portrait { aspect-ratio: 4 / 5; }
-    .ph--wide { aspect-ratio: 21 / 9; margin: clamp(32px, 5vw, 52px) 0 0; }
-    .ph-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
-    img.ph { border: 0; }
-    @media (max-width: 720px) { .cv-intro { grid-template-columns: 1fr !important; } .ph--portrait { max-width: 260px; } }
-    @media (max-width: 720px) { .cv-section { grid-template-columns: 1fr !important; } }
-    :root { --bg: #ffffff; --ink: #1d1d1f; --ink-secondary: #515154; --ink-muted: #86868b; --line: rgba(0, 0, 0, 0.08); --max-w: 1200px; --gutter: clamp(20px, 4vw, 56px); --ease-out: cubic-bezier(0.22, 1, 0.36, 1); }
+    .ph--wide { aspect-ratio: 21 / 9; margin: 0 0 clamp(32px, 5vw, 52px); }
+    .ph-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 24px; }
+    @media (max-width: 720px) { .cv-intro { grid-template-columns: 1fr; } .ph--portrait { max-width: 260px; } }
     /* Top nav copied from index.html so both pages share one header */
     .home-nav {
       position: sticky;
@@ -171,27 +154,34 @@
     <header class="cv-head">
       <div class="cv-intro">
         <div>
-          <p class="cv-eyebrow">Hello,</p>
-          <h1 class="cv-h1">I’m Diksha!</h1>
-          <p class="cv-sub">I studied Industrial Design at NID Madhya Pradesh, then moved from designing physical products to designing software.</p>
-        <p class="cv-lead">Working in both taught me to understand how something works, and who uses it, before deciding how it should look. I like staying involved from the first sketch to the final build.</p>
-        <div class="cv-actions">
-          <a class="pill pill--primary" href="assets/Diksha-Shinde-CV.pdf" download>Download CV</a>
-          <a class="pill" href="mailto:dikshashinde1104@gmail.com">dikshashinde1104@gmail.com</a>
-          <a class="pill" href="tel:+918962360131">+91 89623 60131</a>
-          <a class="pill" href="/#work">Selected work</a>
-          <!-- TODO: add Behance / LinkedIn URLs -->
+          <h1 class="cv-h1">Hi, I’m Diksha.</h1>
+          <p class="cv-sub">I’m a product designer with a background in Industrial Design from the National Institute of Design, Madhya Pradesh.</p>
+          <p class="cv-lead">My journey started with physical products, exploring materials, mechanisms and how people interact with everyday objects. That curiosity eventually led me to digital experiences.</p>
+          <div class="cv-actions">
+            <a class="pill pill--primary" href="assets/Diksha-Shinde-CV.pdf" target="_blank" rel="noopener">Résumé<span class="sf-arrow" aria-hidden="true"></span></a>
+            <a class="pill" href="https://www.linkedin.com/in/diksha-shinde-421a05260/" target="_blank" rel="noopener">LinkedIn<span class="sf-arrow" aria-hidden="true"></span></a>
+            <a class="pill" href="mailto:dikshashinde1104@gmail.com">Email<span class="sf-arrow" aria-hidden="true"></span></a>
+          </div>
         </div>
-        </div>
-        <!-- PHOTO SLOT: portrait. Replace the div with <img class="ph" src="assets/about/portrait.jpg" alt="Diksha Shinde"> -->
+        <!-- PHOTO SLOT: portrait. Replace the div with <img class="ph ph--portrait" src="assets/about/portrait.jpg" alt="Diksha Shinde"> -->
         <div class="ph ph--portrait" aria-hidden="true"><span>Portrait</span></div>
       </div>
     </header>
 
-    <section class="cv-section" aria-labelledby="into">
-      <h2 class="cv-label" id="into">What I’m into right now</h2>
+    <section class="cv-section">
+      <h2 class="cv-h2">I still think like an industrial designer.</h2>
       <div>
-        <p class="role-desc">From experimenting with 3D, motion design and creative coding to travelling, cooking and growing plants — I enjoy exploring different ways to create, learn and unwind.</p>
+        <p class="cv-lead">I like understanding how things work, who uses them and the environments they exist in. These questions shape how I approach both physical and digital products.</p>
+        <p class="cv-lead">At Nordic Design House, I’ve designed industrial software for manufacturing teams, working closely with engineers and contributing to frontend and backend development.</p>
+        <p class="cv-lead">I enjoy staying involved from the first sketch to the final build.</p>
+      </div>
+    </section>
+
+    <section class="cv-section">
+      <h2 class="cv-h2">Beyond the screen.</h2>
+      <div>
+        <p class="cv-lead">I’m usually experimenting with something, whether it's 3D modelling, creative coding, fashion or exploring Indian craft through an independent design project.</p>
+        <p class="cv-lead">Outside of design, I enjoy travelling, cooking, growing plants and collecting inspiration from everyday life.</p>
         <!-- PHOTO SLOTS: swap each div for <img class="ph" src="..." alt="..."> -->
         <div class="ph-row">
           <div class="ph" aria-hidden="true"><span>Photo</span></div>
@@ -201,32 +191,11 @@
       </div>
     </section>
 
-    <section class="cv-section" aria-labelledby="values">
-      <h2 class="cv-label" id="values">The values behind my work</h2>
-      <ul class="cv-list">
-        <li><p class="role-org">Curiosity</p><p class="role-desc">I enjoy questioning why things work the way they do, even when the answers seem obvious.</p></li>
-        <li><p class="role-org">Clarity</p><p class="role-desc">I believe good design makes complexity understandable rather than simply hiding it.</p></li>
-        <li><p class="role-org">Adaptability</p><p class="role-desc">I’m comfortable moving between physical products, digital interfaces and technical implementation. The problem determines the medium.</p></li>
-        <li><p class="role-org">Ownership</p><p class="role-desc">I care about what happens beyond the design file. Understanding how something is built is an essential part of my design process.</p></li>
-        <li><p class="role-org">Collaboration</p><p class="role-desc">I believe better decisions emerge when people with different perspectives work together. I value open conversations, constructive feedback and learning from those around me.</p></li>
-      </ul>
-    </section>
-
-    <!-- PHOTO SLOT: wide image (studio, making, travel) -->
-    <div class="ph ph--wide" aria-hidden="true"><span>Wide photo</span></div>
-
-        <section class="cv-section" aria-labelledby="skills">
-      <h2 class="cv-label" id="skills">Skills &amp; Tools</h2>
+    <section class="cv-section">
+      <h2 class="cv-h2">What’s next?</h2>
       <div>
-        <div class="chip-group"><h3>Interaction &amp; Process</h3><div class="chips">
-          <span class="chip">Interaction Design</span><span class="chip">User Flows &amp; Wireframing</span><span class="chip">UI Design</span><span class="chip">Prototyping</span><span class="chip">Motion Design</span><span class="chip">User Research</span><span class="chip">Design Thinking</span>
-        </div></div>
-        <div class="chip-group"><h3>Product &amp; Making</h3><div class="chips">
-          <span class="chip">Sketching</span><span class="chip">Physical Prototyping</span><span class="chip">Design for Manufacture</span>
-        </div></div>
-        <div class="chip-group"><h3>Tools</h3><div class="chips">
-          <span class="chip">Figma</span><span class="chip">Adobe Creative Suite</span><span class="chip">Blender</span><span class="chip">Rhinoceros 3D</span><span class="chip">KeyShot</span><span class="chip">AutoCAD</span>
-        </div></div>
+        <p class="cv-lead">I’m looking for opportunities to work with curious people, tackle unfamiliar problems and build products that make everyday interactions a little better.</p>
+        <div class="cv-actions"><a class="pill pill--primary" href="mailto:dikshashinde1104@gmail.com">Let’s connect<span class="sf-arrow" aria-hidden="true"></span></a></div>
       </div>
     </section>
   </main>

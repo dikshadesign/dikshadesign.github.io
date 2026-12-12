@@ -3926,6 +3926,12 @@
       line-height: 1.4;
     }
 
+    .vms-checkout-compare { margin: 32px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .vms-cc-col { display: flex; flex-direction: column; gap: 12px; padding: 20px; border-radius: 20px; background: #f5f5f7; }
+    .vms-cc-label { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6e6e73; }
+    .vms-cc-note { margin: 0; font-size: 13px; line-height: 1.5; color: #515154; }
+    @media (max-width: 720px) { .vms-checkout-compare { grid-template-columns: 1fr; } }
+
     .vms-s8-ui-toast.is-green {
       background: #ecfdf5;
       border: 1px solid #a7f3d0;
@@ -7977,10 +7983,16 @@
     }
 
     /* Content keeps the full 800px column aligned with the page; sticky rail lives in the left gutter, all within 1200px */
-    @media (min-width: 1081px) {
+    @media (min-width: 1101px) {
       .vms-journey-shell.wrap {
-        width: min(1200px, calc(100vw - clamp(32px, 6vw, 120px))) !important;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 800px) minmax(0, 1fr);
+        /* Full viewport width so the rail sits at the left edge; content stays centred */
+        width: 100% !important;
+        max-width: none !important;
+        padding-left: 32px !important;
+        padding-right: 32px !important;
+        box-sizing: border-box !important;
+        /* Rail keeps >=150px at the left edge; the right gutter gives way first, so the rail survives down to ~960px */
+        grid-template-columns: minmax(150px, 1fr) minmax(0, 800px) minmax(0, 1fr);
         column-gap: 24px;
       }
       .vms-journey-shell.wrap > .vms-arch-rail { grid-column: 1; }
@@ -8257,7 +8269,7 @@
       top: 36px;
     }
 
-    @media (max-width: 1080px) {
+    @media (max-width: 1100px) {
       .vms-journey-shell {
         grid-template-columns: 1fr;
         gap: 24px;
@@ -8481,7 +8493,7 @@
        then on the next scroll the sticky rail steps drop in one below the other. */
     /* Align the rail's "01 Host" with Stage 01's "01 Host · Invite sent": lift the rail by its
        head height (40px + 18px margin) + the step's top padding offset, so the head sits in the space above */
-    @media (min-width: 1081px) {
+    @media (min-width: 1101px) {
       .vms-journey-shell > .vms-arch-rail {
         margin-top: -64px;
       }
@@ -8725,7 +8737,7 @@
       }
     }
 
-    @media (max-width: 1080px) {
+    @media (max-width: 1100px) {
       .vms-macro-strip {
         display: none;
       }
@@ -8771,7 +8783,7 @@
     }
 
     /* Sidebar: back link, step titles only */
-    .vms-arch-rail .vms-arch-back { display: inline-block; margin: 0 0 20px; padding-left: 26px; font-size: 13px; font-weight: 500; color: #515154; text-decoration: none; }
+    .vms-arch-rail .vms-arch-back { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 20px; padding-left: 26px; font-size: 13px; font-weight: 500; color: #515154; text-decoration: none; }
     .vms-arch-rail .vms-arch-back:hover { color: #1d1d1f; }
     .vms-arch-rail .vms-arch-note { display: none !important; }
     /* Stage 01: widget starts level with the stage heading and grows downward as the flow plays */
@@ -9705,9 +9717,57 @@
   <!-- Phone-only short version of the case study (see design-system/case-brief.*) -->
   <link rel="stylesheet" href="design-system/case-brief.css">
   <script>(function(){try{if(window.matchMedia('(max-width: 760px)').matches&&sessionStorage.getItem('cs-full')!=='1')document.documentElement.classList.add('m-short')}catch(e){}})();</script>
+  <link rel="stylesheet" href="design-system/site-nav.css">
+  <style>
+    /* Compact project spec strip: one row of 4, small type, tight padding */
+    body .hero-sliding-drawer .project-spec-sheet { margin: 0 0 24px 0 !important; padding: 0 !important; }
+    body .hero-sliding-drawer .spec-meta-strip, body.soft-ui .hero-sliding-drawer .spec-meta-strip { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 12px 20px !important; padding: 14px 0 !important; min-height: 0 !important; }
+    body .hero-sliding-drawer .spec-meta-cell { gap: 2px !important; padding: 0 !important; min-height: 0 !important; }
+    body .hero-sliding-drawer .spec-label { font-size: 11px !important; margin: 0 0 2px !important; gap: 4px !important; }
+    body .hero-sliding-drawer .spec-label .ms-icon { font-size: 14px !important; }
+    body .hero-sliding-drawer .spec-primary { font-size: 14px !important; line-height: 1.3 !important; margin: 0 !important; }
+    body .hero-sliding-drawer .spec-secondary { font-size: 12px !important; line-height: 1.35 !important; margin: 0 !important; }
+    @media (max-width: 720px) { body .hero-sliding-drawer .spec-meta-strip, body.soft-ui .hero-sliding-drawer .spec-meta-strip { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+  </style>
+  <style>
+    /* Side rail, reference style: plain text list at the screen's left edge, active item in ink with a thin bar */
+    @media (min-width: 1101px) {
+      .vms-journey-shell.wrap > .vms-arch-rail { justify-self: start; width: 180px; padding: 0 !important; position: sticky !important; top: 0 !important; height: 100vh; margin-top: 0 !important; display: flex !important; flex-direction: column; justify-content: center; }
+      .vms-arch-rail .vms-arch-back { align-self: flex-start; }
+      .vms-arch-rail .vms-arch-rail-head, .vms-arch-rail .vms-arch-track, .vms-arch-rail .vms-arch-note, .vms-arch-rail .vms-arch-step-top { display: none !important; }
+      .vms-arch-rail .vms-arch-back { padding-left: 15px !important; margin-bottom: 32px !important; font-size: 13px !important; }
+      .vms-arch-rail .vms-arch-list { display: flex !important; flex-direction: column !important; gap: 0 !important; padding: 0 !important; margin: 0 !important; border: 0 !important; }
+      .vms-arch-rail .vms-arch-step { display: block !important; position: relative !important; padding: 9px 0 9px 15px !important; margin: 0 !important; background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; min-height: 0 !important; text-decoration: none !important; }
+      .vms-arch-rail .vms-arch-step::before, .vms-arch-rail .vms-arch-step::after { content: none !important; display: none !important; }
+      .vms-arch-rail .vms-arch-state { display: block !important; font-size: 13px !important; font-weight: 400 !important; line-height: 1.4 !important; color: #86868b !important; letter-spacing: 0 !important; transition: color 0.2s ease; }
+      .vms-arch-rail .vms-arch-step:hover .vms-arch-state { color: #515154 !important; }
+      .vms-arch-rail .vms-arch-step.is-active .vms-arch-state { color: #1d1d1f !important; }
+      .vms-arch-rail .vms-arch-step.is-active { box-shadow: inset 1px 0 0 #1d1d1f !important; }
+    }
+  </style>
+  <style>
+    /* Wide screens: back link sits on the sidebar's left line (32px edge + 15px item inset) */
+    @media (min-width: 1101px) { .hero-compact-header > .back-nav { position: relative; left: calc(32px - (100vw - 100%) / 2); padding-left: 15px; } }
+    .vms-paths-intro { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    @media (max-width: 720px) { .vms-paths-intro { grid-template-columns: 1fr; } }
+    #stage-03 .vms-entry-stage { grid-template-columns: 1fr !important; }
+    #stage-03 .vms-entry-phone-col { width: 100%; position: static; }
+  </style>
 </head>
 
 <body class="soft-ui">
+  <header class="home-nav is-static">
+    <div class="home-nav-inner">
+      <a href="/" class="home-brand">
+        <span>Diksha Shinde</span>
+      </a>
+      <nav class="home-nav-links" aria-label="Primary navigation">
+        <a href="/#work">Work</a>
+        <a href="/about">About</a>
+      </nav>
+      <a href="assets/Diksha-Shinde-CV.pdf" target="_blank" rel="noopener" class="home-nav-cta">Resume</a>
+    </div>
+  </header>
   <div class="vms-scroll-progress" id="vms-scroll-progress" aria-hidden="true"></div>
 
   <main id="main-content">
@@ -9718,20 +9778,14 @@
     <div class="hero-compact-header wrap">
       <nav class="back-nav" aria-label="Breadcrumbs">
         <a href="/" class="back-link">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-            stroke-linejoin="round" aria-hidden="true">
-            <line x1="19" y1="12" x2="5" y2="12"></line>
-            <polyline points="12 19 5 12 12 5"></polyline>
-          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
           <span>Back to homepage</span>
         </a>
       </nav>
       <div class="hero-compact-content">
-        <h1 id="hero-heading" class="hero-compact-h1">Managing Factory Visits from Invitation to Checkout</h1>
-        <p class="hero-compact-subtitle"><strong>Nordic Visitor is a visitor management system designed for manufacturing plants.</strong> It enables employees to schedule visits, facility teams to approve room bookings, and security guards to verify visitors and track equipment entering and leaving the premises.</p>
-        <p class="hero-compact-subtitle">I designed the end-to-end experience across manufacturing plants, connecting these workflows through a shared visit record.</p>
-        <div class="hero-compact-disciplines">Industrial Interaction Design · Multi-Role UX · Systems Thinking ·
-          Interactive Prototyping</div>
+        <h1 id="hero-heading" class="hero-compact-h1">Designing visitor management for high-security facilities</h1>
+        <p class="hero-compact-subtitle">I designed a visitor management system connecting employees, facility administrators and security personnel through a shared visit record, from scheduling to checkout.</p>
+        <div class="hero-compact-disciplines">Interaction Design · Enterprise UX · Systems Thinking · Interactive Prototyping</div>
         <p class="m-short-note"><span class="material-symbols-outlined ms-icon" aria-hidden="true">smartphone</span><span><strong>Short version</strong> · a 2-minute read made for phones. The full case study is on desktop.</span></p>
       </div>
     </div>
@@ -9812,14 +9866,14 @@
           <div class="spec-meta-strip" style="border-top: none;">
             <div class="spec-meta-cell">
               <div class="spec-label"><span class="material-symbols-outlined ms-icon" aria-hidden="true">precision_manufacturing</span>Industry</div>
-              <span class="spec-primary">Industrial Manufacturing</span>
+              <span class="spec-primary">Defence &amp; Industrial Security</span>
               <span class="spec-secondary">Multi-plant facility access &amp; gate operations</span>
             </div>
 
             <div class="spec-meta-cell">
               <div class="spec-label"><span class="material-symbols-outlined ms-icon" aria-hidden="true">schedule</span>Timeline</div>
-              <span class="spec-primary">9 Days</span>
-              <span class="spec-secondary">Workflow architecture &amp; interactive prototype</span>
+              <span class="spec-primary">1 Month</span>
+              <span class="spec-secondary">Including a 12-day design sprint</span>
             </div>
 
             <div class="spec-meta-cell">
@@ -9840,20 +9894,23 @@
           <span class="sec-num">01</span>
           <span class="sec-title">Project Brief</span>
         </div>
-
-        <h2
-          style="font-size: clamp(22px, 2vw, 28px); font-weight: 500; letter-spacing: -0.025em; color: #0a0a0a; margin: 0 0 10px 0;">
-          Designing a multi-plant visitor management system
-        </h2>
-        <p style="font-size: 18px; line-height: 1.55; color: #525866; max-width: 72ch; margin: 0;">
-          The brief was to design a system that manages the entire visitor lifecycle, from scheduling an appointment and issuing entry passes to verifying identities, recording equipment and managing checkout across security shifts.
-        </p>
-        <p style="font-size: 18px; line-height: 1.55; color: #525866; max-width: 72ch; margin: 12px 0 0;">
-          The system needed to accommodate both scheduled and walk-in visitors while supporting the distinct responsibilities of employees, facility managers and security personnel.
-        </p>
+        <h2 style="font-size: clamp(22px, 2vw, 28px); font-weight: 500; letter-spacing: -0.025em; color: #0a0a0a; margin: 0 0 10px 0;">Translating security requirements into a visitor management system</h2>
+        <p style="font-size: 18px; line-height: 1.55; color: #525866; max-width: 72ch; margin: 0;">A client secured a military tender requiring a digital visitor management system. My responsibility was to translate those requirements into an intuitive experience for employees, facility administrators and security personnel.</p>
         <p class="vms-contribution-line">
-          <strong>My contribution:</strong> I mapped the approval and verification workflows, designed role-specific interfaces, eliminated the need for a separate visitor portal and prototyped the complete journey across entry and exit.
+          <strong>My contribution:</strong> I mapped approval and verification workflows, designed role-specific interfaces and prototyped the complete visitor journey across entry and exit.
         </p>
+
+        <div class="sec-label" style="margin: 48px 0 14px;">
+          <span class="sec-num">02</span>
+          <span class="sec-title">Design Challenge</span>
+        </div>
+        <h2 style="font-size: clamp(22px, 2vw, 28px); font-weight: 500; letter-spacing: -0.025em; color: #0a0a0a; margin: 0 0 10px 0;">How might we maintain accountability throughout a visit while keeping security operations simple?</h2>
+        <ul style="font-size: 18px; line-height: 1.55; color: #525866; max-width: 72ch; margin: 0; padding-left: 1.2em;">
+          <li>Define clear approval responsibilities across roles.</li>
+          <li>Verify visitors and record belongings at entry.</li>
+          <li>Maintain continuity across security shifts.</li>
+          <li>Identify and document equipment discrepancies at checkout.</li>
+        </ul>
       </div>
     </section>
 
@@ -9901,7 +9958,7 @@
       <div class="vms-sec-head" style="margin-bottom: 24px;">
         <div>
           <div class="vms-sec-kicker">
-            <span class="vms-sec-num">02</span>
+            <span class="vms-sec-num">03</span>
             <span>Key Design Decisions</span>
           </div>
           <h2 class="ixd-statement">
@@ -9930,6 +9987,29 @@
           <p>Guards verify physical identification at entry, avoiding unnecessary collection and storage of sensitive documents.</p>
         </div>
       </div>
+    
+      <p class="vms-sec-aside" style="margin: 40px 0 16px;">Visitors arrive through one of two paths, and both feed the same visit record.</p>
+            <div class="vms-entry-paths-col vms-paths-intro">
+              <article class="vms-sys-trio-card">
+                <div class="vms-sys-trio-top">
+                  <span class="vms-s4-kicker">Path 01 · Planned</span>
+                  <span class="vms-s4-mini-badge is-ok">Host-invited</span>
+                </div>
+                <h3>Host Invitation</h3>
+                <p>Employees invite visitors and select room, NDA, and safety rules. Space Ops clearance triggers the email pass.</p>
+                <div class="vms-sys-trio-route">Host invite &gt; Space Ops &gt; Email QR pass &gt; Gate 01</div>
+              </article>
+
+              <article class="vms-sys-trio-card">
+                <div class="vms-sys-trio-top">
+                  <span class="vms-s4-kicker">Path 02 · Perimeter</span>
+                  <span class="vms-s4-mini-badge is-dark">Immediate intake</span>
+                </div>
+                <h3>Unscheduled Gate Walk-In</h3>
+                <p>For couriers and urgent contractors, guards log host, photo ID, and equipment directly at Gate 01 into the same live muster roll.</p>
+                <div class="vms-sys-trio-route">Gate walk-in &gt; Photo ID &amp; items &gt; Live muster &gt; Exit</div>
+              </article>
+            </div>
     </section>
 
     <!-- ======================================================================
@@ -9941,7 +10021,7 @@
       <div class="vms-sec-head" style="margin-bottom: 8px;">
         <div>
           <div class="vms-sec-kicker">
-            <span class="vms-sec-num">03</span>
+            <span class="vms-sec-num">04</span>
             <span>System Architecture &amp; User Journey</span>
           </div>
           <h2 class="ixd-statement">
@@ -9972,7 +10052,6 @@
     <div class="vms-journey-shell wrap" id="journey-shell">
       <!-- Sticky Left Vertical System Architecture Spine -->
       <aside class="vms-arch-rail" aria-label="Five-stage system architecture navigation">
-        <a href="/" class="vms-arch-back">Back to homepage</a>
         <div class="vms-arch-rail-head">
           <span class="vms-arch-rail-eyebrow">System Architecture</span>
         </div>
@@ -10052,7 +10131,6 @@
               <div>
                 <span class="vms-decision-num">Invite sent &gt; Room approved &gt; QR received</span>
                 <h3 class="vms-decision-title">See how one invite drives every role downstream.</h3>
-                <p class="vms-decision-body">Instead of letting hosts issue passes directly for unconfirmed rooms, sending an invite routes the booking to Space Ops first, keeping the visitor's email QR pass and Gate 01 entry locked until the space is cleared.</p>
               </div>
 
               <div class="vms-live-widget" id="d1-live-widget" aria-label="Animated prototype cascade showing Employee Host sending an invite, Space Ops approving the room, Visitor receiving the QR Pass, and Gate 01 granting access">
@@ -10256,27 +10334,6 @@
 
           <!-- Two Short Entry Paths + Sticky Visitor Inbox iPhone -->
           <div class="vms-entry-stage">
-            <div class="vms-entry-paths-col">
-              <article class="vms-sys-trio-card">
-                <div class="vms-sys-trio-top">
-                  <span class="vms-s4-kicker">Path 01 · Planned</span>
-                  <span class="vms-s4-mini-badge is-ok">Host-invited</span>
-                </div>
-                <h3>Host Invitation</h3>
-                <p>Employees invite visitors and select room, NDA, and safety rules. Space Ops clearance triggers the email pass shown on the right.</p>
-                <div class="vms-sys-trio-route">Host invite &gt; Space Ops &gt; Email QR pass &gt; Gate 01</div>
-              </article>
-
-              <article class="vms-sys-trio-card">
-                <div class="vms-sys-trio-top">
-                  <span class="vms-s4-kicker">Path 02 · Perimeter</span>
-                  <span class="vms-s4-mini-badge is-dark">Immediate intake</span>
-                </div>
-                <h3>Unscheduled Gate Walk-In</h3>
-                <p>For couriers and urgent contractors, guards log host, photo ID, and equipment directly at Gate 01 into the same live muster roll.</p>
-                <div class="vms-sys-trio-route">Gate walk-in &gt; Photo ID &amp; items &gt; Live muster &gt; Exit</div>
-              </article>
-            </div>
 
             <div class="vms-entry-phone-col">
               <div class="vms-entry-phone-frame">
@@ -10524,6 +10581,25 @@
                 </div>
               </div>
             </article>
+
+            <figure class="vms-checkout-compare" aria-label="Checkout feedback before and after the redesign">
+              <div class="vms-cc-col">
+                <span class="vms-cc-label">Before · Original</span>
+                <div class="vms-s8-ui-toast is-green" role="img" aria-label="Green confirmation: Checkout complete">
+                  <span class="vms-s8-ui-toast-icon" aria-hidden="true">&#10003;</span>
+                  <div><strong>Checkout complete</strong><span>Anika Rao · NV-2403 · 17:15 IST</span></div>
+                </div>
+                <p class="vms-cc-note">The same green tick appeared whether or not every item had left, so the retained laptop went unnoticed.</p>
+              </div>
+              <div class="vms-cc-col">
+                <span class="vms-cc-label">After · Revised</span>
+                <div class="vms-s8-ui-toast is-amber" role="img" aria-label="Amber warning: Checkout complete, 1 item retained on site">
+                  <span class="vms-s8-ui-toast-icon" aria-hidden="true">!</span>
+                  <div><strong>Checkout complete · 1 item retained</strong><span>Calibration laptop SN-4482 · Metrology lab</span></div>
+                </div>
+                <p class="vms-cc-note">An amber state with its own label and icon separates a partial exit from a fully reconciled one, without relying on colour alone.</p>
+              </div>
+            </figure>
           </div>
         </section>
       </div>
@@ -10536,7 +10612,7 @@
       <div class="vms-sec-head" style="margin-bottom: 24px;">
         <div>
           <div class="vms-sec-kicker">
-            <span class="vms-sec-num">04</span>
+            <span class="vms-sec-num">05</span>
             <span>Outcome &amp; Reflection</span>
           </div>
           <h2 class="ixd-statement">
