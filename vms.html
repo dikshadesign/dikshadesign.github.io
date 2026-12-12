@@ -8780,8 +8780,13 @@
     #stage-01 #d1-live-widget { margin-top: 24px; }
     .vms-decision-card { grid-template-columns: minmax(0, 1fr) !important; }
     .vms-gate-scope-unified, .vms-sys-safety-grid { grid-template-columns: minmax(0, 1fr) !important; }
-    /* Live widget: show every role surface whole instead of a 214px scroll window that clipped cards mid-way */
-    #d1-viewport { height: auto !important; overflow: visible !important; }
+    /* Live widget as a carousel: one role card at a time, slides sideways as the flow plays; swipe to browse */
+    #d1-viewport { height: auto !important; overflow-x: auto !important; overflow-y: hidden !important; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    #d1-viewport::-webkit-scrollbar { display: none; }
+    #d1-reel { flex-direction: row !important; gap: 0 !important; padding: 1px 0 6px !important; }
+    #d1-reel > .vms-lw-surface { flex: 0 0 100%; scroll-snap-align: start; box-sizing: border-box; }
+    /* Muster roster: first column off the table edge */
+    #sys-muster-tbody td:first-child, #sys-muster-tbody td:first-child, table:has(#sys-muster-tbody) th:first-child { padding-left: 12px !important; }
     /* Side rail: step titles only */
     .vms-arch-rail .vms-arch-step-top { display: none !important; }
     /* Visitor/guard split: text first, diagram below */
@@ -9723,7 +9728,8 @@
       </nav>
       <div class="hero-compact-content">
         <h1 id="hero-heading" class="hero-compact-h1">Managing Factory Visits from Invitation to Checkout</h1>
-        <p class="hero-compact-subtitle">I was the interaction designer for Nordic Visitor across three manufacturing plants. The system aligns employee invitations, facility room clearances, zero-login visitor email passes, and gate security checks around one shared visit record.</p>
+        <p class="hero-compact-subtitle"><strong>Nordic Visitor is a visitor management system designed for manufacturing plants.</strong> It enables employees to schedule visits, facility teams to approve room bookings, and security guards to verify visitors and track equipment entering and leaving the premises.</p>
+        <p class="hero-compact-subtitle">I designed the end-to-end experience across manufacturing plants, connecting these workflows through a shared visit record.</p>
         <div class="hero-compact-disciplines">Industrial Interaction Design · Multi-Role UX · Systems Thinking ·
           Interactive Prototyping</div>
         <p class="m-short-note"><span class="material-symbols-outlined ms-icon" aria-hidden="true">smartphone</span><span><strong>Short version</strong> · a 2-minute read made for phones. The full case study is on desktop.</span></p>
@@ -9818,14 +9824,14 @@
 
             <div class="spec-meta-cell">
               <div class="spec-label"><span class="material-symbols-outlined ms-icon" aria-hidden="true">person</span>Role</div>
-              <span class="spec-primary">Interaction Designer</span>
+              <span class="spec-primary">Product Designer</span>
               <span class="spec-secondary">End-to-end UX &amp; interactive prototyping</span>
             </div>
 
             <div class="spec-meta-cell">
               <div class="spec-label"><span class="material-symbols-outlined ms-icon" aria-hidden="true">groups</span>Scope</div>
-              <span class="spec-primary">3 Roles + Email Pass</span>
-              <span class="spec-secondary">Host, Room &amp; Space Ops, Gate Console, and zero-login email pass</span>
+              <span class="spec-primary">3 Operational Roles + Visitor Experience</span>
+              <span class="spec-secondary">Employee Host · Facility Management · Security · Email-based Visitor Pass</span>
             </div>
           </div>
         </div>
@@ -9837,13 +9843,16 @@
 
         <h2
           style="font-size: clamp(22px, 2vw, 28px); font-weight: 500; letter-spacing: -0.025em; color: #0a0a0a; margin: 0 0 10px 0;">
-          One shared visit record across multiple plants
+          Designing a multi-plant visitor management system
         </h2>
         <p style="font-size: 18px; line-height: 1.55; color: #525866; max-width: 72ch; margin: 0;">
-          Hosts invite visitors, facility teams clear rooms, visitors receive a Wallet-style QR pass in their inbox with zero login, and guards verify who and what enters and leaves across shifts.
+          The brief was to design a system that manages the entire visitor lifecycle, from scheduling an appointment and issuing entry passes to verifying identities, recording equipment and managing checkout across security shifts.
+        </p>
+        <p style="font-size: 18px; line-height: 1.55; color: #525866; max-width: 72ch; margin: 12px 0 0;">
+          The system needed to accommodate both scheduled and walk-in visitors while supporting the distinct responsibilities of employees, facility managers and security personnel.
         </p>
         <p class="vms-contribution-line">
-          <strong>My contribution:</strong> I defined the approval workflow, cut redundant portals to eliminate adoption friction, designed the role-specific interfaces, and validated shift handoffs through an interactive prototype.
+          <strong>My contribution:</strong> I mapped the approval and verification workflows, designed role-specific interfaces, eliminated the need for a separate visitor portal and prototyped the complete journey across entry and exit.
         </p>
       </div>
     </section>
@@ -9869,7 +9878,7 @@
           <figcaption><strong>Room bookings</strong>Space Ops clears the room before a pass is released, with clashes flagged on one timeline.</figcaption>
         </figure>
       </div>
-      <div class="sec-label"><span class="sec-num">03</span><span class="sec-title">Impact</span></div>
+      <div class="sec-label"><span class="sec-num">03</span><span class="sec-title">Key Design Decisions</span></div>
       <ul class="m-brief-points">
         <li><strong>Zero onboarding</strong><span>No visitor login portal. An email invitation with a QR pass was enough.</span></li>
         <li><strong>Single queue</strong><span>Scheduling stays host-led, so every visit has an accountable internal host.</span></li>
@@ -9893,32 +9902,32 @@
         <div>
           <div class="vms-sec-kicker">
             <span class="vms-sec-num">02</span>
-            <span>Impact</span>
+            <span>Key Design Decisions</span>
           </div>
           <h2 class="ixd-statement">
-            Less friction for visitors, <strong>clearer control at the gate.</strong>
+            <strong>How much of a factory visit actually needs to be digital?</strong>
           </h2>
         </div>
         <p class="vms-sec-aside">
-          Rather than digitising every touchpoint, I focused on removing unnecessary steps and keeping security decisions where they made the most sense.
+          Rather than digitising every touchpoint, I kept each step where it made the most sense.
         </p>
       </div>
 
-      <div class="vms-outcome-grid" aria-label="Key design impact">
+      <div class="vms-outcome-grid" aria-label="Key design decisions">
         <div class="vms-outcome-card">
-          <span class="vms-outcome-metric">Zero Onboarding</span>
-          <strong>No visitor login portal</strong>
-          <p>For suppliers visiting once every few months, creating an account added little value. A direct email invitation with an embedded QR pass was enough.</p>
+          <span class="vms-outcome-metric">Decision 01</span>
+          <strong>No visitor accounts</strong>
+          <p>Occasional visitors receive a QR pass directly through email, eliminating registration and app installation.</p>
         </div>
         <div class="vms-outcome-card">
-          <span class="vms-outcome-metric">Single Queue</span>
-          <strong>No inbound self-requests</strong>
-          <p>Keeping scheduling host-led removed an additional approval queue and ensured every visit had an accountable internal host.</p>
+          <span class="vms-outcome-metric">Decision 02</span>
+          <strong>Host-led scheduling</strong>
+          <p>Employees initiate planned visits, ensuring every visitor has an accountable internal contact.</p>
         </div>
         <div class="vms-outcome-card">
-          <span class="vms-outcome-metric">Physical Accountability</span>
-          <strong>No mobile photo ID uploads</strong>
-          <p>Identity verification remained at the gate, where guards could match visitors against their physical documents without storing sensitive ID scans.</p>
+          <span class="vms-outcome-metric">Decision 03</span>
+          <strong>In-person identity verification</strong>
+          <p>Guards verify physical identification at entry, avoiding unnecessary collection and storage of sensitive documents.</p>
         </div>
       </div>
     </section>
@@ -9936,11 +9945,11 @@
             <span>System Architecture &amp; User Journey</span>
           </div>
           <h2 class="ixd-statement">
-            Three plants, six gates, and <strong>one shared visit record.</strong>
+            <strong>One visit across three teams and two security shifts.</strong>
           </h2>
         </div>
         <p class="vms-sec-aside">
-          Observing 8-hour security shifts showed the problem wasn&rsquo;t paperwork &mdash; it was fragmented ownership. One shared visit record now travels with the visitor across every handoff. Follow a single visit through all five below.
+          A factory visit involves multiple people working at different times and locations. Employees initiate visits, facility teams approve spaces, and security guards manage entry and exit. Observing eight-hour security shifts revealed how easily responsibility could become fragmented between teams, so I designed a shared visit record that carries information across all five stages of a visit.
         </p>
       </div>
 
@@ -10151,7 +10160,7 @@
               <span>Space Ops · Room cleared</span>
             </div>
             <h2 class="ixd-statement" id="stage-02-heading">
-              Clear space conflicts first, <strong>then unlock the gate.</strong>
+              <strong>Approving room bookings before issuing visitor passes</strong>
             </h2>
             <p class="vms-stage-lead">
               Facility Ops owns room availability across active production zones. Reviewing pending bookings before pass generation prevents double-booked labs and automatically dispatches the visitor's email pass plus Gate 01 pre-authorization in one approval.
@@ -10196,7 +10205,7 @@
               <span>Visitor Email · QR pass ready</span>
             </div>
             <h2 class="ixd-statement" id="stage-03-heading">
-              Put each check with the person <strong>who can verify it.</strong>
+              <strong>Preparing visitors before they arrive</strong>
             </h2>
             <p class="vms-stage-lead">
               Moving NDA acknowledgement, PPE instructions, and gate directions into a zero-login invitation email prepares visitors before they reach the barrier, leaving security guards free to focus strictly on photo ID and carried equipment.
@@ -10239,7 +10248,7 @@
 
               <div>
                 <span class="vms-decision-num">Visitor &gt; Gate Entry</span>
-                <h3 class="vms-decision-title">Zero login on the visitor's own phone.</h3>
+                <h3 class="vms-decision-title">A visitor pass delivered directly to the inbox</h3>
                 <p class="vms-decision-body">Quarterly auditors and suppliers never create an account or install an app. Everything needed before arrival lives directly inside their standard email inbox, ready to scan at Gate 01.</p>
               </div>
             </article>
@@ -10287,7 +10296,7 @@
               <span>Gate Guard · On site</span>
             </div>
             <h2 class="ixd-statement" id="stage-04-heading">
-              Scoped to the physical gate, <strong>built for standing shifts.</strong>
+              <strong>Verifying visitors at their assigned entry gate</strong>
             </h2>
             <p class="vms-stage-lead">
               Each gate tablet filters strictly to its own entrance, blocks wrong-gate passes with one-tap recovery, and owns live overstay and emergency muster tracking.
@@ -10531,7 +10540,7 @@
             <span>Outcome &amp; Reflection</span>
           </div>
           <h2 class="ixd-statement">
-            End-to-end ownership, <strong>without overlapping responsibilities.</strong>
+            <strong>Connecting the entire visitor lifecycle</strong>
           </h2>
         </div>
         <p class="vms-sec-aside">
@@ -10797,7 +10806,7 @@
 
         function smoothScrollD1(targetTop, duration, done) {
           if (d1UserScrolled) { if (done) done(); return; }
-          var startTop = d1Viewport.scrollTop;
+          var startTop = d1Viewport.scrollLeft;
           var dist = targetTop - startTop;
           if (Math.abs(dist) < 1) { if (done) done(); return; }
           var startTime = null;
@@ -10808,7 +10817,7 @@
             if (d1UserScrolled) { if (done) done(); return; }
             if (!startTime) startTime = ts;
             var p = Math.min(1, (ts - startTime) / duration);
-            d1Viewport.scrollTop = startTop + dist * easeInOutCubic(p);
+            d1Viewport.scrollLeft = startTop + dist * easeInOutCubic(p);
             if (p < 1) requestAnimationFrame(step);
             else if (done) done();
           }
@@ -10834,7 +10843,7 @@
           d1Approved = false;
           d1Granted = false;
           d1UserScrolled = false;
-          d1Viewport.scrollTop = 0;
+          d1Viewport.scrollLeft = 0;
           setD1Stepper(-1);
           if (d1Reel) d1Reel.classList.add('is-locked');
           if (d1OpsCard) d1OpsCard.classList.add('vms-lw-downstream');
@@ -10910,14 +10919,14 @@
 
           d1Delay(function () {
             if (!d1GuestCard) return;
-            smoothScrollD1(d1GuestCard.offsetTop - 8, 950, function () {
+            smoothScrollD1(d1GuestCard.offsetLeft - d1Reel.offsetLeft, 950, function () {
               setD1Stepper(2);
               if (d1PassBadge) { d1PassBadge.className = 'vms-lw-badge is-ok is-popping'; d1PassBadge.textContent = 'QR received'; }
             });
           }, 380);
 
           d1Delay(function () {
-            var maxScroll = d1Viewport.scrollHeight - d1Viewport.clientHeight;
+            var maxScroll = d1Viewport.scrollWidth - d1Viewport.clientWidth;
             smoothScrollD1(maxScroll, 1000, function () {
               if (d1Granted || !d1GrantBtn) return;
               d1Delay(function () {
@@ -10945,7 +10954,7 @@
 
           d1Delay(function () {
             if (!d1OpsCard) return;
-            smoothScrollD1(d1OpsCard.offsetTop - 8, 920, function () {
+            smoothScrollD1(d1OpsCard.offsetLeft - d1Reel.offsetLeft, 920, function () {
               if (d1Approved) return;
               d1Delay(function () {
                 moveD1CursorTo(d1ApproveBtn);

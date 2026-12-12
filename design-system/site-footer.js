@@ -22,7 +22,7 @@
         '</div>' +
       '</div>' +
       '<div class="sf-bottom">' +
-        '<span>© ' + YEAR + ' Diksha Shinde · Interaction Designer · Designed &amp; built by me.</span>' +
+        '<span>© ' + YEAR + ' Diksha Shinde · Product Designer · Designed &amp; built by me.</span>' +
         '<nav class="sf-links" aria-label="Footer">' +
           '<a href="index.html#work">Work</a>' +
           '<a href="about.html">About</a>' +

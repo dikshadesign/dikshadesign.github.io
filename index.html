@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Diksha Shinde · Interaction &amp; Industrial Designer</title>
+  <title>Diksha Shinde · Product &amp; Industrial Designer</title>
   <meta name="description" content="Diksha Shinde designs guided workflows for complex industrial software, physical products, and mobility.">
 
 
@@ -1229,8 +1229,38 @@
     .vms-b-iphone-screen { border-radius: 27px; }
   
     /* Project cards: text first, image below, one column */
-    .work-card .work-caption { order: -1; display: flex !important; flex-direction: column !important; grid-template-columns: none !important; gap: 12px !important; margin: 0 0 24px !important; padding-top: 0 !important; }
+    .work-card .work-caption { order: 1; display: flex !important; flex-direction: column !important; grid-template-columns: none !important; gap: 8px !important; margin: 0 !important; padding: 0 !important; padding-top: 0 !important; }
     .work-card .work-summary-group { max-width: none !important; }
+      /* "More about me" reads as a link */
+    a.hero-secondary-note { text-decoration: underline dotted; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+    /* No rule under "Selected work" */
+    .work-header { border-bottom: 0 !important; padding-bottom: 0 !important; }
+      /* Hero: name + role on one line, key phrase in full ink, credentials as pills */
+    .hero-headline { font-size: clamp(2rem, 3.4vw, 2.75rem) !important; max-width: none !important; }
+    .hero-role { font-weight: 400; color: var(--ink-muted); font-size: 0.62em; margin-left: 0.25em; white-space: nowrap; }
+    .hero-lead { font-size: clamp(1.15rem, 1.6vw, 1.45rem) !important; line-height: 1.45 !important; color: var(--ink-muted) !important; }
+    .hero-lead strong { font-weight: 500; color: var(--ink); }
+    .hero-creds { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
+    .hero-creds li { font-size: 0.85rem; color: var(--ink-secondary); padding: 6px 14px; border-radius: 999px; background: var(--surface); }
+      /* "Selected work" as a small label */
+    .work-title { font-size: 0.75rem !important; font-weight: 600 !important; letter-spacing: 0.08em !important; text-transform: uppercase; color: var(--ink-muted) !important; line-height: 1.4 !important; }
+    .work-header { margin-bottom: 32px !important; }
+        /* Card hover: soft grey pane behind image + text, small dot before the title.
+       Negative margin = padding so content stays on the 800px column with no shift. */
+    .work-card { margin: -16px; padding: 16px; border-radius: 28px; transition: background-color 0.25s var(--ease-out); }
+    .work-card:hover, .work-card:focus-visible { background: var(--surface); }
+    .work-card:hover .work-media { box-shadow: none !important; border-color: transparent !important; }
+    .work-card:hover .work-media img, .work-card:hover .vms-banner-grid { transform: none !important; }
+    .work-card .work-tagline::before { content: ""; display: inline-block; vertical-align: middle; width: 0; height: 6px; margin-right: 0; border-radius: 3px; background: var(--ink); opacity: 0; transition: width 0.25s var(--ease-out), margin-right 0.25s var(--ease-out), opacity 0.2s; }
+    .work-card:hover .work-tagline::before, .work-card:focus-visible .work-tagline::before { width: 6px; margin-right: 10px; opacity: 1; }
+    @media (prefers-reduced-motion: reduce) { .work-card, .work-card .work-tagline::before { transition: none; } }
+      /* Caption: text on the left, "Read case study" on the right */
+    .work-card .work-caption { display: grid !important; grid-template-columns: minmax(0, 1fr) auto !important; column-gap: 24px !important; align-items: center; }
+    .work-card .work-caption > :not(.work-cta) { grid-column: 1; }
+    .work-card .work-caption > .work-cta { grid-column: 2; grid-row: 1 / span 2; white-space: nowrap; font-size: 0.9rem; font-weight: 500; color: var(--ink); }
+      .work-card .work-cta { display: inline-flex; align-items: center; gap: 4px; }
+    .work-cta-icon { transition: transform 0.2s var(--ease-out); }
+    .work-card:hover .work-cta-icon { transform: translateX(3px); }
   </style>
   <link rel="stylesheet" href="design-system/screen-lock.css">
   <script src="design-system/screen-lock.js" defer></script>
@@ -1246,7 +1276,6 @@
     <div class="home-nav-inner">
       <a href="#about" class="home-brand">
         <span>Diksha Shinde</span>
-        <span class="home-brand-role">· Interaction Designer</span>
       </a>
       <nav class="home-nav-links" aria-label="Primary navigation">
         <a href="#work">Work</a>
@@ -1266,11 +1295,8 @@
       <!-- Left Column: Display Statement, Credentials, Studio Contact Sheet -->
       <div class="hero-left">
         <div class="hero-copy-block">
-          <p class="hero-eyebrow">Interaction Designer · NID Graduate</p>
-          <h1 class="hero-headline">Making complex systems feel intuitive.</h1>
-          <p class="hero-lead">
-            Hey, I’m Diksha. An interaction designer with roots in industrial design, working across physical and digital experiences. I’m drawn to complex problems, thoughtful interactions and making technology easier to work with.
-          </p>
+          <h1 class="hero-headline">Hi, I’m Diksha <span class="hero-role">Product Designer</span></h1>
+          <p class="hero-lead">I’m an Industrial Design graduate from the National Institute of Design, working across digital and physical products. At Nordic Design House, I’ve designed industrial software that <strong>turns complex factory workflows into tools people can use without a manual.</strong></p>
           <div class="hero-actions">
             <a href="#work" class="hero-primary-link">
               <span>Explore my work</span>
@@ -1312,21 +1338,14 @@
             </div>
             <div class="work-caption">
               <div class="work-title-group">
-                <div class="work-meta-line">
-                  <span class="work-num">01</span>
-                  <span class="work-dot" aria-hidden="true">/</span>
-                  <span>Industrial Software</span>
-                </div>
-                <h3 class="work-name" id="nordic-title">Nordic Vision</h3>
-                <p class="work-tagline">Simplifying the interaction, not the engineering.</p>
+                <h3 class="work-tagline" id="nordic-title">Reduced industrial inspection setup time by over 80%</h3>
               </div>
               <div class="work-summary-group">
                 <p class="work-summary">
-                  Transforming fragmented engineering tools into a connected industrial inspection experience through guided workflows, adaptive interfaces and protected production controls.
+                  Redesigned machine vision software to help factory teams configure and calibrate new components in 30–40 minutes, down from over 3.5 hours.
                 </p>
-                <span class="work-tags">Interaction Design · Enterprise UX · Industrial Software</span>
-                <span class="work-cta">Read case study</span>
               </div>
+              <span class="work-cta" aria-hidden="true">Read case study <svg class="work-cta-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></span>
             </div>
           </a>
         </article>
@@ -1397,21 +1416,14 @@
 
             <div class="work-caption">
               <div class="work-title-group">
-                <div class="work-meta-line">
-                  <span class="work-num">02</span>
-                  <span class="work-dot" aria-hidden="true">/</span>
-                  <span>Multi-Role Enterprise UX</span>
-                </div>
-                <h3 class="work-name" id="vms-title">Nordic Visitor</h3>
-                <p class="work-tagline">Designing across people, permissions and places.</p>
+                <h3 class="work-tagline" id="vms-title">Simplified factory visitor management</h3>
               </div>
               <div class="work-summary-group">
                 <p class="work-summary">
-                  Connecting hosts, visitors, facility teams and security personnel through a coordinated visitor management experience.
+                  Connected the entire visitor journey, from invitation to checkout, through a single visit record.
                 </p>
-                <span class="work-tags">Interaction Design · Multi-Role UX · Service Design</span>
-                <span class="work-cta">Read case study</span>
               </div>
+              <span class="work-cta" aria-hidden="true">Read case study <svg class="work-cta-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></span>
             </div>
           </a>
         </article>
@@ -1440,7 +1452,7 @@
       </div>
 
       <div class="footer-bottom">
-        <span>Diksha Shinde · Interaction Designer · Designed &amp; built by me.</span>
+        <span>Diksha Shinde · Product Designer · Designed &amp; built by me.</span>
         <div class="footer-bottom-links">
           <a href="#about" id="back-to-top-link">Back to top</a>
         </div>

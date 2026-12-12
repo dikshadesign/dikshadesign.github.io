@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About · Diksha Shinde</title>
-  <meta name="description" content="Diksha Shinde — interaction designer with an industrial design background (NID Madhya Pradesh), exploring the relationship between people, products and technology.">
+  <meta name="description" content="Diksha Shinde — product designer with an industrial design background (NID Madhya Pradesh), exploring the relationship between people, products and technology.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,9 +13,10 @@
 
   <style>
     body { background: var(--color-canvas); color: var(--color-ink-primary); }
-    .cv { width: calc(100vw - clamp(32px, 6vw, 120px)); max-width: none; margin: 0 auto; padding: clamp(24px, 5vw, 56px) 0 clamp(56px, 8vw, 96px); }
-    .cv-section { grid-template-columns: clamp(180px, 22vw, 320px) 1fr !important; }
-    .cv-intro { grid-template-columns: minmax(0, 1fr) clamp(220px, 26vw, 420px) !important; }
+    .cv { width: min(800px, calc(100vw - 48px)); max-width: none; margin: 0 auto; padding: clamp(24px, 5vw, 56px) 0 clamp(56px, 8vw, 96px); }
+    .cv-section { grid-template-columns: 1fr !important; }
+    .cv-intro { grid-template-columns: 1fr !important; }
+    .ph--portrait { max-width: 320px; }
     .ph-row { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) !important; }
     .cv-head { padding-bottom: clamp(28px, 4vw, 44px); border-bottom: 1px solid var(--color-border-hairline); }
     .cv-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--color-accent-primary); margin: 24px 0 12px; }
@@ -59,26 +60,119 @@
     img.ph { border: 0; }
     @media (max-width: 720px) { .cv-intro { grid-template-columns: 1fr !important; } .ph--portrait { max-width: 260px; } }
     @media (max-width: 720px) { .cv-section { grid-template-columns: 1fr !important; } }
+    :root { --bg: #ffffff; --ink: #1d1d1f; --ink-secondary: #515154; --ink-muted: #86868b; --line: rgba(0, 0, 0, 0.08); --max-w: 1200px; --gutter: clamp(20px, 4vw, 56px); --ease-out: cubic-bezier(0.22, 1, 0.36, 1); }
+    /* Top nav copied from index.html so both pages share one header */
+    .home-nav {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      height: 60px;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .home-nav-inner {
+      max-width: var(--max-w);
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .home-brand {
+      justify-self: start;
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 0.92rem;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .home-brand-role {
+      color: var(--ink-muted);
+      font-weight: 400;
+    }
+
+    .home-nav-links {
+      justify-self: center;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .home-nav-links a {
+      text-decoration: none;
+      color: var(--ink-secondary);
+      font-size: 0.84rem;
+      font-weight: 400;
+      letter-spacing: -0.005em;
+      transition: color 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .home-nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .home-nav-cta {
+      justify-self: end;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: -0.005em;
+      padding: 8px 16px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .home-nav-cta:hover {
+      background: #000000;
+    }
+
+    .home-nav-cta:active {
+      transform: scale(0.97);
+    }
+
+    @media (max-width: 820px) { .home-nav-inner { grid-template-columns: 1fr auto; } .home-nav-links, .home-brand-role { display: none; } }
   </style>
 </head>
 <body>
+  <header class="home-nav">
+    <div class="home-nav-inner">
+      <a href="index.html" class="home-brand">
+        <span>Diksha Shinde</span>
+      </a>
+      <nav class="home-nav-links" aria-label="Primary navigation">
+        <a href="index.html#work">Work</a>
+        <a href="about.html" aria-current="page">About</a>
+        <a href="assets/Diksha-Shinde-CV.pdf" target="_blank" rel="noopener">Resume</a>
+      </nav>
+      <a href="mailto:dikshashinde1104@gmail.com" class="home-nav-cta">Get in touch</a>
+    </div>
+  </header>
   <main class="cv">
     <header class="cv-head">
-      <nav aria-label="Breadcrumbs">
-        <a href="index.html" class="back-link">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-          <span>Back to homepage</span>
-        </a>
-      </nav>
       <div class="cv-intro">
         <div>
           <p class="cv-eyebrow">Hello,</p>
           <h1 class="cv-h1">I’m Diksha!</h1>
-          <p class="cv-sub">An interaction designer with an industrial design background, exploring the relationship between people, products and technology.</p>
-        <p class="cv-lead">A graduate of Industrial Design from NID Madhya Pradesh, my journey has taken me from designing physical products to building digital experiences and complex software systems.</p>
-        <p class="cv-lead">Working across these mediums has shaped how I approach design. I’m drawn to understanding how things work, how people interact with them, and how thoughtful design can make everyday experiences more intuitive.</p>
-        <p class="cv-lead">My work focuses on simplifying complex workflows, creating meaningful interactions and designing for real-world use. I enjoy working at the intersection of design and technology, staying involved from the first sketch to the final implementation.</p>
-        <p class="cv-lead">Beyond work, I enjoy exploring new places, taking on unfamiliar challenges and discovering the little details that make everyday objects and experiences interesting. I’m happiest when I’m learning something new or making something with my hands.</p>
+          <p class="cv-sub">I studied Industrial Design at NID Madhya Pradesh, then moved from designing physical products to designing software.</p>
+        <p class="cv-lead">Working in both taught me to understand how something works, and who uses it, before deciding how it should look. I like staying involved from the first sketch to the final build.</p>
         <div class="cv-actions">
           <a class="pill pill--primary" href="assets/Diksha-Shinde-CV.pdf" download>Download CV</a>
           <a class="pill" href="mailto:dikshashinde1104@gmail.com">dikshashinde1104@gmail.com</a>
