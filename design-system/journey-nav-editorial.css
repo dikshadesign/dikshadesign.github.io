@@ -59,7 +59,7 @@ html body #top-nav .journey-project-tag {
   border: 0 !important;
   padding: 0 !important;
   color: #1d1d1f !important;
-  font: 600 13px/1 var(--font-sans, inherit) !important;
+  font: 500 13px/1 var(--font-sans, inherit) !important;
   letter-spacing: -0.01em !important;
   text-transform: none !important;
   white-space: nowrap !important;

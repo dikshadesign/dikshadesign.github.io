@@ -31,7 +31,7 @@
     .pill:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
     .cv-section { display: grid; grid-template-columns: 1fr; gap: 20px; padding: clamp(32px, 5vw, 52px) 0; border-top: 1px solid var(--line); }
     .cv-h2 { font-size: clamp(1.35rem, 2.2vw, 1.75rem); line-height: 1.2; letter-spacing: -0.025em; font-weight: 500; margin: 0; }
-    .cv-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); margin: 0; }
+    .cv-label { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); margin: 0; }
     .cv-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 24px; }
     .role-org { font-size: 1.05rem; font-weight: 500; letter-spacing: -0.01em; margin: 0 0 4px; }
     .role-desc { font-size: 0.98rem; line-height: 1.62; color: var(--ink-secondary); margin: 0; }
@@ -136,6 +136,7 @@
     .home-nav-inner { grid-template-columns: 1fr auto auto !important; gap: 28px !important; }
     .home-nav-links { justify-self: end !important; }
   </style>
+  <style id="weight-cap">/* Site rule: no font weight above 500 */ :where(b,strong,h1,h2,h3,h4,h5,h6,th,dt,legend,optgroup){font-weight:500}</style>
 </head>
 <body>
   <header class="home-nav">

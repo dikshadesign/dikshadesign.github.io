@@ -27,7 +27,7 @@
     .mode-badge {
       display: inline-block;
       font-size: 10px;
-      font-weight: 700;
+      font-weight: 500;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--color-accent-primary);
@@ -58,7 +58,7 @@
     }
     .journey-step .step-num {
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 500;
       color: var(--color-accent-primary);
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -66,7 +66,7 @@
     }
     .journey-step h4 {
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 500;
       color: var(--color-ink-primary);
       margin: 0 0 6px;
     }
@@ -107,7 +107,7 @@
     .key-callout p {
       font-size: clamp(15px, 1.4vw, 18px);
       line-height: 1.6;
-      font-weight: 600;
+      font-weight: 500;
       color: var(--color-ink-primary);
       margin: 0;
     }
@@ -118,7 +118,7 @@
       text-transform: uppercase;
       color: var(--color-accent-primary);
       margin-bottom: 6px;
-      font-weight: 700;
+      font-weight: 500;
     }
     @media (max-width: 992px) {
       .journey-steps-grid {
@@ -136,6 +136,7 @@
   </style>
   <link rel="stylesheet" href="design-system/journey-nav-editorial.css">
   <link rel="stylesheet" href="design-system/site-nav.css">
+  <style id="weight-cap">/* Site rule: no font weight above 500 */ :where(b,strong,h1,h2,h3,h4,h5,h6,th,dt,legend,optgroup){font-weight:500}</style>
 </head>
 <body>
   <header class="home-nav is-static">

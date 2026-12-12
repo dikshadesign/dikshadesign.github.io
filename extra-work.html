@@ -33,7 +33,7 @@
       align-items: center;
       gap: 8px;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 500;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--color-accent-primary);
@@ -43,7 +43,7 @@
       font-size: clamp(30px, 4.2vw, 50px);
       line-height: 1.12;
       letter-spacing: -0.035em;
-      font-weight: 700;
+      font-weight: 500;
       color: var(--color-ink-primary);
       margin: 0 0 14px 0;
     }
@@ -78,7 +78,7 @@
       border: 1px solid var(--color-border-hairline);
       border-radius: var(--radius-pill);
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 500;
       color: var(--color-ink-secondary);
       text-decoration: none;
       transition: all var(--duration-fast) ease;
@@ -207,7 +207,7 @@
     }
     .extra-item-index {
       font-size: 11px;
-      font-weight: 800;
+      font-weight: 500;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--color-accent-primary);
@@ -217,7 +217,7 @@
       font-size: clamp(20px, 2.4vw, 27px);
       line-height: 1.22;
       letter-spacing: -0.02em;
-      font-weight: 700;
+      font-weight: 500;
       color: var(--color-ink-primary);
       margin: 0 0 12px 0;
     }
@@ -238,7 +238,7 @@
     }
     .extra-specs-label {
       font-size: 10.5px;
-      font-weight: 700;
+      font-weight: 500;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--color-ink-muted);
@@ -276,7 +276,7 @@
     }
     .extra-chip {
       font-size: 10.5px;
-      font-weight: 600;
+      font-weight: 500;
       padding: 3px 9px;
       background: var(--color-canvas);
       border: 1px solid var(--color-border-subtle);
@@ -311,7 +311,7 @@
     }
     .template-header h3 {
       font-size: 20px;
-      font-weight: 700;
+      font-weight: 500;
       color: var(--color-ink-primary);
       margin: 0 0 6px 0;
     }
@@ -390,6 +390,7 @@
     }
   </style>
   <link rel="stylesheet" href="design-system/site-nav.css">
+  <style id="weight-cap">/* Site rule: no font weight above 500 */ :where(b,strong,h1,h2,h3,h4,h5,h6,th,dt,legend,optgroup){font-weight:500}</style>
 </head>
 <body>
   <header class="home-nav is-static">
@@ -792,39 +793,39 @@
       <div class="split" style="grid-template-columns: repeat(4, 1fr); gap: 16px;">
         
         <a href="/nordicos" style="text-decoration: none; color: inherit; display: block; border: 1px solid var(--color-border-hairline); background: var(--color-canvas-wash); padding: 18px;">
-          <div style="font-size: 10px; font-weight: 700; color: var(--color-accent-primary); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px;">Case Study 01</div>
+          <div style="font-size: 10px; font-weight: 500; color: var(--color-accent-primary); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px;">Case Study 01</div>
           <h3 style="font-size: 15px; margin: 0 0 6px; color: var(--color-ink-primary);">Nordic OS</h3>
           <p style="font-size: 12px; color: var(--color-ink-secondary); margin: 0 0 12px; line-height: 1.5;">
             Machine vision &amp; hardware operations workspace replacing 14 spreadsheets.
           </p>
-          <span style="font-size: 12px; font-weight: 600; color: var(--color-ink-primary);">View case study</span>
+          <span style="font-size: 12px; font-weight: 500; color: var(--color-ink-primary);">View case study</span>
         </a>
 
         <a href="/one" style="text-decoration: none; color: inherit; display: block; border: 1px solid var(--color-border-hairline); background: var(--color-canvas-wash); padding: 18px;">
-          <div style="font-size: 10px; font-weight: 700; color: var(--color-accent-primary); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px;">Case Study 02</div>
+          <div style="font-size: 10px; font-weight: 500; color: var(--color-accent-primary); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px;">Case Study 02</div>
           <h3 style="font-size: 15px; margin: 0 0 6px; color: var(--color-ink-primary);">Nordic ONE</h3>
           <p style="font-size: 12px; color: var(--color-ink-secondary); margin: 0 0 12px; line-height: 1.5;">
             Federated micro-frontend shell unifying Vision, ERP, MES, and EQMS.
           </p>
-          <span style="font-size: 12px; font-weight: 600; color: var(--color-ink-primary);">View case study</span>
+          <span style="font-size: 12px; font-weight: 500; color: var(--color-ink-primary);">View case study</span>
         </a>
 
         <a href="/glide" style="text-decoration: none; color: inherit; display: block; border: 1px solid var(--color-border-hairline); background: var(--color-canvas-wash); padding: 18px;">
-          <div style="font-size: 10px; font-weight: 700; color: var(--color-accent-primary); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px;">Case Study 03</div>
+          <div style="font-size: 10px; font-weight: 500; color: var(--color-accent-primary); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px;">Case Study 03</div>
           <h3 style="font-size: 15px; margin: 0 0 6px; color: var(--color-ink-primary);">GLIDE</h3>
           <p style="font-size: 12px; color: var(--color-ink-secondary); margin: 0 0 12px; line-height: 1.5;">
             Transformable urban electric vehicle &amp; pop-up micro-retail platform.
           </p>
-          <span style="font-size: 12px; font-weight: 600; color: var(--color-ink-primary);">View case study</span>
+          <span style="font-size: 12px; font-weight: 500; color: var(--color-ink-primary);">View case study</span>
         </a>
 
         <a href="/aera" style="text-decoration: none; color: inherit; display: block; border: 1px solid var(--color-border-hairline); background: var(--color-canvas-wash); padding: 18px;">
-          <div style="font-size: 10px; font-weight: 700; color: var(--color-accent-primary); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px;">Case Study 04</div>
+          <div style="font-size: 10px; font-weight: 500; color: var(--color-accent-primary); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px;">Case Study 04</div>
           <h3 style="font-size: 15px; margin: 0 0 6px; color: var(--color-ink-primary);">AERA</h3>
           <p style="font-size: 12px; color: var(--color-ink-secondary); margin: 0 0 12px; line-height: 1.5;">
             Modular architectural air distribution &amp; digital monitoring dashboard.
           </p>
-          <span style="font-size: 12px; font-weight: 600; color: var(--color-ink-primary);">View case study</span>
+          <span style="font-size: 12px; font-weight: 500; color: var(--color-ink-primary);">View case study</span>
         </a>
 
       </div>
