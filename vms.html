@@ -8779,6 +8779,19 @@
     #stage-01 { display: block; }
     #stage-01 #d1-live-widget { margin-top: 24px; }
     .vms-decision-card { grid-template-columns: minmax(0, 1fr) !important; }
+    .vms-gate-scope-unified, .vms-sys-safety-grid { grid-template-columns: minmax(0, 1fr) !important; }
+    /* Live widget: show every role surface whole instead of a 214px scroll window that clipped cards mid-way */
+    #d1-viewport { height: auto !important; overflow: visible !important; }
+    /* Side rail: step titles only */
+    .vms-arch-rail .vms-arch-step-top { display: none !important; }
+    /* Visitor/guard split: text first, diagram below */
+    .vms-decision-card.is-d2-split { grid-template-columns: minmax(0, 1fr) !important; }
+    .vms-decision-card.is-d2-split > .vms-hbar-card { order: 1; }
+    /* Hero bento was composed at 1200px: lay it out at 1200 and zoom to the 800px column so proportions hold */
+    @media (min-width: 1081px) {
+      .hero-sticky-pin .vms-hero-bento { width: 1200px; zoom: calc(800 / 1200); }
+      .hero-sticky-pin #slot-vms-img-01 { height: auto !important; min-height: 0 !important; }
+    }
     #stage-01 > .vms-stage-head { grid-column: 1; grid-row: 1; }
     #stage-01 > .vms-decisions-stack, #stage-01 > .vms-decisions-stack > .vms-decision-card { display: contents !important; }
     #stage-01 .vms-decision-card > div:first-child { grid-column: 1; grid-row: 2; }
@@ -10021,17 +10034,16 @@
               One host invite starts the chain. <strong>Pass stays held until cleared.</strong>
             </h2>
             <p class="vms-stage-lead">
-              Employees schedule guests from one compact invite sheet, selecting the visitor email, meeting room, NDA, and safety notices. Sending triggers the downstream workflow on the right while holding the QR pass until Space Ops confirms the room.
+              Employees schedule guests from one compact invite sheet, selecting the visitor email, meeting room, NDA, and safety notices. Sending triggers the downstream workflow below while holding the QR pass until Space Ops confirms the room.
             </p>
           </div>
 
           <div class="vms-decisions-stack">
             <article class="vms-decision-card">
               <div>
-                <span class="vms-decision-num">Invite sent → Room approved → QR received</span>
+                <span class="vms-decision-num">Invite sent &gt; Room approved &gt; QR received</span>
                 <h3 class="vms-decision-title">See how one invite drives every role downstream.</h3>
                 <p class="vms-decision-body">Instead of letting hosts issue passes directly for unconfirmed rooms, sending an invite routes the booking to Space Ops first, keeping the visitor's email QR pass and Gate 01 entry locked until the space is cleared.</p>
-                <button type="button" class="vms-cascade-replay" id="d1-replay-btn" style="margin-top:16px;">↻ Replay flow</button>
               </div>
 
               <div class="vms-live-widget" id="d1-live-widget" aria-label="Animated prototype cascade showing Employee Host sending an invite, Space Ops approving the room, Visitor receiving the QR Pass, and Gate 01 granting access">
@@ -10126,6 +10138,7 @@
 
                 <div class="vms-demo-cursor" id="d1-cursor" aria-hidden="true"><span class="vms-cursor-ripple"></span><svg width="20" height="20" viewBox="0 0 24 24" fill="#14181f" stroke="#ffffff" stroke-width="1.6"><path d="M5 3l14 9.5-6.2 1.2L9.2 20 5 3z"/></svg></div>
               </div>
+                <button type="button" class="vms-cascade-replay" id="d1-replay-btn" style="margin-top:16px;">↻ Replay flow</button>
             </article>
           </div>
         </section>
@@ -10225,7 +10238,7 @@
               </div>
 
               <div>
-                <span class="vms-decision-num">Visitor → Gate Entry</span>
+                <span class="vms-decision-num">Visitor &gt; Gate Entry</span>
                 <h3 class="vms-decision-title">Zero login on the visitor's own phone.</h3>
                 <p class="vms-decision-body">Quarterly auditors and suppliers never create an account or install an app. Everything needed before arrival lives directly inside their standard email inbox, ready to scan at Gate 01.</p>
               </div>
@@ -10242,7 +10255,7 @@
                 </div>
                 <h3>Host Invitation</h3>
                 <p>Employees invite visitors and select room, NDA, and safety rules. Space Ops clearance triggers the email pass shown on the right.</p>
-                <div class="vms-sys-trio-route">Host invite → Space Ops → Email QR pass → Gate 01</div>
+                <div class="vms-sys-trio-route">Host invite &gt; Space Ops &gt; Email QR pass &gt; Gate 01</div>
               </article>
 
               <article class="vms-sys-trio-card">
@@ -10252,7 +10265,7 @@
                 </div>
                 <h3>Unscheduled Gate Walk-In</h3>
                 <p>For couriers and urgent contractors, guards log host, photo ID, and equipment directly at Gate 01 into the same live muster roll.</p>
-                <div class="vms-sys-trio-route">Gate walk-in → Photo ID &amp; items → Live muster → Exit</div>
+                <div class="vms-sys-trio-route">Gate walk-in &gt; Photo ID &amp; items &gt; Live muster &gt; Exit</div>
               </article>
             </div>
 
@@ -10452,7 +10465,7 @@
           <div class="vms-decisions-stack">
             <article class="vms-decision-card">
               <div>
-                <span class="vms-decision-num">Shift A → Shift B</span>
+                <span class="vms-decision-num">Shift A &gt; Shift B</span>
                 <h3 class="vms-decision-title">One record, across two shifts.</h3>
                 <p class="vms-decision-body">By linking equipment to the visit rather than a guard&rsquo;s entry register, the incoming guard can reconcile every item without relying on verbal handovers.<br><br>During walkthroughs, I identified another gap: a green checkout confirmation concealed equipment exceptions. Introducing an amber warning made retained equipment immediately distinguishable from a fully reconciled exit.</p>
               </div>

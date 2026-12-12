@@ -1227,6 +1227,10 @@
     .vms-b-tablet-screen { border-radius: 9px; }
     .vms-b-iphone { padding: 3px; border-radius: 30px; box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.14), 0 0 0 1px #c4bfb5, 0 18px 36px -10px rgba(0, 0, 0, 0.4); }
     .vms-b-iphone-screen { border-radius: 27px; }
+  
+    /* Project cards: text first, image below, one column */
+    .work-card .work-caption { order: -1; display: flex !important; flex-direction: column !important; grid-template-columns: none !important; gap: 12px !important; margin: 0 0 24px !important; padding-top: 0 !important; }
+    .work-card .work-summary-group { max-width: none !important; }
   </style>
   <link rel="stylesheet" href="design-system/screen-lock.css">
   <script src="design-system/screen-lock.js" defer></script>
@@ -1294,7 +1298,6 @@
       <header class="work-header">
         <div class="work-header-left">
           <h2 class="work-title">Selected work</h2>
-          <p class="work-intro">Exploring how design can bring clarity to complex systems, everyday interactions and real-world workflows.</p>
         </div>
 
       </header>
