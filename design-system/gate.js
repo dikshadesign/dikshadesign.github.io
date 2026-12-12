@@ -30,7 +30,7 @@
         '<p class="site-gate-sub">Enter password to view</p>' +
         '<form id="site-gate-form" class="site-gate-form" autocomplete="off">' +
           '<input type="password" id="site-gate-input" class="site-gate-input" placeholder="Password" autofocus autocomplete="off" />' +
-          '<button type="submit" id="site-gate-btn" class="site-gate-btn">Enter →</button>' +
+          '<button type="submit" id="site-gate-btn" class="site-gate-btn">Enter</button>' +
           '<div id="site-gate-error" class="site-gate-error" style="display:none;">Incorrect password</div>' +
         '</form>' +
       '</div>';

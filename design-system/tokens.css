@@ -167,9 +167,9 @@
   --section-intro-y: clamp(44px, 5.5vw, 72px);
 
   /* Layout Widths - STRICT 1200px MAX-WIDTH */
-  --container-max: 1200px;
-  --container-wide: 1200px;
-  --container-narrow: 840px;
+  --container-max: 800px;
+  --container-wide: 800px;
+  --container-narrow: 800px;
   --container-padding: clamp(18px, 5vw, 48px);
 
   /* ==========================================================================

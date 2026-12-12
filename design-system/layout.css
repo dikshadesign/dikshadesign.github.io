@@ -440,3 +440,39 @@ html {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   LINEAR STORYTELLING: one column, no text beside text (tabfolio-style).
+   !important beats the per-page inline overrides.
+   ========================================================================== */
+.section-title, .intro-grid, .impact-layout, .architecture-layout,
+.split, .split-golden, .split-golden-reverse, .split-sidebar-left,
+.split-sidebar-right, .split-one-third, .split-two-thirds,
+.cs-split-grid, .decisions-split, .decisions-split-grid, .metrology-split-grid,
+.rbac-intro-split, .nx-outcome-split, .vms-s4-split, .vms-hero-duo,
+.impact-duo-wrapper, .intro-dual-text, .deepdive-header-row, .m-brief {
+  grid-template-columns: 1fr !important;
+  grid-template-areas: none !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+}
+.grid-12 > [class*="col-"] { grid-column: span 12 / span 12 !important; }
+
+/* ==========================================================================
+   PROPORTIONAL 800px STORY: the column is 2/3 of the old 1200px, so scale what
+   was sized for 1200px by the same ratio instead of letting it overflow or cramp.
+   ========================================================================== */
+.wrap {
+  --font-size-display: clamp(34px, 4vw, 48px);
+  --font-size-h1: clamp(28px, 3vw, 40px);
+  --font-size-h2: clamp(22px, 2.3vw, 30px);
+  --font-size-h3: clamp(17px, 1.6vw, 20px);
+  --section-space-y: clamp(48px, 5vw, 72px);
+}
+/* iframes excluded: mockups render at a desktop width (data-vw) then scale down via JS */
+.wrap :is(img, video, canvas, picture, svg:not([width])) { max-width: 100%; }
+.wrap :is(img, video) { height: auto; }
+.wrap .cols-6, .wrap .cols-5 { grid-template-columns: repeat(3, 1fr); }
+.wrap .cols-4, .wrap .grid-4 { grid-template-columns: repeat(2, 1fr); }
+.wrap .hero-compact-h1 { font-size: clamp(30px, 3.4vw, 40px) !important; }
+.wrap .spec-meta-strip { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }

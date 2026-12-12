@@ -9112,7 +9112,7 @@
           '<div class="row-right"><span class="row-time">' + x.time + '</span>' + statusTag(x.stage === 'approved' ? 'green' : x.stage === 'declined' ? 'red' : 'orange', requestLabels[x.stage]) + '</div></button>').join('') || '<p class="request-note">No inbound requests for this facility.</p>') +
         '</div></div>' +
         '<aside class="split-col-right">' +
-        '<button type="button" class="pill-btn mobile-back-btn" onclick="closeTabletDetail()">← Back to requests</button>' +
+        '<button type="button" class="pill-btn mobile-back-btn" onclick="closeTabletDetail()">Back to requests</button>' +
         (r ? '<div class="record-top"><span class="cap">Request details</span><span class="status-chip ' + (r.stage === 'approved' ? 'st-2' : r.stage === 'declined' ? 'st-declined' : 'st-0') + '"><i class="dot ' + (r.stage === 'approved' ? 'green' : r.stage === 'declined' ? 'red' : 'orange') + '"></i>' + esc(requestLabels[r.stage]) + '</span></div>' +
           '<div class="profile"><div class="initials">' + esc(initials(r)) + '</div><div><h2>' + esc(r.name) + '</h2><p>' + esc(r.org) + ' · ' + esc(r.contact) + '</p></div></div>' +
           '<div class="crm-kv-list">' +
@@ -9563,7 +9563,7 @@
         '<div class="row-right"><span class="row-time">' + v.time + '</span>' + statusDot(v) + '</div>' +
         '</button>'
       ).join('') || '<div class="setup-box empty-state"><p class="request-note u-mt-0 u-mb-3">No matching visits for this date or filter.</p><button type="button" class="pill-btn dark" onclick="query=\'\';chooseFilter(0)">Show all visits</button></div>';
-      $('#record').innerHTML = list.length ? ('<button type="button" class="pill-btn mobile-back-btn" onclick="closeTabletDetail()">← Back to visitors</button>' + record(get(selected))) : '<p class="request-note">Select a visitor to view details.</p>';
+      $('#record').innerHTML = list.length ? ('<button type="button" class="pill-btn mobile-back-btn" onclick="closeTabletDetail()">Back to visitors</button>' + record(get(selected))) : '<p class="request-note">Select a visitor to view details.</p>';
     }
 
     function visitTimeline(v) {
@@ -9729,7 +9729,7 @@
           '<div class="row-right">' + statusDot(x) + '</div></button>').join('') || '<p class="request-note u-p-4">No ' + opsTabFilter + ' room bookings.</p>') +
         '</div></div>' +
         '<aside class="split-col-right">' +
-        '<button type="button" class="pill-btn mobile-back-btn" onclick="closeTabletDetail()">← Back to requests</button>' +
+        '<button type="button" class="pill-btn mobile-back-btn" onclick="closeTabletDetail()">Back to requests</button>' +
         (v ? '<div class="record-top"><span class="cap">Room booking</span>' + status(v) + '</div>' +
           '<div class="ops-decision">' +
           '<h2 class="ops-decision-room">' + esc(v.zone) + '</h2>' +
@@ -10277,7 +10277,7 @@
         '</div>' +
         '<div class="sheet-split has-tablet-nav ' + (tabletDetailOpen ? 'is-detail-open' : '') + '">' +
         '<div class="split-col-left">' + leftHtml + '</div>' +
-        '<aside class="split-col-right"><button type="button" class="pill-btn mobile-back-btn" onclick="closeTabletDetail()">← Back to list</button>' + rightHtml + '</aside>' +
+        '<aside class="split-col-right"><button type="button" class="pill-btn mobile-back-btn" onclick="closeTabletDetail()">Back to list</button>' + rightHtml + '</aside>' +
         '</div></section></div>';
     }
 
@@ -10356,7 +10356,7 @@
         '</div></div>' +
         tableHtml +
         '<div class="action-stack">' +
-        '<button type="button" class="pill-btn dark full" onclick="downloadMusterCsv(' + Boolean(scopeAll) + ')">Download muster CSV (' + rowsList.length + ') ↓</button>' +
+        '<button type="button" class="pill-btn dark full" onclick="downloadMusterCsv(' + Boolean(scopeAll) + ')">Download muster CSV (' + rowsList.length + ')</button>' +
         '<button type="button" class="pill-btn full" onclick="modal.close()">Close</button>' +
         '</div>');
     }
@@ -10429,7 +10429,7 @@
       return '<div class="app-window">' + rail('gate') + '<section class="workspace-sheet">' +
         '<header class="sheet-header">' +
         '<div class="sheet-title-wrap">' +
-        (loginRole === 'admin' ? '<button type="button" class="pill-btn sm" onclick="chooseFilter(0)">← Register</button>' : '') +
+        (loginRole === 'admin' ? '<button type="button" class="pill-btn sm" onclick="chooseFilter(0)">Register</button>' : '') +
         '<h1 class="sheet-title">Gate Console</h1>' +
         '<span class="sheet-tenant-tag">' + esc(activePlant ? activePlant.name : t.company) + '</span>' +
         '<select class="select-pill sm" aria-label="Active gate" onchange="gateGateFilter=this.value;tabletDetailOpen=false;render()">' +
@@ -10467,7 +10467,7 @@
           '</div>') +
         '</div></div>' +
         '<aside class="split-col-right gate-record">' +
-        '<button type="button" class="pill-btn mobile-back-btn" onclick="closeTabletDetail()">← Back to ' + esc(gateFilter.toLowerCase()) + '</button>' +
+        '<button type="button" class="pill-btn mobile-back-btn" onclick="closeTabletDetail()">Back to ' + esc(gateFilter.toLowerCase()) + '</button>' +
         (v ? '<div class="record-top"><span class="cap">Gate action</span>' + status(v) + '</div>' +
           '<div class="profile"><div class="initials">' + esc(initials(v)) + '</div><div><h2>' + esc(v.name) + '</h2><p>' + esc(v.org) + ' · ' + esc(v.zone) + '</p></div></div>' +
           (isOverstay(v)
@@ -11218,7 +11218,7 @@
         if (split) split.classList.add('is-detail-open');
         const rec = $('.gate-record');
         if (rec) {
-          rec.innerHTML = '<button type="button" class="pill-btn mobile-back-btn" onclick="closeTabletDetail()">← Back to queue</button>' +
+          rec.innerHTML = '<button type="button" class="pill-btn mobile-back-btn" onclick="closeTabletDetail()">Back to queue</button>' +
             '<div class="record-top"><span class="cap">Matching visitors</span><span class="id-badge">' + matches.length + ' found</span></div>' +
             '<p class="request-note u-mt-2 u-mb-0">Select the visitor matching "' + esc(raw) + '" to verify their pass:</p>' +
             '<div class="lookup-matches">' +
@@ -11254,9 +11254,9 @@
             ? 'Ask the room approver to approve <strong>' + esc(v.zone) + '</strong> before granting entry.'
             : 'Ask the visitor to confirm their name or gate reference with their host.';
         const switchBtn = isWrongGate
-          ? '<button type="button" class="pill-btn dark u-self-start u-mt-1" onclick="gateGateFilter=\'' + esc(gateLabelFor(v)) + '\';selected=\'' + v.id + '\';render()">Switch console to ' + esc(gateLabelFor(v)) + ' ↗</button>'
+          ? '<button type="button" class="pill-btn dark u-self-start u-mt-1" onclick="gateGateFilter=\'' + esc(gateLabelFor(v)) + '\';selected=\'' + v.id + '\';render()">Switch console to ' + esc(gateLabelFor(v)) + '</button>'
           : '';
-        if (rec) rec.innerHTML = '<button type="button" class="pill-btn mobile-back-btn" onclick="closeTabletDetail()">← Back to queue</button>' +
+        if (rec) rec.innerHTML = '<button type="button" class="pill-btn mobile-back-btn" onclick="closeTabletDetail()">Back to queue</button>' +
           '<div class="gate-recovery-card ' + (isPendingOps ? 'is-warn' : '') + '">' +
           '<h3 class="gate-recovery-title">' + (isWrongGate ? 'Wrong gate · Entry blocked' : isPendingOps ? 'Waiting for room approval' : 'Pass could not be verified') + '</h3>' +
           '<p class="gate-recovery-body">' + esc(error) + '</p>' +

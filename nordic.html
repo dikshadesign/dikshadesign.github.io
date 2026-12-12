@@ -48,7 +48,7 @@
       align-items: center !important;
       justify-content: space-between !important;
       gap: 32px !important;
-      width: calc(100vw - clamp(32px, 6vw, 120px)) !important;
+      width: min(800px, calc(100vw - clamp(32px, 6vw, 120px))) !important;
       max-width: none !important;
       margin: 0 auto !important;
       height: 100%;
@@ -407,13 +407,13 @@
        ========================================================================== */
     /* Responsive fluid container override for Nordic ONE (no 1200px cap) */
     .wrap {
-      width: calc(100vw - clamp(32px, 6vw, 120px)) !important;
+      width: min(800px, calc(100vw - clamp(32px, 6vw, 120px))) !important;
       max-width: none !important;
     }
 
     .hero-drawer-stage {
       position: relative;
-      width: calc(100vw - clamp(32px, 6vw, 120px));
+      width: min(800px, calc(100vw - clamp(32px, 6vw, 120px)));
       margin: 0 auto;
     }
 
@@ -5918,11 +5918,13 @@
 
     #challenge.rbac-full-drawer {
       position: relative;
-      width: 100% !important;
-      max-width: none !important;
+      width: min(800px, calc(100vw - clamp(32px, 6vw, 120px))) !important;
+      max-width: 800px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
       background-color: #ffffff !important;
       color: #0a0a0a !important;
-      padding: 96px clamp(20px, 5vw, 80px) !important;
+      padding: 96px 0 !important;
       margin-top: 0;
       border-top: 1px solid #e2e4e8 !important;
     }
@@ -6063,7 +6065,7 @@
     }
 
     #challenge.rbac-full-drawer {
-      padding: 56px clamp(20px, 5vw, 80px) !important;
+      padding: 56px 0 !important;
     }
 
     .sec-label {
@@ -6124,7 +6126,7 @@
         padding-bottom: 40px !important;
       }
       #challenge.rbac-full-drawer {
-        padding: 40px 20px !important;
+        padding: 40px 0 !important;
       }
     }
 
@@ -7807,6 +7809,56 @@
     }
   </style>
   <link rel="stylesheet" href="design-system/journey-nav-editorial.css">
+  <style>
+    /* Side nav: chapter nav moves into the left gutter outside the 800px story, within 1200px.
+       Below 1081px the editorial top bar stays. */
+    @media (min-width: 1081px) {
+      html body.soft-ui #top-nav.journey-top-bar {
+        position: fixed !important;
+        top: 120px !important;
+        left: max(24px, calc(50vw - 600px)) !important;
+        width: calc((min(1200px, 100vw - 48px) - 800px) / 2 - 24px) !important;
+        height: auto !important;
+        border: 0 !important;
+        background: transparent !important;
+        z-index: 50;
+        display: block !important;
+      }
+      html body.soft-ui #top-nav .journey-top-inner {
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 20px !important;
+      }
+      html body.soft-ui #top-nav.journey-top-bar,
+      html body.soft-ui #top-nav .journey-track-wrapper,
+      html body.soft-ui #top-nav .journey-track { overflow: visible !important; height: auto !important; max-height: none !important; }
+      html body.soft-ui #top-nav .journey-track-wrapper { width: 100% !important; }
+      html body.soft-ui #top-nav .journey-track {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        min-width: 0 !important;
+        gap: 2px !important;
+      }
+      html body.soft-ui #top-nav .journey-growing-pill,
+      html body.soft-ui #top-nav .nav-connector { display: none !important; }
+      html body.soft-ui #top-nav .journey-pill {
+        display: block !important;
+        text-align: left !important;
+        white-space: normal !important;
+        padding: 8px 0 8px 14px !important;
+        height: auto !important;
+      }
+      html body.soft-ui #top-nav .journey-pill::after {
+        left: 0 !important; right: auto !important; top: 6px !important; bottom: 6px !important;
+        width: 2px !important; height: auto !important;
+        transform: scaleY(0) !important;
+      }
+      html body.soft-ui #top-nav .journey-pill.active::after { transform: scaleY(1) !important; }
+    }
+  </style>
   <link rel="stylesheet" href="design-system/screen-lock.css">
   <script src="design-system/screen-lock.js" defer></script>
   <!-- Phone-only short version of the case study (see design-system/case-brief.*) -->
@@ -8023,7 +8075,7 @@
 
             <div class="impact-metrics-row" aria-label="Key outcome metrics">
               <div class="impact-stat">
-                <span class="impact-stat-num"><span class="stat-muted">3.5+ hrs</span> <span class="accent-signal">→ 30–40 min</span></span>
+                <span class="impact-stat-num"><span class="stat-muted">3.5+ hrs</span> <span class="accent-signal">30–40 min</span></span>
                 <span class="impact-stat-label">End-to-end part onboarding and calibration</span>
               </div>
               <div class="impact-stat">
@@ -8379,7 +8431,7 @@
               <button type="button" class="ia-step-card is-cobalt" data-group="partsetup metrology"
                 data-hover-focus="metrology" data-jump="metrology"
                 data-note="<strong>Step 03 · Files &amp; Standards → Metrology:</strong> Uploads 2D PDF drawings, 3D .STEP CAD models, and ISO standards that directly define what tolerances Metrology must verify.">
-                <div class="ia-step-card-top"><span>Step 03</span><span class="ia-mini-pill cobalt">→ Metrology</span>
+                <div class="ia-step-card-top"><span>Step 03</span><span class="ia-mini-pill cobalt">Metrology</span>
                 </div>
                 <strong>Files &amp; Standards</strong>
                 <span>2D/3D CAD &amp; ISO</span>
@@ -8425,7 +8477,7 @@
               <button type="button" class="ia-step-card is-emerald" data-group="partsetup visual"
                 data-hover-focus="visual" data-jump="visual"
                 data-note="<strong>Step 07 · Golden Images (Gate ≥3) → Visual AI:</strong> Blocks approval until ≥3 good captures exist, defining the 'OK' baseline that Model Trainer pairs with defects to classify OK vs. NG.">
-                <div class="ia-step-card-top"><span>Step 07 · ≥3</span><span class="ia-mini-pill emerald">→ Visual
+                <div class="ia-step-card-top"><span>Step 07 · ≥3</span><span class="ia-mini-pill emerald">Visual
                     AI</span></div>
                 <strong>Golden Images</strong>
                 <span>OK baseline</span>
@@ -8764,7 +8816,6 @@
                 <h3 class="rbac-dark-title">Clarity during live production.</h3>
                 <p class="rbac-dark-desc">Live station feeds, prominent inspection states and direct OK/NG review keep attention on production rather than configuration.</p>
               </div>
-              <span class="rbac-dark-arrow" aria-hidden="true">→</span>
             </div>
           </button>
       </div>
@@ -8785,7 +8836,6 @@
                 <h3 class="rbac-dark-title">Precision and technical control.</h3>
                 <p class="rbac-dark-desc">Contextual measurement tools and calibration guidance support precise dimensional validation.</p>
               </div>
-              <span class="rbac-dark-arrow" aria-hidden="true">→</span>
             </div>
           </button>
 
@@ -8802,7 +8852,6 @@
                 <h3 class="rbac-dark-title">Visibility without complexity.</h3>
                 <p class="rbac-dark-desc">Quality trends, inspection evidence and process capability support oversight and investigation.</p>
               </div>
-              <span class="rbac-dark-arrow" aria-hidden="true">→</span>
             </div>
           </button>
 
@@ -8822,7 +8871,6 @@
                 <h3 class="rbac-dark-title">Configure the machine once.</h3>
                 <p class="rbac-dark-desc">A dedicated commissioning workflow separates station, camera and lighting configuration from recurring part setup.</p>
               </div>
-              <span class="rbac-dark-arrow" aria-hidden="true">→</span>
             </div>
           </button>
 
@@ -8838,7 +8886,6 @@
                 <h3 class="rbac-dark-title">Build confidence before deployment.</h3>
                 <p class="rbac-dark-desc">Side-by-side image comparisons, defect annotations and model predictions support validation before live inspection.</p>
               </div>
-              <span class="rbac-dark-arrow" aria-hidden="true">→</span>
             </div>
           </button>
         </div>
@@ -8881,7 +8928,7 @@
                 <button type="button" class="rbac-lightbox-close" id="rbac-lightbox-prev" aria-label="Previous screen">←
                   Prev</button>
                 <button type="button" class="rbac-lightbox-close" id="rbac-lightbox-next" aria-label="Next screen">Next
-                  →</button>
+                 </button>
                 <button type="button" class="rbac-lightbox-close" id="rbac-lightbox-close"
                   aria-label="Close screen preview">Close ×</button>
               </div>
@@ -8955,8 +9002,8 @@
               </div>
               <div class="flow-step-body" style="padding-top: 0; flex: 0;">
                 <div class="flow-branch-rules">
-                  <div class="flow-branch-pass"><strong>If Pass →</strong> Release to ERP Dispatch</div>
-                  <div class="flow-branch-fail"><strong>If Defect →</strong> Route to EQMS Audit (Step 04)</div>
+                  <div class="flow-branch-pass"><strong>If Pass</strong> Release to ERP Dispatch</div>
+                  <div class="flow-branch-fail"><strong>If Defect</strong> Route to EQMS Audit (Step 04)</div>
                 </div>
               </div>
             </article>
@@ -9149,9 +9196,9 @@
         </div>
 
         <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px; font-size: 15px; font-weight: 500;">
-          <a href="mailto:dikshashinde1104@gmail.com" class="footer-cta-primary">dikshashinde1104@gmail.com ↗</a>
-          <a href="index.html" style="color: #525866; text-decoration: none;">Back to homepage ↗</a>
-          <a href="#hero-heading" style="color: #525866; text-decoration: none;">Back to top ↑</a>
+          <a href="mailto:dikshashinde1104@gmail.com" class="footer-cta-primary">dikshashinde1104@gmail.com</a>
+          <a href="index.html" style="color: #525866; text-decoration: none;">Back to homepage</a>
+          <a href="#hero-heading" style="color: #525866; text-decoration: none;">Back to top</a>
         </div>
       </div>
     </footer>

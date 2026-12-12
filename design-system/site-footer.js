@@ -17,7 +17,7 @@
           '<p class="sf-note">I’m interested in opportunities to design meaningful interactions, solve complex problems and build experiences that work in the real world.</p>' +
         '</div>' +
         '<div class="sf-actions">' +
-          '<a class="sf-email" href="mailto:' + EMAIL + '">' + EMAIL + ' <span aria-hidden="true">↗</span></a>' +
+          '<a class="sf-email" href="mailto:' + EMAIL + '">' + EMAIL + '</a>' +
           '<button type="button" class="sf-copy-btn" data-email="' + EMAIL + '">Copy email</button>' +
         '</div>' +
       '</div>' +
@@ -26,9 +26,9 @@
         '<nav class="sf-links" aria-label="Footer">' +
           '<a href="index.html#work">Work</a>' +
           '<a href="about.html">About</a>' +
-          '<a href="assets/Diksha-Shinde-CV.pdf" target="_blank" rel="noopener">Résumé ↗</a>' +
+          '<a href="assets/Diksha-Shinde-CV.pdf" target="_blank" rel="noopener">Résumé</a>' +
           // TODO: add LinkedIn once the profile URL is ready
-          '<a href="#" class="sf-top-link">Back to top ↑</a>' +
+          '<a href="#" class="sf-top-link">Back to top</a>' +
         '</nav>' +
       '</div>' +
     '</div>';
