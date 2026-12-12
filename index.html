@@ -1261,6 +1261,9 @@
       .work-card .work-cta { display: inline-flex; align-items: center; gap: 4px; }
     .work-cta-icon { transition: transform 0.2s var(--ease-out); }
     .work-card:hover .work-cta-icon { transform: translateX(3px); }
+      /* Nav: name left; Work, About and Resume grouped on the right */
+    .home-nav-inner { grid-template-columns: 1fr auto auto !important; gap: 28px !important; }
+    .home-nav-links { justify-self: end !important; }
   </style>
   <link rel="stylesheet" href="design-system/screen-lock.css">
   <script src="design-system/screen-lock.js" defer></script>
@@ -1279,10 +1282,9 @@
       </a>
       <nav class="home-nav-links" aria-label="Primary navigation">
         <a href="#work">Work</a>
-        <a href="about.html">About</a>
-        <a href="assets/Diksha-Shinde-CV.pdf" target="_blank" rel="noopener">Resume</a>
+        <a href="/about">About</a>
       </nav>
-      <a href="mailto:dikshashinde1104@gmail.com" class="home-nav-cta">Get in touch</a>
+      <a href="assets/Diksha-Shinde-CV.pdf" target="_blank" rel="noopener" class="home-nav-cta">Resume</a>
     </div>
   </header>
 
@@ -1301,7 +1303,7 @@
             <a href="#work" class="hero-primary-link">
               <span>Explore my work</span>
             </a>
-            <a href="about.html" class="hero-secondary-note">More about me</a>
+            <a href="/about" class="hero-secondary-note">More about me</a>
           </div>
         </div>
 
@@ -1332,7 +1334,7 @@
 
         <!-- 01 · Nordic ONE (Full-Width Horizontal Banner) -->
         <article class="work-item work-item--wide" data-cat="software" data-layout="wide">
-          <a href="nordic.html" class="work-card" aria-labelledby="nordic-title">
+          <a href="/one" class="work-card" aria-labelledby="nordic-title">
             <div class="work-media work-media--wide">
               <img src="assets/projects/nordic/nordic-one-banner.png" alt="Nordic ONE industrial computer vision ecosystem banner" loading="eager" decoding="async">
             </div>
@@ -1352,7 +1354,7 @@
 
         <!-- 02 · Nordic Visitor (Full-Width Horizontal Live Multi-Screen Studio Banner) -->
         <article class="work-item work-item--wide" data-cat="software" data-layout="wide">
-          <a href="vms.html" class="work-card" aria-labelledby="vms-title">
+          <a href="/vms" class="work-card" aria-labelledby="vms-title">
             <div class="work-media work-media--vms-bento" role="img" aria-label="Nordic Visitor multi-screen studio banner showing Employee Host scheduling, Gate Security Console, iPhone Visitor QR Pass, and Room Ops">
               <div class="vms-banner-grid">
                 <!-- Left Stack: Employee Host + Gate Console Tablet -->
@@ -1685,7 +1687,7 @@
       }
 
       // 8. Global Keyboard Navigation (1-6 match visible project order)
-      var projectUrls = ['nordic.html', 'vms.html', 'aera.html', 'glide.html', 'nordicos.html', 'extra-work.html'];
+      var projectUrls = ['/one', '/vms', '/aera', '/glide', '/nordicos', '/extra-work'];
       window.addEventListener('keydown', function (e) {
         if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
         if (modal && modal.classList.contains('is-open')) {

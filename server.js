@@ -13,7 +13,7 @@ app.use((req, res, next) => {
 
 // Launch directly into vms.html on root while keeping /index.html accessible
 app.get('/', (req, res) => {
-  res.redirect('/vms.html');
+  res.sendFile(path.join(PUBLIC_DIR, 'index.html'));
 });
 
 // Serve static portfolio files and assets
@@ -21,6 +21,7 @@ app.use(
   express.static(PUBLIC_DIR, {
     dotfiles: 'deny',
     index: 'index.html',
+    extensions: ['html'],
   })
 );
 
@@ -31,8 +32,8 @@ app.use((req, res) => {
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`=======================================================`);
   console.log(`PORTFOLIO SERVER ACTIVE on http://0.0.0.0:${PORT}/`);
-  console.log(`  VMS Case Study:       http://localhost:${PORT}/vms.html`);
-  console.log(`  Portfolio Home:       http://localhost:${PORT}/index.html`);
+  console.log(`  VMS Case Study:       http://localhost:${PORT}/vms`);
+  console.log(`  Portfolio Home:       http://localhost:${PORT}/`);
   console.log(`  AERA Case Study:      http://localhost:${PORT}/aera.html`);
   console.log(`  GLIDE Case Study:     http://localhost:${PORT}/glide.html`);
   console.log(`  Nordic ONE Case Study: http://localhost:${PORT}/nordic.html`);

@@ -24,8 +24,8 @@
       '<div class="sf-bottom">' +
         '<span>© ' + YEAR + ' Diksha Shinde · Product Designer · Designed &amp; built by me.</span>' +
         '<nav class="sf-links" aria-label="Footer">' +
-          '<a href="index.html#work">Work</a>' +
-          '<a href="about.html">About</a>' +
+          '<a href="/#work">Work</a>' +
+          '<a href="/about">About</a>' +
           '<a href="assets/Diksha-Shinde-CV.pdf" target="_blank" rel="noopener">Résumé</a>' +
           // TODO: add LinkedIn once the profile URL is ready
           '<a href="#" class="sf-top-link">Back to top</a>' +
