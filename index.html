@@ -3,8 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Diksha Shinde · Product &amp; Industrial Designer</title>
-  <meta name="description" content="Diksha Shinde designs guided workflows for complex industrial software, physical products, and mobility.">
+  <title>Diksha Shinde, product designer</title>
+  <meta name="description" content="Diksha Shinde designs and builds software that makes complex factory workflows easier to navigate.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Diksha Shinde, product designer">
+  <meta property="og:description" content="Diksha Shinde designs and builds software that makes complex factory workflows easier to navigate.">
+  <meta property="og:url" content="https://dikshadesign.github.io/">
+  <meta property="og:image" content="https://dikshadesign.github.io/assets/projects/nordic/nordic-one-banner.png">
+  <meta name="twitter:card" content="summary_large_image">
 
 
   <!-- Shared Portfolio Typography -->
@@ -1246,7 +1252,7 @@
     .hero-creds { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
     .hero-creds li { font-size: 0.85rem; color: var(--ink-secondary); padding: 6px 14px; border-radius: 999px; background: var(--surface); }
       /* "Selected work" as a small label */
-    .work-title { font-size: 0.75rem !important; font-weight: 500 !important; letter-spacing: 0.08em !important; text-transform: uppercase; color: var(--ink-muted) !important; line-height: 1.4 !important; }
+    .work-title { font-size: 1rem !important; font-weight: 500 !important; letter-spacing: -0.005em !important; text-transform: none; color: var(--ink-muted) !important; line-height: 1.4 !important; }
     .work-header { margin-bottom: 32px !important; }
         /* Card hover: soft grey pane behind image + text, small dot before the title.
        Negative margin = padding so content stays on the 800px column with no shift. */
@@ -1267,13 +1273,71 @@
       /* Nav: name left; Work, About and Resume grouped on the right */
     .home-nav-inner { grid-template-columns: 1fr auto auto !important; gap: 28px !important; }
     .home-nav-links { justify-self: end !important; }
-  </style>
+  
+    /* Editorial asymmetric hero */
+    @media (min-width: 900px) {
+      .hero-shell { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr) !important; align-items: center !important; max-width: 1040px !important; }
+    }
+    .hero-visual-x { display: block; position: relative; border-radius: 16px; overflow: hidden; background: #a9a8a3; aspect-ratio: 4 / 5; text-decoration: none; }
+    .hero-visual-x img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; display: block; transition: transform .6s var(--ease-out); }
+    .hero-visual-x:hover img { transform: scale(1.02); }
+    .hero-visual-x:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+    .hero-visual-cap { position: absolute; left: 12px; bottom: 12px; font-size: 0.8rem; font-weight: 500; color: #202124; background: rgba(255,255,255,.88); padding: 6px 10px; border-radius: 8px; }
+    @media (max-width: 899px) { .hero-visual-x { aspect-ratio: 16 / 10; } }
+    @media (prefers-reduced-motion: reduce) { .hero-visual-x img { transition: none; } }
+    /* One Resume style: nav matches footer secondary button */
+    .home-nav-cta { background: var(--surface) !important; color: var(--ink) !important; }
+    .home-nav-cta:hover { background: #e8e8ed !important; }
+
+    /* Hero inspection line drawing */
+    .hero-visual-x { margin: 0; background: #f5f5f7; display: grid; place-items: center; }
+    .hero-visual-x:hover img { transform: none; }
+    .insp { width: 88%; height: auto; overflow: visible; }
+    .insp .ln { fill: none; stroke: #202124; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .insp .fl { fill: rgba(132,152,182,.18); }
+    .insp .thin { stroke-width: 1; }
+    .insp .dotf { fill: #FF5A1F; stroke: none; }
+    .insp .cone { stroke: #9aa3af; stroke-width: 1; stroke-dasharray: 3 5; }
+    .insp .dims .dl { fill: none; stroke: #FF5A1F; stroke-width: 1.25; }
+    .insp text { font: 500 13px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #c2410c; font-variant-numeric: tabular-nums slashed-zero; }
+    .insp .ok rect { fill: #fff; stroke: #202124; stroke-width: 1.25; }
+    .insp .ok .okc { fill: none; stroke: #202124; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+    .insp .ok text { fill: #202124; font-family: inherit; font-size: 14px; }
+    .insp .scan { stroke: #FF5A1F; stroke-width: 2; stroke-linecap: round; }
+    .insp .part { animation: inspPart 7s cubic-bezier(.4,0,.2,1) infinite; }
+    .insp .dims { animation: inspDims 7s ease infinite; }
+    .insp .ok { animation: inspOk 7s cubic-bezier(.2,.8,.2,1) infinite; transform-origin: 200px 429px; }
+    .insp .scan { animation: inspScan 7s cubic-bezier(.4,0,.2,1) infinite; }
+    @keyframes inspPart { 0% { transform: translateX(-260px); opacity: 0; } 14%, 84% { transform: none; opacity: 1; } 100% { transform: translateX(260px); opacity: 0; } }
+    @keyframes inspScan { 0%, 20% { transform: none; opacity: 0; } 22% { opacity: 1; } 44% { transform: translateX(180px); opacity: 1; } 47%, 100% { transform: translateX(180px); opacity: 0; } }
+    @keyframes inspDims { 0%, 36% { opacity: 0; } 46%, 100% { opacity: 1; } }
+    @keyframes inspOk { 0%, 52% { opacity: 0; transform: translateY(6px); } 58%, 100% { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .insp .part, .insp .dims, .insp .ok { animation: none; } .insp .scan { display: none; } }
+
+    /* Short preloader */
+    .pl { position: fixed; inset: 0; z-index: 9999; background: #fff; display: grid; place-items: center; transition: opacity .3s ease, visibility .3s; }
+    .pl.is-done { opacity: 0; visibility: hidden; }
+    .pl-in { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .pl-name { font-size: 1rem; font-weight: 500; color: #202124; letter-spacing: -0.01em; }
+    .pl-bar { width: 120px; height: 2px; background: #eceef1; border-radius: 1px; overflow: hidden; }
+    .pl-bar i { display: block; height: 100%; width: 100%; background: #FF5A1F; transform-origin: left; animation: plFill .7s cubic-bezier(.4,0,.2,1) both; }
+    @keyframes plFill { from { transform: scaleX(0); } }
+</style>
   <style id="weight-cap">/* Site rule: no font weight above 500 */ :where(b,strong,h1,h2,h3,h4,h5,h6,th,dt,legend,optgroup){font-weight:500}</style>
 </head>
 
 <body class="home-body">
-  <div class="scroll-progress-bar" id="home-scroll-progress" aria-hidden="true"></div>
-
+<script>
+  (function(){
+    if (sessionStorage.getItem('pl-seen') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    sessionStorage.setItem('pl-seen','1');
+    var el=document.createElement('div'); el.className='pl'; el.setAttribute('aria-hidden','true');
+    el.innerHTML='<div class="pl-in"><span class="pl-name">Diksha Shinde</span><span class="pl-bar"><i></i></span></div>';
+    document.body.appendChild(el);
+    setTimeout(function(){ el.classList.add('is-done'); setTimeout(function(){ el.remove(); },350); },800);
+  })();
+</script>
+  
   <!-- ========================================================================
        QUIET TOP NAVIGATION
        ======================================================================== -->
@@ -1299,11 +1363,11 @@
       <!-- Left Column: Display Statement, Credentials, Studio Contact Sheet -->
       <div class="hero-left">
         <div class="hero-copy-block">
-          <h1 class="hero-headline">Hi, I’m Diksha. <span class="hero-role">Product Designer</span></h1>
+          <h1 class="hero-headline">Hi, I’m Diksha, a product designer.</h1>
           <p class="hero-lead">I’m an Industrial Design graduate from NID, working across physical and digital products. At Nordic Design House, I design and build software that <strong>makes complex factory workflows easier to navigate.</strong></p>
           <div class="hero-actions">
             <a href="#work" class="hero-primary-link">
-              <span>Explore my work<span class="sf-arrow" aria-hidden="true"></span></span>
+              <span>Explore my work</span>
             </a>
             <a href="/about" class="hero-secondary-note">More about me</a>
           </div>
@@ -1312,15 +1376,39 @@
       </div>
 
 
-    </div>
+      <figure class="hero-visual-x" aria-label="Animated line drawing: a bolt is scanned, measured and passes inspection">
+          <svg viewBox="0 0 400 480" role="img" aria-hidden="true" class="insp">
+            <g class="ln">
+              <path d="M70 48h260M70 54h260"/><path d="M200 54v14"/>
+              <rect x="166" y="68" width="68" height="44" rx="4" class="fl"/><path d="M174 78h18"/><circle cx="222" cy="80" r="2.5" class="dotf"/>
+              <rect x="186" y="112" width="28" height="14" rx="2"/><path d="M190 126v4h20v-4"/>
+              <path class="cone" d="M200 130L104 300M200 130L296 300"/>
+              <path d="M30 366h340"/><circle cx="60" cy="378" r="9"/><circle cx="100" cy="378" r="9"/><circle cx="140" cy="378" r="9"/><circle cx="180" cy="378" r="9"/><circle cx="220" cy="378" r="9"/><circle cx="260" cy="378" r="9"/><circle cx="300" cy="378" r="9"/><circle cx="340" cy="378" r="9"/><path d="M30 390h340"/>
+            </g>
+            <g class="part">
+              <g class="ln">
+                <path d="M118 300h34v62h-34z" class="fl"/><path d="M126 300v62M144 300v62" class="thin"/>
+                <path d="M152 314h118l8 8v14l-8 8H152z" class="fl"/>
+                <g class="thin"><path d="M158 316l6 26"/><path d="M167 316l6 26"/><path d="M176 316l6 26"/><path d="M185 316l6 26"/><path d="M194 316l6 26"/><path d="M203 316l6 26"/><path d="M212 316l6 26"/><path d="M221 316l6 26"/><path d="M230 316l6 26"/><path d="M239 316l6 26"/><path d="M248 316l6 26"/><path d="M257 316l6 26"/><path d="M266 316l6 26"/></g>
+              </g>
+              <g class="dims">
+                <path class="dl" d="M118 284h160"/><path class="dl" d="M118 278v12M278 278v12"/>
+                <text x="198" y="274" text-anchor="middle">42.00 mm</text>
+                <path class="dl" d="M296 314v30"/><path class="dl" d="M290 314h12M290 344h12"/>
+                <text x="310" y="333">Ø14.02</text>
+              </g>
+              <g class="ok"><rect x="148" y="414" width="104" height="30" rx="15"/><path d="M168 429l5 5 9-10" class="okc"/><text x="214" y="434" text-anchor="middle">Pass</text></g>
+            </g>
+            <path class="scan" d="M110 292v76"/>
+          </svg>
+        </figure>
+      </div>
   </section>
 
   <!-- ========================================================================
        SELECTED WORK · STRICT MAX-2-COLUMN EDITORIAL RHYTHM
        Row 1: Full-width banner (Nordic ONE)
        Row 2: Full-width banner (Nordic Visitor)
-       Row 3: 2 squarish banners (AERA + Tata GLIDE)
-       Row 4: 2 squarish banners (Nordic OS + Extra Work & Lab)
        ======================================================================== -->
   <section class="work-section" id="work" aria-label="Selected work">
     <div class="work-shell">
@@ -1443,8 +1531,7 @@
     <div class="footer-shell">
       <div class="footer-main">
         <div class="footer-copy">
-          <span class="footer-kicker">Get in touch</span>
-          <h2 class="footer-heading">Let’s connect.</h2>
+                    <h2 class="footer-heading">Let’s connect.</h2>
           <p class="footer-note">I’m interested in opportunities to design meaningful interactions, solve complex problems and build experiences that work in the real world.</p>
         </div>
         <div class="footer-actions">
@@ -1456,7 +1543,7 @@
       </div>
 
       <div class="footer-bottom">
-        <span>Diksha Shinde · Product Designer · Designed &amp; built by me.</span>
+        <span>Designed and built by Diksha Shinde.</span>
         <div class="footer-bottom-links">
           <a href="#about" id="back-to-top-link">Back to top</a>
         </div>
@@ -1547,7 +1634,7 @@
       syncAllScreens();
 
       // 3. Staggered Scroll-Reveal Choreography
-      var revealTargets = document.querySelectorAll('.work-header, .work-item');
+      var revealTargets = [];
       revealTargets.forEach(function (el, idx) {
         el.classList.add('reveal-item');
         if (el.getAttribute('data-layout') === 'square') {
@@ -1689,7 +1776,7 @@
       }
 
       // 8. Global Keyboard Navigation (1-6 match visible project order)
-      var projectUrls = ['/one', '/vms', '/aera', '/glide', '/nordicos', '/extra-work'];
+      var projectUrls = ['/one', '/vms'];
       window.addEventListener('keydown', function (e) {
         if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
         if (modal && modal.classList.contains('is-open')) {
