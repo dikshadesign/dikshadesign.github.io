@@ -4,9 +4,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nordic ONE: Designed a Connected Industrial Software Ecosystem | Industrial IxD Case Study</title>
-  <meta name="description"
-    content="Industrial Interaction Design case study for Nordic ONE: transforming complex machine vision, production, planning, and quality engineering prototypes into clear, connected workflows.">
+  <title>Nordic ONE: Product Design | Diksha Shinde</title>
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Nordic ONE: Product Design | Diksha Shinde">
+  <meta property="og:description" content="Case study: how Diksha Shinde redesigned Nordic Vision, bringing four inspection apps into one guided interface and cutting setup from 3.5+ hours to about 35 minutes.">
+  <meta property="og:url" content="https://dikshadesign.github.io/one">
+  <meta property="og:image" content="https://dikshadesign.github.io/assets/projects/nordic/nordic-one-banner.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nordic ONE: Product Design | Diksha Shinde">
+  <meta name="twitter:description" content="Case study: how Diksha Shinde redesigned Nordic Vision, bringing four inspection apps into one guided interface and cutting setup from 3.5+ hours to about 35 minutes.">
+  <meta name="twitter:image" content="https://dikshadesign.github.io/assets/projects/nordic/nordic-one-banner.png">
+  <meta name="description" content="Case study: how Diksha Shinde redesigned Nordic Vision, bringing four inspection apps into one guided interface and cutting setup from 3.5+ hours to about 35 minutes.">
 
   <!-- Preconnect + single-source Inter (rsms.me) matching typography.css to prevent font swap -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,11 +26,7 @@
   <!-- Project Journey Navigator -->
   <script src="design-system/journey-nav.js" defer></script>
   <link rel="stylesheet" href="assets/one.css">
-  <link rel="stylesheet" href="design-system/journey-nav-editorial.css">
   
-  <!-- Phone-only short version of the case study (see design-system/case-brief.*) -->
-  <link rel="stylesheet" href="design-system/case-brief.css">
-  <script>(function(){try{if(window.matchMedia('(max-width: 760px)').matches&&sessionStorage.getItem('cs-full')!=='1')document.documentElement.classList.add('m-short')}catch(e){}})();</script>
   <link rel="stylesheet" href="design-system/site-nav.css">
   
   
@@ -41,7 +45,23 @@
 
 <body class="soft-ui">
   <a href="/" class="cs-back" aria-label="Back to homepage"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</a>
-  <nav class="cs-toc" aria-label="Contents"><div class="cs-toc-h">Contents</div><ol><li><a href="#hero-heading">Overview</a></li><li><a href="#impact">Impact</a></li><li><a href="#role">The problem</a></li><li><a href="#principles">The challenge</a></li><li><a href="#part-setup">Configuration</a></li><li><a href="#metrology-setup">Metrology</a></li><li><a href="#challenge">Responsibilities</a></li><li><a href="#outcome">Reflection</a></li></ol></nav>
+  <div class="cs-bar">
+    <a href="/" class="cs-bar-back" aria-label="Back to homepage"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</a>
+    <button type="button" class="cs-bar-toggle" aria-expanded="false" aria-controls="cs-bar-menu"><span class="cs-bar-k">Contents</span><span class="cs-bar-cur">Overview</span><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+    <nav class="cs-bar-menu" id="cs-bar-menu" aria-label="Contents" hidden><ol><li><a href="#hero-heading">Overview</a></li><li><a href="#impact">Impact</a></li><li><a href="#role">The problem</a></li><li><a href="#principles">The challenge</a></li><li><a href="#part-setup">Rethinking configuration</a></li><li><a href="#metrology-setup">Metrology</a></li><li><a href="#challenge">Role-based interfaces</a></li><li><a href="#outcome">Reflection</a></li></ol></nav>
+  </div>
+
+  <script>
+  (function(){
+    var t=document.querySelector('.cs-bar-toggle'), m=document.getElementById('cs-bar-menu'); if(!t||!m) return;
+    function set(o){ t.setAttribute('aria-expanded',o?'true':'false'); m.hidden=!o; }
+    t.addEventListener('click',function(){ set(m.hidden); });
+    m.addEventListener('click',function(e){ if(e.target.closest('a')) set(false); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!m.hidden){ set(false); t.focus(); } });
+    document.addEventListener('click',function(e){ if(!m.hidden&&!e.target.closest('.cs-bar')) set(false); });
+  })();
+  </script>
+  <nav class="cs-toc" aria-label="Contents"><div class="cs-toc-h">Contents</div><ol><li><a href="#hero-heading">Overview</a></li><li><a href="#impact">Impact</a></li><li><a href="#role">The problem</a></li><li><a href="#principles">The challenge</a></li><li><a href="#part-setup">Rethinking configuration</a></li><li><a href="#metrology-setup">Metrology</a></li><li><a href="#challenge">Role-based interfaces</a></li><li><a href="#outcome">Reflection</a></li></ol></nav>
   <script>
   (function(){
     var links=[].slice.call(document.querySelectorAll('.cs-toc a'));
@@ -51,6 +71,7 @@
       secs.forEach(function(s,i){ if(s && s.getBoundingClientRect().top<=y) cur=i; });
       if((window.innerHeight+window.scrollY)>=document.documentElement.scrollHeight-4) cur=secs.length-1;
       var dk=false; document.querySelectorAll('#metrology-setup').forEach(function(d){ var r=d.getBoundingClientRect(); if(r.top<=300 && r.bottom>=120) dk=true; }); var tc=document.querySelector('.cs-toc'); if(tc) tc.classList.toggle('on-dark',dk); var bk=document.querySelector('.cs-back'); if(bk){ var r2=null; document.querySelectorAll('#metrology-setup').forEach(function(d){ var r=d.getBoundingClientRect(); if(r.top<=66 && r.bottom>=24) r2=1; }); bk.classList.toggle('on-dark',!!r2); }
+      var cb=document.querySelector('.cs-bar-cur'); if(cb&&links[cur]) cb.textContent=links[cur].textContent; document.querySelectorAll('.cs-bar-menu a').forEach(function(m,i){ m.classList.toggle('is-on',i===cur); });
       links.forEach(function(a,i){ a.classList.toggle('is-on',i===cur); if(i===cur) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); });
     }
     window.addEventListener('scroll',update,{passive:true}); window.addEventListener('resize',update); document.addEventListener('DOMContentLoaded',update); update();
@@ -59,7 +80,7 @@
 
 
   <!-- Global Reading Progress Bar -->
-  <div class="journey-progress-bar" id="journey-progress" aria-hidden="true"></div>
+  
 
   <main id="main-content">
 
@@ -68,7 +89,6 @@
       <div class="hero-compact-content">
         <h1 id="hero-heading" class="hero-compact-h1">Redesigning vision software to simplify inspection workflows</h1>
                 <p class="hero-compact-subtitle">I redesigned and implemented the interface of Nordic Vision, bringing four independently developed inspection applications together for factory operators, quality engineers and plant managers.</p>
-        <p class="m-short-note"><span class="material-symbols-outlined ms-icon" aria-hidden="true">smartphone</span><span><strong>Short version</strong> · a 2-minute read made for phones. The full case study is on desktop.</span></p>
       </div>
     </div>
 
@@ -138,77 +158,7 @@
     <!-- Sticky Project Journey Navigation Bar (Inline Horizontal Progress Spine) -->
 
     <!-- Phone-only short version: replaces the long sections below on small screens -->
-    <section class="m-brief wrap" id="m-brief" aria-label="Short version of this case study">
-      <div class="sec-label"><span class="sec-num">02</span><span class="sec-title">Key screens</span></div>
-      <div class="m-brief-shots">
-        <figure class="m-brief-shot">
-          <div class="m-brief-frame"><img src="assets/projects/nordic/m/part-setup.webp" alt="Nordic ONE part setup workflow" loading="lazy" decoding="async"></div>
-          <figcaption><strong>Guided part setup</strong>An 8-step guided workflow replaced trial-and-error part configuration.</figcaption>
-        </figure>
-        <figure class="m-brief-shot">
-          <div class="m-brief-frame"><img src="assets/projects/nordic/m/qa-metrology.webp" alt="Nordic ONE metrology screen for QA engineers" loading="lazy" decoding="async"></div>
-          <figcaption><strong>Role-adaptive screens</strong>Operators, QA engineers and managers each see only what their task needs.</figcaption>
-        </figure>
-        <figure class="m-brief-shot">
-          <div class="m-brief-frame"><img src="assets/projects/nordic/m/platform.webp" alt="Nordic ONE running on a laptop" loading="lazy" decoding="async"></div>
-          <figcaption><strong>One connected platform</strong>Hardware Setup, Calibration, Metrology, Model Trainer and Live Inspection share one consistent system.</figcaption>
-        </figure>
-      </div>
-      <div class="sec-label"><span class="sec-num">03</span><span class="sec-title">Impact</span></div>
-      <ul class="m-brief-points">
-        <li><strong>3.5+ hrs &gt; 30–40 min</strong><span>End-to-end part onboarding and calibration.</span></li>
-        <li><strong>Locked tolerances</strong><span>Approved calibration profiles can’t be changed mid-shift.</span></li>
-        <li><strong>Design to implementation</strong><span>I built functional UI components alongside engineering.</span></li>
-      </ul>
-      <div class="sec-label"><span class="sec-num">04</span><span class="sec-title">Reflection</span></div>
-      <p class="m-brief-quote">Complexity in industrial software is often necessary. The challenge is deciding when to expose it, how to organise it and who needs access to it.</p>
-      <div class="m-brief-cta">
-        <span class="material-symbols-outlined ms-icon" aria-hidden="true">desktop_windows</span>
-        <h2>Full case study on desktop</h2>
-        <p>On a laptop or desktop, the full version covers the UX audit, the information architecture, role-based access and the factory-floor flow.</p>
-        <div class="m-brief-actions">
-          <button type="button" class="m-brief-share" data-brief-share>Share link</button>
-          <button type="button" class="m-brief-full" data-brief-full>Read the full version here</button>
-        </div>
-      </div>
-    </section>
 
-    <nav class="journey-top-bar" id="top-nav" aria-label="Project Journey Navigation">
-      <div class="wrap journey-top-inner">
-
-        <!-- Left: Square Back Button & Project Title -->
-        <div class="journey-top-brand">
-          <a href="/" class="journey-back-btn" title="Return to portfolio homepage"
-            aria-label="Back to homepage">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg><span class="journey-back-label">Back to homepage</span>
-          </a>
-          <span class="journey-project-tag">Nordic One</span>
-        </div>
-
-        <!-- Horizontal Chapter Spine with Live Progress Connectors -->
-        <nav class="journey-track-wrapper" aria-label="Project Chapters">
-          <div class="journey-track">
-            <span class="journey-growing-pill" id="journey-growing-pill" aria-hidden="true"></span>
-            <a href="#hero-heading" class="journey-pill is-done" data-step="0">Overview</a>
-            <span class="nav-connector" aria-hidden="true"><span class="nav-connector-fill" data-seg="0"></span></span>
-            <a href="#impact" class="journey-pill" data-step="1">Impact</a>
-            <span class="nav-connector" aria-hidden="true"><span class="nav-connector-fill" data-seg="1"></span></span>
-            <a href="#role" class="journey-pill" data-step="2">The problem</a>
-            <span class="nav-connector" aria-hidden="true"><span class="nav-connector-fill" data-seg="2"></span></span>
-            <a href="#principles" class="journey-pill" data-step="3">The challenge</a>
-            <span class="nav-connector" aria-hidden="true"><span class="nav-connector-fill" data-seg="3"></span></span>
-            <a href="#part-setup" class="journey-pill" data-step="4">Configuration</a>
-            <span class="nav-connector" aria-hidden="true"><span class="nav-connector-fill" data-seg="4"></span></span>
-            <a href="#metrology-setup" class="journey-pill" data-step="5">Metrology</a>
-            <span class="nav-connector" aria-hidden="true"><span class="nav-connector-fill" data-seg="5"></span></span>
-            <a href="#challenge" class="journey-pill" data-step="6">Responsibilities</a>
-            <span class="nav-connector" aria-hidden="true"><span class="nav-connector-fill" data-seg="6"></span></span>
-            <a href="#outcome" class="journey-pill" data-step="7">Reflection</a>
-          </div>
-        </nav>
-
-      </div>
-    </nav>
 
     <!-- SECTION 02: Contribution & Impact -->
     <section class="section wrap" id="impact">
@@ -245,7 +195,7 @@
         <span class="sec-title">Scope &amp; IA</span>
       </div>
       <div class="sec-content">
-        <div class="ixd-statement" style="margin-top: 0;">
+        <div role="heading" aria-level="2" class="ixd-statement" style="margin-top: 0;">
           <span class="ixd-statement-eyebrow">Information Architecture</span>
           <div>Across four industrial suites, <strong>I prioritized Nordic Vision’s core workflows and established
               shared design patterns for the product family.</strong></div>
@@ -725,7 +675,7 @@
         <span class="sec-num">03</span>
         <span class="sec-title">The problem</span>
       </div>
-      <div class="ixd-statement" style="margin-top: 0; margin-bottom: 14px;">
+      <div role="heading" aria-level="2" class="ixd-statement" style="margin-top: 0; margin-bottom: 14px;">
         <div>Three prototypes. <strong>Three different ways to get stuck</strong></div>
       </div>
       <p style="margin-top: 0; margin-bottom: 12px;">The original inspection tools were developed independently by different engineers. Each approached configuration differently, leaving users to understand the underlying inspection logic.</p>
@@ -738,7 +688,7 @@
               alt="Desktop prototype showing configuration errors without clear guidance" loading="lazy">
           </div>
           <div class="ux-stack-body">
-            <span class="ux-stack-tag">3.1 Desktop prototype</span>
+            <span class="ux-stack-tag">Desktop prototype</span>
             <h3 class="ux-stack-title">When something goes wrong, what next?</h3>
             <p class="ux-stack-desc">A failed configuration returned a technical error log, leaving users to determine what went wrong and how to recover.</p>
           </div>
@@ -750,7 +700,7 @@
               alt="Web interface showing 15+ computer vision controls competing on one screen" loading="lazy">
           </div>
           <div class="ux-stack-body">
-            <span class="ux-stack-tag">3.2 Web interface</span>
+            <span class="ux-stack-tag">Web interface</span>
             <h3 class="ux-stack-title">Where do I even begin?</h3>
             <p class="ux-stack-desc">More than 15 competing controls appeared together. Exposure, camera settings and image filters were all available, but their configuration sequence was unclear.</p>
           </div>
@@ -762,7 +712,7 @@
               alt="Pipeline editor requiring users to assemble inspection recipes from technical blocks" loading="lazy">
           </div>
           <div class="ux-stack-body">
-            <span class="ux-stack-tag">3.3 Pipeline editor</span>
+            <span class="ux-stack-tag">Pipeline editor</span>
             <h3 class="ux-stack-title">Why rebuild the same logic?</h3>
             <p class="ux-stack-desc">Users had to manually connect processing blocks to define inspection logic for each component. Even routine setup required technical expertise.</p>
           </div>
@@ -777,19 +727,19 @@
     </svg>
     <section class="section wrap" id="principles">
       <div class="sec-label"><span class="sec-num">04</span><span class="sec-title">The challenge</span></div>
-      <div class="ixd-statement" style="margin-top: 0;"><div>Simplifying setup without sacrificing precision</div></div>
+      <div role="heading" aria-level="2" class="ixd-statement" style="margin-top: 0;"><div>Simplifying setup without sacrificing precision</div></div>
       <p class="rc-p">The complexity of machine vision remains essential to how the system works. I needed to decide when that complexity should become visible, who should control it and how the interface could guide each decision.</p>
       <h3 class="rc-h3">Three principles guided the redesign</h3>
       <div class="pr-grid">
-        <div class="pr-card"><svg class="pr-ico" role="img" aria-label="Connected checkpoints"><use href="#pr-guidance"/></svg><p class="pr-k">01 · Guidance</p><p class="pr-t">Make the next action clear.</p></div>
-        <div class="pr-card"><svg class="pr-ico" role="img" aria-label="Dimensioned crosshair"><use href="#pr-precision"/></svg><p class="pr-k">02 · Precision</p><p class="pr-t">Protect validated settings.</p></div>
-        <div class="pr-card"><svg class="pr-ico" role="img" aria-label="Modular camera assembly"><use href="#pr-adapt"/></svg><p class="pr-k">03 · Adaptability</p><p class="pr-t">Respond to different users and hardware.</p></div>
+        <div class="pr-card"><svg class="pr-ico" role="img" aria-label="Connected checkpoints"><use href="#pr-guidance"/></svg><p class="pr-k">Guidance</p><p class="pr-t">Make the next action clear.</p></div>
+        <div class="pr-card"><svg class="pr-ico" role="img" aria-label="Dimensioned crosshair"><use href="#pr-precision"/></svg><p class="pr-k">Precision</p><p class="pr-t">Protect validated settings.</p></div>
+        <div class="pr-card"><svg class="pr-ico" role="img" aria-label="Modular camera assembly"><use href="#pr-adapt"/></svg><p class="pr-k">Adaptability</p><p class="pr-t">Respond to different users and hardware.</p></div>
       </div>
     </section>
 
     <section class="section wrap" id="part-setup">
       <div class="sec-label"><span class="sec-num">05</span><span class="sec-title">Rethinking configuration</span></div>
-      <div class="ixd-statement" style="margin-top: 0;"><div>Where should setup <strong>actually begin?</strong></div></div>
+      <div role="heading" aria-level="2" class="ixd-statement" style="margin-top: 0;"><div>Where should setup <strong>actually begin?</strong></div></div>
       <p class="rc-p">The existing interfaces exposed technical controls before establishing a clear order of operations. Users needed to understand dependencies before they could configure anything.</p>
       <p class="rc-p">I reorganised component setup into eight sequential stages, keeping progress, requirements and approvals visible throughout.</p>
       <figure class="fig" id="slot-nordic-vision-files" style="margin: 32px 0 0;">
@@ -830,7 +780,7 @@
         </div>
 
       <div class="rc-block">
-        <div class="ixd-statement" style="margin-top: 0;"><div>A new component. <strong>The same machine</strong></div></div>
+        <div role="heading" aria-level="2" class="ixd-statement" style="margin-top: 0;"><div>A new component. <strong>The same machine</strong></div></div>
         <p class="rc-p">Introducing a new component rarely required changing the machine's existing camera and lighting configuration. This raised a simpler question: which settings belong to the machine, and which belong to the component?</p>
         <div class="nwf-wrap" style="margin-top:28px">
 <nordic-workflow></nordic-workflow>
@@ -1026,7 +976,7 @@
       </div>
 
       <div class="rc-block">
-        <div class="ixd-statement" style="margin-top: 0;"><div>Navigation that adapts to the hardware</div></div>
+        <div role="heading" aria-level="2" class="ixd-statement" style="margin-top: 0;"><div>Navigation that adapts to the hardware</div></div>
         <p class="rc-p">Inspection machines vary in their camera configurations and capabilities. A fixed navigation structure could expose workspaces that an installation couldn't support. I designed the navigation to adapt to the connected hardware.</p>
         <!-- PLACEHOLDER MAPPING: confirm which workspaces each camera setup exposes (data-cams on .rc-nav span) -->
         <p class="rc-p" style="margin-top:12px">Each camera unlocks the workspace it supports. Cam 1 adds Metrology, Cam 2 adds Model Trainer, and the navigation shows only what the connected hardware can do.</p>
@@ -1058,7 +1008,7 @@
       </div>
 
       <div class="rc-block">
-        <div class="ixd-statement" style="margin-top: 0;"><div>Protecting approved configurations</div></div>
+        <div role="heading" aria-level="2" class="ixd-statement" style="margin-top: 0;"><div>Protecting approved configurations</div></div>
         <p class="rc-p">During calibration, engineers need the freedom to adjust tolerances. During production, an accidental change could affect an entire inspection run. I introduced a distinction between editable configuration and approved production settings.</p>
         <div class="rc-demo rc-cmp" id="rc-mode">
           <div class="rc-cmp-col"><p class="rc-col-h">Configuration mode <span>Editable</span></p>
@@ -1069,7 +1019,7 @@
       </div>
 
       <div class="rc-block">
-        <div class="ixd-statement" style="margin-top: 0;"><div>The resulting <strong>workflow</strong></div></div>
+        <div role="heading" aria-level="2" class="ixd-statement" style="margin-top: 0;"><div>The resulting <strong>workflow</strong></div></div>
         <div class="rc-flow">
           <div class="rc-flow-col"><p class="rc-flow-h">Before</p><p class="rc-flow-t">3h 30m+</p><div class="rc-bar"><i style="width:100%"></i></div></div>
           <div class="rc-flow-col is-after"><p class="rc-flow-h">After</p><p class="rc-flow-t">30–40 min</p><div class="rc-bar"><i style="width:17%"></i></div></div>
@@ -1079,7 +1029,7 @@
 
     <section class="section wrap" id="metrology-setup">
       <div class="sec-label"><span class="sec-num">06</span><span class="sec-title">Metrology</span></div>
-      <div class="ixd-statement" style="margin-top: 0;"><div>Designing for engineering precision</div></div>
+      <div role="heading" aria-level="2" class="ixd-statement" style="margin-top: 0;"><div>Designing for engineering precision</div></div>
       <p class="rc-p">Quality engineers measure component features such as diameters, distances and angles against approved tolerances.</p>
       <p class="rc-p">The original workspace combined measurement tools, configuration parameters and instructions within a scrolling panel. I reorganised the interface around the component being measured.</p>
       <div class="mt" id="mt">
@@ -1099,7 +1049,7 @@
         <span class="sec-num">07</span>
         <span class="sec-title">Role-based interfaces</span>
       </div>
-        <div class="ixd-statement" style="margin-top: 0;">
+        <div role="heading" aria-level="2" class="ixd-statement" style="margin-top: 0;">
           <div>One system, three working environments</div>
         </div>
 
@@ -1139,11 +1089,11 @@
               <img src="assets/projects/nordic/nordic-role-manager-quality-crop.png" alt="Quality intelligence dashboard" loading="lazy">
             </button>
             <div class="rl-zoom">
-              <figure class="w"><img src="assets/projects/nordic/role-mg-priority.png" alt="" loading="lazy"></figure>
-              <figure><img src="assets/projects/nordic/role-mg-pareto.png" alt="" loading="lazy"></figure>
+              <figure class="w"><img src="assets/projects/nordic/role-mg-priority.png" alt="Priority investigation: inspect Station 1 thread tooling" loading="lazy"></figure>
+              <figure><img src="assets/projects/nordic/role-mg-pareto.png" alt="Defect distribution Pareto chart led by thread burrs" loading="lazy"></figure>
               <div class="rl-zc">
-                <figure><img src="assets/projects/nordic/role-mg-yield.png" alt="" loading="lazy"></figure>
-                <figure><img src="assets/projects/nordic/role-mg-station.png" alt="" loading="lazy"></figure>
+                <figure><img src="assets/projects/nordic/role-mg-yield.png" alt="First-pass yield 99.01%" loading="lazy"></figure>
+                <figure><img src="assets/projects/nordic/role-mg-station.png" alt="Defects by station, Station 1 at 46%" loading="lazy"></figure>
               </div>
             </div>
           </div>
@@ -1181,7 +1131,7 @@
         <span class="sec-title">Journey</span>
       </div>
       <div class="sec-content">
-        <div class="ixd-statement" style="margin-top: 0; margin-bottom: 24px;">
+        <div role="heading" aria-level="2" class="ixd-statement" style="margin-top: 0; margin-bottom: 24px;">
           <span class="ixd-statement-eyebrow">Defect Workflow</span>
           <div>Designing for a <strong>Part That Fails Inspection.</strong></div>
         </div>
@@ -1316,7 +1266,7 @@
         <span class="sec-title">Shared UI</span>
       </div>
       <div class="sec-content">
-        <div class="ixd-statement" style="margin-top: 0; margin-bottom: 24px;">
+        <div role="heading" aria-level="2" class="ixd-statement" style="margin-top: 0; margin-bottom: 24px;">
           <span class="ixd-statement-eyebrow">Shared Navigation Concepts</span>
           <div>Consistent patterns across <strong>independently developed apps.</strong></div>
         </div>
@@ -1432,7 +1382,7 @@
         });
       }, { threshold: 0.01, rootMargin: '40px 0px -10px 0px' });
 
-      document.querySelectorAll('.hero-body, .fig, .key-callout, .ixd-study, .ixd-statement').forEach(function (el) {
+      document.querySelectorAll('.fig').forEach(function (el) {
         el.classList.add('reveal-on-scroll');
         observer.observe(el);
       });
@@ -1450,7 +1400,7 @@
         });
       }, { threshold: 0.01, rootMargin: '0px 0px -20px 0px' });
 
-      document.querySelectorAll('#scope-ia, #impact, #role, #principles, #part-setup, #metrology-setup, #challenge, #live-production, #factory-flow, #platform-design, #outcome').forEach(function (sec) {
+      [].forEach(function (sec) {
         sec.classList.add('chapter-animated');
         chapterObserver.observe(sec);
       });
@@ -2409,25 +2359,6 @@
 
     // Scroll Progress Hairline & Staggered Reveal Micro-Interactions
     (function () {
-      var bar = document.createElement('div');
-      bar.className = 'nordic-scroll-progress';
-      bar.setAttribute('aria-hidden', 'true');
-      document.body.appendChild(bar);
-
-      var ticking = false;
-      function updateBar() {
-        if (ticking) return;
-        ticking = true;
-        window.requestAnimationFrame(function () {
-          var y = window.scrollY || document.documentElement.scrollTop || 0;
-          var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-          bar.style.transform = 'scaleX(' + Math.min(1, Math.max(0, y / max)).toFixed(4) + ')';
-          ticking = false;
-        });
-      }
-      window.addEventListener('scroll', updateBar, { passive: true });
-      updateBar();
-
       var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       var targets = document.querySelectorAll('.spec-row, .impact-card, .deepdive-header-row, .rbac-figure, .credits-box');
       targets.forEach(function (el, idx) {
@@ -2560,11 +2491,9 @@
         }
 
         var wordEls = document.querySelectorAll('#hero-heading, .ixd-statement, .cs-split-heading, .ux-stack-title, .sec-subhead, .impact-heading');
-        wordEls.forEach(splitWords);
 
         revealTargets.forEach(function (el) {
           if (!el.matches('#hero-heading, .ixd-statement, .cs-split-heading, .ux-stack-title, .sec-subhead, .impact-heading')) {
-            el.classList.add('text-reveal');
           }
           if (el.matches('.spec-meta-cell, .spec-anchor-cell, .impact-stat, .impact-list li, .cs-list li, .change-ledger li')) {
             var idx = Array.prototype.indexOf.call(el.parentElement.children, el);
@@ -2669,7 +2598,6 @@
       syncPill();
     })();
   </script>
-  <script src="design-system/case-brief.js" defer></script>
 <script>
   // Design decisions accordion (see .ps-acc styles)
   (function () {

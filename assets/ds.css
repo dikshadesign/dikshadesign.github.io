@@ -34,31 +34,31 @@ html body.soft-ui main figcaption { letter-spacing: 0 !important; }
 html body.soft-ui main .rc-st-n,
 html body.soft-ui main .rc-st-note,
 html body.soft-ui main .rc-cmp .is-o,
-html body.soft-ui main .rc-cmp-col span { font-size: var(--fs-12) !important; }
+html body.soft-ui main .rc-cmp-col span { font-size: var(--fs-12); }
 html body.soft-ui main .role-name { font-size: var(--fs-14) !important; }
 html body.soft-ui main .spec-primary { font-size: var(--fs-16) !important; }
 html body.soft-ui main section#role .ux-stack-deck .ux-stack-desc { font-size: var(--fs-16) !important; }
-html body.soft-ui main section#role .ux-stack-deck .ux-stack-title { font-size: var(--fs-24) !important; }
+html body.soft-ui main section#role .ux-stack-deck .ux-stack-title { font-size: var(--fs-24); }
 html body.soft-ui main #outcome .nx-lead { font-size: var(--fs-24) !important; line-height: 1.4 !important; }
 
 /* Radii hierarchy */
-html body.soft-ui main section#role .ux-stack-deck .ux-stack-card { border-radius: var(--r-panel) !important; }
+html body.soft-ui main section#role .ux-stack-deck .ux-stack-card { border-radius: var(--r-panel); }
 html body.soft-ui main section#role .ux-stack-deck .ux-stack-media,
 html body.soft-ui main section#role .ux-stack-deck .ux-stack-media img { border-radius: var(--r-control) !important; }
-html body.soft-ui main section#metrology-setup .mt-stage { border-radius: var(--r-card) !important; }
+html body.soft-ui main section#metrology-setup .mt-stage { border-radius: var(--r-card); }
 
 /* Footer: same button and title language as the homepage */
 html body.soft-ui footer#contact h2 { font-size: var(--fs-28) !important; letter-spacing: -.02em !important; color: var(--ink) !important; }
 html body.soft-ui footer#contact p { color: var(--ink-2) !important; }
 html body.soft-ui footer#contact .footer-cta-primary {
-  display: inline-flex; align-items: center; height: 40px; padding: 0 20px !important;
-  border-radius: var(--r-pill) !important; background: var(--ink) !important; color: #fff !important;
-  font-size: var(--fs-14) !important; font-weight: 500 !important; white-space: nowrap; box-shadow: none !important;
+  display: inline-flex; align-items: center; height: 40px; padding: 0 20px;
+  border-radius: var(--r-pill); background: var(--ink); color: #fff;
+  font-size: var(--fs-14); font-weight: 500; white-space: nowrap; box-shadow: none;
   transition: background-color var(--t-fast) var(--ease);
 }
-html body.soft-ui footer#contact .footer-cta-primary:hover { background: #000 !important; }
+html body.soft-ui footer#contact .footer-cta-primary:hover { background: #000; }
 html body.soft-ui footer#contact a:not(.footer-cta-primary) { color: var(--ink-2) !important; transition: color var(--t-fast) var(--ease); }
-html body.soft-ui footer#contact a:not(.footer-cta-primary):hover { color: var(--ink) !important; }
+html body.soft-ui footer#contact a:not(.footer-cta-primary):hover { color: var(--ink); }
 
 /* Shared focus ring */
 html body.soft-ui a:focus-visible,
@@ -66,27 +66,27 @@ html body.soft-ui button:focus-visible { outline: 2px solid var(--ink); outline-
 
 @media (prefers-reduced-motion: reduce) {
   html body.soft-ui *, html body.soft-ui *::before, html body.soft-ui *::after {
-    transition-duration: 1ms !important; animation-duration: 1ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 1ms; animation-duration: 1ms; animation-iteration-count: 1;
   }
 }
 
 /* Stragglers found on render */
 html body.soft-ui main .spec-meta-cell .spec-primary { font-size: var(--fs-16) !important; }
-html body.soft-ui main h1#hero-heading, html body.soft-ui main h1#hero-heading .tr-word { color: var(--ink) !important; }
-html body.soft-ui main .vision-steps figcaption span { font-size: var(--fs-12) !important; }
-html body.soft-ui main .rc-st-note, html body.soft-ui main .rc-cmp .is-o { color: var(--orange-text) !important; }
-html body.soft-ui main .cv { color: var(--ink-2) !important; }
-html body.soft-ui main .cv-pill, html body.soft-ui main .cv-nav > span { color: var(--ink-2) !important; }
-html body.soft-ui main .cv-pill code, html body.soft-ui main .cv-cap, html body.soft-ui main .cv-note { color: var(--ink-3) !important; }
-html body.soft-ui main .nx-areas-line span { color: var(--ink-3) !important; }
-html body.soft-ui main #outcome h3 { font-size: var(--fs-16) !important; color: var(--ink-3) !important; }
-html body.soft-ui footer#contact a:not(.footer-cta-primary) { font-size: var(--fs-14) !important; }
+html body.soft-ui main h1#hero-heading, html body.soft-ui main h1#hero-heading .tr-word { color: var(--ink); }
+html body.soft-ui main .vision-steps figcaption span { font-size: var(--fs-12); }
+html body.soft-ui main .rc-st-note, html body.soft-ui main .rc-cmp .is-o { color: var(--orange-text); }
+html body.soft-ui main .cv { color: var(--ink-2); }
+html body.soft-ui main .cv-pill, html body.soft-ui main .cv-nav > span { color: var(--ink-2); }
+html body.soft-ui main .cv-pill code, html body.soft-ui main .cv-cap, html body.soft-ui main .cv-note { color: var(--ink-3); }
+html body.soft-ui main .nx-areas-line span { color: var(--ink-3); }
+html body.soft-ui main #outcome h3 { font-size: var(--fs-16); color: var(--ink-3); }
+html body.soft-ui footer#contact a:not(.footer-cta-primary) { font-size: var(--fs-14); }
 
 /* Section labels: one orange theme everywhere, including the dark band */
 html body.soft-ui main section .sec-label .sec-title,
 html body.soft-ui main section#metrology-setup .sec-label .sec-title,
 html body.soft-ui main section#challenge .sec-label .sec-title,
-html body.soft-ui footer#contact .sec-label .sec-title { color: var(--orange) !important; }
+html body.soft-ui footer#contact .sec-label .sec-title { color: var(--orange); }
 
 /* ================= Semantic type scale =================
    display 46 · section heading 32 · stat 32 · closing 28 · title 24 / lead 24
@@ -97,41 +97,41 @@ html body.soft-ui footer#contact .sec-label .sec-title { color: var(--orange) !i
 
 /* Display — page title */
 html body.soft-ui main h1#hero-heading, html body.soft-ui main h1#hero-heading .tr-word {
-  font-size: 46px !important; font-weight: 500 !important; line-height: var(--lh-tight) !important; letter-spacing: -.02em !important; }
+  font-size: 46px; font-weight: 500; line-height: var(--lh-tight); letter-spacing: -.02em !important; }
 
 /* Section heading — every section question, same role everywhere */
 html body.soft-ui main .ixd-statement, html body.soft-ui main .ixd-statement *,
 html body.soft-ui main section h2, html body.soft-ui main section h2 * {
-  font-size: 32px !important; font-weight: 500 !important; line-height: var(--lh-head) !important; letter-spacing: -.02em !important; }
+  font-size: 32px !important; font-weight: 500; line-height: var(--lh-head) !important; letter-spacing: -.02em !important; }
 /* Stat figures */
-html body.soft-ui main .wc-num { font-size: 32px !important; font-weight: 500 !important; line-height: var(--lh-tight) !important; letter-spacing: -.02em !important; }
+html body.soft-ui main .wc-num { font-size: 32px; font-weight: 500; line-height: var(--lh-tight); letter-spacing: -.02em; }
 /* Closing heading */
-html body.soft-ui footer#contact h2 { font-size: 28px !important; font-weight: 500 !important; line-height: var(--lh-head) !important; letter-spacing: -.015em !important; }
+html body.soft-ui footer#contact h2 { font-size: 28px !important; font-weight: 500; line-height: var(--lh-head) !important; letter-spacing: -.015em !important; }
 
 /* Title — card headings */
 html body.soft-ui main section#role .ux-stack-deck .ux-stack-title, html body.soft-ui main section#role .ux-stack-deck .ux-stack-title * {
-  font-size: 24px !important; font-weight: 500 !important; line-height: var(--lh-title) !important; letter-spacing: -.01em !important; }
+  font-size: 24px; font-weight: 500; line-height: var(--lh-title); letter-spacing: -.01em; }
 /* Lead — reflective prose */
-html body.soft-ui main #outcome .nx-lead { font-size: 24px !important; font-weight: 400 !important; line-height: var(--lh-lead) !important; letter-spacing: -.01em !important; }
+html body.soft-ui main #outcome .nx-lead { font-size: 24px !important; font-weight: 400; line-height: var(--lh-lead) !important; letter-spacing: -.01em !important; }
 
 /* Subheading */
 html body.soft-ui main .role-q, html body.soft-ui main .rc-h3, html body.soft-ui main .wc-h3, html body.soft-ui main .rc-flow-t {
-  font-size: 20px !important; font-weight: 500 !important; line-height: var(--lh-title) !important; letter-spacing: -.005em !important; }
+  font-size: 20px !important; font-weight: 500; line-height: var(--lh-title) !important; letter-spacing: -.005em !important; }
 
 /* Body — narrative paragraphs and lists */
 html body.soft-ui main .hero-compact-subtitle,
 html body.soft-ui main section > p, html body.soft-ui main .rc-p, html body.soft-ui main .role-d,
 html body.soft-ui main .hero-sliding-drawer p, html body.soft-ui main section div > p:not([class]), html body.soft-ui main section ul:not([class]) > li {
-  font-size: 18px !important; font-weight: 400 !important; line-height: var(--lh-body) !important; letter-spacing: 0 !important; }
+  font-size: 18px !important; font-weight: 400; line-height: var(--lh-body) !important; letter-spacing: 0; }
 
 /* Component text — text inside cards, lists, boxes and steps */
 html body.soft-ui main .ux-stack-desc, html body.soft-ui main .pr-t, html body.soft-ui main .rc-modes li,
 html body.soft-ui main .rc-col-h, html body.soft-ui main .mt-list strong, html body.soft-ui main .rl-steps li,
 html body.soft-ui main .spec-primary, html body.soft-ui main .spec-meta-cell .spec-primary {
-  font-size: 16px !important; line-height: var(--lh-comp) !important; letter-spacing: 0 !important; }
-html body.soft-ui main .ux-stack-desc, html body.soft-ui main .pr-t, html body.soft-ui main .rc-modes li, html body.soft-ui main .rl-steps li { font-weight: 400 !important; }
-html body.soft-ui main .rc-col-h, html body.soft-ui main .mt-list strong, html body.soft-ui main .rl-steps b, html body.soft-ui main .spec-primary { font-weight: 500 !important; }
-html body.soft-ui main .rl-steps b { font-size: 16px !important; }
+  font-size: 16px !important; line-height: var(--lh-comp) !important; letter-spacing: 0; }
+html body.soft-ui main .ux-stack-desc, html body.soft-ui main .pr-t, html body.soft-ui main .rc-modes li, html body.soft-ui main .rl-steps li { font-weight: 400; }
+html body.soft-ui main .rc-col-h, html body.soft-ui main .mt-list strong, html body.soft-ui main .rl-steps b, html body.soft-ui main .spec-primary { font-weight: 500; }
+html body.soft-ui main .rl-steps b { font-size: 16px; }
 
 /* Label — section labels, role names, tags, meta labels, nav, buttons, captions */
 html body.soft-ui main .sec-label .sec-title, html body.soft-ui main .role-name, html body.soft-ui main .ux-stack-tag,
@@ -140,10 +140,10 @@ html body.soft-ui main .wc-label, html body.soft-ui main .rc-legend, html body.s
 html body.soft-ui main .vision-steps figcaption, html body.soft-ui main #outcome h3,
 html body.soft-ui main .cv-cap, html body.soft-ui main .cv-pill, html body.soft-ui main .cv-nav > span, html body.soft-ui main .cv-grp span,
 html body.soft-ui footer#contact a, html body.soft-ui footer#contact p, .cs-back, .cs-toc a {
-  font-size: 14px !important; line-height: var(--lh-label) !important; letter-spacing: 0 !important; }
+  font-size: 14px !important; line-height: var(--lh-label) !important; letter-spacing: 0; }
 html body.soft-ui main .sec-label .sec-title, html body.soft-ui main .ux-stack-tag, html body.soft-ui main .spec-label,
-html body.soft-ui main .rc-flow-h, html body.soft-ui main #outcome h3, html body.soft-ui main .vision-steps figcaption, .cs-back, .cs-toc a { font-weight: 500 !important; }
-html body.soft-ui main .role-name, html body.soft-ui main .pr-k, html body.soft-ui main .wc-label, html body.soft-ui main .rc-legend span, html body.soft-ui main .cv-cap { font-weight: 400 !important; }
+html body.soft-ui main .rc-flow-h, html body.soft-ui main #outcome h3, html body.soft-ui main .vision-steps figcaption, .cs-back, .cs-toc a { font-weight: 500; }
+html body.soft-ui main .role-name, html body.soft-ui main .pr-k, html body.soft-ui main .wc-label, html body.soft-ui main .rc-legend span, html body.soft-ui main .cv-cap { font-weight: 400; }
 .cs-toc a { line-height: 1 !important; }
 
 /* Small — chips, overlays on images, diagram notes, step numbers */
@@ -152,13 +152,13 @@ html body.soft-ui main .nx-areas-line, html body.soft-ui main .nx-areas-line spa
 html body.soft-ui main .rc-st-n, html body.soft-ui main .rc-st-t, html body.soft-ui main .rc-st-note, html body.soft-ui main .rc-dot,
 html body.soft-ui main .pinpoint-pill, html body.soft-ui main .rc-col-h span, html body.soft-ui main .vision-steps figcaption span,
 .cs-toc .cs-toc-h {
-  font-size: 12px !important; line-height: var(--lh-label) !important; letter-spacing: 0 !important; }
-.cs-toc .cs-toc-h { letter-spacing: .08em !important; }
+  font-size: 12px !important; line-height: var(--lh-label) !important; letter-spacing: 0; }
+.cs-toc .cs-toc-h { letter-spacing: .08em; }
 
 /* Specificity boosts for older section-level rules */
 html body.soft-ui main#main-content section[id] > p, html body.soft-ui main#main-content section[id] p.rc-p {
-  font-size: 18px !important; line-height: var(--lh-body) !important; letter-spacing: 0 !important; }
+  font-size: 18px !important; line-height: var(--lh-body) !important; letter-spacing: 0; }
 html body.soft-ui main#main-content .spec-meta-cell .spec-label,
-html body.soft-ui main#main-content section#role .ux-stack-deck .ux-stack-tag { font-size: 14px !important; line-height: var(--lh-label) !important; letter-spacing: 0 !important; }
+html body.soft-ui main#main-content section#role .ux-stack-deck .ux-stack-tag { font-size: 14px; line-height: var(--lh-label); letter-spacing: 0; }
 html body.soft-ui main#main-content section#metrology-setup .mt-lbl,
-html body.soft-ui main#main-content section#metrology-setup .mt-dot { font-size: 12px !important; letter-spacing: 0 !important; }
+html body.soft-ui main#main-content section#metrology-setup .mt-dot { font-size: 12px; letter-spacing: 0; }
