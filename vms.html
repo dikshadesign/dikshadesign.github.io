@@ -4,9 +4,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nordic Visitor: Managing Factory Visits from Invitation to Checkout | Industrial IxD Case Study</title>
-  <meta name="description"
-    content="Industrial Interaction Design case study for Nordic Visitor: connecting employee invitations, room approvals, zero-login visitor email passes, and gate checks across multiple manufacturing plants.">
+  <title>Nordic Visitor: Product Design | Diksha Shinde</title>
+  <meta name="description" content="Case study: how Diksha Shinde designed Nordic Visitor, connecting host invitations, room approvals, email gate passes and guard checks through one shared visit record.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Nordic Visitor: Product Design | Diksha Shinde">
+  <meta property="og:description" content="Case study: how Diksha Shinde designed Nordic Visitor, connecting host invitations, room approvals, email gate passes and guard checks through one shared visit record.">
+  <meta property="og:url" content="https://dikshadesign.github.io/vms">
+  <meta property="og:image" content="https://dikshadesign.github.io/assets/projects/vms/nordic-visitor-banner.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://dikshadesign.github.io/assets/projects/vms/nordic-visitor-banner.png">
 
   <!-- Shared Portfolio Family Typography: Google Sans Flex + Material Symbols Outlined -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,9 +34,9 @@
       --vms-canvas: #FFFFFF;
       --vms-panel: #f6f7f9;
       --vms-panel-2: #eef1f5;
-      --vms-ink: #0a0a0a;
-      --vms-ink-body: #525866;
-      --vms-ink-muted: #64748b;
+      --vms-ink: #1d1d1f;
+      --vms-ink-body: #515154;
+      --vms-ink-muted: #6e6e73;
       --vms-line: #e6e9ef;
       --vms-line-strong: #d5dae3;
       --vms-dark-stage: #0b1120;
@@ -94,7 +100,7 @@
       display: inline-flex;
       align-items: center;
       vertical-align: -3px;
-      color: #64748b;
+      color: #6e6e73;
       user-select: none;
     }
 
@@ -150,7 +156,7 @@
       font-size: clamp(36px, 4.5vw, 56px) !important;
       line-height: 1.08 !important;
       letter-spacing: -0.035em !important;
-      color: #0a0a0a;
+      color: #1d1d1f;
       margin: 0 0 18px 0;
       max-width: 24ch;
     }
@@ -158,7 +164,7 @@
     .hero-compact-subtitle {
       font-size: clamp(17px, 1.45vw, 20px) !important;
       line-height: 1.55 !important;
-      color: #525866 !important;
+      color: #515154 !important;
       max-width: 68ch !important;
       margin: 0 0 28px 0 !important;
     }
@@ -167,7 +173,7 @@
       font-size: 13.5px;
       font-weight: 500;
       letter-spacing: -0.01em;
-      color: #64748b;
+      color: #6e6e73;
     }
 
     .hero-drawer-stage {
@@ -239,7 +245,7 @@
       font-size: 13px !important;
       letter-spacing: 0.04em !important;
       text-transform: uppercase;
-      color: #64748b !important;
+      color: #6e6e73 !important;
       margin-bottom: 4px;
       display: inline-flex;
       align-items: center;
@@ -248,13 +254,13 @@
 
     .spec-primary {
       font-size: 17px !important;
-      color: #0a0a0a !important;
+      color: #1d1d1f !important;
       line-height: 1.4;
     }
 
     .spec-secondary {
       font-size: 14.5px !important;
-      color: #525866 !important;
+      color: #515154 !important;
       line-height: 1.45;
     }
 
@@ -269,7 +275,7 @@
       font-size: 13.5px;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #0a0a0a;
+      color: #1d1d1f;
       font-weight: 500;
     }
 
@@ -277,7 +283,7 @@
       font-size: 13.5px;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #64748b;
+      color: #6e6e73;
     }
 
     .vms-btn-primary {
@@ -819,7 +825,7 @@
     .vms-figure-frame--bezel {
       border: 4px solid #141416;
       border-radius: 16px;
-      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 14px 36px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 14px 36px rgba(0, 0, 0, 0.08);
     }
 
     .vms-figure-frame img {
@@ -994,7 +1000,7 @@
 
     .vms-surface-list li {
       padding: 12px 0;
-      border-top: 1px solid rgba(15, 23, 42, 0.08);
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
       font-size: 14.5px;
       line-height: 1.58;
       color: var(--vms-ink-body);
@@ -1551,7 +1557,7 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
-      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.05);
     }
 
     .vms-lw-top {
@@ -1573,7 +1579,7 @@
       height: 32px;
       border-radius: 50%;
       background: #eef1f6;
-      color: #545d6b;
+      color: #515154;
       display: grid;
       place-items: center;
       font-size: 12px;
@@ -1590,7 +1596,7 @@
 
     .vms-lw-sub {
       font-size: 12px;
-      color: #64748b;
+      color: #6e6e73;
     }
 
     .vms-lw-id {
@@ -1636,7 +1642,7 @@
 
     .vms-lw-pill.is-ok::before { background: #34d399; }
     .vms-lw-pill.is-wait::before { background: #f5b041; }
-    .vms-lw-pill.is-bad { color: #64748b; background: #f8fafc; }
+    .vms-lw-pill.is-bad { color: #6e6e73; background: #f8fafc; }
     .vms-lw-pill.is-bad::before { background: #f27474; }
     .vms-lw-arr { color: #94a3b8; font-size: 11px; }
 
@@ -1652,7 +1658,7 @@
     .vms-lw-tab {
       border: none;
       background: transparent;
-      color: #545d6b;
+      color: #515154;
       padding: 6px 12px;
       border-radius: 999px;
       font-size: 12.5px;
@@ -1664,7 +1670,7 @@
     .vms-lw-tab.is-active {
       background: #ffffff;
       color: #14181f;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
     }
 
     .vms-lw-surface {
@@ -1675,7 +1681,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.035);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.035);
     }
 
     .vms-lw-surface-head {
@@ -1692,7 +1698,7 @@
       margin: 0;
       font-size: 13px;
       line-height: 1.5;
-      color: #545d6b;
+      color: #515154;
     }
 
     .vms-lw-pass-mini {
@@ -1715,7 +1721,7 @@
 
     .vms-lw-gate-num span {
       font-size: 11px;
-      color: #64748b;
+      color: #6e6e73;
       margin-left: 4px;
       letter-spacing: 0.04em;
     }
@@ -1768,7 +1774,7 @@
       z-index: 20;
       transform: translate3d(260px, 160px, 0);
       transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
-      filter: drop-shadow(0 3px 6px rgba(15, 23, 42, 0.24));
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.24));
     }
 
     .vms-demo-cursor.is-clicking {
@@ -1854,7 +1860,7 @@
     .vms-lw-step-label {
       font-size: 11px;
       font-weight: 500;
-      color: #64748b;
+      color: #6e6e73;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       margin-bottom: 4px;
@@ -1891,7 +1897,7 @@
       border-top: none !important;
       transform: translateY(-48px);
       background: #fafbfd;
-      box-shadow: inset 0 8px 14px -10px rgba(15, 23, 42, 0.10), 0 4px 14px rgba(15, 23, 42, 0.035) !important;
+      box-shadow: inset 0 8px 14px -10px rgba(0, 0, 0, 0.10), 0 4px 14px rgba(0, 0, 0, 0.035) !important;
     }
 
     .vms-lw-cascade-item.is-open > .vms-lw-surface {
@@ -1915,7 +1921,7 @@
       font-size: 14.5px;
       font-weight: 500;
       color: #14181f;
-      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.035);
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.035);
       transition: border-color 0.45s ease, background 0.45s ease;
     }
 
@@ -1951,7 +1957,7 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
-      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.05);
     }
 
     .vms-vt-head {
@@ -1961,7 +1967,7 @@
       gap: 10px;
       font-size: 12.5px;
       font-weight: 500;
-      color: #64748b;
+      color: #6e6e73;
     }
 
     .vms-vt-badge {
@@ -1998,7 +2004,7 @@
       border: 1px solid rgba(20, 24, 31, 0.06);
       border-radius: 14px;
       padding: 15px 16px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.035);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.035);
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -2036,7 +2042,7 @@
 
     .vms-vt-where {
       font-size: 12px;
-      color: #64748b;
+      color: #6e6e73;
     }
 
     .vms-vt-chips {
@@ -2074,7 +2080,7 @@
       position: relative;
       align-self: flex-start;
       background: #eef1f5;
-      color: #545d6b;
+      color: #515154;
       font-size: 11.5px;
       font-weight: 500;
       padding: 4px 12px;
@@ -2113,9 +2119,9 @@
       flex-wrap: wrap;
     }
 
-    .vms-hbar-name { font-size: 17px; font-weight: 500; color: #0a0a0a; }
+    .vms-hbar-name { font-size: 17px; font-weight: 500; color: #1d1d1f; }
     .vms-hbar-sub { font-size: 15.5px; font-weight: 400; color: #6b7280; margin-left: 8px; }
-    .vms-hbar-total { font-size: 22px; font-weight: 400; color: #0a0a0a; font-variant-numeric: tabular-nums; }
+    .vms-hbar-total { font-size: 22px; font-weight: 400; color: #1d1d1f; font-variant-numeric: tabular-nums; }
 
     .vms-hbar-track {
       display: flex;
@@ -2176,7 +2182,7 @@
     .vms-hbar-row { gap: 8px !important; }
     .vms-hbar-name { font-size: 14.5px !important; }
     .vms-hbar-sub { font-size: 13.5px !important; }
-    .vms-hbar-total { font-size: 15px !important; color: #64748b !important; }
+    .vms-hbar-total { font-size: 15px !important; color: #6e6e73 !important; }
     .vms-hbar-track { height: 38px !important; gap: 4px !important; }
     .vms-hbar-seg { padding: 0 12px !important; font-size: 12px !important; border-radius: 8px !important; }
     .vms-hbar-legend { gap: 6px 16px !important; }
@@ -2237,7 +2243,7 @@
       background: #ffffff;
       border-radius: 10px;
       padding: 6px;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.07);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.07);
       flex-shrink: 0;
     }
 
@@ -2303,7 +2309,7 @@
       border-radius: 999px;
       padding: 2px 8px;
       font-size: 11.5px;
-      color: #545d6b;
+      color: #515154;
       font-variant-numeric: tabular-nums;
     }
 
@@ -2521,7 +2527,7 @@
       font-weight: 500;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #64748b;
+      color: #6e6e73;
     }
 
     .vms-s4-entry h3 {
@@ -2529,7 +2535,7 @@
       font-size: 19px;
       font-weight: 500;
       letter-spacing: -0.02em;
-      color: #0a0a0a;
+      color: #1d1d1f;
     }
 
     .vms-s4-entry p {
@@ -2594,12 +2600,12 @@
       font-size: 13px;
       font-weight: 500;
       letter-spacing: -0.01em;
-      color: #0a0a0a;
+      color: #1d1d1f;
     }
 
     .vms-s4-stage-sub {
       font-size: 12.5px;
-      color: #64748b;
+      color: #6e6e73;
     }
 
     .vms-s4-grid {
@@ -2644,18 +2650,18 @@
       font-weight: 500;
       letter-spacing: 0.05em;
       text-transform: uppercase;
-      color: #64748b;
+      color: #6e6e73;
     }
 
     .vms-s4-step.is-active .vms-s4-step-num {
-      color: #0a0a0a;
+      color: #1d1d1f;
     }
 
     .vms-s4-step-name {
       font-size: 14.5px;
       font-weight: 500;
       letter-spacing: -0.015em;
-      color: #0a0a0a;
+      color: #1d1d1f;
       line-height: 1.25;
     }
 
@@ -2689,7 +2695,7 @@
     .vms-s4-step-owner {
       font-size: 12px;
       line-height: 1.4;
-      color: #525866;
+      color: #515154;
       margin-top: auto;
     }
 
@@ -2735,12 +2741,12 @@
     .vms-s4-live-copy strong {
       font-size: 14.5px;
       font-weight: 500;
-      color: #0a0a0a;
+      color: #1d1d1f;
     }
 
     .vms-s4-live-copy span {
       font-size: 13.5px;
-      color: #525866;
+      color: #515154;
       line-height: 1.45;
     }
 
@@ -2806,7 +2812,7 @@
       font-size: 16px;
       font-weight: 500;
       letter-spacing: -0.02em;
-      color: #0a0a0a;
+      color: #1d1d1f;
     }
 
     .vms-s5-quick-row {
@@ -2821,7 +2827,7 @@
       font-weight: 500;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: #64748b;
+      color: #6e6e73;
       margin-right: 4px;
     }
 
@@ -2862,7 +2868,7 @@
     .vms-s5-field span {
       font-size: 11px;
       font-weight: 500;
-      color: #64748b;
+      color: #6e6e73;
     }
 
     .vms-s5-input {
@@ -2880,7 +2886,7 @@
 
     .vms-s5-fold {
       font-size: 12px;
-      color: #525866;
+      color: #515154;
       background: #f8fafc;
       border: 1px dashed rgba(20, 24, 31, 0.12);
       border-radius: 9px;
@@ -2983,7 +2989,7 @@
       appearance: none;
       border: 0;
       background: transparent;
-      color: #64748b;
+      color: #6e6e73;
       font-size: 11.5px;
       font-weight: 500;
       padding: 5px 11px;
@@ -3135,7 +3141,7 @@
       margin: 0;
       font-size: 12.5px;
       line-height: 1.45;
-      color: #525866;
+      color: #515154;
     }
 
     .vms-s5-wallet-foot {
@@ -3150,7 +3156,7 @@
     }
 
     .vms-s5-wallet-foot strong {
-      color: #0a0a0a;
+      color: #1d1d1f;
       font-weight: 500;
     }
 
@@ -3163,7 +3169,7 @@
     }
 
     .vms-s5-caption strong {
-      color: #0a0a0a;
+      color: #1d1d1f;
       font-weight: 500;
     }
 
@@ -3205,7 +3211,7 @@
       font-size: 15px;
       font-weight: 500;
       letter-spacing: -0.02em;
-      color: #0a0a0a;
+      color: #1d1d1f;
     }
 
     .vms-s6-gate-pill {
@@ -3307,7 +3313,7 @@
       align-items: center;
       justify-content: space-between;
       font-size: 12.5px;
-      color: #64748b;
+      color: #6e6e73;
     }
 
     .vms-s6-split {
@@ -3336,7 +3342,7 @@
       font-weight: 500;
       padding: 5px 10px;
       border-radius: 999px;
-      color: #64748b;
+      color: #6e6e73;
       background: #f6f8fb;
     }
 
@@ -3391,12 +3397,12 @@
     .vms-s6-qrow-text strong {
       font-size: 13px;
       font-weight: 500;
-      color: #0a0a0a;
+      color: #1d1d1f;
     }
 
     .vms-s6-qrow-text span {
       font-size: 11.5px;
-      color: #64748b;
+      color: #6e6e73;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -3425,12 +3431,12 @@
     .vms-s6-drawer-title strong {
       font-size: 15px;
       font-weight: 500;
-      color: #0a0a0a;
+      color: #1d1d1f;
     }
 
     .vms-s6-drawer-title span {
       font-size: 12px;
-      color: #64748b;
+      color: #6e6e73;
     }
 
     .vms-s6-stepper-box {
@@ -3444,7 +3450,7 @@
       flex-wrap: wrap;
       font-size: 12px;
       font-weight: 500;
-      color: #64748b;
+      color: #6e6e73;
     }
 
     .vms-s6-step-item {
@@ -3454,7 +3460,7 @@
     }
 
     .vms-s6-step-item.is-done { color: #047857; }
-    .vms-s6-step-item.is-now { color: #0a0a0a; }
+    .vms-s6-step-item.is-now { color: #1d1d1f; }
 
     .vms-s6-step-dot {
       width: 7px;
@@ -3486,7 +3492,7 @@
 
     .vms-s6-check-card strong {
       font-size: 12px;
-      color: #0a0a0a;
+      color: #1d1d1f;
     }
 
     .vms-s6-callouts {
@@ -3542,14 +3548,14 @@
       margin: 0;
       font-size: 14.5px;
       font-weight: 500;
-      color: #0a0a0a;
+      color: #1d1d1f;
     }
 
     .vms-s6-callout p {
       margin: 0;
       font-size: 13px;
       line-height: 1.48;
-      color: #525866;
+      color: #515154;
     }
 
     /* --- SECTION 07: Calm #F6F8FB Exception Cards + Live Recovery & Validation --- */
@@ -3580,7 +3586,7 @@
       font-weight: 500;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: #64748b;
+      color: #6e6e73;
     }
 
     .vms-s7-head h3 {
@@ -3588,14 +3594,14 @@
       font-size: 20px;
       font-weight: 500;
       letter-spacing: -0.02em;
-      color: #0a0a0a;
+      color: #1d1d1f;
     }
 
     .vms-s7-head p {
       margin: 0;
       font-size: 14px;
       line-height: 1.5;
-      color: #525866;
+      color: #515154;
     }
 
     .vms-s7-recovery {
@@ -3653,7 +3659,7 @@
       appearance: none;
       border: 0;
       background: transparent;
-      color: #64748b;
+      color: #6e6e73;
       font-size: 12.5px;
       font-weight: 500;
       cursor: pointer;
@@ -3684,12 +3690,12 @@
     }
 
     .vms-s7-item-bar strong {
-      color: #0a0a0a;
+      color: #1d1d1f;
       display: block;
     }
 
     .vms-s7-item-bar span {
-      color: #64748b;
+      color: #6e6e73;
       font-size: 11.5px;
     }
 
@@ -3786,7 +3792,7 @@
       background: #f3f5f8;
       border: 1px solid rgba(20, 24, 31, 0.06);
       font-size: 12.5px;
-      color: #64748b;
+      color: #6e6e73;
     }
 
     .vms-s8-diff-seg-item {
@@ -4017,7 +4023,7 @@
 
     .vms-s8-ui-user small {
       font-size: 11.5px;
-      color: #64748b;
+      color: #6e6e73;
     }
 
     .vms-s8-ui-exitbox {
@@ -4065,7 +4071,7 @@
       line-height: 1.5;
     }
 
-    .is-before .vms-s8-diff-note { color: #545d6b; }
+    .is-before .vms-s8-diff-note { color: #515154; }
     .is-after .vms-s8-diff-note { color: #9ca6b6; }
 
     .vms-s8-before-foot {
@@ -4077,7 +4083,7 @@
       justify-content: space-between;
       gap: 10px;
       font-size: 12.5px;
-      color: #64748b;
+      color: #6e6e73;
     }
 
     .vms-s8-after-foot {
@@ -4131,7 +4137,7 @@
     }
 
     .vms-s8-reflection strong {
-      color: #0a0a0a;
+      color: #1d1d1f;
       font-weight: 500;
     }
 
@@ -4158,13 +4164,13 @@
       font-size: 19px;
       font-weight: 500;
       letter-spacing: -0.02em;
-      color: #0a0a0a;
+      color: #1d1d1f;
     }
 
     .vms-s8-launch-top p {
       margin: 0;
       font-size: 14px;
-      color: #525866;
+      color: #515154;
     }
 
     .vms-s8-role-chips {
@@ -4183,7 +4189,7 @@
       background: #ffffff;
       border: 1px solid rgba(20, 24, 31, 0.09);
       text-decoration: none;
-      color: #0a0a0a;
+      color: #1d1d1f;
       transition: border-color 0.16s ease, background-color 0.16s ease;
     }
 
@@ -4201,13 +4207,13 @@
     .vms-s8-role-link strong {
       font-size: 13.5px;
       font-weight: 500;
-      color: #0a0a0a;
+      color: #1d1d1f;
     }
 
     .vms-s8-role-link span {
       font-size: 11.5px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      color: #64748b;
+      color: #6e6e73;
     }
 
     @media (max-width: 1024px) {
@@ -4278,7 +4284,7 @@
       font-weight: 500;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #64748b;
+      color: #6e6e73;
     }
 
     .vms-sys-col-head code {
@@ -4326,12 +4332,12 @@
     .vms-sys-node-main strong {
       font-size: 13.5px;
       font-weight: 500;
-      color: #0a0a0a;
+      color: #1d1d1f;
     }
 
     .vms-sys-node-main span {
       font-size: 11.5px;
-      color: #64748b;
+      color: #6e6e73;
     }
 
     .vms-sys-gate-list {
@@ -4377,13 +4383,13 @@
       font-weight: 500;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      color: #64748b;
+      color: #6e6e73;
     }
 
     .vms-sys-meta-cell strong {
       font-size: 12.5px;
       font-weight: 500;
-      color: #0a0a0a;
+      color: #1d1d1f;
     }
 
     .vms-sys-pillars {
@@ -4405,13 +4411,13 @@
     .vms-sys-pillar strong {
       font-size: 13.5px;
       font-weight: 500;
-      color: #0a0a0a;
+      color: #1d1d1f;
     }
 
     .vms-sys-pillar span {
       font-size: 13px;
       line-height: 1.48;
-      color: #525866;
+      color: #515154;
     }
 
     /* Section 05: Three Entry Modes Switcher */
@@ -4450,14 +4456,14 @@
     .vms-sys-mode-tab strong {
       font-size: 14.5px;
       font-weight: 500;
-      color: #0a0a0a;
+      color: #1d1d1f;
     }
 
     .vms-sys-mode-tab p {
       margin: 0;
       font-size: 12.5px;
       line-height: 1.42;
-      color: #525866;
+      color: #515154;
     }
 
     .vms-sys-mode-stage {
@@ -4496,7 +4502,7 @@
       font-size: 19px;
       font-weight: 500;
       letter-spacing: -0.02em;
-      color: #0a0a0a;
+      color: #1d1d1f;
     }
 
     .vms-sys-mode-notes p {
@@ -4575,7 +4581,7 @@
       appearance: none;
       border: 0;
       background: transparent;
-      color: #525866;
+      color: #515154;
       font-size: 12.5px;
       font-weight: 500;
       padding: 7px 14px;
@@ -4638,7 +4644,7 @@
       font-weight: 500;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: #64748b;
+      color: #6e6e73;
       padding: 0 8px 8px 0;
       border-bottom: 1px solid rgba(20, 24, 31, 0.08);
     }
@@ -4690,7 +4696,7 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 11px;
       font-weight: 500;
-      color: #64748b;
+      color: #6e6e73;
     }
 
     .vms-screen-actions {
@@ -4774,14 +4780,14 @@
       margin: 0;
       font-size: 14px;
       font-weight: 500;
-      color: #0a0a0a;
+      color: #1d1d1f;
     }
 
     .vms-s6-caption-card p {
       margin: 0;
       font-size: 13px;
       line-height: 1.48;
-      color: #525866;
+      color: #515154;
     }
 
     /* Section 07: Role-Adaptive UI System (Full-Scale Complete Hardware Mockups) */
@@ -4838,7 +4844,7 @@
       font-size: 12px;
       font-weight: 500;
       letter-spacing: 0.02em;
-      color: #64748b;
+      color: #6e6e73;
     }
 
     .vms-sys-surface-body h3 {
@@ -4878,7 +4884,7 @@
       align-items: center;
       gap: 12px;
       font-size: 13px;
-      color: #64748b;
+      color: #6e6e73;
     }
 
     .vms-s7-unified-brand img {
@@ -4965,7 +4971,7 @@
       margin: -6px 0 2px;
       font-size: 12.5px;
       line-height: 1.4;
-      color: #64748b;
+      color: #6e6e73;
     }
 
     /* Desktop / Tablet Surface Panels (Host Invite & Guard Check-In) */
@@ -5096,7 +5102,7 @@
 
     .vms-s7-profile-strip small {
       font-size: 11px;
-      color: #64748b;
+      color: #6e6e73;
     }
 
     .vms-s7-ui-btn {
@@ -5151,7 +5157,7 @@
       font-weight: 500;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: #64748b;
+      color: #6e6e73;
       text-align: center;
       line-height: 1.15;
     }
@@ -5217,7 +5223,7 @@
     .vms-s7-step-num {
       font-size: 11.5px;
       font-weight: 500;
-      color: #64748b;
+      color: #6e6e73;
       letter-spacing: 0.02em;
     }
 
@@ -5234,7 +5240,7 @@
 
     .vms-s7-step-sub {
       font-size: 12px;
-      color: #64748b;
+      color: #6e6e73;
       line-height: 1.35;
     }
 
@@ -5346,7 +5352,7 @@
       font-size: 11.5px;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      color: #64748b;
+      color: #6e6e73;
       margin-bottom: 2px;
     }
 
@@ -5590,14 +5596,14 @@
       margin: 0;
       font-size: 15.5px;
       font-weight: 500;
-      color: #0a0a0a;
+      color: #1d1d1f;
     }
 
     .vms-sys-surface-card p {
       margin: 0;
       font-size: 13.5px;
       line-height: 1.5;
-      color: #525866;
+      color: #515154;
     }
 
     .vms-sys-surface-spec {
@@ -5605,7 +5611,7 @@
       padding-top: 14px;
       border-top: 1px solid rgba(20, 24, 31, 0.07);
       font-size: 12px;
-      color: #64748b;
+      color: #6e6e73;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -5645,12 +5651,12 @@
     .vms-sys-token strong {
       font-size: 12.5px;
       font-weight: 500;
-      color: #0a0a0a;
+      color: #1d1d1f;
     }
 
     .vms-sys-token span {
       font-size: 11.5px;
-      color: #64748b;
+      color: #6e6e73;
     }
 
     /* Static Editorial Spreads (Sections 04 & 05 · Scannable at a Glance) */
@@ -5683,7 +5689,7 @@
       font-size: 15px;
       font-weight: 500;
       letter-spacing: -0.015em;
-      color: #0a0a0a;
+      color: #1d1d1f;
     }
 
     .vms-sys-plant-block {
@@ -5741,7 +5747,7 @@
       align-items: center;
       justify-content: space-between;
       font-size: 11.5px;
-      color: #64748b;
+      color: #6e6e73;
     }
 
     .vms-sys-trio {
@@ -5772,14 +5778,14 @@
       font-size: 16px;
       font-weight: 500;
       letter-spacing: -0.015em;
-      color: #0a0a0a;
+      color: #1d1d1f;
     }
 
     .vms-sys-trio-card p {
       margin: 0;
       font-size: 13.5px;
       line-height: 1.5;
-      color: #525866;
+      color: #515154;
     }
 
     .vms-sys-mini-snap {
@@ -5806,7 +5812,7 @@
     }
 
     .vms-sys-snap-row strong {
-      color: #0a0a0a;
+      color: #1d1d1f;
       font-weight: 500;
     }
 
@@ -5888,11 +5894,11 @@
       justify-content: space-between;
       gap: 12px;
       font-size: 12.5px;
-      color: #525866;
+      color: #515154;
     }
 
     .vms-studio-caption strong {
-      color: #0a0a0a;
+      color: #1d1d1f;
       font-weight: 500;
     }
 
@@ -6115,8 +6121,8 @@
         inset 0 0 0 1px rgba(255, 255, 255, 0.14),
         0 0 0 2.5px #c4bfb5,
         0 0 0 3.5px rgba(24, 24, 27, 0.22),
-        14px 26px 48px -12px rgba(15, 23, 42, 0.42),
-        0 8px 18px -6px rgba(15, 23, 42, 0.22);
+        14px 26px 48px -12px rgba(0, 0, 0, 0.42),
+        0 8px 18px -6px rgba(0, 0, 0, 0.22);
     }
 
     /* Authentic iOS status bar + Dynamic Island + home indicator are rendered inside the 390x844 phone viewport */
@@ -6224,7 +6230,7 @@
     .vms-conflict-role {
       font-size: 12.5px;
       font-weight: 500;
-      color: #64748b;
+      color: #6e6e73;
     }
 
     .vms-conflict-surface {
@@ -6251,7 +6257,7 @@
       margin: 0;
       font-size: 13.5px;
       line-height: 1.5;
-      color: #545d6b;
+      color: #515154;
     }
 
     /* Section 03: Concise Design Trade-offs Strip (Direct on white, 1px hairline) */
@@ -6269,7 +6275,7 @@
       font-size: 12px;
       font-weight: 500;
       letter-spacing: 0.02em;
-      color: #64748b;
+      color: #6e6e73;
       margin-bottom: 6px;
     }
 
@@ -6285,7 +6291,7 @@
       margin: 0;
       font-size: 14px;
       line-height: 1.58;
-      color: #545d6b;
+      color: #515154;
     }
 
     @media (max-width: 780px) {
@@ -6337,7 +6343,7 @@
       gap: 3px;
     }
 
-    .vms-scope-tier span { font-size: 12.5px; color: #64748b; }
+    .vms-scope-tier span { font-size: 12.5px; color: #6e6e73; }
     .vms-scope-tier strong { font-size: 14.5px; font-weight: 500; color: #14181f; }
 
     .vms-scope-gates {
@@ -6425,7 +6431,7 @@
     .vms-guard-moment-copy p {
       font-size: 15px;
       line-height: 1.58;
-      color: #545d6b;
+      color: #515154;
       margin: 0;
       max-width: 38ch;
     }
@@ -6479,7 +6485,7 @@
 
     .vms-guard-crop-sub {
       font-size: 13px;
-      color: #545d6b;
+      color: #515154;
       margin-top: 2px;
     }
 
@@ -6529,7 +6535,7 @@
       font-weight: 500;
       letter-spacing: 0.02em;
       text-transform: uppercase;
-      color: #545d6b;
+      color: #515154;
     }
 
     .vms-guard-crop-itemline {
@@ -6623,7 +6629,7 @@
 
     .vms-ops-block-sub {
       font-size: 13px;
-      color: #64748b;
+      color: #6e6e73;
     }
 
     .vms-ops-block-sub code {
@@ -6813,13 +6819,13 @@
     .vms-verify-title {
       font-size: 15px;
       font-weight: 500;
-      color: #0a0a0a;
+      color: #1d1d1f;
       letter-spacing: -0.015em;
     }
 
     .vms-verify-sub {
       font-size: 12px;
-      color: #64748b;
+      color: #6e6e73;
       margin-top: 2px;
     }
 
@@ -6827,7 +6833,7 @@
       font-size: 11px;
       font-weight: 500;
       color: #475569;
-      background: rgba(15, 23, 42, 0.05);
+      background: rgba(0, 0, 0, 0.05);
       padding: 3px 8px;
       border-radius: 6px;
       white-space: nowrap;
@@ -6874,7 +6880,7 @@
     .vms-verify-list small {
       display: block;
       font-size: 11.5px;
-      color: #64748b;
+      color: #6e6e73;
       margin-top: 1px;
     }
 
@@ -6959,14 +6965,14 @@
       font-weight: 500;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: #64748b;
+      color: #6e6e73;
     }
 
     .vms-scope-cut-bar h4 {
       margin: 0;
       font-size: 15px;
       font-weight: 500;
-      color: #0a0a0a;
+      color: #1d1d1f;
       letter-spacing: -0.01em;
     }
 
@@ -6974,7 +6980,7 @@
       margin: 0;
       font-size: 13.5px;
       line-height: 1.55;
-      color: #525866;
+      color: #515154;
       max-width: 82ch;
     }
 
@@ -7016,7 +7022,7 @@
       font-weight: 500;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #64748b;
+      color: #6e6e73;
     }
 
     .vms-field-card h3 {
@@ -7024,7 +7030,7 @@
       font-size: 16px;
       font-weight: 500;
       letter-spacing: -0.015em;
-      color: #0a0a0a;
+      color: #1d1d1f;
       line-height: 1.3;
     }
 
@@ -7032,7 +7038,7 @@
       margin: 0;
       font-size: 13.5px;
       line-height: 1.55;
-      color: #525866;
+      color: #515154;
     }
 
     .vms-state-matrix {
@@ -7057,13 +7063,13 @@
       font-size: 18px;
       font-weight: 500;
       letter-spacing: -0.02em;
-      color: #0a0a0a;
+      color: #1d1d1f;
     }
 
     .vms-state-matrix-head p {
       margin: 0;
       font-size: 13px;
-      color: #525866;
+      color: #515154;
       max-width: 52ch;
     }
 
@@ -7099,7 +7105,7 @@
     .vms-state-num {
       font-size: 11px;
       font-weight: 500;
-      color: #64748b;
+      color: #6e6e73;
       font-variant-numeric: tabular-nums;
     }
 
@@ -7120,7 +7126,7 @@
     .vms-state-node strong {
       font-size: 14px;
       font-weight: 500;
-      color: #0a0a0a;
+      color: #1d1d1f;
       letter-spacing: -0.01em;
     }
 
@@ -7128,7 +7134,7 @@
       margin: 0;
       font-size: 12px;
       line-height: 1.45;
-      color: #525866;
+      color: #515154;
     }
 
     .vms-state-rule {
@@ -7181,7 +7187,7 @@
     }
 
     .vms-cascade-btn.is-active {
-      background: #0a0a0a;
+      background: #1d1d1f;
       color: #ffffff;
       box-shadow: 0 1px 3px rgba(10, 10, 10, 0.16);
     }
@@ -7212,7 +7218,7 @@
       padding-top: 8px;
       border-top: 1px solid rgba(20, 24, 31, 0.06);
       font-size: 12px;
-      color: #525866;
+      color: #515154;
     }
 
     /* Pre-Arrival Entry Paths (Vertically Centered) + Sticky Scanning Visitor Phone */
@@ -7257,9 +7263,9 @@
         inset 0 0 0 1px rgba(255, 255, 255, 0.14),
         0 0 0 2.5px #2e3035,
         0 0 0 3.5px #4c4f57,
-        0 0 0 4.5px rgba(15, 23, 42, 0.12),
-        0 28px 60px -16px rgba(15, 23, 42, 0.22),
-        0 10px 22px -8px rgba(15, 23, 42, 0.1);
+        0 0 0 4.5px rgba(0, 0, 0, 0.12),
+        0 28px 60px -16px rgba(0, 0, 0, 0.22),
+        0 10px 22px -8px rgba(0, 0, 0, 0.1);
     }
 
     .vms-entry-phone-frame::before {
@@ -7349,21 +7355,21 @@
       font-size: 28px;
       font-weight: 500;
       letter-spacing: -0.03em;
-      color: #0a0a0a;
+      color: #1d1d1f;
       line-height: 1.1;
     }
 
     .vms-outcome-card strong {
       font-size: 14.5px;
       font-weight: 500;
-      color: #0a0a0a;
+      color: #1d1d1f;
     }
 
     .vms-outcome-card p {
       margin: 2px 0 0;
       font-size: 13px;
       line-height: 1.5;
-      color: #525866;
+      color: #515154;
     }
 
     .vms-prod-grid {
@@ -7382,7 +7388,7 @@
       font-weight: 500;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: #64748b;
+      color: #6e6e73;
       margin-bottom: 4px;
     }
 
@@ -7390,7 +7396,7 @@
       display: block;
       font-size: 14px;
       font-weight: 500;
-      color: #0a0a0a;
+      color: #1d1d1f;
       margin-bottom: 4px;
     }
 
@@ -7398,7 +7404,7 @@
       margin: 0;
       font-size: 12.5px;
       line-height: 1.5;
-      color: #525866;
+      color: #515154;
     }
 
     @media (max-width: 1020px) {
@@ -7459,13 +7465,13 @@
       font-size: 15px;
       font-weight: 500;
       letter-spacing: -0.015em;
-      color: #0a0a0a;
+      color: #1d1d1f;
     }
 
     .vms-life-step span.vms-life-note {
       font-size: 12.5px;
       line-height: 1.4;
-      color: #525866;
+      color: #515154;
     }
 
     .vms-cuts-strip {
@@ -7482,7 +7488,7 @@
       font-weight: 500;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #64748b;
+      color: #6e6e73;
       margin-bottom: 5px;
     }
 
@@ -7491,7 +7497,7 @@
       font-size: 15px;
       font-weight: 500;
       letter-spacing: -0.015em;
-      color: #0a0a0a;
+      color: #1d1d1f;
       margin-bottom: 4px;
     }
 
@@ -7499,7 +7505,7 @@
       margin: 0;
       font-size: 13px;
       line-height: 1.5;
-      color: #525866;
+      color: #515154;
     }
 
     .vms-cascade-controls {
@@ -7512,7 +7518,7 @@
     .vms-cascade-replay {
       border: 1px solid rgba(20, 24, 31, 0.12);
       background: #ffffff;
-      color: #0a0a0a;
+      color: #1d1d1f;
       font-family: inherit;
       font-size: 12px;
       font-weight: 500;
@@ -7559,7 +7565,7 @@
       border: 1px solid rgba(20, 24, 31, 0.08);
       font-size: 13px;
       font-weight: 500;
-      color: #0a0a0a;
+      color: #1d1d1f;
     }
 
     .vms-verify-col.is-physical .vms-verify-chip {
@@ -7570,7 +7576,7 @@
       font-style: normal;
       font-size: 11px;
       font-weight: 500;
-      color: #64748b;
+      color: #6e6e73;
     }
 
     @media (max-width: 1020px) {
@@ -7787,12 +7793,12 @@
       gap: 16px;
       flex-wrap: wrap;
       font-size: 13px;
-      color: #64748b;
+      color: #6e6e73;
       padding: 2px 2px 0;
     }
 
     .vms-outcome-final-cap strong {
-      color: #0a0a0a;
+      color: #1d1d1f;
       font-weight: 500;
     }
 
@@ -7853,13 +7859,13 @@
     .vms-shift-head strong {
       font-size: 14.5px;
       font-weight: 500;
-      color: #0a0a0a;
+      color: #1d1d1f;
       letter-spacing: -0.01em;
     }
 
     .vms-shift-head span {
       font-size: 12.5px;
-      color: #64748b;
+      color: #6e6e73;
     }
 
     .vms-shift-timeline {
@@ -7891,13 +7897,13 @@
       font-weight: 500;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: #64748b;
+      color: #6e6e73;
     }
 
     .vms-shift-state {
       font-size: 12.5px;
       font-weight: 500;
-      color: #525866;
+      color: #515154;
     }
 
     .vms-shift-state.is-note {
@@ -7915,13 +7921,13 @@
     .vms-shift-asset strong {
       font-size: 14.5px;
       font-weight: 500;
-      color: #0a0a0a;
+      color: #1d1d1f;
     }
 
     .vms-shift-asset code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 12px;
-      color: #64748b;
+      color: #6e6e73;
     }
 
     .vms-shift-bridge {
@@ -7930,7 +7936,7 @@
       gap: 10px;
       padding: 9px 16px;
       font-size: 12px;
-      color: #64748b;
+      color: #6e6e73;
     }
 
     .vms-shift-bridge::before {
@@ -7958,7 +7964,7 @@
     }
 
     .vms-shift-kv-row span {
-      color: #64748b;
+      color: #6e6e73;
     }
 
     .vms-shift-kv-row strong {
@@ -8024,7 +8030,7 @@
 
     .vms-arch-rail-sub {
       font-size: 12px;
-      color: #64748b;
+      color: #6e6e73;
     }
 
     .vms-arch-list {
@@ -8050,7 +8056,7 @@
       top: 0;
       width: 1px;
       height: 0;
-      background: #0a0a0a;
+      background: #1d1d1f;
       transition: height 0.32s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
@@ -8104,8 +8110,8 @@
     }
 
     .vms-arch-step.is-active::before {
-      background: #0a0a0a;
-      border-color: #0a0a0a;
+      background: #1d1d1f;
+      border-color: #1d1d1f;
       box-shadow: 0 0 0 4px rgba(10, 10, 10, 0.09);
       transform: scale(1.06);
     }
@@ -8121,17 +8127,17 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 11px;
       font-variant-numeric: tabular-nums;
-      color: #64748b;
+      color: #6e6e73;
     }
 
     .vms-arch-step.is-active .vms-arch-num {
-      color: #0a0a0a;
+      color: #1d1d1f;
     }
 
     .vms-arch-owner {
       font-size: 11.5px;
       font-weight: 500;
-      color: #64748b;
+      color: #6e6e73;
       letter-spacing: 0.01em;
     }
 
@@ -8150,7 +8156,7 @@
     .vms-arch-note {
       font-size: 12px;
       line-height: 1.45;
-      color: #64748b;
+      color: #6e6e73;
       margin-top: 1px;
     }
 
@@ -8170,13 +8176,13 @@
 
     .vms-arch-foot a {
       font-size: 12px;
-      color: #64748b;
+      color: #6e6e73;
       text-decoration: none;
       transition: color 0.16s ease;
     }
 
     .vms-arch-foot a:hover {
-      color: #0a0a0a;
+      color: #1d1d1f;
     }
 
     .vms-journey-flow {
@@ -8216,7 +8222,7 @@
       margin: 0;
       font-size: 15.5px;
       line-height: 1.6;
-      color: #525866;
+      color: #515154;
     }
 
     .vms-ops-window {
@@ -8224,7 +8230,7 @@
       border: 1px solid rgba(20, 24, 31, 0.1);
       background: #ffffff;
       overflow: hidden;
-      box-shadow: 0 20px 44px -18px rgba(15, 23, 42, 0.12);
+      box-shadow: 0 20px 44px -18px rgba(0, 0, 0, 0.12);
     }
 
     .vms-ops-window-bar {
@@ -8254,7 +8260,7 @@
 
     .vms-ops-window-title {
       font-size: 11.5px;
-      color: #64748b;
+      color: #6e6e73;
       letter-spacing: 0.01em;
     }
 
@@ -8328,7 +8334,7 @@
 
     /* ==========================================================================
        APPLE EDITORIAL FOUNDATION WITH MINIMAL CASE-STUDY ORANGE ACCENT
-       Canvas: #ffffff · Surface: #f5f5f7 · Ink: #1d1d1f / #515154 / #86868b
+       Canvas: #ffffff · Surface: #f5f5f7 · Ink: #1d1d1f / #515154 / #6e6e73
        Editorial Accent: #FF9500 (fills) · #C93400 (text) (strictly on sparse case-study chrome only;
        zero accent leakage onto embedded product UI or mini-interfaces)
        ========================================================================== */
@@ -8372,7 +8378,7 @@
     .vms-s4-kicker,
     .vms-field-kicker,
     .vms-ops-block-sub {
-      color: #86868b !important;
+      color: #6e6e73 !important;
       letter-spacing: 0.01em;
     }
 
@@ -8431,7 +8437,7 @@
     .vms-arch-owner,
     .vms-arch-note,
     .vms-arch-foot a {
-      color: #86868b;
+      color: #6e6e73;
     }
 
     .vms-arch-track {
@@ -8625,7 +8631,7 @@
       display: block;
       margin-top: 14px;
       font-size: 12px;
-      color: #86868b;
+      color: #6e6e73;
       transition: opacity 200ms ease;
     }
 
@@ -8836,7 +8842,7 @@
     .vms-lw-sub,
     .vms-lw-id,
     .vms-lw-step-label {
-      color: #86868b !important;
+      color: #6e6e73 !important;
     }
 
     .vms-lw-stepper {
@@ -8866,7 +8872,7 @@
     }
 
     .vms-lw-pill.is-bad {
-      color: #86868b !important;
+      color: #6e6e73 !important;
       background: transparent !important;
     }
 
@@ -9077,7 +9083,7 @@
 
     .vms-split-step .vms-arch-note {
       font-size: 12px;
-      color: #86868b;
+      color: #6e6e73;
     }
 
     /* card styles reset text-transform; keep the label identical to "SYSTEM ARCHITECTURE" */
@@ -9091,7 +9097,7 @@
 
     .vms-split-head .vms-arch-rail-sub {
       font-size: 12px !important;
-      color: #86868b !important;
+      color: #6e6e73 !important;
     }
 
     /* 6. Stage 03 Horizontal Bar + Borderless Entry Paths */
@@ -9193,7 +9199,7 @@
     }
 
     .vms-scope-gate-btn small {
-      color: #86868b !important;
+      color: #6e6e73 !important;
     }
 
     .vms-gate-queue-box,
@@ -9271,7 +9277,7 @@
       background: transparent !important;
       border: 0 !important;
       padding: 0 !important;
-      color: #86868b !important;
+      color: #6e6e73 !important;
       font-size: 11.5px !important;
     }
 
@@ -9311,7 +9317,7 @@
     }
 
     .vms-sys-muster-table th {
-      color: #86868b !important;
+      color: #6e6e73 !important;
       font-weight: 500 !important;
       border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
     }
@@ -9328,7 +9334,7 @@
     .vms-sys-safety-grid .vms-sys-col-head > span { font-size: 14px !important; font-weight: 500 !important; color: #1d1d1f !important; }
     .vms-sys-safety-grid .vms-sys-col-head code,
     .vms-sys-safety-grid .vms-sys-muster-table th,
-    .vms-sys-safety-grid .vms-sys-safety-meta { font-size: 12px !important; font-weight: 500 !important; color: #86868b !important; }
+    .vms-sys-safety-grid .vms-sys-safety-meta { font-size: 12px !important; font-weight: 500 !important; color: #6e6e73 !important; }
     .vms-sys-safety-grid .vms-sys-overstay-alert,
     .vms-sys-safety-grid .vms-sys-overstay-alert strong,
     .vms-sys-safety-grid .vms-sys-muster-table td { font-size: 13px !important; }
@@ -9366,7 +9372,7 @@
     .vms-shift-bridge,
     .vms-shift-kv-row span,
     .vms-shift-asset code {
-      color: #86868b !important;
+      color: #6e6e73 !important;
     }
 
     .vms-shift-state.is-note {
@@ -9544,7 +9550,7 @@
     .vms-hw-iphone {
       padding: 4px;
       border-radius: 36px;
-      box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.16), 0 0 0 1px #b9b4aa, 14px 26px 48px -16px rgba(15, 23, 42, 0.32);
+      box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.16), 0 0 0 1px #b9b4aa, 14px 26px 48px -16px rgba(0, 0, 0, 0.32);
     }
     .vms-hw-iphone-screen { border-radius: 32px; }
     .vms-hw-iphone-btn-l, .vms-hw-iphone-btn-r { width: 2px; }
@@ -9553,7 +9559,7 @@
     .vms-entry-phone-frame {
       padding: 5px;
       border-radius: 46px;
-      box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.16), 0 0 0 1px #4c4f57, 0 28px 60px -20px rgba(15, 23, 42, 0.2);
+      box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.16), 0 0 0 1px #4c4f57, 0 28px 60px -20px rgba(0, 0, 0, 0.2);
     }
     .vms-entry-phone-frame .vms-screen-viewport { border-radius: 41px; }
     .vms-entry-phone-frame::before { left: -3px; width: 2px; }
@@ -9604,7 +9610,7 @@
     }
     #d1-live-widget .vms-lw-avatar {
       width: 36px !important; height: 36px !important;
-      background: #eef1f6 !important; color: #545d6b !important;
+      background: #eef1f6 !important; color: #515154 !important;
       font-size: 12.5px !important; font-weight: 500 !important;
       box-shadow: none !important;
     }
@@ -9633,7 +9639,7 @@
     #d1-live-widget .is-ok::before { background: #34C759; }
     #d1-live-widget .is-wait::before { background: #FF9500; }
     #d1-live-widget .vms-lw-badge.is-bad::before { background: #FF3B30; }
-    #d1-live-widget .vms-lw-pill.is-bad { color: #86868b !important; }
+    #d1-live-widget .vms-lw-pill.is-bad { color: #6e6e73 !important; }
     #d1-live-widget .vms-lw-stepper { gap: 10px !important; flex-wrap: wrap; }
     #d1-live-widget .vms-lw-arr { color: #c7c7cc !important; font-size: 12px !important; }
 
@@ -9739,7 +9745,7 @@
       .vms-arch-rail .vms-arch-list { display: flex !important; flex-direction: column !important; gap: 0 !important; padding: 0 !important; margin: 0 !important; border: 0 !important; }
       .vms-arch-rail .vms-arch-step { display: block !important; position: relative !important; padding: 9px 0 9px 15px !important; margin: 0 !important; background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; min-height: 0 !important; text-decoration: none !important; }
       .vms-arch-rail .vms-arch-step::before, .vms-arch-rail .vms-arch-step::after { content: none !important; display: none !important; }
-      .vms-arch-rail .vms-arch-state { display: block !important; font-size: 13px !important; font-weight: 400 !important; line-height: 1.4 !important; color: #86868b !important; letter-spacing: 0 !important; transition: color 0.2s ease; }
+      .vms-arch-rail .vms-arch-state { display: block !important; font-size: 13px !important; font-weight: 400 !important; line-height: 1.4 !important; color: #6e6e73 !important; letter-spacing: 0 !important; transition: color 0.2s ease; }
       .vms-arch-rail .vms-arch-step:hover .vms-arch-state { color: #515154 !important; }
       .vms-arch-rail .vms-arch-step.is-active .vms-arch-state { color: #1d1d1f !important; }
       .vms-arch-rail .vms-arch-step.is-active { box-shadow: inset 1px 0 0 #1d1d1f !important; }
@@ -9754,9 +9760,39 @@
     #stage-03 .vms-entry-phone-col { width: 100%; position: static; }
   </style>
   <style id="weight-cap">/* Site rule: no font weight above 500 */ :where(b,strong,h1,h2,h3,h4,h5,h6,th,dt,legend,optgroup){font-weight:500}</style>
+  <link rel="stylesheet" href="assets/cs-nav.css">
+  <link rel="stylesheet" href="assets/vms-layout.css">
+  <link rel="stylesheet" href="assets/vms-story.css">
 </head>
 
 <body class="soft-ui">
+  <a href="/" class="cs-back" aria-label="Back to homepage"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</a>
+  <nav class="cs-toc" aria-label="Contents"><div class="cs-toc-h">Contents</div><ol><li><a href="#hero-heading">Overview</a></li><li><a href="#context">User journey</a></li><li class="cs-sub"><a href="#stage-01">Invite sent</a></li><li class="cs-sub"><a href="#stage-02">Room cleared</a></li><li class="cs-sub"><a href="#stage-03">QR pass ready</a></li><li class="cs-sub"><a href="#stage-04">On site</a></li><li class="cs-sub"><a href="#stage-05">Handovers</a></li><li><a href="#outcome">Reflection</a></li></ol></nav>
+  <div class="cs-bar">
+    <a href="/" class="cs-bar-back" aria-label="Back to homepage"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</a>
+    <button type="button" class="cs-bar-toggle" aria-expanded="false" aria-controls="cs-bar-menu"><span class="cs-bar-k">Contents</span><span class="cs-bar-cur">Overview</span><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+    <nav class="cs-bar-menu" id="cs-bar-menu" aria-label="Contents" hidden><ol><li><a href="#hero-heading">Overview</a></li><li><a href="#context">User journey</a></li><li class="cs-sub"><a href="#stage-01">Invite sent</a></li><li class="cs-sub"><a href="#stage-02">Room cleared</a></li><li class="cs-sub"><a href="#stage-03">QR pass ready</a></li><li class="cs-sub"><a href="#stage-04">On site</a></li><li class="cs-sub"><a href="#stage-05">Handovers</a></li><li><a href="#outcome">Reflection</a></li></ol></nav>
+  </div>
+  <script>
+  (function(){
+    var t=document.querySelector('.cs-bar-toggle'),m=document.getElementById('cs-bar-menu');
+    function set(o){t.setAttribute('aria-expanded',o?'true':'false');m.hidden=!o;}
+    t.addEventListener('click',function(){set(m.hidden);});
+    m.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);t.focus();}});
+    document.addEventListener('click',function(e){if(!m.hidden&&!e.target.closest('.cs-bar'))set(false);});
+    var links=[].slice.call(document.querySelectorAll('.cs-toc a')),mlinks=[].slice.call(document.querySelectorAll('.cs-bar-menu a')),cb=document.querySelector('.cs-bar-cur');
+    function update(){
+      var y=innerHeight*.35,cur=0;
+      links.forEach(function(a,i){var s=document.getElementById(a.getAttribute('href').slice(1));if(s&&s.getBoundingClientRect().top<=y)cur=i;});
+      if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=links.length-1;
+      links.forEach(function(a,i){a.classList.toggle('is-on',i===cur);if(i===cur)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
+      mlinks.forEach(function(a,i){a.classList.toggle('is-on',i===cur);});
+      cb.textContent=links[cur].textContent;
+    }
+    addEventListener('scroll',update,{passive:true});addEventListener('resize',update);addEventListener('load',update);document.addEventListener('DOMContentLoaded',update);
+  })();
+  </script>
   <div class="vms-scroll-progress" id="vms-scroll-progress" aria-hidden="true"></div>
 
   <main id="main-content">
@@ -9765,16 +9801,9 @@
          COMMON PRE-STICKY-NAV SECTIONS (Matching Nordic ONE Structure)
          ====================================================================== -->
     <div class="hero-compact-header wrap">
-      <nav class="back-nav" aria-label="Breadcrumbs">
-        <a href="/" class="back-link">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
-          <span>Back to homepage</span>
-        </a>
-      </nav>
       <div class="hero-compact-content">
         <h1 id="hero-heading" class="hero-compact-h1">Designing visitor management for high-security facilities</h1>
         <p class="hero-compact-subtitle">I designed a visitor management system connecting employees, facility administrators and security personnel through a shared visit record, from scheduling to checkout.</p>
-        <div class="hero-compact-disciplines">Interaction Design · Enterprise UX · Systems Thinking · Interactive Prototyping</div>
         <p class="m-short-note"><span class="material-symbols-outlined ms-icon" aria-hidden="true">smartphone</span><span><strong>Short version</strong> · a 2-minute read made for phones. The full case study is on desktop.</span></p>
       </div>
     </div>
@@ -9852,54 +9881,22 @@
       <div class="hero-sliding-drawer" id="project-brief">
         <div class="project-spec-sheet" aria-label="Project Specifications"
           style="margin-top: 0; margin-bottom: 32px; border-top: none !important;">
-          <div class="spec-meta-strip" style="border-top: none;">
-            <div class="spec-meta-cell">
-              <div class="spec-label"><span class="material-symbols-outlined ms-icon" aria-hidden="true">precision_manufacturing</span>Industry</div>
-              <span class="spec-primary">Defence &amp; Industrial Security</span>
-              <span class="spec-secondary">Multi-plant facility access &amp; gate operations</span>
-            </div>
-
-            <div class="spec-meta-cell">
-              <div class="spec-label"><span class="material-symbols-outlined ms-icon" aria-hidden="true">schedule</span>Timeline</div>
-              <span class="spec-primary">1 Month</span>
-              <span class="spec-secondary">Including a 12-day design sprint</span>
-            </div>
-
-            <div class="spec-meta-cell">
-              <div class="spec-label"><span class="material-symbols-outlined ms-icon" aria-hidden="true">person</span>Role</div>
-              <span class="spec-primary">Product Designer</span>
-              <span class="spec-secondary">End-to-end UX &amp; interactive prototyping</span>
-            </div>
-
-            <div class="spec-meta-cell">
-              <div class="spec-label"><span class="material-symbols-outlined ms-icon" aria-hidden="true">groups</span>Scope</div>
-              <span class="spec-primary">3 Operational Roles + Visitor Experience</span>
-              <span class="spec-secondary">Employee Host · Facility Management · Security · Email-based Visitor Pass</span>
-            </div>
-          </div>
+          <dl class="vms-meta"><div><dt>Industry</dt><dd>Defence and industrial security<span>Multi-plant facility access and gate operations</span></dd></div><div><dt>Timeline</dt><dd>1 month<span>Including a 12-day design sprint</span></dd></div><div><dt>Role</dt><dd>Product designer<span>End-to-end UX and interactive prototyping</span></dd></div><div><dt>Scope</dt><dd>3 operational roles and the visitor<span>Employee host, facility management, security and an email-based visitor pass</span></dd></div></dl>
         </div>
 
         <div class="sec-label" style="margin-bottom: 14px;">
           <span class="sec-num">01</span>
-          <span class="sec-title">Project Brief</span>
+          <span class="sec-title">Project brief</span>
         </div>
-        <h2 style="font-size: clamp(22px, 2vw, 28px); font-weight: 500; letter-spacing: -0.025em; color: #0a0a0a; margin: 0 0 10px 0;">Translating security requirements into a visitor management system</h2>
-        <p style="font-size: 18px; line-height: 1.55; color: #525866; max-width: 72ch; margin: 0;">A client secured a military tender requiring a digital visitor management system. My responsibility was to translate those requirements into an intuitive experience for employees, facility administrators and security personnel.</p>
-        <p class="vms-contribution-line">
-          <strong>My contribution:</strong> I mapped approval and verification workflows, designed role-specific interfaces and prototyped the complete visitor journey across entry and exit.
-        </p>
+        <h2 style="font-size: clamp(22px, 2vw, 28px); font-weight: 500; letter-spacing: -0.025em; color: #1d1d1f; margin: 0 0 10px 0;">Translating security requirements into a visitor management system</h2>
+        <p style="font-size: 18px; line-height: 1.55; color: #515154; max-width: 72ch; margin: 0;">A military tender required a digital visitor management system for high-security facilities. I translated its requirements into role-specific interfaces for employees, facility administrators and security personnel, mapping approval and verification workflows and prototyping the entire journey from invitation to checkout.</p>
 
         <div class="sec-label" style="margin: 48px 0 14px;">
           <span class="sec-num">02</span>
-          <span class="sec-title">Design Challenge</span>
+          <span class="sec-title">Design challenge</span>
         </div>
-        <h2 style="font-size: clamp(22px, 2vw, 28px); font-weight: 500; letter-spacing: -0.025em; color: #0a0a0a; margin: 0 0 10px 0;">How might we maintain accountability throughout a visit while keeping security operations simple?</h2>
-        <ul style="font-size: 18px; line-height: 1.55; color: #525866; max-width: 72ch; margin: 0; padding-left: 1.2em;">
-          <li>Define clear approval responsibilities across roles.</li>
-          <li>Verify visitors and record belongings at entry.</li>
-          <li>Maintain continuity across security shifts.</li>
-          <li>Identify and document equipment discrepancies at checkout.</li>
-        </ul>
+        <h2 style="font-size: clamp(22px, 2vw, 28px); font-weight: 500; letter-spacing: -0.025em; color: #1d1d1f; margin: 0 0 10px 0;">How might we maintain accountability throughout a visit while keeping security operations simple?</h2>
+        <p style="font-size: 18px; line-height: 1.55; color: #515154; max-width: 72ch; margin: 0;">Observing eight-hour security shifts showed how easily responsibility could fragment between teams, especially when a visit outlasted the guard who let it in.</p>
       </div>
     </section>
 
@@ -9924,7 +9921,7 @@
           <figcaption><strong>Room bookings</strong>Space Ops clears the room before a pass is released, with clashes flagged on one timeline.</figcaption>
         </figure>
       </div>
-      <div class="sec-label"><span class="sec-num">03</span><span class="sec-title">Key Design Decisions</span></div>
+      <div class="sec-label"><span class="sec-num">03</span><span class="sec-title">Key design decisions</span></div>
       <ul class="m-brief-points">
         <li><strong>Zero onboarding</strong><span>No visitor login portal. An email invitation with a QR pass was enough.</span></li>
         <li><strong>Single queue</strong><span>Scheduling stays host-led, so every visit has an accountable internal host.</span></li>
@@ -9943,65 +9940,7 @@
       </div>
     </section>
 
-    <section class="vms-section vms-section--divided wrap" id="impact">
-      <div class="vms-sec-head" style="margin-bottom: 24px;">
-        <div>
-          <div class="vms-sec-kicker">
-            <span class="vms-sec-num">03</span>
-            <span>Key Design Decisions</span>
-          </div>
-          <h2 class="ixd-statement">
-            <strong>How much of a factory visit actually needs to be digital?</strong>
-          </h2>
-        </div>
-        <p class="vms-sec-aside">
-          Rather than digitising every touchpoint, I kept each step where it made the most sense.
-        </p>
-      </div>
-
-      <div class="vms-outcome-grid" aria-label="Key design decisions">
-        <div class="vms-outcome-card">
-          <span class="vms-outcome-metric">Decision 01</span>
-          <strong>No visitor accounts</strong>
-          <p>Occasional visitors receive a QR pass directly through email, eliminating registration and app installation.</p>
-        </div>
-        <div class="vms-outcome-card">
-          <span class="vms-outcome-metric">Decision 02</span>
-          <strong>Host-led scheduling</strong>
-          <p>Employees initiate planned visits, ensuring every visitor has an accountable internal contact.</p>
-        </div>
-        <div class="vms-outcome-card">
-          <span class="vms-outcome-metric">Decision 03</span>
-          <strong>In-person identity verification</strong>
-          <p>Guards verify physical identification at entry, avoiding unnecessary collection and storage of sensitive documents.</p>
-        </div>
-      </div>
-    
-      <p class="vms-sec-aside" style="margin: 40px 0 16px;">Visitors arrive through one of two paths, and both feed the same visit record.</p>
-            <div class="vms-entry-paths-col vms-paths-intro">
-              <article class="vms-sys-trio-card">
-                <div class="vms-sys-trio-top">
-                  <span class="vms-s4-kicker">Path 01 · Planned</span>
-                  <span class="vms-s4-mini-badge is-ok">Host-invited</span>
-                </div>
-                <h3>Host Invitation</h3>
-                <p>Employees invite visitors and select room, NDA, and safety rules. Space Ops clearance triggers the email pass.</p>
-                <div class="vms-sys-trio-route">Host invite &gt; Space Ops &gt; Email QR pass &gt; Gate 01</div>
-              </article>
-
-              <article class="vms-sys-trio-card">
-                <div class="vms-sys-trio-top">
-                  <span class="vms-s4-kicker">Path 02 · Perimeter</span>
-                  <span class="vms-s4-mini-badge is-dark">Immediate intake</span>
-                </div>
-                <h3>Unscheduled Gate Walk-In</h3>
-                <p>For couriers and urgent contractors, guards log host, photo ID, and equipment directly at Gate 01 into the same live muster roll.</p>
-                <div class="vms-sys-trio-route">Gate walk-in &gt; Photo ID &amp; items &gt; Live muster &gt; Exit</div>
-              </article>
-            </div>
-    </section>
-
-    <!-- ======================================================================
+        <!-- ======================================================================
          03. SYSTEM ARCHITECTURE & 5-STAGE USER JOURNEY (Sticky Left Spine)
          ====================================================================== -->
     <section class="vms-section vms-section--divided vms-journey-intro wrap" id="context">
@@ -10011,31 +9950,54 @@
         <div>
           <div class="vms-sec-kicker">
             <span class="vms-sec-num">04</span>
-            <span>System Architecture &amp; User Journey</span>
+            <span>User journey</span>
           </div>
           <h2 class="ixd-statement">
-            <strong>One visit across three teams and two security shifts.</strong>
+            <strong>How much of a factory visit actually needs to be digital?</strong>
           </h2>
         </div>
         <p class="vms-sec-aside">
-          A factory visit involves multiple people working at different times and locations. Employees initiate visits, facility teams approve spaces, and security guards manage entry and exit. Observing eight-hour security shifts revealed how easily responsibility could become fragmented between teams, so I designed a shared visit record that carries information across all five stages of a visit.
+          A visit passes through employees, facility teams and security guards working at different times and places. I divided the experience between a staff workspace, a visitor email and physical verification at the gate, connected by one shared visit record.
         </p>
       </div>
 
-      <!-- Macro flow: the rail's 5 steps are cloned here (JS) as one horizontal flow; on scroll it exits
-           right-to-left and the sticky rail below drops in top-to-bottom -->
-      <div class="vms-macro-strip" id="vms-macro-strip" aria-hidden="true">
-        <div class="vms-macro-head">
-          <span class="vms-arch-rail-eyebrow">System Architecture</span>
-          <span class="vms-arch-rail-sub">One record · 5 handoffs</span>
-        </div>
-        <div class="vms-macro-row" id="vms-macro-row">
-          <span class="vms-macro-line"><span class="vms-macro-fill" id="vms-macro-fill"></span></span>
-        </div>
-        <span class="vms-macro-hint">Scroll to follow one visit through all 5 handoffs</span>
+      <figure class="vj" aria-label="One visit record passing through five handoffs">
+        <figcaption class="vj-cap"><span>System architecture</span><span>One visit record · 5 handoffs</span></figcaption>
+        <div class="wf" role="list"><section class="wf-col" role="listitem"><header class="wf-h"><span class="wf-pill"><small>1.0</small>Host</span><span class="wf-arrow" aria-hidden="true"><svg viewBox="0 0 13 24"><path d="M1.5 2L11.5 12 1.5 22"/></svg></span></header><p class="wf-state">Invite sent</p><div class="wf-step"><small>1.1</small>Schedule visit</div><div class="wf-step"><small>1.2</small>Pick room &amp; notices</div><div class="wf-step is-out"><small>1.3</small>Send invite, pass held</div></section><section class="wf-col" role="listitem"><header class="wf-h"><span class="wf-pill"><small>2.0</small>Space Ops</span><span class="wf-arrow" aria-hidden="true"><svg viewBox="0 0 13 24"><path d="M1.5 2L11.5 12 1.5 22"/></svg></span></header><p class="wf-state">Room cleared</p><div class="wf-step"><small>2.1</small>Check availability</div><div class="wf-step"><small>2.2</small>Resolve conflicts</div><div class="wf-step is-out"><small>2.3</small>Approve &amp; unlock pass</div></section><section class="wf-col" role="listitem"><header class="wf-h"><span class="wf-pill"><small>3.0</small>Visitor</span><span class="wf-arrow" aria-hidden="true"><svg viewBox="0 0 13 24"><path d="M1.5 2L11.5 12 1.5 22"/></svg></span></header><p class="wf-state">QR pass ready</p><div class="wf-step"><small>3.1</small>Receive email</div><div class="wf-step"><small>3.2</small>Accept NDA &amp; PPE</div><div class="wf-step is-out"><small>3.3</small>Present QR at the gate</div></section><section class="wf-col" role="listitem"><header class="wf-h"><span class="wf-pill"><small>4.0</small>Gate guard</span><span class="wf-arrow" aria-hidden="true"><svg viewBox="0 0 13 24"><path d="M1.5 2L11.5 12 1.5 22"/></svg></span></header><p class="wf-state">On site</p><div class="wf-step"><small>4.1</small>Scan pass</div><div class="wf-step"><small>4.2</small>Verify photo ID</div><div class="wf-step is-out"><small>4.3</small>Log carried items</div></section><section class="wf-col" role="listitem"><header class="wf-h"><span class="wf-pill"><small>5.0</small>Next shift</span></header><p class="wf-state">Handover</p><div class="wf-step"><small>5.1</small>Retrieve the record</div><div class="wf-step"><small>5.2</small>Verify equipment</div><div class="wf-step is-out"><small>5.3</small>Record exceptions</div></section></div>
+
+      </figure>
+
+      <div class="vms-starts">
+        <h3 class="vms-starts-h">How a visit starts</h3>
+        <p class="vms-starts-p">Visitors arrive through one of two paths, and both feed the same visit record.</p>
+        <figure class="vp" aria-label="Two ways a visit starts. Planned: host sends invite, Space Ops approves room, visitor gets QR pass. Walk-in: arrives without a pass, guard logs host and details. Both then meet at Gate 01 for photo ID and items, join the live muster and exit on the same visit record.">
+              <div class="vp-lane">
+                <div class="vp-who"><strong>Planned visit</strong><span>Booked ahead by a host</span></div>
+                <ol class="vp-steps">
+                  <li><b>1</b>Host sends invite</li><svg class="vp-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><li><b>2</b>Space Ops approves room</li><svg class="vp-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><li><b>3</b>Visitor gets QR pass</li>
+                </ol>
+                <svg class="vp-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </div>
+              <div class="vp-lane">
+                <div class="vp-who"><strong>Walk-in</strong><span>Courier or urgent contractor</span></div>
+                <ol class="vp-steps">
+                  <li><b>1</b>Arrives without a pass</li><svg class="vp-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><li><b>2</b>Guard logs host &amp; details</li>
+                </ol>
+                <svg class="vp-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </div>
+              <div class="vp-merge">
+                <strong>Both meet at Gate 01</strong>
+                <ol>
+                  <li>Photo ID &amp; items checked</li><li>Added to live muster</li><li>Exit on the same record</li>
+                </ol>
+              </div>
+            </figure>
+            <div class="vb-notes">
+              <p><strong>Planned.</strong> Employees invite visitors and select room, NDA, and safety rules. Space Ops clearance triggers the email pass.</p>
+              <p><strong>Walk-in.</strong> For couriers and urgent contractors, guards log host, photo ID, and equipment directly at Gate 01 into the same live muster roll.</p>
+            </div>
       </div>
       </div>
-      <div class="vms-macro-runway" id="vms-macro-runway" aria-hidden="true"></div>
     </section>
 
     <div class="vms-journey-shell wrap" id="journey-shell">
@@ -10113,15 +10075,17 @@
             <p class="vms-stage-lead">
               Employees schedule guests from one compact invite sheet, selecting the visitor email, meeting room, NDA, and safety notices. Sending triggers the downstream workflow below while holding the QR pass until Space Ops confirms the room.
             </p>
+            <p class="vms-decision-inline"><span>Decision</span><strong>Host-led scheduling.</strong> Employees start planned visits, so every visitor has an accountable internal contact.</p>
           </div>
 
           <div class="vms-decisions-stack">
             <article class="vms-decision-card">
               <div>
                 <span class="vms-decision-num">Invite sent &gt; Room approved &gt; QR received</span>
-                <h3 class="vms-decision-title">See how one invite drives every role downstream.</h3>
+                <h3 class="vms-decision-title">See how one invite drives every role downstream</h3>
               </div>
 
+              <div class="d1-row">
               <div class="vms-live-widget" id="d1-live-widget" aria-label="Animated prototype cascade showing Employee Host sending an invite, Space Ops approving the room, Visitor receiving the QR Pass, and Gate 01 granting access">
                 <div class="vms-lw-top">
                   <div class="vms-lw-user">
@@ -10147,8 +10111,9 @@
                   <div class="vms-lw-reel is-locked" id="d1-reel">
                     <!-- Surface 0: Employee Host Invite -->
                     <div class="vms-lw-surface" id="d1-host-card">
+                      <span class="vms-lw-step-label">Employee host · 11:00 IST</span>
                       <div class="vms-lw-surface-head">
-                        <span>Employee Host · Vikram Nair</span>
+                        <span>Vikram Nair</span>
                         <span class="vms-lw-badge is-wait" id="d1-host-badge">Draft invite</span>
                       </div>
                       <div class="vms-mini-field" aria-label="Invite summary">
@@ -10157,7 +10122,7 @@
                       </div>
                       <div class="vms-mini-actions">
                         <button type="button" class="vms-lw-btn" id="d1-send-btn">Send invite</button>
-                        <span style="font-size:12px;color:#64748b;">Conference Room A</span>
+                        <span style="font-size:12px;color:#6e6e73;">Conference Room A</span>
                       </div>
                     </div>
 
@@ -10175,22 +10140,6 @@
                       <div class="vms-mini-actions">
                         <button type="button" class="vms-lw-btn" id="d1-approve-btn">Approve room booking</button>
                         <span class="vms-mini-decline" aria-hidden="true">Decline</span>
-                      </div>
-                    </div>
-
-                    <!-- Surface 2: Visitor Email · QR Pass -->
-                    <div class="vms-lw-surface vms-lw-downstream" id="d1-guest-card">
-                      <span class="vms-lw-step-label">Visitor Email · Zero-Login QR Pass</span>
-                      <div class="vms-mini-wallet">
-                        <div class="vms-mini-wallet-meta">
-                          <span class="vms-mini-wallet-eyebrow">Gate Pass · 11:00 IST</span>
-                          <div class="vms-mini-wallet-gate">Gate 01 · North Entry</div>
-                          <div class="vms-mini-wallet-sub">Conference Room A · NV-2404</div>
-                          <div><span class="vms-lw-badge is-wait" id="d1-pass-badge">QR held for room</span></div>
-                        </div>
-                        <div class="vms-mini-wallet-qr" aria-hidden="true">
-                          <svg viewBox="0 0 24 24" width="44" height="44" fill="#14181f"><rect x="2" y="2" width="7" height="7" rx="1"/><rect x="4" y="4" width="3" height="3" fill="#fff"/><rect x="15" y="2" width="7" height="7" rx="1"/><rect x="17" y="4" width="3" height="3" fill="#fff"/><rect x="2" y="15" width="7" height="7" rx="1"/><rect x="4" y="17" width="3" height="3" fill="#fff"/><rect x="11" y="11" width="3" height="3"/><rect x="15" y="15" width="3" height="3"/><rect x="19" y="15" width="3" height="3"/><rect x="15" y="19" width="3" height="3"/><rect x="19" y="19" width="3" height="3"/><rect x="11" y="4" width="2" height="4"/><rect x="11" y="16" width="2" height="5"/></svg>
-                        </div>
                       </div>
                     </div>
 
@@ -10213,6 +10162,27 @@
                 </div>
 
                 <div class="vms-demo-cursor" id="d1-cursor" aria-hidden="true"><span class="vms-cursor-ripple"></span><svg width="20" height="20" viewBox="0 0 24 24" fill="#14181f" stroke="#ffffff" stroke-width="1.6"><path d="M5 3l14 9.5-6.2 1.2L9.2 20 5 3z"/></svg></div>
+              </div>
+                <aside class="d1-qr" id="d1-qr" aria-label="Visitor email with QR gate pass">
+                <span class="vms-lw-step-label">Visitor email · 11:00 IST</span>
+                <div class="vms-lw-surface-head"><span>Kabir Sethi</span><span class="d1-sub">Inbox · no login</span></div>
+                    
+                    <div class="d1-qr-pass" id="d1-guest-card">
+                      
+                      <div class="vms-mini-wallet">
+                        <div class="vms-mini-wallet-meta">
+                          <span class="vms-mini-wallet-eyebrow">Gate Pass · 11:00 IST</span>
+                          <div class="vms-mini-wallet-gate">Gate 01 · North Entry</div>
+                          <div class="vms-mini-wallet-sub">Conference Room A · NV-2404</div>
+                          <div><span class="vms-lw-badge is-wait" id="d1-pass-badge">QR held for room</span></div>
+                        </div>
+                        <div class="vms-mini-wallet-qr" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" width="44" height="44" fill="#14181f"><rect x="2" y="2" width="7" height="7" rx="1"/><rect x="4" y="4" width="3" height="3" fill="#fff"/><rect x="15" y="2" width="7" height="7" rx="1"/><rect x="17" y="4" width="3" height="3" fill="#fff"/><rect x="2" y="15" width="7" height="7" rx="1"/><rect x="4" y="17" width="3" height="3" fill="#fff"/><rect x="11" y="11" width="3" height="3"/><rect x="15" y="15" width="3" height="3"/><rect x="19" y="15" width="3" height="3"/><rect x="15" y="19" width="3" height="3"/><rect x="19" y="19" width="3" height="3"/><rect x="11" y="4" width="2" height="4"/><rect x="11" y="16" width="2" height="5"/></svg>
+                        </div>
+                      </div>
+                    </div>
+
+              </aside>
               </div>
                 <button type="button" class="vms-cascade-replay" id="d1-replay-btn" style="margin-top:16px;">↻ Replay flow</button>
             </article>
@@ -10249,7 +10219,7 @@
             <div class="vms-s6-caption-card">
               <div class="vms-s6-callout-head">
                 <span class="vms-s6-callout-num">01</span>
-                <h3>Conflict Check Before Release</h3>
+                <h3>Conflict check before release</h3>
               </div>
               <p>Space Ops sees pending requests alongside occupied lab slots and can reassign a room without cancelling the visit.</p>
             </div>
@@ -10257,7 +10227,7 @@
             <div class="vms-s6-caption-card">
               <div class="vms-s6-callout-head">
                 <span class="vms-s6-callout-num">02</span>
-                <h3>Single Unlock Across Surfaces</h3>
+                <h3>Single unlock across surfaces</h3>
               </div>
               <p>Approving the room simultaneously sends the visitor's QR pass email and queues the arrival at the assigned plant gate.</p>
             </div>
@@ -10269,7 +10239,7 @@
           <div class="vms-stage-head">
             <div class="vms-sec-kicker">
               <span class="vms-sec-num">03</span>
-              <span>Visitor Email · QR pass ready</span>
+              <span>Visitor email · QR pass ready</span>
             </div>
             <h2 class="ixd-statement" id="stage-03-heading">
               <strong>Preparing visitors before they arrive</strong>
@@ -10277,6 +10247,7 @@
             <p class="vms-stage-lead">
               Moving NDA acknowledgement, PPE instructions, and gate directions into a zero-login invitation email prepares visitors before they reach the barrier, leaving security guards free to focus strictly on photo ID and carried equipment.
             </p>
+            <p class="vms-decision-inline"><span>Decision</span><strong>No visitor accounts.</strong> Occasional visitors get a QR pass by email, with no registration or app.</p>
           </div>
 
           <div class="vms-decisions-stack">
@@ -10291,10 +10262,10 @@
                     <span class="vms-arch-rail-sub">Mobile · before arrival</span>
                   </div>
                   <ol class="vms-split-steps">
-                    <li class="vms-split-step"><span class="vms-arch-num">01</span><strong class="vms-arch-state">RSVP</strong><span class="vms-arch-note">Accept invite</span></li>
-                    <li class="vms-split-step"><span class="vms-arch-num">02</span><strong class="vms-arch-state">NDA</strong><span class="vms-arch-note">Confidentiality</span></li>
-                    <li class="vms-split-step"><span class="vms-arch-num">03</span><strong class="vms-arch-state">Safety</strong><span class="vms-arch-note">PPE notice</span></li>
-                    <li class="vms-split-step"><span class="vms-arch-num">04</span><strong class="vms-arch-state">Pass &amp; gate</strong><span class="vms-arch-note">Gate &amp; QR</span></li>
+                    <li class="vms-split-step"><span class="vms-arch-num">1</span><strong class="vms-arch-state">RSVP</strong><span class="vms-arch-note">Accept invite</span></li>
+                    <li class="vms-split-step"><span class="vms-arch-num">2</span><strong class="vms-arch-state">NDA</strong><span class="vms-arch-note">Confidentiality</span></li>
+                    <li class="vms-split-step"><span class="vms-arch-num">3</span><strong class="vms-arch-state">Safety</strong><span class="vms-arch-note">PPE notice</span></li>
+                    <li class="vms-split-step"><span class="vms-arch-num">4</span><strong class="vms-arch-state">Pass &amp; gate</strong><span class="vms-arch-note">Gate &amp; QR</span></li>
                   </ol>
                 </div>
 
@@ -10305,24 +10276,23 @@
                     <span class="vms-arch-rail-sub">Gate 01 · in person</span>
                   </div>
                   <ol class="vms-split-steps">
-                    <li class="vms-split-step"><span class="vms-arch-num">01</span><strong class="vms-arch-state">Photo ID</strong><span class="vms-arch-note">ID match</span></li>
-                    <li class="vms-split-step"><span class="vms-arch-num">02</span><strong class="vms-arch-state">Carried items</strong><span class="vms-arch-note">Qty &amp; serial</span></li>
-                    <li class="vms-split-step"><span class="vms-arch-num">03</span><strong class="vms-arch-state">Vehicle</strong><span class="vms-arch-note">Plate no.</span></li>
-                    <li class="vms-split-step"><span class="vms-arch-num">04</span><strong class="vms-arch-state">Fallback</strong><span class="vms-arch-note">Tablet pre-check</span></li>
+                    <li class="vms-split-step"><span class="vms-arch-num">1</span><strong class="vms-arch-state">Photo ID</strong><span class="vms-arch-note">ID match</span></li>
+                    <li class="vms-split-step"><span class="vms-arch-num">2</span><strong class="vms-arch-state">Carried items</strong><span class="vms-arch-note">Qty &amp; serial</span></li>
+                    <li class="vms-split-step"><span class="vms-arch-num">3</span><strong class="vms-arch-state">Vehicle</strong><span class="vms-arch-note">Plate no.</span></li>
+                    <li class="vms-split-step"><span class="vms-arch-num">4</span><strong class="vms-arch-state">Fallback</strong><span class="vms-arch-note">Tablet pre-check</span></li>
                   </ol>
                 </div>
-              </div>
-
-              <div>
-                <span class="vms-decision-num">Visitor &gt; Gate Entry</span>
-                <h3 class="vms-decision-title">A visitor pass delivered directly to the inbox</h3>
-                <p class="vms-decision-body">Quarterly auditors and suppliers never create an account or install an app. Everything needed before arrival lives directly inside their standard email inbox, ready to scan at Gate 01.</p>
               </div>
             </article>
           </div>
 
           <!-- Two Short Entry Paths + Sticky Visitor Inbox iPhone -->
-          <div class="vms-entry-stage">
+          <div class="vms-entry-stage vms-entry-two">
+            <div class="vms-entry-copy">
+                <span class="vms-decision-num">Visitor &gt; Gate Entry</span>
+                <h3 class="vms-decision-title">A visitor pass delivered directly to the inbox</h3>
+                <p class="vms-decision-body">Quarterly auditors and suppliers find everything they need before arrival in their usual inbox, ready to scan at Gate 01.</p>
+              </div>
 
             <div class="vms-entry-phone-col">
               <div class="vms-entry-phone-frame">
@@ -10339,7 +10309,7 @@
           <div class="vms-stage-head">
             <div class="vms-sec-kicker">
               <span class="vms-sec-num">04</span>
-              <span>Gate Guard · On site</span>
+              <span>Gate guard · On site</span>
             </div>
             <h2 class="ixd-statement" id="stage-04-heading">
               <strong>Verifying visitors at their assigned entry gate</strong>
@@ -10347,65 +10317,27 @@
             <p class="vms-stage-lead">
               Each gate tablet filters strictly to its own entrance, blocks wrong-gate passes with one-tap recovery, and owns live overstay and emergency muster tracking.
             </p>
+            <p class="vms-decision-inline"><span>Decision</span><strong>In-person identity verification.</strong> Guards check physical ID at entry, so sensitive documents are never collected or stored.</p>
           </div>
 
-          <!-- Interactive Multi-Gate Scoping + Wrong-Gate Recovery Console -->
-          <div class="vms-gate-scope-unified" id="vms-gate-scope-unified" aria-label="Interactive multi-gate scoping and wrong-gate recovery console">
-            <div class="vms-gate-scope-left">
-              <div>
-                <span class="vms-field-kicker">Plant 01 · Pune (PNQ-01)</span>
-                <h3 style="margin:4px 0 6px;font-size:18px;font-weight:500;color:#0a0a0a;letter-spacing:-0.015em;">Switch active gate terminal</h3>
-                <p style="margin:0;font-size:13px;line-height:1.5;color:#525866;">Changing gates immediately updates both the queue and scan validation.</p>
-              </div>
-
-              <div class="vms-scope-gates" role="tablist" aria-label="Switch active gate filter" style="grid-template-columns:1fr;">
-                <button type="button" class="vms-scope-gate-btn is-active" data-scope-gate="g1" role="tab" aria-selected="true">
-                  Gate 01 · North Entry
-                  <small>Visitors, auditors &amp; Metrology lab</small>
-                </button>
-                <button type="button" class="vms-scope-gate-btn" data-scope-gate="g2" role="tab" aria-selected="false">
-                  Gate 02 · Material Bay
-                  <small>Suppliers &amp; Assembly hall</small>
-                </button>
-              </div>
+          <!-- Wrong-gate scan: one static state, same UI as the checkout card -->
+          <div class="xv xg" role="img" aria-label="Gate 01 tablet scanning Rohan Das, NV-2402. Entry blocked: the pass is for Gate 02, Material Bay. Redirect visitor to Gate 02 is selected." inert>
+            <div class="xv-status is-bad"><span class="xv-dot"></span>Gate 01 · North Entry · Entry blocked</div>
+            <div class="xv-who"><span class="xv-av">RD</span><div><strong>Rohan Das</strong><span>NV-2402 · Assembly hall</span></div></div>
+            <div class="xg-alert"><span class="xg-ic">✕</span><div><strong>Wrong gate</strong><span>This pass is valid at Gate 02 · Material Bay</span></div></div>
+            <p class="xv-cap">What should happen next?</p>
+            <div class="xv-opts">
+              <label class="xv-opt is-ok"><input type="radio" name="xg" checked tabindex="-1"><span class="xv-ic">✓</span><span><b>Redirect visitor</b><small>Send to Gate 02 · Material Bay</small></span></label>
+              <label class="xv-opt is-ok"><input type="radio" name="xg" tabindex="-1"><span class="xv-ic">✓</span><span><b>Switch this tablet to Gate 02</b><small>Only if you cover both gates</small></span></label>
             </div>
-
-            <div class="vms-gate-scope-right">
-              <div class="vms-gate-queue-box" id="vms-scope-queue" aria-live="polite">
-                <div class="vms-lw-surface-head">
-                  <span id="scope-queue-label">Active Queue · Gate 01</span>
-                  <span class="vms-lw-badge is-ok" id="scope-queue-count">1 arrival assigned</span>
-                </div>
-                <div class="vms-scope-row">
-                  <div><strong>NV-2403 · Anika Rao</strong><div style="font-size:12px;color:#64748b;">Gate 01 · Metrology lab</div></div>
-                  <span class="vms-lw-badge is-ok" id="scope-row-g1">Shown in Arrivals</span>
-                </div>
-                <div class="vms-scope-row">
-                  <div><strong>NV-2402 · Rohan Das</strong><div style="font-size:12px;color:#64748b;">Gate 02 · Assembly hall</div></div>
-                  <span class="vms-lw-badge is-bad" id="scope-row-g2">Wrong gate</span>
-                </div>
-              </div>
-
-              <div class="vms-s7-recovery" id="s7-recovery-card" aria-live="polite" style="margin-top:0;">
-                <div class="vms-s7-rec-title" id="s7-rec-title">
-                  <span aria-hidden="true">✕</span>
-                  <span>Scanning NV-2402 at Gate 01 · Entry blocked</span>
-                </div>
-                <p class="vms-s7-rec-body" id="s7-rec-body">
-                  Pass issued for <strong>Gate 02 · Material Bay</strong>. Redirect visitor or switch scope below.
-                </p>
-                <div class="vms-s7-rec-actions">
-                  <button type="button" class="vms-s5-btn-dark" id="s7-switch-gate">Switch console to Gate 02</button>
-                </div>
-              </div>
-            </div>
+            <div class="xv-foot"><span class="xv-go">Redirect to Gate 02</span></div>
           </div>
 
           <div class="vms-sys-stage vms-ops-stack">
             <!-- Gate Security Console Tablet Mockup -->
             <div class="vms-ops-block" id="sys-ops-layout">
               <div class="vms-ops-block-head">
-                <span class="vms-ops-block-label">Gate Security Console</span>
+                <span class="vms-ops-block-label">Gate security console</span>
                 <span class="vms-ops-block-sub">Standing-shift tablet interface · Gate 01</span>
               </div>
               <div class="vms-tablet-mockup">
@@ -10421,7 +10353,7 @@
                 <div class="vms-s6-caption-card">
                   <div class="vms-s6-callout-head">
                     <span class="vms-s6-callout-num">01</span>
-                    <h3>Isolated Guard Rail</h3>
+                    <h3>Isolated guard rail</h3>
                   </div>
                   <p>Shows only live queues, QR scan, and walk-ins with zero admin clutter.</p>
                 </div>
@@ -10429,7 +10361,7 @@
                 <div class="vms-s6-caption-card">
                   <div class="vms-s6-callout-head">
                     <span class="vms-s6-callout-num">02</span>
-                    <h3>Queue Beside Record</h3>
+                    <h3>Queue beside record</h3>
                   </div>
                   <p>Verify identity on the right while keeping waiting arrivals visible on the left.</p>
                 </div>
@@ -10437,7 +10369,7 @@
                 <div class="vms-s6-caption-card">
                   <div class="vms-s6-callout-head">
                     <span class="vms-s6-callout-num">03</span>
-                    <h3>Above-the-Fold Check-In</h3>
+                    <h3>Above-the-fold check-in</h3>
                   </div>
                   <p>Photo ID, carried items, and entry CTA upfront; history tucked in a drawer.</p>
                 </div>
@@ -10445,15 +10377,15 @@
             </div>
 
             <!-- Live Plant Safety: Overstays & Emergency Muster -->
-            <div class="vms-ops-block" id="sys-ops-safety">
-              <div class="vms-ops-block-head">
-                <span class="vms-ops-block-label">Live Plant Safety · Overstays &amp; Emergency Muster</span>
+            <details class="vms-ops-block vms-ops-details" id="sys-ops-safety">
+              <summary class="vms-ops-block-head">
+                <span class="vms-ops-block-label">Live plant safety · Overstays and emergency muster</span>
                 <span class="vms-ops-block-sub">&gt; 4h duration alerts and instant site roll call</span>
-              </div>
+              <span class="vms-ops-toggle" aria-hidden="true"></span></summary>
               <div class="vms-sys-safety-grid">
                 <div class="vms-sys-safety-card">
                   <div class="vms-sys-col-head">
-                    <span>Overstay Alert</span>
+                    <span>Overstay alert</span>
                     <code>&gt; 4h policy</code>
                   </div>
                   <div class="vms-sys-overstay-alert">
@@ -10468,7 +10400,7 @@
 
                 <div class="vms-sys-safety-card">
                   <div class="vms-sys-col-head">
-                    <span>Emergency Muster Roster</span>
+                    <span>Emergency muster roster</span>
                     <div class="vms-s5-seg" role="tablist" aria-label="Toggle emergency muster scope">
                       <button type="button" class="vms-s5-seg-btn is-active" id="sys-muster-local" role="tab" aria-selected="true">Gate 02 (1)</button>
                       <button type="button" class="vms-s5-seg-btn" id="sys-muster-all" role="tab" aria-selected="false">All sites (2)</button>
@@ -10498,7 +10430,7 @@
                   </div>
                 </div>
               </div>
-            </div>
+            </details>
           </div>
         </section>
 
@@ -10507,7 +10439,7 @@
           <div class="vms-stage-head">
             <div class="vms-sec-kicker">
               <span class="vms-sec-num">05</span>
-              <span>Exit Shift · Equipment Reconciliation</span>
+              <span>Exit shift · Equipment reconciliation</span>
             </div>
             <h2 class="ixd-statement" id="stage-05-heading">
               The visitor checked out. <strong>The laptop stayed.</strong>
@@ -10521,70 +10453,47 @@
             <article class="vms-decision-card">
               <div>
                 <span class="vms-decision-num">Shift A &gt; Shift B</span>
-                <h3 class="vms-decision-title">One record, across two shifts.</h3>
-                <p class="vms-decision-body">By linking equipment to the visit rather than a guard&rsquo;s entry register, the incoming guard can reconcile every item without relying on verbal handovers.<br><br>During walkthroughs, I identified another gap: a green checkout confirmation concealed equipment exceptions. Introducing an amber warning made retained equipment immediately distinguishable from a fully reconciled exit.</p>
+                <h3 class="vms-decision-title">One record across two shifts</h3>
+                <p class="vms-decision-body">By linking equipment to the visit rather than a guard&rsquo;s entry register, the incoming guard can reconcile every item without relying on verbal handovers.</p>
               </div>
 
               <div class="vms-shift-panel" aria-label="Shift A entry to Shift B checkout equipment record for NV-2403">
-                <div class="vms-shift-head">
-                  <strong>Anika Rao · NV-2403</strong>
-                  <span>Gate 01 · Metrology lab</span>
-                </div>
-
                 <div class="vms-shift-timeline">
-                  <div class="vms-shift-card">
-                    <div class="vms-shift-card-top">
-                      <span class="vms-shift-time">10:30 IST · Shift A Entry</span>
-                      <span class="vms-shift-state">Logged at gate</span>
-                    </div>
-                    <div class="vms-shift-asset">
-                      <strong>Calibration laptop × 1</strong>
-                      <code>SN-4482</code>
-                    </div>
-                  </div>
-
-                  <div class="vms-shift-bridge">
-                    <span>14:00 Shift change · Record carried over automatically</span>
-                  </div>
-
-                  <div class="vms-shift-card">
-                    <div class="vms-shift-card-top">
-                      <span class="vms-shift-time">17:15 IST · Shift B Checkout</span>
-                      <span class="vms-shift-state is-note">Retained on site</span>
-                    </div>
-                    <div class="vms-shift-asset">
-                      <strong>Calibration laptop × 1</strong>
-                      <code>SN-4482</code>
-                    </div>
-                    <div class="vms-shift-kv">
-                      <div class="vms-shift-kv-row">
-                        <span>Exit note</span>
-                        <strong>Retained in Metrology lab for overnight test</strong>
+                  <div class="xv" role="img" aria-label="Gate checkout for Anika Rao: calibration laptop SN-4482 marked not leaving, kept in the Metrology lab. Button reads Check out, 1 item stays." inert>
+                    <div class="xv-status"><span class="xv-dot"></span>On site</div>
+                    <div class="xv-who"><span class="xv-av">AR</span><div><strong>Anika Rao</strong><span>NV-2403 · Metrology lab</span></div></div>
+                    <p class="xv-cap">Exit reconciliation</p>
+                    <div class="xv-item">
+                      <p class="xv-legend"><strong>Calibration laptop × 1</strong><code>SN-4482</code></p>
+                      <div class="xv-opts">
+                        <label class="xv-opt is-ok"><input type="radio" name="xv0" tabindex="-1"><span class="xv-ic">✓</span><span><b>Leaving with visitor</b><small>Checked at the gate</small></span></label>
+                        <label class="xv-opt is-warn"><input type="radio" name="xv0" checked tabindex="-1"><span class="xv-ic">!</span><span><b>Not leaving</b><small>Retained on site or missing</small></span></label>
                       </div>
-                      <div class="vms-shift-kv-row">
-                        <span>Gate feedback</span>
-                        <strong>Amber discrepancy warning matched to exit log</strong>
-                      </div>
+                      <label class="xv-note">Where is it?<input type="text" value="Metrology Lab" readonly tabindex="-1"></label>
                     </div>
+                    <span class="xv-add">+ Not logged at entry</span>
+                    <div class="xv-foot"><span class="xv-go is-warn">Check out · 1 item stays</span></div>
                   </div>
                 </div>
               </div>
             </article>
 
+            <aside class="vms-discovery"><span>Design discovery · found during walkthroughs</span><p>A completed visitor checkout didn’t always mean a completed equipment checkout.</p></aside>
+
             <figure class="vms-checkout-compare" aria-label="Checkout feedback before and after the redesign">
               <div class="vms-cc-col">
-                <span class="vms-cc-label">Before · Original</span>
-                <div class="vms-s8-ui-toast is-green" role="img" aria-label="Green confirmation: Checkout complete">
+                <span class="vms-cc-label">Before</span>
+                <div class="vms-s8-ui-toast is-green" role="img" aria-label="Green confirmation: Checked out">
                   <span class="vms-s8-ui-toast-icon" aria-hidden="true">&#10003;</span>
-                  <div><strong>Checkout complete</strong><span>Anika Rao · NV-2403 · 17:15 IST</span></div>
+                  <div><strong>Checked out</strong><span>Anika Rao · NV-2403 · 17:15 IST</span></div>
                 </div>
                 <p class="vms-cc-note">The same green tick appeared whether or not every item had left, so the retained laptop went unnoticed.</p>
               </div>
               <div class="vms-cc-col">
-                <span class="vms-cc-label">After · Revised</span>
-                <div class="vms-s8-ui-toast is-amber" role="img" aria-label="Amber warning: Checkout complete, 1 item retained on site">
+                <span class="vms-cc-label">After</span>
+                <div class="vms-s8-ui-toast is-amber" role="img" aria-label="Amber warning: Checked out, 1 item retained on site">
                   <span class="vms-s8-ui-toast-icon" aria-hidden="true">!</span>
-                  <div><strong>Checkout complete · 1 item retained</strong><span>Calibration laptop SN-4482 · Metrology lab</span></div>
+                  <div><strong>Checked out, 1 item retained</strong><span>Calibration laptop SN-4482 · Metrology lab</span></div>
                 </div>
                 <p class="vms-cc-note">An amber state with its own label and icon separates a partial exit from a fully reconciled one, without relying on colour alone.</p>
               </div>
@@ -10602,7 +10511,7 @@
         <div>
           <div class="vms-sec-kicker">
             <span class="vms-sec-num">05</span>
-            <span>Outcome &amp; Reflection</span>
+            <span>Outcome and reflection</span>
           </div>
           <h2 class="ixd-statement">
             <strong>Connecting the entire visitor lifecycle</strong>
@@ -10654,7 +10563,7 @@
             </div>
           </div>
           <figcaption class="vms-outcome-final-cap">
-            <strong>The Nordic Visitor experience · Multi-role workspace</strong>
+            <strong>The Nordic Visitor experience · multi-role workspace</strong>
             <span>Room clearance, zero-login visitor email passes, and gate checks unified around one record.</span>
           </figcaption>
         </figure>
@@ -10666,16 +10575,28 @@
   <!-- ========================================================================
        SHARED PORTFOLIO FOOTER (Let's Connect)
        ======================================================================== -->
+  <nav class="cs-next wrap" aria-label="Next case study">
+    <a href="/one" class="cs-next-link">
+      <div class="cs-next-copy">
+        <span class="cs-next-k">Next case study</span>
+        <h2 class="cs-next-title">Nordic ONE</h2>
+        <p class="cs-next-desc">Redesigning vision software to simplify inspection workflows. Component setup went from 3.5+ hours to about 35 minutes.</p>
+        <span class="cs-next-cta">Read the case study<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+      <div class="cs-next-media"><img src="assets/projects/nordic/nordic-one-banner-960.webp" srcset="assets/projects/nordic/nordic-one-banner-960.webp 960w, assets/projects/nordic/nordic-one-banner-1900.webp 1900w" sizes="(min-width: 1024px) 560px, 100vw" width="960" height="377" alt="Nordic ONE interfaces on a monitor and laptop beside inspected bolts" loading="lazy" decoding="async"></div>
+    </a>
+  </nav>
+
   <footer class="vms-footer wrap" id="contact">
     <div class="vms-footer-inner">
       <div>
-        <div class="vms-footer-kicker">Let’s Connect · Diksha Shinde</div>
-        <h2 class="vms-footer-heading">Designing clear, grounded workflows for complex industrial systems.</h2>
+        <div class="vms-footer-kicker">Let’s connect</div>
+        <h2 class="vms-footer-heading">Designing clear, grounded workflows for complex industrial systems</h2>
       </div>
       <div class="vms-footer-links">
         <a href="mailto:dikshashinde1104@gmail.com" class="vms-footer-link">dikshashinde1104@gmail.com</a>
-        <button type="button" class="vms-copy-btn" id="vms-copy-email" data-email="dikshashinde1104@gmail.com">Copy Email</button>
-        <a href="/" class="vms-footer-link">All Projects</a>
+        <button type="button" class="vms-copy-btn" id="vms-copy-email" data-email="dikshashinde1104@gmail.com">Copy email</button>
+        <a href="/" class="vms-footer-link">All projects</a>
       </div>
     </div>
   </footer>
@@ -10899,7 +10820,9 @@
             '<span class="vms-lw-arr">›</span>' +
             '<span class="vms-lw-pill ' + (roomOk ? 'is-ok' : invOk ? 'is-wait' : 'is-bad') + '">' + (roomOk ? 'Room approved' : 'Room pending') + '</span>' +
             '<span class="vms-lw-arr">›</span>' +
-            '<span class="vms-lw-pill ' + (qrOk ? 'is-ok' : roomOk ? 'is-wait' : 'is-bad') + '">' + (qrOk ? 'QR received' : 'QR held') + '</span>';
+            '<span class="vms-lw-pill ' + (qrOk ? 'is-ok' : roomOk ? 'is-wait' : 'is-bad') + '">' + (qrOk ? 'QR received' : 'QR held') + '</span>' +
+            '<span class="vms-lw-arr">›</span>' +
+            '<span class="vms-lw-pill ' + (stage >= 3 ? 'is-ok' : qrOk ? 'is-wait' : 'is-bad') + '">' + (stage >= 3 ? 'Access granted' : 'Grant access') + '</span>';
         }
 
         function renderD1Initial() {
@@ -10909,6 +10832,7 @@
           d1Granted = false;
           d1UserScrolled = false;
           d1Viewport.scrollLeft = 0;
+          var qr0 = document.getElementById('d1-qr'); if (qr0) qr0.classList.remove('is-in');
           setD1Stepper(-1);
           if (d1Reel) d1Reel.classList.add('is-locked');
           if (d1OpsCard) d1OpsCard.classList.add('vms-lw-downstream');
@@ -10957,7 +10881,7 @@
         function applyD1GrantAccess() {
           if (d1Granted) return;
           d1Granted = true;
-          setD1Stepper(2);
+          setD1Stepper(3);
           if (d1GrantBtn) d1Tick(d1GrantBtn, 'Grant access');
           if (d1GateBadge) { d1GateBadge.className = 'vms-lw-badge is-ok'; d1GateBadge.textContent = 'Checked in'; }
           // Loop: hold the finished state for 3s, then replay (renderD1Initial clears this timer on manual replay).
@@ -10984,10 +10908,9 @@
 
           d1Delay(function () {
             if (!d1GuestCard) return;
-            smoothScrollD1(d1GuestCard.offsetLeft - d1Reel.offsetLeft, 950, function () {
-              setD1Stepper(2);
-              if (d1PassBadge) { d1PassBadge.className = 'vms-lw-badge is-ok is-popping'; d1PassBadge.textContent = 'QR received'; }
-            });
+            var qr = document.getElementById('d1-qr'); if (qr) qr.classList.add('is-in');
+            setD1Stepper(2);
+            if (d1PassBadge) { d1PassBadge.className = 'vms-lw-badge is-ok is-popping'; d1PassBadge.textContent = 'QR received'; }
           }, 380);
 
           d1Delay(function () {
@@ -11078,67 +11001,15 @@
               if (entry.isIntersecting && !d1Started) {
                 d1Started = true;
                 playD1Sequence();
-                d1Obs.unobserve(d1Root);
+                d1Obs.unobserve(d1Root.closest('.d1-row') || d1Root);
               }
             });
           }, { threshold: 0.45 });
-          d1Obs.observe(d1Root);
+          d1Obs.observe(d1Root.closest('.d1-row') || d1Root);
         } else {
           d1Started = true;
           playD1Sequence();
         }
-      }
-
-      // 4. Chapter 04: Merged Interactive Gate Scoping + Wrong-Gate Recovery Console
-      var scopeBtns = Array.prototype.slice.call(document.querySelectorAll('#vms-gate-scope-unified [data-scope-gate]'));
-      var scopeQueueLabel = document.getElementById('scope-queue-label');
-      var scopeRowG1 = document.getElementById('scope-row-g1');
-      var scopeRowG2 = document.getElementById('scope-row-g2');
-      var recCard = document.getElementById('s7-recovery-card');
-      var recTitle = document.getElementById('s7-rec-title');
-      var recBody = document.getElementById('s7-rec-body');
-      var switchGateBtn = document.getElementById('s7-switch-gate');
-
-      function setActiveGate(gateKey) {
-        var g1 = gateKey === 'g1';
-        scopeBtns.forEach(function (b) {
-          var active = b.getAttribute('data-scope-gate') === gateKey;
-          b.classList.toggle('is-active', active);
-          b.setAttribute('aria-selected', active ? 'true' : 'false');
-        });
-        if (scopeQueueLabel) scopeQueueLabel.textContent = g1 ? 'Active Queue · Gate 01' : 'Active Queue · Gate 02';
-        if (scopeRowG1) {
-          scopeRowG1.className = 'vms-lw-badge ' + (g1 ? 'is-ok' : 'is-bad');
-          scopeRowG1.textContent = g1 ? 'Shown in Arrivals' : 'Wrong gate';
-        }
-        if (scopeRowG2) {
-          scopeRowG2.className = 'vms-lw-badge ' + (g1 ? 'is-bad' : 'is-ok');
-          scopeRowG2.textContent = g1 ? 'Wrong gate' : 'Shown in Arrivals';
-        }
-        if (recCard) recCard.classList.toggle('is-resolved', !g1);
-        if (recTitle) {
-          recTitle.innerHTML = g1
-            ? '<span aria-hidden="true">✕</span><span>Scanning NV-2402 at Gate 01 · Entry blocked</span>'
-            : '<span aria-hidden="true">✓</span><span>Console switched · Gate 02 active</span>';
-        }
-        if (recBody) {
-          recBody.innerHTML = g1
-            ? 'Pass issued for <strong>Gate 02 · Material Bay</strong>. Redirect Rohan Das or switch terminal scope if supervising both gates.'
-            : 'Rohan Das (<strong>NV-2402</strong>) is now unlocked in the <strong>Gate 02 · Material Bay</strong> queue for physical photo ID and check-in.';
-        }
-        if (switchGateBtn) {
-          switchGateBtn.textContent = g1 ? 'Switch console to Gate 02' : 'Switch back to Gate 01';
-        }
-      }
-
-      scopeBtns.forEach(function (b) {
-        b.addEventListener('click', function () { setActiveGate(b.getAttribute('data-scope-gate')); });
-      });
-      if (switchGateBtn) {
-        switchGateBtn.addEventListener('click', function () {
-          var isG2 = recCard && recCard.classList.contains('is-resolved');
-          setActiveGate(isG2 ? 'g1' : 'g2');
-        });
       }
 
       // 5. Chapter 04: Live Gate Console Unlock + Overstay Ping + Emergency Muster
@@ -11196,7 +11067,7 @@
             copyBtn.textContent = 'Copied ✓';
             copyBtn.classList.add('is-copied');
             setTimeout(function () {
-              copyBtn.textContent = 'Copy Email';
+              copyBtn.textContent = 'Copy email';
               copyBtn.classList.remove('is-copied');
             }, 2000);
           }
@@ -11205,6 +11076,8 @@
     })();
   </script>
   <script src="design-system/case-brief.js" defer></script>
-</body>
+
+
+  </body>
 
 </html>

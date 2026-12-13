@@ -6,7 +6,6 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Nordic VMS · Visitor Management</title>
   <link rel="preconnect" href="https://fonts.cdnfonts.com">
-  <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/lufga">
   <link rel="preconnect" href="https://rsms.me/">
   <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&display=swap">
@@ -8101,6 +8100,56 @@
     .ops-slot-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
   </style>
   <style id="weight-cap">/* Site rule: no font weight above 500 */ :where(b,strong,h1,h2,h3,h4,h5,h6,th,dt,legend,optgroup){font-weight:500}</style>
+
+  <style id="exit-reconciliation">
+    .xr-item { margin: 12px 0 0; padding: 0; border: 0; min-width: 0; }
+    .xr-item legend { display: flex; align-items: baseline; gap: 8px; padding: 0; margin-bottom: 8px; font-size: 14px; }
+    .xr-item legend strong { font-weight: 500; color: #1d1d1f; }
+    .xr-item legend span { font-size: 12px; color: #6e6e73; font-variant-numeric: tabular-nums; }
+    .xr-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .xr-opt { position: relative; display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 10px 12px; border: 1px solid #d2d4d9; border-radius: 12px; background: #fff; cursor: pointer; transition: border-color .16s, background-color .16s, box-shadow .16s; }
+    .xr-opt:hover { border-color: #a1a1a6; }
+    .xr-opt input { position: absolute; opacity: 0; pointer-events: none; }
+    .xr-ic { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid #c7c7cc; color: transparent; font-size: 13px; font-weight: 600; transition: background-color .16s, border-color .16s, color .16s; }
+    .xr-t { display: grid; gap: 2px; line-height: 1.25; }
+    .xr-t b { font-size: 14px; font-weight: 500; color: #1d1d1f; }
+    .xr-t small { font-size: 12px; color: #6e6e73; }
+    .xr-opt.is-ok:has(input:checked) { border-color: #059669; background: #ecfdf5; box-shadow: 0 0 0 1px #059669 inset; }
+    .xr-opt.is-ok:has(input:checked) .xr-ic { background: #059669; border-color: #059669; color: #fff; }
+    .xr-opt.is-warn:has(input:checked) { border-color: #d97706; background: #fffbeb; box-shadow: 0 0 0 1px #d97706 inset; }
+    .xr-opt.is-warn:has(input:checked) .xr-ic { background: #d97706; border-color: #d97706; color: #fff; }
+    .xr-opt.is-warn:has(input:checked) .xr-t b { color: #92400e; }
+    .xr-opt:has(input:focus-visible) { outline: 2px solid #202124; outline-offset: 2px; }
+    .xr-note { margin-top: 12px; }
+    .xr-note input { border-color: #fcd34d; }
+    .xr-submit.is-warn { background: #92400e !important; border-color: #92400e !important; }
+    .xr-un { margin-top: 16px; padding-top: 16px; border-top: 1px solid #e5e5ea; }
+    .xr-un[hidden], .xr-un-add[hidden] { display: none; }
+    .xr-un-h { margin-bottom: 8px; font-size: 14px; font-weight: 500; color: #92400e; }
+    .xr-un-row { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) 44px; gap: 8px; }
+    .xr-un-row input { min-width: 0; height: 44px; padding: 0 12px; border: 1px solid #d2d4d9; border-radius: 10px; font: inherit; font-size: 14px; }
+    .xr-un-x { height: 44px; border: 1px solid #d2d4d9; border-radius: 10px; background: #fff; font-size: 18px; color: #515154; cursor: pointer; }
+    .xr-un-add { display: block; margin-top: 12px; padding: 8px 0; border: 0; background: none; font: inherit; font-size: 14px; font-weight: 500; color: #1d1d1f; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    @media (max-width: 420px) { .xr-opts { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { .xr-opt, .xr-ic { transition: none; } }
+    /* refined: no empty circles, badge only on the chosen card, one grid for inputs and cards */
+    .xr-opts { gap: 12px; }
+    .xr-opt { min-height: 64px; padding: 12px 44px 12px 16px; border-radius: 12px; }
+    .xr-ic { position: absolute; top: 50%; right: 14px; width: 20px; height: 20px; margin-top: -10px; border: 0; font-size: 12px; opacity: 0; transform: scale(.6); transition: opacity .16s, transform .16s; }
+    .xr-opt:has(input:checked) .xr-ic { opacity: 1; transform: none; }
+    .xr-t b { font-size: 15px; }
+    .xr-t small { font-size: 13px; }
+    .xr-un-row { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .xr-un-r { display: flex; gap: 8px; min-width: 0; }
+    .xr-un-r input { flex: 1; }
+    .xr-un-x { flex: none; width: 44px; }
+    .xr-un-row input, .xr-un-x { height: 48px; border-radius: 12px; }
+    .xr-un-row input:focus { outline: none; border-color: #1d1d1f; box-shadow: 0 0 0 1px #1d1d1f inset; }
+    .xr-un-h { margin-bottom: 12px; }
+    .xr-un .xr-opts { margin-top: 12px; }
+    .xr .xr-submit { margin-top: 24px; }
+    @media (max-width: 420px) { .xr-un-row { grid-template-columns: 1fr; } }
+  </style>
 </head>
 
 <body>
@@ -8511,7 +8560,7 @@
     const defaultGateScope = t => ({ plantId: t?.plants?.[0]?.id || 'all', gate: t?.plants?.[0]?.gates?.[0] || 'all' });
     const hasDiscrepancy = v => {
       const last = v?.entries?.at(-1);
-      return Boolean(Array.isArray(last?.outcomes) && last.outcomes.includes('exception'));
+      return Boolean((Array.isArray(last?.outcomes) && last.outcomes.includes('exception')) || last?.undeclared?.decision === 'held');
     };
     const gateLabelFor = v => {
       const t = tenants.find(x => x.id === v.tenant) || currentTenant();
@@ -10944,23 +10993,35 @@
         const noItemsMsg = !last || last.itemsStatus === 'unrecorded'
           ? 'Belongings were not recorded at entry. Verify at exit.'
           : 'No items declared at entry.';
-        return '<form onsubmit="exitGate(event)">' +
+        return '<form class="xr" onsubmit="exitGate(event)" onchange="xrSync(this)">' +
           '<div class="cap u-mt-2">Exit reconciliation</div>' +
           (last?.vehicle ? '<p class="request-note u-mb-2">Vehicle: <strong>' + esc(last.vehicle) + '</strong></p>' : '') +
           (items.length
-            ? items.map((it, i) => '<label class="field">' + esc(it.name) + ' × ' + it.qty + (it.serial ? ' · ' + esc(it.serial) : '') +
-              '<select required name="item' + i + '"><option value="">Record outcome</option><option value="returned">All items leaving with visitor</option><option value="exception">Record discrepancy</option></select></label>').join('')
+            ? items.map((it, i) => '<fieldset class="xr-item"><legend><strong>' + esc(it.name) + ' × ' + it.qty + '</strong>' + (it.serial ? '<span>' + esc(it.serial) + '</span>' : '') + '</legend><div class="xr-opts">' +
+              '<label class="xr-opt is-ok"><input type="radio" required name="item' + i + '" value="returned"><span class="xr-ic" aria-hidden="true">✓</span><span class="xr-t"><b>Leaving with visitor</b><small>Checked at the gate</small></span></label>' +
+              '<label class="xr-opt is-warn"><input type="radio" name="item' + i + '" value="exception"><span class="xr-ic" aria-hidden="true">!</span><span class="xr-t"><b>Not leaving</b><small>Retained on site or missing</small></span></label>' +
+              '</div></fieldset>').join('')
             : '<p class="request-note">' + noItemsMsg + '</p>') +
-          '<label class="field">Exit note <small>(required for discrepancy)</small><input name="note" maxlength="250" placeholder="Item, quantity and disposition"></label>' +
+          (items.length
+            ? '<label class="field xr-note" hidden>Where is the item?<input name="note" maxlength="250" placeholder="e.g. Retained in Metrology lab for overnight test"></label>'
+            : '<label class="field">Exit note <small>(optional)</small><input name="note" maxlength="250" placeholder="Anything the next shift should know"></label>') +
+          '<div class="xr-un" hidden><div class="xr-un-h">Leaving but not logged at entry</div>' +
+          '<div class="xr-un-row"><input name="unName" maxlength="80" aria-label="Item" placeholder="Item, e.g. Sample part"><span class="xr-un-r"><input name="unRef" maxlength="40" aria-label="Serial or quantity" placeholder="Serial or qty"><button type="button" class="xr-un-x" aria-label="Remove undeclared item" onclick="xrUndeclared(this.form,false)">×</button></span></div>' +
+          '<div class="xr-opts u-mt-2">' +
+          '<label class="xr-opt is-ok"><input type="radio" name="unDecision" value="released"><span class="xr-ic" aria-hidden="true">✓</span><span class="xr-t"><b>Host approved release</b><small>Called ' + esc(v.host || 'host') + '</small></span></label>' +
+          '<label class="xr-opt is-warn"><input type="radio" name="unDecision" value="held"><span class="xr-ic" aria-hidden="true">!</span><span class="xr-t"><b>Hold at gate</b><small>Item stays with security</small></span></label>' +
+          '</div></div>' +
+          '<button type="button" class="xr-un-add" onclick="xrUndeclared(this.form,true)">+ Not logged at entry</button>' +
           '<p class="form-error" role="status" id="exit-error"></p>' +
-          '<button class="pill-btn dark full u-mt-2">Confirm check-out</button></form>';
+          '<button class="pill-btn dark full u-mt-2 xr-submit">Confirm check-out</button></form>';
       }
       const lastExit = v.entries?.at(-1);
       const hadDiscrepancy = hasDiscrepancy(v);
-      const exitDetails = lastExit && (lastExit.items?.length || lastExit.note)
+      const exitDetails = lastExit && (lastExit.items?.length || lastExit.note || lastExit.undeclared)
         ? '<div class="inline-exit-summary ' + (hadDiscrepancy ? 'is-warn' : '') + '">' +
           '<strong>' + (hadDiscrepancy ? 'Exit discrepancy record' : 'Exit record') + (lastExit.out ? ' · ' + clock(lastExit.out) + ' IST' : '') + '</strong>' +
           (lastExit.items?.length ? '<ul>' + lastExit.items.map((it, j) => '<li>' + esc(it.name) + ' × ' + it.qty + (it.serial ? ' · ' + esc(it.serial) : '') + (lastExit.outcomes ? ': <strong>' + (lastExit.outcomes[j] === 'returned' ? 'Returned' : 'Discrepancy') + '</strong>' : '') + '</li>').join('') + '</ul>' : '') +
+          (lastExit.undeclared ? '<p class="u-mt-2 u-mb-0"><strong>Not logged at entry:</strong> ' + esc(lastExit.undeclared.name) + (lastExit.undeclared.ref ? ' · ' + esc(lastExit.undeclared.ref) : '') + ' · ' + (lastExit.undeclared.decision === 'held' ? 'held at gate' : 'released, approved by ' + esc(v.host || 'host')) + '</p>' : '') +
           (lastExit.note ? '<p class="u-mt-2 u-mb-0"><strong>Note:</strong> ' + esc(lastExit.note) + '</p>' : '') +
           '</div>'
         : '';
@@ -11104,6 +11165,23 @@
       if (lm) { lm.className = 'is-ok'; lm.textContent = msg; }
     }
 
+
+    function xrUndeclared(f, on) {
+      const box = f.querySelector('.xr-un'), add = f.querySelector('.xr-un-add');
+      box.hidden = !on; add.hidden = on;
+      if (on) box.querySelector('input').focus();
+      else { box.querySelectorAll('input').forEach(i => { if (i.type === 'radio') i.checked = false; else i.value = ''; }); add.focus(); }
+      xrSync(f);
+    }
+    function xrSync(f) {
+      const un = f.querySelector('.xr-un'), unOn = un && !un.hidden;
+      if (un) un.querySelectorAll('input').forEach(i => { if (i.name !== 'unRef') i.required = unOn; });
+      const held = unOn && f.querySelector('input[name="unDecision"][value="held"]:checked');
+      const n = f.querySelectorAll('input[value="exception"]:checked').length;
+      const note = f.querySelector('.xr-note'), inp = note && note.querySelector('input'), btn = f.querySelector('.xr-submit');
+      if (note) { note.hidden = !n; inp.required = !!n; }
+      if (btn) { btn.textContent = n ? 'Check out · ' + n + ' item' + (n > 1 ? 's' : '') + ' stay' + (n > 1 ? '' : 's') + ' on site' : 'Confirm check-out'; btn.classList.toggle('is-warn', !!n || !!held); if (!n && held) btn.textContent = 'Check out · hold item at gate'; }
+    }
     function exitGate(e) {
       e.preventDefault();
       const v = get(selected);
@@ -11116,7 +11194,14 @@
         $('#exit-error').textContent = 'Describe the items and quantity retained or missing.';
         return;
       }
+      const unName = String(f.get('unName') || '').trim(), unDecision = f.get('unDecision');
+      const unOn = !e.target.querySelector('.xr-un').hidden;
+      if (unOn && (!unName || !unDecision)) {
+        $('#exit-error').textContent = !unName ? 'Name the item leaving that was not logged at entry.' : 'Get host approval or hold the item at the gate.';
+        return;
+      }
       if (!v.entries?.length) v.entries = [last];
+      last.undeclared = unOn ? { name: unName, ref: String(f.get('unRef') || '').trim(), decision: unDecision } : null;
       const outIso = new Date().toISOString();
       last.out = outIso; last.outcomes = outcomes; last.note = note;
       v.state = 3; save(); render();
@@ -11125,7 +11210,7 @@
         (gatePlantFilter === 'all' || x.plantId === gatePlantFilter) &&
         (gateGateFilter === 'all' || gateLabelFor(x) === gateGateFilter)
       ).length;
-      const disc = outcomes.includes('exception');
+      const disc = hasDiscrepancy(v);
       const msg = disc
         ? v.name + ' checked out with an item discrepancy logged · Removed from on-site count (' + remainingOnSite + ' remaining).'
         : v.name + ' checked out at ' + clock(outIso) + ' IST · Removed from on-site count (' + remainingOnSite + ' remaining).';

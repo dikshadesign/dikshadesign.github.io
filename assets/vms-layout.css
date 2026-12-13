@@ -1,0 +1,20 @@
+/* Nordic Visitor: 950px content column */
+html body .wrap { width: min(950px, calc(100vw - 48px)) !important; }
+@media (min-width: 1200px) {
+html body .vms-journey-shell.wrap { width: 100% !important; grid-template-columns: minmax(150px, 1fr) minmax(0, 950px) minmax(0, 1fr); }
+}
+@media (min-width: 1200px) and (max-width: 1439px) {
+html body .wrap { width: min(950px, calc(100vw - 460px)) !important; }
+html body .vms-journey-shell.wrap { width: 100% !important; grid-template-columns: minmax(150px, 1fr) minmax(0, calc(100vw - 460px)) minmax(0, 1fr); }
+}
+@media (max-width: 1100px) {
+html body .vms-arch-rail { max-width: 100%; box-sizing: border-box; }
+}
+/* Phones see the short version: only Back is needed */
+html.m-short .cs-bar-toggle { display: none; }
+/* Stages live in the right-hand Contents; the left rail is retired */
+html body main .vms-journey-shell.wrap > aside.vms-arch-rail, html body main aside.vms-arch-rail.vms-arch-rail { display: none !important; }
+html body .vms-journey-shell.wrap { display: block !important; width: min(950px, calc(100vw - 48px)) !important; padding-left: 0 !important; padding-right: 0 !important; }
+@media (min-width: 1200px) and (max-width: 1439px) {
+html body .vms-journey-shell.wrap { width: min(950px, calc(100vw - 460px)) !important; }
+}
