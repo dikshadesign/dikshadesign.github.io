@@ -166,10 +166,10 @@
       <div class="sec-label">
         <span class="sec-num">02</span>
         <span class="sec-title">Impact</span>
-        <details class="info-tip">
-          <summary aria-label="How we measured it"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></summary>
-          <div class="info-pop" role="note"><strong>How we measured it</strong><p>The same engineering team performed component setup using both versions. Timings were recorded during internal testing and after deployment on inspection machines using physical components. Workflow improvements and backend automation contributed to the reduction.</p></div>
-        </details>
+        <span class="info-tip">
+          <button type="button" class="info-btn" aria-label="How we measured it" aria-describedby="impact-how"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11,17h2V11H11v6Zm1.71-8.29Q13,8.42 13,8q0-0.43-0.29-0.71T12,7T11.29,7.29T11,8q0,0.42 0.29,0.71T12,9t0.71-0.29ZM12,22q-2.07,0-3.9-0.79q-1.82-0.79-3.17-2.14Q3.58,17.73 2.79,15.9T2,12Q2,9.92 2.79,8.1Q3.58,6.27 4.93,4.93Q6.28,3.57 8.1,2.79Q9.93,2 12,2t3.9,0.79t3.17,2.14q1.35,1.35 2.14,3.17Q22,9.92 22,12t-0.79,3.9t-2.14,3.17q-1.35,1.35-3.17,2.14T12,22Zm0-2q3.35,0 5.68-2.32T20,12T17.68,6.32T12,4T6.33,6.32T4,12t2.33,5.68T12,20Zm0-8Z"/></svg></button>
+          <div class="info-pop" role="tooltip" id="impact-how"><strong>How we measured it</strong><p>The same engineering team performed component setup using both versions. Timings were recorded during internal testing and after deployment on inspection machines using physical components. Workflow improvements and backend automation contributed to the reduction.</p></div>
+        </span>
       </div>
       <div class="wc-stats" aria-label="Key outcomes">
         <div class="wc-stat"><span class="wc-num">3.5+ hrs → ~35 min</span><span class="wc-label">Setup time per part</span></div>
@@ -795,12 +795,13 @@
       font: 16px/1.32 "Google Sans Flex", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --accent: #C93400; --line: #cbd0d7; --step: clamp(88px, 15vh, 110px);
     }
-    main { max-width: 1370px; margin: auto; padding: 4vw 4% 3vw; }
-    #map { display: grid; grid-template-columns: 26% 24% 27% 23%; padding-left: 7px; }
+    main { max-width: 1370px; margin: auto; padding: 4vw calc(4% - 16px) 3vw 4%; }
+    #map { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr) max-content; padding-left: 7px; }
     header, article { position: relative; display: flex; align-items: center; }
     header { height: 44px; gap: 12px; padding: 0 18px; }
     header:before, article:before { content: ""; position: absolute; left: -4px; top: calc(50% - 4px); width: 8px; height: 8px; background: #191919; border-radius: 50%; box-shadow: 0 0 0 5px #ededed; }
-    h2 { margin: 0; border: 1px solid #d8dce3; border-radius: 99px; padding: 0 17px; display: flex; align-items: center; gap: 10px; font-size: 17px; letter-spacing: -0.025em; font-weight: 500; white-space: nowrap; height: 44px; }
+    h2 { margin: 0; border: 1px solid #d8dce3; border-radius: 99px; padding: 0 17px; display: flex; align-items: center; gap: 12px; font-size: 17px; letter-spacing: -0.025em; font-weight: 500; white-space: nowrap; height: 44px; }
+    h2 small { margin-right: 2px; }
     small { font: 12px/16px "Google Sans Flex", -apple-system, sans-serif; color: #697382; letter-spacing: 0; display: block; }
     .arrow { height: 2px; background: currentColor; flex: 1; position: relative; color: #343434; }
     .arrow:after { content: ""; width: 10px; height: 10px; border: solid currentColor; border-width: 2px 2px 0 0; position: absolute; right: 0; top: 50%; transform: translateY(-50%) rotate(45deg); }
@@ -826,8 +827,8 @@
     form div { display: flex; justify-content: space-between; }
     form button:last-child { color: var(--accent); }
     @container (max-width:1050px) {
-      main { padding: 4% 2.5%; }
-      h2 { font-size: 15px; padding: 0 10px; gap: 6px; }
+      main { padding: 4% calc(2.5% - 11px) 4% 2.5%; }
+      h2 { font-size: 15px; padding: 0 12px; gap: 10px; }
       header { padding: 0 14px; gap: 8px; }
       article { padding-left: 17px; font-size: 15px; }
     }

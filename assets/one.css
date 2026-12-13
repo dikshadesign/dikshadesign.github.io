@@ -909,29 +909,17 @@ p strong,
     }
 html {
       scroll-behavior: smooth;
-      scroll-snap-type: y proximity;
     }
 .hero-drawer-stage,
     .section,
     #before-vision-slideshow,
     #part-setup,
     #metrology-setup {
-      scroll-snap-align: start;
       scroll-margin-top: 64px;
     }
-#slot-nordic-vision-files,
-    #slot-nordic-vision-metrology {
-      scroll-snap-align: center;
-    }
-@media (max-width: 768px) {
-html {
-        scroll-snap-type: none;
-      }
-}
 @media (prefers-reduced-motion: reduce) {
 html {
         scroll-behavior: auto;
-        scroll-snap-type: none;
       }
 }
 .journey-top-bar {
@@ -2079,3 +2067,13 @@ html body main#main-content h3,
 html body main#main-content [role="heading"],
 html body main#main-content .ixd-statement,
 html body main#main-content .hero-compact-subtitle { max-width: none !important; }
+/* info tooltip: opens on hover (and keyboard focus), Lucide "info" icon */
+.info-tip { position: static; display: inline-flex; }
+.info-btn { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: none; color: #6e6e73; cursor: help; transition: color .16s, background-color .16s; }
+.info-btn svg { width: 16px; height: 16px; }
+.info-tip:hover .info-btn, .info-btn:focus-visible { color: #1d1d1f; background: #f5f5f7; }
+.info-btn:focus-visible { outline: 2px solid #1d1d1f; outline-offset: 2px; }
+html body #impact .info-pop { visibility: hidden; opacity: 0; transform: translateY(4px); transition: opacity .16s, transform .16s, visibility 0s .16s; pointer-events: none; }
+html body #impact .info-tip:hover .info-pop, html body #impact .info-tip:focus-within .info-pop { visibility: visible; opacity: 1; transform: none; transition: opacity .16s, transform .16s; pointer-events: auto; }
+@media (prefers-reduced-motion: reduce) { html body #impact .info-pop { transition: none; } }
+.info-btn svg { width: 18px; height: 18px; }
