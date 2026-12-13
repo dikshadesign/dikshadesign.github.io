@@ -3,7 +3,7 @@
 :root {
   --ink: #1d1d1f;
   --ink-2: #515154;
-  --ink-3: #86868b;
+  --ink-3: #6e6e73;
   --orange: #FF5A1F;
   --orange-text: #C93400;
   --line: rgba(0, 0, 0, .08);
@@ -84,9 +84,9 @@ html body.soft-ui footer#contact a:not(.footer-cta-primary) { font-size: var(--f
 
 /* Section labels: one orange theme everywhere, including the dark band */
 html body.soft-ui main section .sec-label .sec-title,
-html body.soft-ui main section#metrology-setup .sec-label .sec-title,
 html body.soft-ui main section#challenge .sec-label .sec-title,
-html body.soft-ui footer#contact .sec-label .sec-title { color: var(--orange); }
+html body.soft-ui footer#contact .sec-label .sec-title { color: var(--orange-text); }
+html body.soft-ui main section#metrology-setup .sec-label .sec-title { color: var(--orange); }
 
 /* ================= Semantic type scale =================
    display 46 · section heading 32 · stat 32 · closing 28 · title 24 / lead 24

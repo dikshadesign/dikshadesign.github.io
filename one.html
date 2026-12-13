@@ -48,7 +48,7 @@
   <div class="cs-bar">
     <a href="/" class="cs-bar-back" aria-label="Back to homepage"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</a>
     <button type="button" class="cs-bar-toggle" aria-expanded="false" aria-controls="cs-bar-menu"><span class="cs-bar-k">Contents</span><span class="cs-bar-cur">Overview</span><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
-    <nav class="cs-bar-menu" id="cs-bar-menu" aria-label="Contents" hidden><ol><li><a href="#hero-heading">Overview</a></li><li><a href="#impact">Impact</a></li><li><a href="#role">The problem</a></li><li><a href="#principles">The challenge</a></li><li><a href="#part-setup">Rethinking configuration</a></li><li><a href="#metrology-setup">Metrology</a></li><li><a href="#challenge">Role-based interfaces</a></li><li><a href="#outcome">Reflection</a></li></ol></nav>
+    <nav class="cs-bar-menu" id="cs-bar-menu" aria-label="Contents" hidden><ol><li><a href="#hero-heading">Overview</a></li><li><a href="#impact">Impact</a></li><li><a href="#role">Problem</a></li><li><a href="#principles">Challenges</a></li><li><a href="#part-setup">Decisions</a></li><li><a href="#metrology-setup">Metrology</a></li><li><a href="#challenge">User roles</a></li><li><a href="#outcome">Reflection</a></li></ol></nav>
   </div>
 
   <script>
@@ -61,7 +61,7 @@
     document.addEventListener('click',function(e){ if(!m.hidden&&!e.target.closest('.cs-bar')) set(false); });
   })();
   </script>
-  <nav class="cs-toc" aria-label="Contents"><div class="cs-toc-h">Contents</div><ol><li><a href="#hero-heading">Overview</a></li><li><a href="#impact">Impact</a></li><li><a href="#role">The problem</a></li><li><a href="#principles">The challenge</a></li><li><a href="#part-setup">Rethinking configuration</a></li><li><a href="#metrology-setup">Metrology</a></li><li><a href="#challenge">Role-based interfaces</a></li><li><a href="#outcome">Reflection</a></li></ol></nav>
+  <nav class="cs-toc" aria-label="Contents"><div class="cs-toc-h">Contents</div><ol><li><a href="#hero-heading">Overview</a></li><li><a href="#impact">Impact</a></li><li><a href="#role">Problem</a></li><li><a href="#principles">Challenges</a></li><li><a href="#part-setup">Decisions</a></li><li><a href="#metrology-setup">Metrology</a></li><li><a href="#challenge">User roles</a></li><li><a href="#outcome">Reflection</a></li></ol></nav>
   <script>
   (function(){
     var links=[].slice.call(document.querySelectorAll('.cs-toc a'));
@@ -71,6 +71,7 @@
       secs.forEach(function(s,i){ if(s && s.getBoundingClientRect().top<=y) cur=i; });
       if((window.innerHeight+window.scrollY)>=document.documentElement.scrollHeight-4) cur=secs.length-1;
       var dk=false; document.querySelectorAll('#metrology-setup').forEach(function(d){ var r=d.getBoundingClientRect(); if(r.top<=300 && r.bottom>=120) dk=true; }); var tc=document.querySelector('.cs-toc'); if(tc) tc.classList.toggle('on-dark',dk); var bk=document.querySelector('.cs-back'); if(bk){ var r2=null; document.querySelectorAll('#metrology-setup').forEach(function(d){ var r=d.getBoundingClientRect(); if(r.top<=66 && r.bottom>=24) r2=1; }); bk.classList.toggle('on-dark',!!r2); }
+      var bar=document.querySelector('.cs-bar'); if(bar){ var r3=false; document.querySelectorAll('#metrology-setup').forEach(function(d){ var r=d.getBoundingClientRect(); if(r.top<=56 && r.bottom>=28) r3=true; }); bar.classList.toggle('on-dark',r3); }
       var cb=document.querySelector('.cs-bar-cur'); if(cb&&links[cur]) cb.textContent=links[cur].textContent; document.querySelectorAll('.cs-bar-menu a').forEach(function(m,i){ m.classList.toggle('is-on',i===cur); });
       links.forEach(function(a,i){ a.classList.toggle('is-on',i===cur); if(i===cur) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); });
     }
@@ -98,7 +99,7 @@
       <!-- Sticky Pinned Hero Visual -->
       <div class="hero-sticky-pin">
         <div class="hero-visual" id="slot-nordic-img-01">
-          <img id="nordic-img-01" data-asset-id="NORDIC-IMG-01" src="assets/projects/nordic/nordic-one-banner.png"
+          <img srcset="assets/projects/nordic/nordic-one-banner-960.webp 960w, assets/projects/nordic/nordic-one-banner-1900.webp 1900w, assets/projects/nordic/nordic-one-banner.png 2802w" sizes="(min-width: 1024px) 950px, calc(100vw - 32px)" width="2802" height="1100" id="nordic-img-01" data-asset-id="NORDIC-IMG-01" src="assets/projects/nordic/nordic-one-banner.png"
             alt="Nordic ONE platform hero banner showing Quality Intelligence, Metrology Setup, and precision hardware"
             loading="eager" style="width: 100%; height: auto; display: block;">
         </div>
@@ -684,7 +685,7 @@
       <div class="ux-stack-deck" id="ux-audit-deck">
         <article class="ux-stack-card" style="--stack-i: 0;">
           <div class="ux-stack-media">
-            <img src="assets/projects/nordic/nordic-vision-before-inspector-error.png"
+            <img width="1024" height="537" src="assets/projects/nordic/nordic-vision-before-inspector-error.png"
               alt="Desktop prototype showing configuration errors without clear guidance" loading="lazy">
           </div>
           <div class="ux-stack-body">
@@ -696,7 +697,7 @@
 
         <article class="ux-stack-card" style="--stack-i: 1;">
           <div class="ux-stack-media">
-            <img src="assets/projects/nordic/nordic-vision-before-cv-parameters.jpg"
+            <img width="1024" height="570" src="assets/projects/nordic/nordic-vision-before-cv-parameters.jpg"
               alt="Web interface showing 15+ computer vision controls competing on one screen" loading="lazy">
           </div>
           <div class="ux-stack-body">
@@ -708,7 +709,7 @@
 
         <article class="ux-stack-card" style="--stack-i: 2;">
           <div class="ux-stack-media">
-            <img src="assets/projects/nordic/nordic-vision-before-pipeline-editor.png"
+            <img width="1024" height="548" src="assets/projects/nordic/nordic-vision-before-pipeline-editor.png"
               alt="Pipeline editor requiring users to assemble inspection recipes from technical blocks" loading="lazy">
           </div>
           <div class="ux-stack-body">
@@ -744,7 +745,7 @@
       <p class="rc-p">I reorganised component setup into eight sequential stages, keeping progress, requirements and approvals visible throughout.</p>
       <figure class="fig" id="slot-nordic-vision-files" style="margin: 32px 0 0;">
         <div class="part-setup-media-frame">
-              <img id="nordic-vision-files" src="assets/projects/nordic/nordic-vision-part-setup-new.png"
+              <img srcset="assets/projects/nordic/nordic-vision-part-setup-new-960.webp 960w, assets/projects/nordic/nordic-vision-part-setup-new-1900.webp 1900w, assets/projects/nordic/nordic-vision-part-setup-new.png 5492w" sizes="(min-width: 1024px) 950px, calc(100vw - 32px)" width="5492" height="3552" id="nordic-vision-files" src="assets/projects/nordic/nordic-vision-part-setup-new.png"
                 alt="Nordic Vision Redesigned Part Setup vector interface showing 8-step wizard rail, Part Information form, draft status badge, and camera-adaptive bottom navigation"
                 loading="lazy">
 
@@ -782,7 +783,7 @@
       <div class="rc-block">
         <div role="heading" aria-level="2" class="ixd-statement" style="margin-top: 0;"><div>A new component. <strong>The same machine</strong></div></div>
         <p class="rc-p">Introducing a new component rarely required changing the machine's existing camera and lighting configuration. This raised a simpler question: which settings belong to the machine, and which belong to the component?</p>
-        <div class="nwf-wrap" style="margin-top:28px">
+        <div class="nwf-wrap" style="margin-top:32px">
 <nordic-workflow></nordic-workflow>
 <template>
   <style>
@@ -808,7 +809,7 @@
     article:after { content: ""; position: absolute; bottom: 100%; left: -0.5px; width: 1px; background: var(--line); height: calc(var(--step) - 16px); }
     article:first-of-type:after { height: 74px; }
     button { display: flex; gap: 10px; align-items: center; background: white; color: inherit; border: none; font: inherit; cursor: pointer; padding: 5px 8px; margin: -5px -8px; border-radius: 999px; padding: 5px 12px; margin: -5px -12px; transition: color 0.18s, background 0.18s; }
-    button:focus-visible { outline: 2px solid var(--accent); }
+    button:focus-visible { outline: 2px solid #202124; outline-offset: 2px; }
     svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
     .part { padding-right: 20px; }
     .part div { display: flex; width: 100%; align-items: center; gap: 20px; }
@@ -866,9 +867,9 @@
       section:first-child article:after, section:last-child article:after { height: 46px; }
       section article:first-of-type:after { max-height: 35px; }
     }
-    header .arrow { height: 3px; border-radius: 4px; background: #202020; }
+    header .arrow { height: 2.5px; border-radius: 4px; background: #202020; }
     header .arrow:after { display: none; }
-    header .arrow svg { position: absolute; right: -2px; top: 50%; transform: translateY(-50%); width: 13px; height: 24px; color: #202020; stroke-width: 3; }
+    header .arrow svg { position: absolute; right: -2px; top: 50%; transform: translateY(-50%); width: 13px; height: 24px; color: #202020; stroke-width: 2.5; }
     header:before { box-shadow: 0 0 0 4px #e1e2e4, 0 0 15px 3px #1921221a; }
     h2 { border-color: #bfc1c4; background: linear-gradient(100deg, #fcfcfc, #f6f6f6); }
     article:before { width: 8px; height: 8px; left: -4px; top: 4px; }
@@ -1033,8 +1034,8 @@
       <p class="rc-p">Quality engineers measure component features such as diameters, distances and angles against approved tolerances.</p>
       <p class="rc-p">The original workspace combined measurement tools, configuration parameters and instructions within a scrolling panel. I reorganised the interface around the component being measured.</p>
       <div class="mt" id="mt">
-        <div class="mt-stage ba-stage" id="metrology-ba-stage" style="--ba-pos: 50%;"><img src="assets/projects/nordic/nordic-role-qa-metrology-crop.png" alt="Nordic Vision Metrology Setup with guided sidebar, measurement tools, inspection canvas and stored dimensions" loading="lazy">
-          <div class="ba-before-layer" aria-hidden="true"><img src="assets/projects/nordic/nordic-vision-metrology-before-crop.png" alt="" loading="lazy"></div>
+        <div class="mt-stage ba-stage" id="metrology-ba-stage" style="--ba-pos: 50%;"><img srcset="assets/projects/nordic/nordic-role-qa-metrology-crop-960.webp 960w, assets/projects/nordic/nordic-role-qa-metrology-crop-1900.webp 1900w, assets/projects/nordic/nordic-role-qa-metrology-crop.png 2556w" sizes="(min-width: 1024px) 950px, calc(100vw - 32px)" width="2556" height="1622" src="assets/projects/nordic/nordic-role-qa-metrology-crop.png" alt="Nordic Vision Metrology Setup with guided sidebar, measurement tools, inspection canvas and stored dimensions" loading="lazy">
+          <div class="ba-before-layer" aria-hidden="true"><img srcset="assets/projects/nordic/nordic-vision-metrology-before-crop-960.webp 960w, assets/projects/nordic/nordic-vision-metrology-before-crop-1900.webp 1900w, assets/projects/nordic/nordic-vision-metrology-before-crop.png 3748w" sizes="(min-width: 1024px) 950px, calc(100vw - 32px)" width="3748" height="1976" src="assets/projects/nordic/nordic-vision-metrology-before-crop.png" alt="" loading="lazy"></div>
           <div class="ba-divider" id="metrology-ba-divider" role="slider" tabindex="0" aria-label="Before and after comparison slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><div class="ba-handle" aria-hidden="true">⇄</div></div>
           <span class="mt-lbl l">Before</span><span class="mt-lbl r">After</span><span class="mt-reg" data-i="0" style="left:1%;top:8%;width:15.5%;height:83%"></span><button type="button" class="mt-dot" data-i="0" style="left:8.75%;top:13%" aria-label="Guided sidebar">1</button><span class="mt-reg" data-i="1" style="left:16.4%;top:8%;width:17.5%;height:83%"></span><button type="button" class="mt-dot" data-i="1" style="left:25.15%;top:13%" aria-label="Grouped tools">2</button><span class="mt-reg" data-i="2" style="left:34.3%;top:8%;width:45.2%;height:83%"></span><button type="button" class="mt-dot" data-i="2" style="left:56.9%;top:13%" aria-label="Inspection canvas">3</button><span class="mt-reg" data-i="3" style="left:80.7%;top:8%;width:15.6%;height:83%"></span><button type="button" class="mt-dot" data-i="3" style="left:88.5%;top:13%" aria-label="Validation status">4</button></div>
         <ol class="mt-list"><li data-i="0" tabindex="0"><span class="mt-n">01</span><span><strong>Guided sidebar</strong></span></li><li data-i="1" tabindex="0"><span class="mt-n">02</span><span><strong>Grouped tools</strong></span></li><li data-i="2" tabindex="0"><span class="mt-n">03</span><span><strong>Inspection canvas</strong></span></li><li data-i="3" tabindex="0"><span class="mt-n">04</span><span><strong>Validation status</strong></span></li></ol>
@@ -1066,18 +1067,19 @@
             <p class="role-name">01 / Optical QA engineer</p>
             <h3 class="role-q">Are the measurements within tolerance?</h3>
             <p class="role-d">Engineers can define dimensions directly on the inspection canvas and verify them against approved tolerances.</p>
-            <div class="rl-qa"><img src="assets/projects/nordic/role-qa-canvas.png" alt="Inspection canvas with two measurements drawn on the part: 31.090 mm and 9.799 mm" loading="lazy"><img src="assets/projects/nordic/role-qa-dims.png" alt="Stored dimensions C1 31.500 mm and C2 9.799 mm, both within ±0.020 mm tolerance" loading="lazy"></div>
+            <div class="rl-qa"><img width="1190" height="1350" src="assets/projects/nordic/role-qa-canvas.png" alt="Inspection canvas with two measurements drawn on the part: 31.090 mm and 9.799 mm" loading="lazy"><img width="410" height="482" src="assets/projects/nordic/role-qa-dims.png" alt="Stored dimensions C1 31.500 mm and C2 9.799 mm, both within ±0.020 mm tolerance" loading="lazy"></div>
           </div>
           <div class="role-panel" id="role-panel-operator">
             <p class="role-name">02 / Machine operator</p>
             <h3 class="role-q">Is the component acceptable?</h3>
             <p class="role-d">Operators monitor live inspections and intervene when the model encounters an unfamiliar defect.</p>
             <div class="rl-op">
-              <img class="rl-op-stats" src="assets/projects/nordic/role-op-stats.png" alt="Shift counters: 2599 parts, 48 rejected, 2 flagged, 3 ppm defect rate" loading="lazy">
+              <img width="2032" height="100" class="rl-op-stats" src="assets/projects/nordic/role-op-stats.png" alt="Shift counters: 2599 parts today, 48 rejected, 2 flagged, rate 200 ppm, 3 ppm defect rate" loading="lazy">
+              <dl class="rl-op-kpi" aria-hidden="true"><div><dt>Parts today</dt><dd>2599</dd></div><div><dt>Rejected</dt><dd class="is-r">48</dd></div><div><dt>Flagged</dt><dd class="is-a">02</dd></div><div><dt>Rate (ppm)</dt><dd>200</dd></div><div><dt>Defect rate</dt><dd>3ppm</dd></div></dl>
               <ol class="rl-steps"><li><b>01 / Detect</b>The affected station is highlighted</li><li><b>02 / Review</b>The operator marks the component as OK or NG</li><li><b>03 / Learn</b>The decision is stored for future reference</li></ol>
               <div class="rl-op-row">
-                <figure><img src="assets/projects/nordic/role-op-flag.png" alt="Station 5 feed outlined in red" loading="lazy"></figure>
-                <figure><img src="assets/projects/nordic/role-op-review.png" alt="Review card with OK and NG buttons" loading="lazy"></figure>
+                <figure><img width="342" height="356" src="assets/projects/nordic/role-op-flag.png" alt="Station 5 feed outlined in red" loading="lazy"></figure>
+                <figure><img width="354" height="296" src="assets/projects/nordic/role-op-review.png" alt="Review card with OK and NG buttons" loading="lazy"></figure>
               </div>
             </div>
           </div>
@@ -1086,14 +1088,14 @@
             <h3 class="role-q">Where are we losing quality?</h3>
             <p class="role-d">Managers can trace production losses to specific stations and defect types, helping them prioritise corrective action.</p>
             <button type="button" class="role-shot rbac-shot-btn" data-rbac-img="assets/projects/nordic/nordic-role-manager-quality-crop.png" data-rbac-title="Plant manager" aria-label="View Plant manager screen full size">
-              <img src="assets/projects/nordic/nordic-role-manager-quality-crop.png" alt="Quality intelligence dashboard" loading="lazy">
+              <img srcset="assets/projects/nordic/nordic-role-manager-quality-crop-960.webp 960w, assets/projects/nordic/nordic-role-manager-quality-crop-1900.webp 1900w, assets/projects/nordic/nordic-role-manager-quality-crop.png 2558w" sizes="(min-width: 1024px) 950px, calc(100vw - 32px)" width="2558" height="1622" src="assets/projects/nordic/nordic-role-manager-quality-crop.png" alt="Quality intelligence dashboard" loading="lazy">
             </button>
             <div class="rl-zoom">
-              <figure class="w"><img src="assets/projects/nordic/role-mg-priority.png" alt="Priority investigation: inspect Station 1 thread tooling" loading="lazy"></figure>
-              <figure><img src="assets/projects/nordic/role-mg-pareto.png" alt="Defect distribution Pareto chart led by thread burrs" loading="lazy"></figure>
+              <figure class="w"><img width="2088" height="218" src="assets/projects/nordic/role-mg-priority.png" alt="Priority investigation: inspect Station 1 thread tooling" loading="lazy"></figure>
+              <figure><img width="732" height="845" src="assets/projects/nordic/role-mg-pareto.png" alt="Defect distribution Pareto chart led by thread burrs" loading="lazy"></figure>
               <div class="rl-zc">
-                <figure><img src="assets/projects/nordic/role-mg-yield.png" alt="First-pass yield 99.01%" loading="lazy"></figure>
-                <figure><img src="assets/projects/nordic/role-mg-station.png" alt="Defects by station, Station 1 at 46%" loading="lazy"></figure>
+                <figure><img width="462" height="244" src="assets/projects/nordic/role-mg-yield.png" alt="First-pass yield 99.01%" loading="lazy"></figure>
+                <figure><img width="687" height="490" src="assets/projects/nordic/role-mg-station.png" alt="Defects by station, Station 1 at 46%" loading="lazy"></figure>
               </div>
             </div>
           </div>
@@ -1323,7 +1325,7 @@
         <!-- Before → after with the real screens: three legacy tools collapse into one workspace -->
         <div class="nx-evolve">
           <div class="nx-after">
-            <div class="nx-after-shot"><img src="assets/projects/nordic/nordic-one-final-display.png" alt="Nordic ONE showing Metrology Setup and Quality Intelligence" loading="lazy"></div>
+            <div class="nx-after-shot"><img srcset="assets/projects/nordic/nordic-one-final-display-960.webp 960w, assets/projects/nordic/nordic-one-final-display-1900.webp 1900w, assets/projects/nordic/nordic-one-final-display.png 5792w" sizes="(min-width: 1024px) 950px, calc(100vw - 32px)" width="5792" height="4344" src="assets/projects/nordic/nordic-one-final-display.png" alt="Nordic ONE showing Metrology Setup and Quality Intelligence" loading="lazy"></div>
             <p class="nx-areas-line">Hardware <span>·</span> Part Setup <span>·</span> Metrology <span>·</span> Model Trainer <span>·</span> Live Inspection <span>·</span> Quality</p>
           </div>
         </div>
