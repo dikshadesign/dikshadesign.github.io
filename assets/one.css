@@ -2030,3 +2030,52 @@ html body main #challenge .rl-op-row figure:nth-child(2) img { width: 100%; max-
 /* Text → visual rhythm: 32px */
 html body.soft-ui main section p:has(+ .fig), html body.soft-ui main section p:has(+ .nwf-wrap), html body.soft-ui main section p:has(+ .mt) { margin-bottom: 0; }
 html body.soft-ui main#main-content section p + .fig, html body.soft-ui main#main-content section p + .nwf-wrap, html body.soft-ui main#main-content section p + .mt { margin-top: 32px; }
+
+/* Impact: "How we measured it" behind an info button (Lucide info icon) */
+#impact .sec-label { position: relative; display: flex; align-items: center; gap: 8px; }
+.info-tip { position: relative; display: inline-flex; }
+.info-tip summary { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; list-style: none; color: #6e6e73; transition: color .16s, background-color .16s; }
+.info-tip summary::-webkit-details-marker { display: none; }
+.info-tip summary:hover, .info-tip[open] summary { color: #1d1d1f; background: #f5f5f7; }
+.info-tip summary:focus-visible { outline: 2px solid #1d1d1f; outline-offset: 2px; }
+.info-tip svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.info-pop { position: absolute; z-index: 20; top: calc(100% + 8px); left: -8px; width: min(360px, calc(100vw - 48px)); padding: 16px; border: 1px solid rgba(0,0,0,.08); border-radius: 12px; background: #fff; box-shadow: 0 12px 32px rgba(0,0,0,.12); text-transform: none; letter-spacing: 0; }
+.info-pop strong { display: block; margin-bottom: 4px; font-size: 14px; font-weight: 500; color: #1d1d1f; }
+.info-pop p { margin: 0; font-size: 14px; line-height: 1.5; color: #515154; }
+.info-tip { position: static; }
+#impact .info-pop { left: 0; }
+#impact .info-pop p { font-size: 14px; line-height: 1.5; }
+html body #impact .info-pop p { font-size: 14px !important; line-height: 1.5 !important; }
+html body #impact .wc-cols { grid-template-columns: minmax(0, 1fr) !important; } html body #impact .wc-cols ul { max-width: 760px; }
+/* My contribution: same pattern as the three principles (label + one line, no bullets) */
+.mc-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+.mc-item .pr-k { margin: 0 0 8px; }
+.mc-item .pr-t { margin: 0; }
+html body #impact .wc-cols ul { max-width: none; }
+@media (max-width: 1023px) { .mc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .mc-grid { grid-template-columns: 1fr; gap: 24px; } }
+.mc-grid { padding-top: 32px; border-top: 1px solid rgba(0,0,0,.08); }
+.mc-item .pr-t strong { font-weight: 500; color: #1d1d1f; }
+/* My contribution: two columns, two points each */
+html body .mc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 48px; }
+@media (max-width: 600px) { html body .mc-grid { grid-template-columns: 1fr; gap: 24px; } }
+/* "My contribution" reads as a section label, same as "Impact" */
+html body #impact .mc-h { margin: 0 0 24px; font-size: 14px; font-weight: 500; line-height: 1.4; color: #C93400; }
+html body #impact .mc-item .pr-k { color: #6e6e73; }
+html body #impact .mc-h { margin-bottom: 20px; } html body #impact .mc-grid { padding-top: 24px; }
+/* hairline divider between sections */
+html body main#main-content > section.section.wrap#impact,
+html body main#main-content > section.section.wrap#role,
+html body main#main-content > section.section.wrap#principles,
+html body main#main-content > section.section.wrap#part-setup,
+html body main#main-content > section.section.wrap#metrology-setup,
+html body main#main-content > section.section.wrap#challenge,
+html body main#main-content > section.section.wrap#outcome { border-top: 1px solid rgba(0,0,0,.08) !important; }
+html body main#main-content > section.section.wrap#role { padding-bottom: 48px !important; }
+/* text runs the full 950px column; no narrower measures */
+html body main#main-content p,
+html body main#main-content h2,
+html body main#main-content h3,
+html body main#main-content [role="heading"],
+html body main#main-content .ixd-statement,
+html body main#main-content .hero-compact-subtitle { max-width: none !important; }
