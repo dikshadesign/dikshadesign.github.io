@@ -1,0 +1,20 @@
+/* Shared site footer: black, three columns */
+.ft { background: #000; color: #fff; padding: 64px 24px 56px; }
+.ft-in { max-width: 950px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1.2fr); gap: 48px; }
+.ft p { margin: 0; }
+.ft-name { font-size: 20px; font-weight: 500; letter-spacing: -.01em; color: #fff; }
+.ft-desc { margin-top: 12px !important; max-width: 34ch; font-size: 15px; line-height: 1.55; color: rgba(255,255,255,.6); }
+.ft-h { margin-bottom: 16px !important; font-size: 13px; color: rgba(255,255,255,.5); }
+.ft ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.ft a { color: #fff; text-decoration: none; font-size: 15px; transition: color .16s; }
+.ft ul a:hover { color: rgba(255,255,255,.65); }
+.ft a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 4px; }
+.ft-social { display: flex; gap: 8px; margin-top: 16px; }
+.ft-social a { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.08); transition: background-color .16s; }
+.ft-social a:hover { background: rgba(255,255,255,.16); }
+.ft-social svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 760px) {
+  .ft { padding: 48px 20px 40px; }
+  .ft-in { grid-template-columns: 1fr 1fr; gap: 32px 24px; }
+  .ft-brand { grid-column: 1 / -1; }
+}

@@ -8335,12 +8335,12 @@
     /* ==========================================================================
        APPLE EDITORIAL FOUNDATION WITH MINIMAL CASE-STUDY ORANGE ACCENT
        Canvas: #ffffff · Surface: #f5f5f7 · Ink: #1d1d1f / #515154 / #6e6e73
-       Editorial Accent: #FF9500 (fills) · #C93400 (text) (strictly on sparse case-study chrome only;
+       Editorial Accent: #FF9500 (fills) · #ff9500 (text) (strictly on sparse case-study chrome only;
        zero accent leakage onto embedded product UI or mini-interfaces)
        ========================================================================== */
     :root {
       --vms-accent: #FF9500;
-      --vms-accent-text: #C93400;
+      --vms-accent-text: #b35900;
     }
 
     body.soft-ui {
@@ -9763,15 +9763,16 @@
   <link rel="stylesheet" href="assets/cs-nav.css">
   <link rel="stylesheet" href="assets/vms-layout.css">
   <link rel="stylesheet" href="assets/vms-story.css">
+  <link rel="stylesheet" href="assets/site-footer.css">
 </head>
 
 <body class="soft-ui">
   <a href="/" class="cs-back" aria-label="Back to homepage"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</a>
-  <nav class="cs-toc" aria-label="Contents"><div class="cs-toc-h">Contents</div><ol><li><a href="#hero-heading">Overview</a></li><li><a href="#context">User journey</a></li><li class="cs-sub"><a href="#stage-01">Invite sent</a></li><li class="cs-sub"><a href="#stage-02">Room cleared</a></li><li class="cs-sub"><a href="#stage-03">QR pass ready</a></li><li class="cs-sub"><a href="#stage-04">On site</a></li><li class="cs-sub"><a href="#stage-05">Handovers</a></li><li><a href="#outcome">Reflection</a></li></ol></nav>
+  <nav class="cs-toc" aria-label="Contents"><div class="cs-toc-h">Contents</div><ol><li><a href="#hero-heading">Overview</a></li><li><a href="#overview">At a glance</a></li><li><a href="#context">User journey</a></li><li class="cs-sub"><a href="#stage-01">Invite sent</a></li><li class="cs-sub"><a href="#stage-02">Room cleared</a></li><li class="cs-sub"><a href="#stage-03">QR pass ready</a></li><li class="cs-sub"><a href="#stage-04">On site</a></li><li class="cs-sub"><a href="#stage-05">Handovers</a></li><li><a href="#outcome">Reflection</a></li></ol></nav>
   <div class="cs-bar">
     <a href="/" class="cs-bar-back" aria-label="Back to homepage"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</a>
     <button type="button" class="cs-bar-toggle" aria-expanded="false" aria-controls="cs-bar-menu"><span class="cs-bar-k">Contents</span><span class="cs-bar-cur">Overview</span><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
-    <nav class="cs-bar-menu" id="cs-bar-menu" aria-label="Contents" hidden><ol><li><a href="#hero-heading">Overview</a></li><li><a href="#context">User journey</a></li><li class="cs-sub"><a href="#stage-01">Invite sent</a></li><li class="cs-sub"><a href="#stage-02">Room cleared</a></li><li class="cs-sub"><a href="#stage-03">QR pass ready</a></li><li class="cs-sub"><a href="#stage-04">On site</a></li><li class="cs-sub"><a href="#stage-05">Handovers</a></li><li><a href="#outcome">Reflection</a></li></ol></nav>
+    <nav class="cs-bar-menu" id="cs-bar-menu" aria-label="Contents" hidden><ol><li><a href="#hero-heading">Overview</a></li><li><a href="#overview">At a glance</a></li><li><a href="#context">User journey</a></li><li class="cs-sub"><a href="#stage-01">Invite sent</a></li><li class="cs-sub"><a href="#stage-02">Room cleared</a></li><li class="cs-sub"><a href="#stage-03">QR pass ready</a></li><li class="cs-sub"><a href="#stage-04">On site</a></li><li class="cs-sub"><a href="#stage-05">Handovers</a></li><li><a href="#outcome">Reflection</a></li></ol></nav>
   </div>
   <script>
   (function(){
@@ -9812,65 +9813,10 @@
       <!-- Sticky Pinned Hero Visual (Dark-Grey Multi-Screen Bento matching Nordic ONE) -->
       <div class="hero-sticky-pin">
         <div class="hero-visual" id="slot-vms-img-01">
-          <div class="vms-hero-bento" role="img" aria-label="Nordic Visitor multi-screen bento showing Employee Host scheduling, Gate Security Console on tablet, Visitor Email QR Gate Pass on iPhone, and Room and Space Ops workspace on MacBook Pro">
-            <!-- Left Column: Top Cropped Employee Host + Bottom Gate Console Tablet -->
-            <div class="vms-hb-left">
-              <div class="vms-hb-tile vms-hb-tile--top">
-                <div class="vms-hb-crop-laptop">
-                  <div class="vms-hw-macbook" style="max-width:none;">
-                    <div class="vms-hw-macbook-lid">
-                      <div class="vms-hw-macbook-screen">
-                        <div class="vms-screen-viewport" data-vw="1280" data-vh="780">
-                          <iframe class="vms-screen-iframe" src="nordic-visitor-manager.html?embed=1#employee" title="Employee Host invitation workspace" loading="eager" tabindex="-1"></iframe>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="vms-hw-macbook-base" aria-hidden="true"></div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="vms-hb-tile vms-hb-tile--bottom">
-                <div class="vms-hb-mini-tablet">
-                  <div class="vms-hb-mini-tablet-screen">
-                    <div class="vms-screen-viewport" data-vw="1280" data-vh="820">
-                      <iframe class="vms-screen-iframe" src="nordic-visitor-manager.html?embed=1#guard" title="Gate Security Console on standing-shift tablet" loading="eager" tabindex="-1"></iframe>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Center Tall Focal Column: Visitor Email QR Pass on iPhone -->
-            <div class="vms-hb-tile vms-hb-tile--center">
-              <div class="vms-hb-phone-holder">
-                <div class="vms-hw-iphone">
-                  <span class="vms-hw-iphone-btn-l" aria-hidden="true"></span>
-                  <span class="vms-hw-iphone-btn-r" aria-hidden="true"></span>
-                  <div class="vms-hw-iphone-screen">
-                    <span class="vms-hw-glare" aria-hidden="true"></span>
-                    <div class="vms-screen-viewport" data-vw="390" data-vh="844">
-                      <iframe class="vms-screen-iframe" src="nordic-visitor-manager.html?embed=1&phone=1&scan=1#visitor" title="Visitor Email QR Gate Pass on iPhone" loading="eager" tabindex="-1"></iframe>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Right Wide Column: Room & Space Ops on MacBook Pro -->
-            <div class="vms-hb-tile vms-hb-tile--right">
-              <div class="vms-hb-right-laptop">
-                <div class="vms-hw-macbook" style="max-width:none;">
-                  <div class="vms-hw-macbook-lid">
-                    <div class="vms-hw-macbook-screen">
-                      <span class="vms-hw-glare" aria-hidden="true"></span>
-                      <div class="vms-screen-viewport" data-vw="1280" data-vh="780">
-                        <iframe class="vms-screen-iframe" src="nordic-visitor-manager.html?embed=1&view=ops#admin" title="Room and Space Ops clearance workspace on MacBook Pro" loading="eager" tabindex="-1"></iframe>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="vms-hw-macbook-base" aria-hidden="true"></div>
-                </div>
+          <div class="vh" role="img" aria-label="Nordic Visitor gate security console, the live prototype">
+            <div class="vh-win">
+              <div class="vms-screen-viewport" data-vw="1280" data-vh="820">
+                <iframe class="vms-screen-iframe" src="nordic-visitor-manager.html?embed=1#guard" title="Nordic Visitor gate security console" loading="eager" tabindex="-1"></iframe>
               </div>
             </div>
           </div>
@@ -9881,7 +9827,7 @@
       <div class="hero-sliding-drawer" id="project-brief">
         <div class="project-spec-sheet" aria-label="Project Specifications"
           style="margin-top: 0; margin-bottom: 32px; border-top: none !important;">
-          <dl class="vms-meta"><div><dt>Industry</dt><dd>Defence and industrial security<span>Multi-plant facility access and gate operations</span></dd></div><div><dt>Timeline</dt><dd>1 month<span>Including a 12-day design sprint</span></dd></div><div><dt>Role</dt><dd>Product designer<span>End-to-end UX and interactive prototyping</span></dd></div><div><dt>Scope</dt><dd>3 operational roles and the visitor<span>Employee host, facility management, security and an email-based visitor pass</span></dd></div></dl>
+          <dl class="vms-meta"><div><dt>Industry</dt><dd>Defence and industrial security</dd></div><div><dt>Timeline</dt><dd>1 month</dd></div><div><dt>My role</dt><dd>Product designer</dd></div><div><dt>Team</dt><dd>Me and one developer</dd></div></dl>
         </div>
 
         <div class="sec-label" style="margin-bottom: 14px;">
@@ -9914,7 +9860,7 @@
         </figure>
         <figure class="m-brief-shot is-phone">
           <div class="m-brief-frame"><img src="assets/projects/vms/m/pass.webp" alt="Visitor email on iPhone with a QR gate pass for Plant 01" width="780" height="1688" loading="lazy" decoding="async"></div>
-          <figcaption><strong>Zero-login email pass</strong>Visitors get a Wallet-style QR pass by email. No account, no app.</figcaption>
+          <figcaption><strong>Zero-login email pass</strong>Visitors pre-check in from an email link and get a Wallet-style QR pass. No account, no app.</figcaption>
         </figure>
         <figure class="m-brief-shot">
           <div class="m-brief-frame"><img src="assets/projects/vms/m/rooms.webp" alt="Room bookings: day timeline of rooms with pending and approved bookings" width="1280" height="800" loading="lazy" decoding="async"></div>
@@ -9923,7 +9869,7 @@
       </div>
       <div class="sec-label"><span class="sec-num">03</span><span class="sec-title">Key design decisions</span></div>
       <ul class="m-brief-points">
-        <li><strong>Zero onboarding</strong><span>No visitor login portal. An email invitation with a QR pass was enough.</span></li>
+        <li><strong>Zero onboarding</strong><span>No visitor login portal. An email with a pre-check-in link and a QR pass was enough.</span></li>
         <li><strong>Single queue</strong><span>Scheduling stays host-led, so every visit has an accountable internal host.</span></li>
         <li><strong>Physical accountability</strong><span>Photo ID is checked at the gate, not uploaded and stored.</span></li>
       </ul>
@@ -9943,6 +9889,17 @@
         <!-- ======================================================================
          03. SYSTEM ARCHITECTURE & 5-STAGE USER JOURNEY (Sticky Left Spine)
          ====================================================================== -->
+    <section class="vms-section wrap vms-overview" id="overview" aria-labelledby="overview-heading">
+      <div class="vms-sec-kicker"><span>At a glance</span></div>
+      <h2 class="ixd-statement" id="overview-heading"><strong>Four ideas carry the whole system</strong></h2>
+      <div class="ov-grid">
+          <div class="ov-item"><svg class="ov-art" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="14" width="34" height="34" rx="4"/><path d="M6 23h34M15 9v9M31 9v9"/><path d="M12 30h4M20 30h4M28 30h4M12 38h4M20 38h4"/><rect x="27" y="35" width="8" height="7" rx="1.5" stroke="#ff9500"/><path d="M29 38.5l1.4 1.4 2.6-2.6" stroke="#ff9500"/><path d="M44 30l14-8-5 18-4-6-5-4z"/><path d="M49 34l9-12"/><path d="M40 44c3 2 7 2 10-1" stroke-dasharray="2 2.5" stroke="#ff9500"/></svg><p class="ov-t">Host-led invites</p><p class="ov-d">Employees schedule each visit and pick the room, NDA and safety notes.</p></div>
+          <div class="ov-item"><svg class="ov-art" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 30l24-16 24 16v22a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3z"/><rect x="18" y="8" width="28" height="30" rx="3" fill="#fff"/><rect x="23" y="13" width="7" height="7" rx="1"/><rect x="34" y="13" width="7" height="7" rx="1"/><rect x="23" y="24" width="7" height="7" rx="1"/><path d="M34 24h3M41 24v3M34 28v3h3M41 31h.01" stroke="#ff9500"/><path d="M8 30l24 15 24-15"/><path d="M8 55l18-13M56 55L38 42"/></svg><p class="ov-t">No visitor accounts</p><p class="ov-d">Visitors pre-check in from an email link and get a QR gate pass, with no app or login.</p></div>
+          <div class="ov-item"><svg class="ov-art" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="16" width="40" height="28" rx="4"/><circle cx="16" cy="28" r="4.5"/><path d="M9 39c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/><path d="M28 26h10M28 31h8M28 36h6"/><path d="M48 26l10 4v8c0 7-5 11-10 13-5-2-10-6-10-13v-8z" fill="#fff" stroke="#ff9500"/><path d="M44 38.5l3 3 5.5-6" stroke="#ff9500"/></svg><p class="ov-t">Checked in person</p><p class="ov-d">Guards verify photo ID and carried items at the assigned gate.</p></div>
+          <div class="ov-item"><svg class="ov-art" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="18" y="10" width="28" height="42" rx="3"/><rect x="25" y="6" width="14" height="7" rx="2" fill="#fff"/><path d="M24 22h16M24 28h16M24 34h10"/><path d="M24 41l2.5 2.5 5-5" stroke="#ff9500"/><circle cx="8" cy="20" r="3.5"/><path d="M8 13v2M8 25v2M1 20h2M13 20h2"/><path d="M57 40a4 4 0 1 1-4.5-5 3.2 3.2 0 0 0 4.5 5z"/><path d="M6 30c0 8 5 13 11 13" stroke="#ff9500" stroke-dasharray="2 2.5"/><path d="M58 30c0-8-5-13-11-13" stroke="#ff9500" stroke-dasharray="2 2.5"/><path d="M14 40l3 3-3 3M50 14l-3 3 3 3" stroke="#ff9500"/></svg><p class="ov-t">One record across shifts</p><p class="ov-d">Equipment status carries over when the guard on duty changes.</p></div>
+      </div>
+    </section>
+
     <section class="vms-section vms-section--divided vms-journey-intro wrap" id="context">
       <!-- Pinned while the reader scrolls the runway below: the flow fills 01→05, then hands off to the rail -->
       <div class="vms-macro-pin" id="vms-macro-pin">
@@ -9963,18 +9920,18 @@
 
       <figure class="vj" aria-label="One visit record passing through five handoffs">
         <figcaption class="vj-cap"><span>System architecture</span><span>One visit record · 5 handoffs</span></figcaption>
-        <div class="wf" role="list"><section class="wf-col" role="listitem"><header class="wf-h"><span class="wf-pill"><small>1.0</small>Host</span><span class="wf-arrow" aria-hidden="true"><svg viewBox="0 0 13 24"><path d="M1.5 2L11.5 12 1.5 22"/></svg></span></header><p class="wf-state">Invite sent</p><div class="wf-step"><small>1.1</small>Schedule visit</div><div class="wf-step"><small>1.2</small>Pick room &amp; notices</div><div class="wf-step is-out"><small>1.3</small>Send invite, pass held</div></section><section class="wf-col" role="listitem"><header class="wf-h"><span class="wf-pill"><small>2.0</small>Space Ops</span><span class="wf-arrow" aria-hidden="true"><svg viewBox="0 0 13 24"><path d="M1.5 2L11.5 12 1.5 22"/></svg></span></header><p class="wf-state">Room cleared</p><div class="wf-step"><small>2.1</small>Check availability</div><div class="wf-step"><small>2.2</small>Resolve conflicts</div><div class="wf-step is-out"><small>2.3</small>Approve &amp; unlock pass</div></section><section class="wf-col" role="listitem"><header class="wf-h"><span class="wf-pill"><small>3.0</small>Visitor</span><span class="wf-arrow" aria-hidden="true"><svg viewBox="0 0 13 24"><path d="M1.5 2L11.5 12 1.5 22"/></svg></span></header><p class="wf-state">QR pass ready</p><div class="wf-step"><small>3.1</small>Receive email</div><div class="wf-step"><small>3.2</small>Accept NDA &amp; PPE</div><div class="wf-step is-out"><small>3.3</small>Present QR at the gate</div></section><section class="wf-col" role="listitem"><header class="wf-h"><span class="wf-pill"><small>4.0</small>Gate guard</span><span class="wf-arrow" aria-hidden="true"><svg viewBox="0 0 13 24"><path d="M1.5 2L11.5 12 1.5 22"/></svg></span></header><p class="wf-state">On site</p><div class="wf-step"><small>4.1</small>Scan pass</div><div class="wf-step"><small>4.2</small>Verify photo ID</div><div class="wf-step is-out"><small>4.3</small>Log carried items</div></section><section class="wf-col" role="listitem"><header class="wf-h"><span class="wf-pill"><small>5.0</small>Next shift</span></header><p class="wf-state">Handover</p><div class="wf-step"><small>5.1</small>Retrieve the record</div><div class="wf-step"><small>5.2</small>Verify equipment</div><div class="wf-step is-out"><small>5.3</small>Record exceptions</div></section></div>
+        <div class="wf" role="list"><section class="wf-col" role="listitem"><header class="wf-h"><span class="wf-pill"><small>1.0</small>Host</span><span class="wf-arrow" aria-hidden="true"><svg viewBox="0 0 13 24"><path d="M1.5 2L11.5 12 1.5 22"/></svg></span></header><p class="wf-state">Invite sent</p><div class="wf-step"><small>1.1</small>Schedule visit</div><div class="wf-step"><small>1.2</small>Pick room &amp; notices</div><div class="wf-step is-out"><small>1.3</small>Send invite, pass held</div></section><section class="wf-col" role="listitem"><header class="wf-h"><span class="wf-pill"><small>2.0</small>Space Ops</span><span class="wf-arrow" aria-hidden="true"><svg viewBox="0 0 13 24"><path d="M1.5 2L11.5 12 1.5 22"/></svg></span></header><p class="wf-state">Room cleared</p><div class="wf-step"><small>2.1</small>Check availability</div><div class="wf-step"><small>2.2</small>Resolve conflicts</div><div class="wf-step is-out"><small>2.3</small>Approve &amp; unlock pass</div></section><section class="wf-col" role="listitem"><header class="wf-h"><span class="wf-pill"><small>3.0</small>Visitor</span><span class="wf-arrow" aria-hidden="true"><svg viewBox="0 0 13 24"><path d="M1.5 2L11.5 12 1.5 22"/></svg></span></header><p class="wf-state">QR pass ready</p><div class="wf-step"><small>3.1</small>Receive email</div><div class="wf-step"><small>3.2</small>Pre-check in via link</div><div class="wf-step is-out"><small>3.3</small>Present QR at the gate</div></section><section class="wf-col" role="listitem"><header class="wf-h"><span class="wf-pill"><small>4.0</small>Gate guard</span><span class="wf-arrow" aria-hidden="true"><svg viewBox="0 0 13 24"><path d="M1.5 2L11.5 12 1.5 22"/></svg></span></header><p class="wf-state">On site</p><div class="wf-step"><small>4.1</small>Scan pass</div><div class="wf-step"><small>4.2</small>Verify photo ID</div><div class="wf-step is-out"><small>4.3</small>Log carried items</div></section><section class="wf-col" role="listitem"><header class="wf-h"><span class="wf-pill"><small>5.0</small>Next shift</span></header><p class="wf-state">Handover</p><div class="wf-step"><small>5.1</small>Retrieve the record</div><div class="wf-step"><small>5.2</small>Verify equipment</div><div class="wf-step is-out"><small>5.3</small>Record exceptions</div></section></div>
 
       </figure>
 
       <div class="vms-starts">
         <h3 class="vms-starts-h">How a visit starts</h3>
         <p class="vms-starts-p">Visitors arrive through one of two paths, and both feed the same visit record.</p>
-        <figure class="vp" aria-label="Two ways a visit starts. Planned: host sends invite, Space Ops approves room, visitor gets QR pass. Walk-in: arrives without a pass, guard logs host and details. Both then meet at Gate 01 for photo ID and items, join the live muster and exit on the same visit record.">
+        <figure class="vp" aria-label="Two ways a visit starts. Planned: host sends invite, Space Ops approves room, visitor pre-checks in and gets a QR pass. Walk-in: arrives without a pass, guard logs host and details. Both then meet at Gate 01 for photo ID and items, join the live muster and exit on the same visit record.">
               <div class="vp-lane">
                 <div class="vp-who"><strong>Planned visit</strong><span>Booked ahead by a host</span></div>
                 <ol class="vp-steps">
-                  <li><b>1</b>Host sends invite</li><svg class="vp-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><li><b>2</b>Space Ops approves room</li><svg class="vp-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><li><b>3</b>Visitor gets QR pass</li>
+                  <li><b>1</b>Host sends invite</li><svg class="vp-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><li><b>2</b>Space Ops approves room</li><svg class="vp-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><li><b>3</b>Visitor pre-checks in, gets QR pass</li>
                 </ol>
                 <svg class="vp-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
@@ -10033,7 +9990,7 @@
               <span class="vms-arch-owner">Visitor Email</span>
             </div>
             <strong class="vms-arch-state">QR pass ready</strong>
-            <span class="vms-arch-note">NDA, PPE &amp; gate in one zero-login email.</span>
+            <span class="vms-arch-note">Pre-check-in link: NDA, PPE &amp; vehicle.</span>
           </a>
 
           <a href="#stage-04" class="vms-arch-step" data-stage="stage-04">
@@ -10062,7 +10019,8 @@
         <!-- STAGE 01: HOST · INVITE SENT -->
         <section class="vms-stage-block" id="stage-01" aria-labelledby="stage-01-heading">
           <div class="vms-stage-head">
-            <div class="vms-sec-kicker">
+            <div class="vms-sec-kicker vms-ck">
+              <svg class="vms-ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" /><path d="M20.7 3.3 9.34 14.66" /></svg>
               <span class="vms-sec-num">01</span>
               <span>Host · Invite sent</span>
             </div>
@@ -10072,7 +10030,7 @@
             <p class="vms-stage-lead">
               Employees schedule guests from one compact invite sheet, selecting the visitor email, meeting room, NDA, and safety notices. Sending triggers the downstream workflow below while holding the QR pass until Space Ops confirms the room.
             </p>
-            <p class="vms-decision-inline"><span>Decision</span><strong>Host-led scheduling.</strong> Employees start planned visits, so every visitor has an accountable internal contact.</p>
+            <p class="vms-decision-inline"><span><svg class="vms-ic-s" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /><path d="M9 18h6" /><path d="M10 22h4" /></svg>Decision</span><strong>Host-led scheduling.</strong> Employees start planned visits, so every visitor has an accountable internal contact.</p>
           </div>
 
           <div class="vms-decisions-stack">
@@ -10082,106 +10040,37 @@
                 <h3 class="vms-decision-title">See how one invite drives every role downstream</h3>
               </div>
 
-              <div class="d1-row">
-              <div class="vms-live-widget" id="d1-live-widget" aria-label="Animated prototype cascade showing Employee Host sending an invite, Space Ops approving the room, Visitor receiving the QR Pass, and Gate 01 granting access">
-                <div class="vms-lw-top">
-                  <div class="vms-lw-user">
-                    <span class="vms-lw-avatar">KS</span>
-                    <div>
-                      <span class="vms-lw-name">Kabir Sethi</span>
-                      <span class="vms-lw-sub">Vertex Systems · Conference Room A</span>
-                    </div>
-                  </div>
-                  <span class="vms-lw-id">NV-2404</span>
+              <div class="d1-stage fl" id="fl" aria-label="Animated walkthrough: the host sends an invite, Space Ops approves the room, the visitor pre-checks in and gets a QR pass, and the gate guard checks them in. All four steps update one visit record, NV-2404.">
+                <div class="fl-top">
+                  <p class="fl-title">One invite, one visit record</p>
+                  <button type="button" class="fl-replay" id="fl-replay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Replay</button>
                 </div>
-
-                <div class="vms-lw-stepper" id="d1-stepper"></div>
-
-                <div class="vms-lw-alert-row" id="d1-alert-row" role="status">
-                  <span class="vms-lw-alert-icon" id="d1-alert-icon" aria-hidden="true">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-                  </span>
-                  <span class="vms-lw-alert-text" id="d1-alert-text">Draft invite · Room &amp; pass not issued yet</span>
+                <div class="fl-grid" aria-hidden="true">
+                  <article class="fl-card fl-card--host" data-c="1">
+                    <header class="fl-role">Host · Invite visitor<span class="fl-who">Vikram Nair</span></header>
+                    <div class="fl-body fl-form">
+                      <div class="fl-f" data-f="1"><small><span class="fl-fn"></span>Visitor email</small><span class="fl-field"><span class="fl-type" data-type="kabir@vertexsys.in"></span></span>
+                        <span class="fl-found"><span class="fl-av">KS</span>Kabir Sethi · Vertex Systems</span></div>
+                      <div class="fl-f" data-f="2"><small><span class="fl-fn"></span>Date and time</small><span class="fl-field fl-pick"><span class="fl-ph">Choose a slot</span><span class="fl-val">Tue 15 Dec · 11:00–12:00</span></span></div>
+                      <div class="fl-f" data-f="3"><small><span class="fl-fn"></span>Room</small><span class="fl-field fl-pick fl-select"><span class="fl-ph">Choose a room</span><span class="fl-val">Conference Room A</span>
+                        <span class="fl-menu"><span>Boardroom 02</span><span data-pick>Conference Room A</span><span>Metrology lab</span></span></span></div>
+                      <div class="fl-f" data-f="4"><small><span class="fl-fn"></span>Entry requirements</small><span class="fl-reqs"><span class="fl-req" data-req><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></b>NDA</span><span class="fl-req" data-req><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></b>Safety footwear</span></span></div>
+                    </div>
+                    <footer class="fl-foot"><span class="fl-btn" data-act="send">Send invite</span><span class="fl-badge">Invite sent</span></footer>
+                  </article>
+                  <article class="fl-card fl-rec" data-c="2">
+                    <header class="fl-role">Visit record<span class="fl-who">NV-2404 · Kabir Sethi</span></header>
+                    <ol class="fl-feed">
+                      <li data-r="1"><i></i><div><strong>Invite sent</strong><small>Vikram Nair · Host</small></div><time>10:02</time></li>
+                      <li data-r="2"><i></i><div><strong>Room approved</strong><small>Space Ops · Conference Room A, 11:00–12:00</small></div><time>10:06</time></li>
+                      <li data-r="3"><i></i><div><strong>Visitor pre-checked in</strong><small>NDA and safety accepted · Vehicle MH 12 AB 4821</small>
+                        <span class="fl-mini-pass"><svg viewBox="0 0 21 21" aria-hidden="true"><path d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z" fill="#1d1d1f"/><path d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2z" fill="#fff"/><path d="M9 0h2v2H9zM9 3h3v2H9zM8 6h2v3H8zM11 8h3v2h-3zM0 9h3v2H0zM4 8h2v3H4zM15 9h2v2h-2zM18 8h3v3h-3zM9 12h2v2H9zM12 12h3v3h-3zM16 12h2v2h-2zM19 14h2v3h-2zM9 15h2v3H9zM12 17h3v2h-3zM16 18h2v3h-2zM9 19h2v2H9z" fill="#1d1d1f"/></svg>QR pass sent to kabir@vertexsys.in</span></div><time>10:21</time></li>
+                      <li data-r="4"><i></i><div><strong>Checked in at Gate 01</strong><small>Photo ID matched · No carried items</small></div><time>10:58</time></li>
+                    </ol>
+                  </article>
                 </div>
-
-                <div class="vms-lw-viewport" id="d1-viewport" aria-label="Scrollable role surfaces inside NV-2404">
-                  <div class="vms-lw-reel is-locked" id="d1-reel">
-                    <!-- Surface 0: Employee Host Invite -->
-                    <div class="vms-lw-surface" id="d1-host-card">
-                      <span class="vms-lw-step-label">Employee host · 11:00 IST</span>
-                      <div class="vms-lw-surface-head">
-                        <span>Vikram Nair</span>
-                        <span class="vms-lw-badge is-wait" id="d1-host-badge">Draft invite</span>
-                      </div>
-                      <div class="vms-mini-field" aria-label="Invite summary">
-                        <span>kabir@vertexsys.in · 11:00 IST</span>
-                        <span class="vms-mini-field-sub">NDA + Safety</span>
-                      </div>
-                      <div class="vms-mini-actions">
-                        <button type="button" class="vms-lw-btn" id="d1-send-btn">Send invite</button>
-                        <span style="font-size:12px;color:#6e6e73;">Conference Room A</span>
-                      </div>
-                    </div>
-
-                    <!-- Surface 1: Room & Space Ops -->
-                    <div class="vms-lw-surface vms-lw-downstream" id="d1-ops-card">
-                      <span class="vms-lw-step-label">Room &amp; Space Ops · 11:00 IST</span>
-                      <div class="vms-lw-surface-head">
-                        <span>Conference Room A</span>
-                        <span class="vms-lw-badge is-wait" id="d1-ops-badge">Awaiting invite</span>
-                      </div>
-                      <div class="vms-mini-field" aria-label="Requested room selector">
-                        <span>Conference Room A ▾</span>
-                        <span class="vms-mini-field-sub">No conflict</span>
-                      </div>
-                      <div class="vms-mini-actions">
-                        <button type="button" class="vms-lw-btn" id="d1-approve-btn">Approve room booking</button>
-                        <span class="vms-mini-decline" aria-hidden="true">Decline</span>
-                      </div>
-                    </div>
-
-                    <!-- Surface 3: Gate 01 Security Console -->
-                    <div class="vms-lw-surface vms-lw-downstream" id="d1-guard-card">
-                      <span class="vms-lw-step-label">Gate 01 Security Console</span>
-                      <div class="vms-lw-surface-head">
-                        <span>NV-2404 · Kabir Sethi</span>
-                        <span class="vms-lw-badge is-bad" id="d1-gate-badge">Entry blocked</span>
-                      </div>
-                      <div class="vms-mini-gate-bar">
-                        <div class="vms-mini-gate-chips">
-                          <span class="vms-mini-chip" id="d1-id-chip">Photo ID match</span>
-                          <span class="vms-mini-chip">+ Carried items</span>
-                        </div>
-                        <button type="button" class="vms-mini-checkin-btn" id="d1-grant-btn">Grant access</button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="vms-demo-cursor" id="d1-cursor" aria-hidden="true"><span class="vms-cursor-ripple"></span><svg width="20" height="20" viewBox="0 0 24 24" fill="#14181f" stroke="#ffffff" stroke-width="1.6"><path d="M5 3l14 9.5-6.2 1.2L9.2 20 5 3z"/></svg></div>
+                <span class="fl-pointer" aria-hidden="true"></span>
               </div>
-                <aside class="d1-qr" id="d1-qr" aria-label="Visitor email with QR gate pass">
-                <span class="vms-lw-step-label">Visitor email · 11:00 IST</span>
-                <div class="vms-lw-surface-head"><span>Kabir Sethi</span><span class="d1-sub">Inbox · no login</span></div>
-                    
-                    <div class="d1-qr-pass" id="d1-guest-card">
-                      
-                      <div class="vms-mini-wallet">
-                        <div class="vms-mini-wallet-meta">
-                          <span class="vms-mini-wallet-eyebrow">Gate Pass · 11:00 IST</span>
-                          <div class="vms-mini-wallet-gate">Gate 01 · North Entry</div>
-                          <div class="vms-mini-wallet-sub">Conference Room A · NV-2404</div>
-                          <div><span class="vms-lw-badge is-wait" id="d1-pass-badge">QR held for room</span></div>
-                        </div>
-                        <div class="vms-mini-wallet-qr" aria-hidden="true">
-                          <svg viewBox="0 0 24 24" width="44" height="44" fill="#14181f"><rect x="2" y="2" width="7" height="7" rx="1"/><rect x="4" y="4" width="3" height="3" fill="#fff"/><rect x="15" y="2" width="7" height="7" rx="1"/><rect x="17" y="4" width="3" height="3" fill="#fff"/><rect x="2" y="15" width="7" height="7" rx="1"/><rect x="4" y="17" width="3" height="3" fill="#fff"/><rect x="11" y="11" width="3" height="3"/><rect x="15" y="15" width="3" height="3"/><rect x="19" y="15" width="3" height="3"/><rect x="15" y="19" width="3" height="3"/><rect x="19" y="19" width="3" height="3"/><rect x="11" y="4" width="2" height="4"/><rect x="11" y="16" width="2" height="5"/></svg>
-                        </div>
-                      </div>
-                    </div>
-
-              </aside>
-              </div>
-                <button type="button" class="vms-cascade-replay" id="d1-replay-btn" style="margin-top:16px;">↻ Replay flow</button>
             </article>
           </div>
         </section>
@@ -10189,7 +10078,8 @@
         <!-- STAGE 02: SPACE OPS · ROOM CLEARED -->
         <section class="vms-stage-block" id="stage-02" aria-labelledby="stage-02-heading">
           <div class="vms-stage-head">
-            <div class="vms-sec-kicker">
+            <div class="vms-sec-kicker vms-ck">
+              <svg class="vms-ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /><path d="m9 15 2 2 4-4" /></svg>
               <span class="vms-sec-num">02</span>
               <span>Space Ops · Room cleared</span>
             </div>
@@ -10234,7 +10124,8 @@
         <!-- STAGE 03: VISITOR EMAIL · QR PASS READY -->
         <section class="vms-stage-block" id="stage-03" aria-labelledby="stage-03-heading">
           <div class="vms-stage-head">
-            <div class="vms-sec-kicker">
+            <div class="vms-sec-kicker vms-ck">
+              <svg class="vms-ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><rect width="5" height="5" x="3" y="3" rx="1" /><rect width="5" height="5" x="16" y="3" rx="1" /><rect width="5" height="5" x="3" y="16" rx="1" /><path d="M21 16h-3a2 2 0 0 0-2 2v3" /><path d="M21 21v.01" /><path d="M12 7v3a2 2 0 0 1-2 2H7" /><path d="M3 12h.01" /><path d="M12 3h.01" /><path d="M12 16v.01" /><path d="M16 12h1" /><path d="M21 12v.01" /><path d="M12 21v-1" /></svg>
               <span class="vms-sec-num">03</span>
               <span>Visitor email · QR pass ready</span>
             </div>
@@ -10242,9 +10133,9 @@
               <strong>Preparing visitors before they arrive</strong>
             </h2>
             <p class="vms-stage-lead">
-              Moving NDA acknowledgement, PPE instructions, and gate directions into a zero-login invitation email prepares visitors before they reach the barrier, leaving security guards free to focus strictly on photo ID and carried equipment.
+              The invitation email carries a pre-check-in link. In under a minute the visitor adds a vehicle number if they’re driving, accepts the NDA and safety notice, and slides to confirm the visit. The QR pass appears straight away and is emailed too, so guards only need to check photo ID and carried equipment.
             </p>
-            <p class="vms-decision-inline"><span>Decision</span><strong>No visitor accounts.</strong> Occasional visitors get a QR pass by email, with no registration or app.</p>
+            <p class="vms-decision-inline"><span><svg class="vms-ic-s" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /><path d="M9 18h6" /><path d="M10 22h4" /></svg>Decision</span><strong>No visitor accounts.</strong> Occasional visitors pre-check in from a link in the email and get their QR pass, with no registration or app.</p>
           </div>
 
           <div class="vms-decisions-stack">
@@ -10259,10 +10150,10 @@
                     <span class="vms-arch-rail-sub">Mobile · before arrival</span>
                   </div>
                   <ol class="vms-split-steps">
-                    <li class="vms-split-step"><span class="vms-arch-num">1</span><strong class="vms-arch-state">RSVP</strong><span class="vms-arch-note">Accept invite</span></li>
-                    <li class="vms-split-step"><span class="vms-arch-num">2</span><strong class="vms-arch-state">NDA</strong><span class="vms-arch-note">Confidentiality</span></li>
-                    <li class="vms-split-step"><span class="vms-arch-num">3</span><strong class="vms-arch-state">Safety</strong><span class="vms-arch-note">PPE notice</span></li>
-                    <li class="vms-split-step"><span class="vms-arch-num">4</span><strong class="vms-arch-state">Pass &amp; gate</strong><span class="vms-arch-note">Gate &amp; QR</span></li>
+                    <li class="vms-split-step"><span class="vms-arch-num">1</span><strong class="vms-arch-state">Pre-check link</strong><span class="vms-arch-note">Opened from email</span></li>
+                    <li class="vms-split-step"><span class="vms-arch-num">2</span><strong class="vms-arch-state">Vehicle</strong><span class="vms-arch-note">Optional plate no.</span></li>
+                    <li class="vms-split-step"><span class="vms-arch-num">3</span><strong class="vms-arch-state">NDA &amp; safety</strong><span class="vms-arch-note">Tick to agree</span></li>
+                    <li class="vms-split-step"><span class="vms-arch-num">4</span><strong class="vms-arch-state">Confirm visit</strong><span class="vms-arch-note">Swipe, QR issued</span></li>
                   </ol>
                 </div>
 
@@ -10275,7 +10166,7 @@
                   <ol class="vms-split-steps">
                     <li class="vms-split-step"><span class="vms-arch-num">1</span><strong class="vms-arch-state">Photo ID</strong><span class="vms-arch-note">ID match</span></li>
                     <li class="vms-split-step"><span class="vms-arch-num">2</span><strong class="vms-arch-state">Carried items</strong><span class="vms-arch-note">Qty &amp; serial</span></li>
-                    <li class="vms-split-step"><span class="vms-arch-num">3</span><strong class="vms-arch-state">Vehicle</strong><span class="vms-arch-note">Plate no.</span></li>
+                    <li class="vms-split-step"><span class="vms-arch-num">3</span><strong class="vms-arch-state">Vehicle</strong><span class="vms-arch-note">Match pre-filled plate</span></li>
                     <li class="vms-split-step"><span class="vms-arch-num">4</span><strong class="vms-arch-state">Fallback</strong><span class="vms-arch-note">Tablet pre-check</span></li>
                   </ol>
                 </div>
@@ -10287,15 +10178,19 @@
           <div class="vms-entry-stage vms-entry-two">
             <div class="vms-entry-copy">
                 <span class="vms-decision-num">Visitor &gt; Gate Entry</span>
-                <h3 class="vms-decision-title">A visitor pass delivered directly to the inbox</h3>
-                <p class="vms-decision-body">Quarterly auditors and suppliers find everything they need before arrival in their usual inbox, ready to scan at Gate 01.</p>
+                <h3 class="vms-decision-title">Pre-check in from a link, pass in the inbox</h3>
+                <p class="vms-decision-body">Auditors and suppliers open a pre-check-in link from their usual inbox. Once they confirm, the QR pass is ready to scan at Gate 01 and arrives by email too.</p>
               </div>
 
             <div class="vms-entry-phone-col">
-              <div class="vms-entry-phone-frame">
-                <div class="vms-screen-viewport" data-vw="390" data-vh="844">
-                  <iframe class="vms-screen-iframe" src="nordic-visitor-manager.html?embed=1&phone=1&scan=1#visitor" title="Visitor invitation email and QR gate pass being scanned at Gate 01" loading="lazy" tabindex="-1"></iframe>
+              <div class="vms-entry-phone-frame vp18" id="vp18">
+                <span class="vp18-btn vp18-btn--action" aria-hidden="true"></span>
+                <span class="vp18-btn vp18-btn--vol" aria-hidden="true"></span>
+                <span class="vp18-btn vp18-btn--power" aria-hidden="true"></span>
+                <div class="vms-screen-viewport" data-vw="402" data-vh="830">
+                  <iframe class="vms-screen-iframe" src="nordic-visitor-manager.html?embed=1&phone=1&arrive=1#visitor" title="Visitor adds a vehicle number, accepts the NDA, slides to confirm the visit and receives the QR gate pass" loading="lazy" tabindex="-1"></iframe>
                 </div>
+                <span class="vp18-tap" aria-hidden="true"></span>
               </div>
             </div>
           </div>
@@ -10304,7 +10199,8 @@
         <!-- STAGE 04: GATE GUARD · ON SITE -->
         <section class="vms-stage-block" id="stage-04" aria-labelledby="stage-04-heading">
           <div class="vms-stage-head">
-            <div class="vms-sec-kicker">
+            <div class="vms-sec-kicker vms-ck">
+              <svg class="vms-ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg>
               <span class="vms-sec-num">04</span>
               <span>Gate guard · On site</span>
             </div>
@@ -10314,7 +10210,7 @@
             <p class="vms-stage-lead">
               Each gate tablet filters strictly to its own entrance, blocks wrong-gate passes with one-tap recovery, and owns live overstay and emergency muster tracking.
             </p>
-            <p class="vms-decision-inline"><span>Decision</span><strong>In-person identity verification.</strong> Guards check physical ID at entry, so sensitive documents are never collected or stored.</p>
+            <p class="vms-decision-inline"><span><svg class="vms-ic-s" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /><path d="M9 18h6" /><path d="M10 22h4" /></svg>Decision</span><strong>In-person identity verification.</strong> Guards check physical ID at entry, so sensitive documents are never collected or stored.</p>
           </div>
 
           <!-- Wrong-gate scan: one static state, same UI as the checkout card -->
@@ -10434,7 +10330,8 @@
         <!-- STAGE 05: EXIT SHIFT · RECONCILED EXIT -->
         <section class="vms-stage-block" id="stage-05" aria-labelledby="stage-05-heading">
           <div class="vms-stage-head">
-            <div class="vms-sec-kicker">
+            <div class="vms-sec-kicker vms-ck">
+              <svg class="vms-ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m2 9 3-3 3 3" /><path d="M13 18H7a2 2 0 0 1-2-2V6" /><path d="m22 15-3 3-3-3" /><path d="M11 6h6a2 2 0 0 1 2 2v10" /></svg>
               <span class="vms-sec-num">05</span>
               <span>Exit shift · Equipment reconciliation</span>
             </div>
@@ -10475,7 +10372,7 @@
               </div>
             </article>
 
-            <aside class="vms-discovery"><span>Design discovery · found during walkthroughs</span><p>A completed visitor checkout didn’t always mean a completed equipment checkout.</p></aside>
+            <aside class="vms-discovery"><span><svg class="vms-ic-s" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m8 11 2 2 4-4" /><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>Design discovery · found during walkthroughs</span><p>A completed visitor checkout didn’t always mean a completed equipment checkout.</p></aside>
 
             <figure class="vms-checkout-compare" aria-label="Checkout feedback before and after the redesign">
               <div class="vms-cc-col">
@@ -10528,7 +10425,7 @@
         <!-- Final Outcome Showcase (Previous Hero MacBook Pro + Titanium iPhone Duo) -->
         <figure class="vms-outcome-final" aria-label="Final Nordic Visitor multi-device outcome visual">
           <div class="vms-outcome-final-stage">
-            <div class="vms-hero-studio" role="img" aria-label="Nordic Visitor Room and Space Ops on MacBook Pro paired with the Visitor Email QR Pass on iPhone">
+            <div class="vms-hero-studio" role="img" aria-label="Nordic Visitor register on a laptop">
               <div class="vms-hero-duo">
                 <div class="vms-hero-laptop-wrap">
                   <div class="vms-hw-macbook" style="max-width:none;">
@@ -10551,7 +10448,7 @@
                     <div class="vms-hw-iphone-screen">
                       <span class="vms-hw-glare" aria-hidden="true"></span>
                       <div class="vms-screen-viewport" data-vw="390" data-vh="844">
-                        <iframe class="vms-screen-iframe" src="nordic-visitor-manager.html?embed=1&phone=1#visitor" title="Nordic Visitor Mobile Entry Pass on Titanium iPhone" loading="lazy" tabindex="-1"></iframe>
+                        <iframe class="vms-screen-iframe" src="nordic-visitor-manager.html?embed=1&phone=1&precheck=1#visitor" title="Pre-check-in page on iPhone showing the confirmed visit and QR gate pass" loading="lazy" tabindex="-1"></iframe>
                       </div>
                     </div>
                   </div>
@@ -10561,7 +10458,7 @@
           </div>
           <figcaption class="vms-outcome-final-cap">
             <strong>The Nordic Visitor experience · multi-role workspace</strong>
-            <span>Room clearance, zero-login visitor email passes, and gate checks unified around one record.</span>
+            <span>Room clearance, a pre-check-in link with an instant QR pass, and gate checks unified around one record.</span>
           </figcaption>
         </figure>
       </div>
@@ -10572,28 +10469,30 @@
   <!-- ========================================================================
        SHARED PORTFOLIO FOOTER (Let's Connect)
        ======================================================================== -->
-  <nav class="cs-next wrap" aria-label="Next case study">
-    <a href="/one" class="cs-next-link">
-      <div class="cs-next-copy">
-        <span class="cs-next-k">Next case study</span>
-        <h2 class="cs-next-title">Nordic ONE</h2>
-        <p class="cs-next-desc">Redesigning vision software to simplify inspection workflows. Component setup went from 3.5+ hours to about 35 minutes.</p>
-        <span class="cs-next-cta">Read the case study<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </div>
-      <div class="cs-next-media"><img src="assets/projects/nordic/nordic-one-banner-960.webp" srcset="assets/projects/nordic/nordic-one-banner-960.webp 960w, assets/projects/nordic/nordic-one-banner-1900.webp 1900w" sizes="(min-width: 1024px) 560px, 100vw" width="960" height="377" alt="Nordic ONE interfaces on a monitor and laptop beside inspected bolts" loading="lazy" decoding="async"></div>
-    </a>
-  </nav>
 
-  <footer class="vms-footer wrap" id="contact">
-    <div class="vms-footer-inner">
-      <div>
-        <div class="vms-footer-kicker">Let’s connect</div>
-        <h2 class="vms-footer-heading">Designing clear, grounded workflows for complex industrial systems</h2>
+  <footer class="ft" id="contact">
+    <div class="ft-in">
+      <div class="ft-brand">
+        <p class="ft-name">Diksha Shinde</p>
+        <p class="ft-desc">Product designer focused on clear workflows for complex industrial systems.</p>
       </div>
-      <div class="vms-footer-links">
-        <a href="mailto:dikshashinde1104@gmail.com" class="vms-footer-link">dikshashinde1104@gmail.com</a>
-        <button type="button" class="vms-copy-btn" id="vms-copy-email" data-email="dikshashinde1104@gmail.com">Copy email</button>
-        <a href="/" class="vms-footer-link">All projects</a>
+      <nav class="ft-col" aria-label="Footer links">
+        <p class="ft-h">Links</p>
+        <ul>
+          <li><a href="/#work">Work</a></li>
+          <li><a href="/#about">About</a></li>
+          <li><a href="assets/Diksha-Shinde-CV.pdf" target="_blank" rel="noopener">Resume</a></li>
+        </ul>
+      </nav>
+      <div class="ft-col">
+        <p class="ft-h">Contact</p>
+        <ul>
+          <li><a href="mailto:dikshashinde1104@gmail.com">dikshashinde1104@gmail.com</a></li>
+        </ul>
+        <div class="ft-social">
+          <a href="https://www.linkedin.com/in/diksha-shinde-421a05260/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a href="https://www.instagram.com/_line.byline/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a>
+        </div>
       </div>
     </div>
   </footer>
@@ -11075,6 +10974,168 @@
   <script src="design-system/case-brief.js" defer></script>
 
 
-  </body>
+  
+<script>
+/* Stage 03 phone: the visitor confirms the visit in the email and the QR pass appears in its place */
+(function () {
+  var frameEl = document.getElementById('vp18'); if (!frameEl) return;
+  var iframe = frameEl.querySelector('iframe'), tap = frameEl.querySelector('.vp18-tap');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var visible = false, running = false;
+  var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  var untilVisible = async function () { while (!visible) await wait(300); };
+  var geo = function (el, fx) {
+    var fr = iframe.getBoundingClientRect(), r = el.getBoundingClientRect(), k = fr.width / iframe.offsetWidth,
+        a = frameEl.getBoundingClientRect(), z = a.width / frameEl.offsetWidth;
+    return { x: (fr.left - a.left + (r.left + r.width * (fx || .5)) * k) / z, y: (fr.top - a.top + (r.top + r.height / 2) * k) / z, k: k / z };
+  };
+  var go = function (x, y, instant) {
+    if (instant) { tap.style.transition = 'none'; }
+    tap.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+    if (instant) { void tap.offsetWidth; tap.style.transition = ''; }
+  };
+  var press = async function (el, fx) {
+    var g = geo(el, fx); tap.style.opacity = 1; go(g.x, g.y);
+    await wait(750); tap.classList.remove('click'); void tap.offsetWidth; tap.classList.add('click'); await wait(200);
+    return g;
+  };
+  var loop = async function () {
+    running = true;
+    for (;;) {
+      await untilVisible();
+      var doc = iframe.contentDocument, w = iframe.contentWindow, link = doc && doc.getElementById('pc-open');
+      if (!link) { await wait(500); continue; }
+      // 1. the invitation email: tap the pre-check link
+      var s0 = geo(link); go(s0.x, s0.y + 70, true);
+      await wait(1600);
+      await press(link); link.click(); tap.style.opacity = 0;
+      await wait(900);
+      // 2. the pre-check page
+      var input = doc.getElementById('arr-vehicle'); if (!input) continue;
+      await press(input, .3);
+      input.value = '';
+      for (var c of 'MH 12 AB 4821') { input.value += c; await wait(70); }
+      await wait(300);
+      var checks = doc.querySelectorAll('.arr-check');
+      for (var j = 0; j < checks.length; j++) { await press(checks[j].querySelector('.arr-box')); checks[j].click(); await wait(250); }
+      var sw = doc.getElementById('arr-swipe'), knob = sw.querySelector('.arr-knob');
+      var p0 = await press(knob), max = sw.clientWidth - knob.offsetWidth - 8;
+      sw.classList.add('is-drag');
+      for (var i = 0; i <= 26; i++) {
+        var e = i / 26, px = max * (e < .5 ? 2 * e * e : 1 - Math.pow(-2 * e + 2, 2) / 2);
+        sw.style.setProperty('--x', px + 'px'); sw.style.setProperty('--p', (px / max).toFixed(3));
+        go(p0.x + px * p0.k, p0.y, true); await wait(28);
+      }
+      sw.classList.remove('is-drag');
+      await wait(250); tap.style.opacity = 0; w.completeArrival();
+      await wait(5000);
+      await new Promise(function (r) { iframe.addEventListener('load', r, { once: true }); w.location.reload(); });
+    }
+  };
+  new IntersectionObserver(function (en) {
+    visible = en[0].isIntersecting;
+    if (visible && !running) setTimeout(loop, 600);
+  }, { threshold: 0.5 }).observe(frameEl);
+})();
+</script>
+
+<script>
+/* Stage 1 walkthrough: one visit record moving through host, Space Ops, visitor and gate */
+(function () {
+  var root = document.getElementById('fl'); if (!root) return;
+  var ptr = root.querySelector('.fl-pointer'), cards = root.querySelectorAll('.fl-card'), steps = root.querySelectorAll('.fl-steps li');
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var visible = false, token = 0;
+  var wait = function (ms, t) { return new Promise(function (r, j) { setTimeout(function () { t !== token ? j('stop') : r(); }, ms); }); };
+  var card = function (n) { return cards[n - 1]; };
+  var at = function (el, fx, fy) {
+    var a = root.getBoundingClientRect(), r = el.getBoundingClientRect(), z = a.width / root.offsetWidth;
+    return [(r.left - a.left + r.width * (fx == null ? .5 : fx)) / z, (r.top - a.top + r.height * (fy == null ? .5 : fy)) / z];
+  };
+  var move = function (p, instant) {
+    if (instant) ptr.style.transition = 'none';
+    ptr.style.transform = 'translate(' + p[0] + 'px,' + p[1] + 'px)';
+    if (instant) { void ptr.offsetWidth; ptr.style.transition = ''; }
+  };
+  var press = async function (el, t, fx) {
+    move(at(el, fx)); ptr.classList.add('is-on'); await wait(720, t);
+    ptr.classList.remove('click'); void ptr.offsetWidth; ptr.classList.add('click');
+    el.classList.add('is-press'); await wait(140, t); el.classList.remove('is-press');
+  };
+  var setStep = function (n) { steps.forEach(function (s, i) { s.classList.toggle('is-done', i < n); }); root.style.setProperty('--prog', Math.max(0, n - 1) / 3); };
+  var focus = function (n) { cards.forEach(function (c, i) { c.classList.toggle('is-active', i === n - 1); }); };
+  var done = function (n) { card(n).classList.add('is-done'); };
+  var reset = function () {
+    cards.forEach(function (c) { c.classList.remove('is-active', 'is-done', 'is-open', 'is-pass'); });
+    root.querySelectorAll('[data-r]').forEach(function (e) { e.classList.remove('is-on'); });
+    root.querySelectorAll('[data-type]').forEach(function (e) { e.textContent = ''; });
+    root.querySelectorAll('.fl-f').forEach(function (e) { e.classList.remove('is-cur', 'is-set', 'is-menu'); });
+    root.querySelectorAll('[data-req]').forEach(function (e) { e.classList.remove('is-on'); });
+    root.querySelectorAll('[data-tick],[data-g]').forEach(function (e) { e.classList.remove('is-on'); });
+    setStep(0); ptr.classList.remove('is-on');
+  };
+  var final = function () {
+    reset(); cards.forEach(function (c) { c.classList.add('is-done'); });
+    root.querySelectorAll('[data-r]').forEach(function (e) { e.classList.add('is-on'); }); root.querySelectorAll('[data-type]').forEach(function (e) { e.textContent = e.dataset.type; });
+    root.querySelectorAll('.fl-f').forEach(function (e) { e.classList.add('is-set'); }); root.querySelectorAll('[data-req]').forEach(function (e) { e.classList.add('is-on'); });
+    root.querySelectorAll('[data-tick],[data-g]').forEach(function (e) { e.classList.add('is-on'); }); setStep(4);
+  };
+  var run = async function () {
+    var t = ++token;
+    try {
+      reset(); focus(1);
+      var h = card(1);
+      var field = function (n) { return h.querySelector('[data-f="' + n + '"]'); };
+      move(at(h, .5, 1.1), true); await wait(600, t);
+      // 1. visitor email, contact found
+      field(1).classList.add('is-cur');
+      var em = field(1).querySelector('[data-type]'); await press(em.parentNode, t, .25);
+      for (var c0 of em.dataset.type) { em.textContent += c0; await wait(45, t); }
+      await wait(250, t); field(1).classList.add('is-set'); field(1).classList.remove('is-cur'); await wait(450, t);
+      // 2. date and time
+      field(2).classList.add('is-cur'); await press(field(2).querySelector('.fl-field'), t, .4);
+      field(2).classList.add('is-set'); field(2).classList.remove('is-cur'); await wait(350, t);
+      // 3. room from a menu
+      field(3).classList.add('is-cur'); await press(field(3).querySelector('.fl-field'), t, .4);
+      field(3).classList.add('is-menu'); await wait(350, t);
+      await press(field(3).querySelector('[data-pick]'), t, .4);
+      field(3).classList.remove('is-menu'); field(3).classList.add('is-set'); field(3).classList.remove('is-cur'); await wait(350, t);
+      // 4. entry requirements
+      field(4).classList.add('is-cur');
+      var reqs = h.querySelectorAll('[data-req]');
+      for (var q = 0; q < reqs.length; q++) { await press(reqs[q].querySelector('b'), t); reqs[q].classList.add('is-on'); await wait(200, t); }
+      field(4).classList.add('is-set'); field(4).classList.remove('is-cur'); await wait(300, t);
+      await press(h.querySelector('[data-act=send]'), t);
+      done(1); ptr.classList.remove('is-on'); focus(2);
+      var feed = card(2).querySelectorAll('[data-r]');
+      for (var r = 0; r < feed.length; r++) {
+        feed[r].classList.add('is-on'); setStep(r + 1);
+        await wait(r === 2 ? 1500 : 1100, t);
+      }
+      focus(0);
+      await wait(3600, t);
+      while (!visible) await wait(400, t);
+      run();
+    } catch (err) {}
+  };
+  root.querySelector('#fl-replay').addEventListener('click', function () { if (still) { final(); return; } run(); });
+  if (still) { final(); return; }
+  new IntersectionObserver(function (en) {
+    var was = visible; visible = en[0].isIntersecting;
+    if (visible && !was && !root.dataset.started) { root.dataset.started = '1'; run(); }
+  }, { threshold: .45 }).observe(root);
+})();
+</script>
+
+<script>
+/* Hide the Contents rail once the footer reaches it */
+(function () {
+  var toc = document.querySelector('.cs-toc'), ft = document.getElementById('contact');
+  if (!toc || !ft) return;
+  var tick = function () { toc.classList.toggle('is-past', ft.getBoundingClientRect().top < toc.getBoundingClientRect().bottom + 48); };
+  addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick); tick();
+})();
+</script>
+</body>
 
 </html>

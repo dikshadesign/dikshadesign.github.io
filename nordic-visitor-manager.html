@@ -8098,6 +8098,137 @@
       }
     }
     .ops-slot-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    /* Visitor email: hero gradient, arrival step and swipe to confirm */
+    .mail-canvas {
+      background:
+        radial-gradient(60% 40% at 70% 0%, rgba(255,149,0,.30), transparent 70%),
+        radial-gradient(60% 50% at 100% 20%, rgba(140,185,240,.40), transparent 70%),
+        radial-gradient(70% 60% at 0% 100%, rgba(150,190,230,.45), transparent 70%),
+        #f2f3f6;
+    }
+    .mail-canvas .mail-action-box, .mail-canvas .mail-details { background: rgba(255,255,255,.82); -webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4); border: 0.5px solid rgba(255,255,255,.9); box-shadow: 0 8px 24px rgba(30,40,60,.06); }
+    .arr-card { gap: 12px; }
+    .arr-card.arr-nudge { animation: arrNudge .4s cubic-bezier(.36,.07,.19,.97); }
+    @keyframes arrNudge { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+    .arr-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .arr-when { font-size: 12.5px; color: #6e6e73; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .arr-field { display: flex; flex-direction: column; gap: 6px; }
+    .arr-label { font-size: 12.5px; color: #6e6e73; }
+    .arr-label em { font-style: normal; margin-left: 4px; padding: 1px 6px; border-radius: 6px; background: rgba(120,120,128,.12); font-size: 11px; }
+    .arr-field input { height: 44px; padding: 0 14px; border-radius: 12px; border: 0.5px solid rgba(60,60,67,.18); background: #fff; font: 500 15px/1 -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--sans), sans-serif; letter-spacing: .04em; color: #1d1d1f; outline: none; transition: border-color .16s, box-shadow .16s; }
+    .arr-field input::placeholder { color: #aeaeb2; letter-spacing: .02em; font-weight: 400; }
+    .arr-field input:focus { border-color: #1d1d1f; box-shadow: 0 0 0 3px rgba(29,29,31,.08); }
+    .arr-hint { margin: -4px 0 2px !important; font-size: 12px !important; color: #6e6e73 !important; }
+    .arr-check { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border-radius: 14px; background: #fff; font-size: 13px; line-height: 1.45; color: #1d1d1f; cursor: pointer; }
+    .arr-check input { position: absolute; opacity: 0; pointer-events: none; }
+    .arr-box { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #c7c7cc; background: #fff; transition: background-color .18s, border-color .18s, transform .18s; }
+    .arr-box svg { width: 14px; height: 14px; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 22; stroke-dashoffset: 22; transition: stroke-dashoffset .28s .05s ease-out; }
+    .arr-check input:checked + .arr-box { background: #ff9500; border-color: #ff9500; transform: scale(1.06); }
+    .arr-check input:checked + .arr-box svg { stroke-dashoffset: 0; }
+    .arr-check input:focus-visible + .arr-box { outline: 2px solid #1d1d1f; outline-offset: 2px; }
+    .arr-swipe { --p: 0; position: relative; height: 56px; margin-top: 4px; border-radius: 999px; overflow: hidden; touch-action: none; background: linear-gradient(180deg, rgba(120,130,150,.10), rgba(120,130,150,.18)); border: 1px solid rgba(255,255,255,.9); box-shadow: inset 0 1px 2px rgba(30,40,60,.10), 0 1px 0 rgba(255,255,255,.9); -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6); user-select: none; transition: opacity .2s; }
+    .arr-swipe[aria-disabled="true"] .arr-knob { cursor: not-allowed; }
+    .arr-swipe:focus-visible { outline: 2px solid #1d1d1f; outline-offset: 3px; }
+    .arr-fill { position: absolute; inset: 0; width: calc(56px + var(--x, 0px)); border-radius: inherit; background: linear-gradient(90deg, rgba(255,149,0,0), rgba(255,149,0,.55)); }
+    .arr-text { position: absolute; inset: 0; display: grid; place-items: center; padding-left: 40px; color: #1d1d1f; font-size: 14.5px; font-weight: 500; letter-spacing: -.01em; opacity: calc(1 - var(--p) * 1.6); }
+    .arr-knob { position: absolute; left: 4px; top: 4px; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #fff; box-shadow: 0 4px 12px rgba(30,40,60,.18), 0 0 0 .5px rgba(0,0,0,.04); cursor: grab; transform: translateX(var(--x, 0px)); }
+    .arr-swipe:not(.is-drag) .arr-knob, .arr-swipe:not(.is-drag) .arr-fill { transition: transform .35s cubic-bezier(.2,.8,.2,1), width .35s cubic-bezier(.2,.8,.2,1); }
+    .arr-knob svg { width: 20px; height: 20px; fill: none; stroke: #1d1d1f; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .arr-decline { align-self: center; padding: 4px 8px; border: 0; background: none; font: inherit; font-size: 13px; color: #6e6e73; cursor: pointer; }
+    .wallet-pass.is-new { animation: passIn .7s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes passIn { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .wallet-pass.is-new, .arr-card.arr-nudge { animation: none; } }
+
+    /* Pre-check in web page, opened from the invitation email */
+    .pc-bar { display: grid; grid-template-columns: 56px 1fr 56px; align-items: center; padding: 8px 14px; background: rgba(249,249,251,.92); border-bottom: 0.5px solid rgba(60,60,67,.14); }
+    .pc-done { justify-self: start; padding: 0; border: 0; background: none; font: 500 15px/1 -apple-system, BlinkMacSystemFont, var(--sans), sans-serif; color: #007aff; cursor: pointer; }
+    .pc-url { justify-self: center; display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 10px; background: rgba(118,118,128,.12); font-size: 13px; color: #1d1d1f; white-space: nowrap; }
+    .pc-url svg { width: 12px; height: 12px; fill: none; stroke: #6e6e73; stroke-width: 2; stroke-linecap: round; }
+    .pc-head { display: flex; flex-direction: column; gap: 6px; padding: 8px 2px 4px; }
+    .pc-brand { font-size: 12.5px; color: #6e6e73; }
+    .pc-head h1 { margin: 0; font-size: 26px; font-weight: 500; letter-spacing: -.025em; color: #1d1d1f; }
+    .pc-head p { margin: 0; font-size: 14px; line-height: 1.45; color: #515154; }
+    body.is-embed.is-phone-embed .pc-page { display: flex; flex-direction: column; height: 100%; }
+    body.is-embed.is-phone-embed .pc-canvas { flex: 1; }
+
+    /* Current iOS Mail: floating glass pills over the content, no bars or extra white bands */
+    body.is-embed.is-phone-embed .mail-client-shell { position: relative; }
+    body.is-embed.is-phone-embed .ios-status-bar { height: 44px; padding: 12px 26px 4px; background: transparent; }
+    body.is-embed.is-phone-embed .ios-dynamic-island { top: 10px; }
+    .ios-pill { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border-radius: 999px;
+      background: rgba(255,255,255,.78); -webkit-backdrop-filter: blur(20px) saturate(1.8); backdrop-filter: blur(20px) saturate(1.8);
+      box-shadow: 0 4px 16px rgba(30,40,60,.10), inset 0 0 0 .5px rgba(255,255,255,.9), 0 0 0 .5px rgba(0,0,0,.04); color: #1d1d1f; }
+    body.is-embed.is-phone-embed .mail-nav-bar { padding: 2px 14px 4px; background: transparent; border: 0; }
+    body.is-embed.is-phone-embed .mail-back-cue.ios-pill { padding: 0 6px 0 10px; color: #1d1d1f; }
+    body.is-embed.is-phone-embed .mail-back-cue.ios-pill svg { stroke: #1d1d1f; width: 20px; height: 20px; }
+    .ios-count { display: inline-grid; place-items: center; min-width: 28px; height: 24px; padding: 0 8px; border-radius: 999px; background: #1d1d1f; color: #fff; font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; }
+    body.is-embed.is-phone-embed .mail-nav-arrows.ios-pill { gap: 16px; padding: 0 14px; }
+    body.is-embed.is-phone-embed .mail-nav-arrows.ios-pill svg { stroke: #1d1d1f; opacity: 1; width: 20px; height: 20px; }
+    body.is-embed.is-phone-embed .mail-envelope-head { padding: 8px 18px 10px; border-bottom: 0.5px solid rgba(60,60,67,.12); }
+    body.is-embed.is-phone-embed .mail-canvas { padding-bottom: 96px; }
+    body.is-embed.is-phone-embed .ios-mail-toolbar { position: absolute; left: 14px; right: 14px; bottom: 24px; height: auto; padding: 0; border: 0; background: none; z-index: 5; }
+    body.is-embed.is-phone-embed .ios-tool-group { height: 48px; gap: 26px; padding: 0 22px; }
+    body.is-embed.is-phone-embed .ios-tool-solo { width: 48px; height: 48px; padding: 0; justify-content: center; }
+    body.is-embed.is-phone-embed .ios-mail-toolbar svg { color: #1d1d1f; width: 21px; height: 21px; }
+    body.is-embed.is-phone-embed .ios-home-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 18px; padding-bottom: 6px; background: none; z-index: 6; }
+    body.is-embed.is-phone-embed .pc-bar { grid-template-columns: auto 1fr auto; gap: 8px; padding: 2px 14px 6px; background: transparent; border: 0; }
+    body.is-embed.is-phone-embed .pc-done { height: 36px; padding: 0 14px; color: #1d1d1f; font-size: 14px; }
+    body.is-embed.is-phone-embed .pc-url { height: 36px; padding: 0 14px; border-radius: 999px; background: rgba(255,255,255,.78); box-shadow: 0 4px 16px rgba(30,40,60,.10), inset 0 0 0 .5px rgba(255,255,255,.9); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+    body.is-embed.is-phone-embed .pc-sp { width: 36px; }
+
+    /* Mail view stays plain white; the gradient lives only on the pre-check-in page */
+    .mail-canvas:not(.pc-canvas) { background: #fff; }
+    .mail-canvas:not(.pc-canvas) .mail-action-box, .mail-canvas:not(.pc-canvas) .mail-details { background: #f5f5f7; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+    /* Embedded previews never show scrollbars */
+    body.is-embed, body.is-embed * { scrollbar-width: none; }
+    body.is-embed::-webkit-scrollbar, body.is-embed *::-webkit-scrollbar { display: none; }
+
+    /* In embedded previews the sheet runs to the right edge, so no grey strip reads as a scrollbar */
+    body.is-embed .workspace-sheet { margin-right: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; }
+
+    html:has(> body.is-embed) { scrollbar-width: none; }
+    html:has(> body.is-embed)::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+    /* iOS spacing system for the phone screens: 16px side margins, 8-point rhythm */
+    body.is-embed.is-phone-embed .ios-status-bar { height: 50px; padding: 16px 32px 0 36px; align-items: center; }
+    body.is-embed.is-phone-embed .ios-dynamic-island { top: 11px; width: 122px; height: 34px; }
+    body.is-embed.is-phone-embed .mail-nav-bar, body.is-embed.is-phone-embed .pc-bar { padding: 4px 16px 8px; }
+    body.is-embed.is-phone-embed .ios-pill { height: 44px; }
+    body.is-embed.is-phone-embed .mail-back-cue.ios-pill { padding: 0 8px 0 12px; }
+    body.is-embed.is-phone-embed .mail-nav-arrows.ios-pill { padding: 0 16px; gap: 16px; }
+    body.is-embed.is-phone-embed .pc-done, body.is-embed.is-phone-embed .pc-url { height: 44px; padding: 0 16px; }
+    body.is-embed.is-phone-embed .mail-envelope-head { padding: 8px 16px 16px; gap: 8px; }
+    body.is-embed.is-phone-embed .mail-canvas { padding: 16px 16px 104px; gap: 16px; }
+    body.is-embed.is-phone-embed .pc-canvas { padding-top: 8px; }
+    body.is-embed.is-phone-embed .pc-head { padding: 8px 0 8px; gap: 4px; }
+    body.is-embed.is-phone-embed .mail-action-box { padding: 16px; gap: 12px; border-radius: 20px; }
+    body.is-embed.is-phone-embed .mail-details { padding: 0 16px; border-radius: 16px; }
+    body.is-embed.is-phone-embed .mail-detail-row { padding: 12px 0; }
+    body.is-embed.is-phone-embed .arr-card { gap: 12px; }
+    body.is-embed.is-phone-embed .arr-field input { padding: 0 16px; }
+    body.is-embed.is-phone-embed .arr-check { padding: 12px; gap: 12px; }
+    body.is-embed.is-phone-embed .arr-swipe { margin-top: 4px; }
+    body.is-embed.is-phone-embed .ios-mail-toolbar { left: 16px; right: 16px; bottom: 28px; }
+    body.is-embed.is-phone-embed .ios-tool-group { gap: 24px; padding: 0 20px; }
+    body.is-embed.is-phone-embed .ios-home-bar { height: 20px; padding-bottom: 8px; }
+
+    /* Page transitions on the phone: iOS push to the pre-check page, pop back to Mail */
+    .visitor-email-stage.is-push .mail-client-shell { animation: iosPush .5s cubic-bezier(.32,.72,0,1) both; }
+    .visitor-email-stage.is-pop .mail-client-shell { animation: iosPop .5s cubic-bezier(.32,.72,0,1) both; }
+    @keyframes iosPush { from { transform: translateX(100%); box-shadow: -12px 0 32px rgba(0,0,0,.12); } to { transform: none; box-shadow: none; } }
+    @keyframes iosPop { from { transform: translateX(-28%); opacity: .6; } to { transform: none; opacity: 1; } }
+    .pc-head h1, .pc-head p { animation: pcFade .4s ease both; }
+    @keyframes pcFade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .visitor-email-stage.is-push .mail-client-shell, .visitor-email-stage.is-pop .mail-client-shell, .pc-head h1, .pc-head p { animation: none; } }
+
+    /* Gate console KPI strip (shares the admin register's styling) */
+    .gate-kpis { margin: 4px 0 12px; }
+    .gate-kpis .ops-kpi-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .dot.red { background: #ff3b30; }
+    .gate-out-link { padding: 0; border: 0; background: none; font: inherit; font-size: 12.5px; color: #6e6e73; cursor: pointer; }
+    .gate-out-link:hover, .gate-out-link.is-active { color: #1d1d1f; text-decoration: underline; text-underline-offset: 3px; }
   </style>
   <style id="weight-cap">/* Site rule: no font weight above 500 */ :where(b,strong,h1,h2,h3,h4,h5,h6,th,dt,legend,optgroup){font-weight:500}</style>
 
@@ -8731,6 +8862,7 @@
     }
 
     let visits = createSeedVisits();
+    if (new URLSearchParams(location.search).get('arrive') === '1') { const a = visits.find(x => x.id === 'NV-2403'); if (a) { a.state = 0; a.reply = 'pending'; } }
     let requests = createSeedRequests();
     let registerDay = today, inbox = false, opsMode = false, opsTabFilter = 'pending', opsSelectedId = 'NV-2404', reviewId = '', guestRequestId = '', guestVisitorId = 'NV-2403';
 
@@ -9247,6 +9379,7 @@
     const __isScanDemo = urlParams.get('scan') === '1';
     if (__isEmbedSandbox) {
       document.body.classList.add('is-embed');
+      document.documentElement.style.scrollbarWidth = 'none';
       if (__isPhoneEmbed) document.body.classList.add('is-phone-embed');
       if (__isScanDemo) document.body.classList.add('is-scan-demo');
     }
@@ -9282,6 +9415,7 @@
     else if (['guest', 'visitor', 'request'].includes(role)) loginRole = 'guest';
     else loginRole = 'admin';
     if (!['host', 'employee', 'guest', 'visitor', 'gate', 'request', 'setup'].includes(role)) role = innerWidth < 600 ? 'visitor' : 'host';
+    let precheckOpen = new URLSearchParams(location.search).get('precheck') === '1';
     let selected = 'NV-2403', visitorId = selected, filter = 'All visits', query = '', gateFilter = 'Arrivals';
 
     const get = id => visits.find(v => v.id === id) || visits[0];
@@ -10053,10 +10187,15 @@
         '</div>';
       }
 
-      if (['pending', 'declined'].includes(v.reply)) return rsvpInner(v);
+      if (v.reply === 'declined') return rsvpInner(v);
+      if (v.state === 0 || v.reply === 'pending') return precheckOpen ? arrivalCard(v) : '<div class="mail-action-box">' +
+        '<h3>Pre-check in before you arrive</h3>' +
+        '<p>Takes under a minute. Your QR gate pass is ready as soon as you confirm, and we’ll email it to you too.</p>' +
+        '<div class="mail-btn-group"><button type="button" class="mail-cta primary" id="pc-open" onclick="openArrival()">Pre-check in</button></div>' +
+      '</div>';
 
       if (v.state === 1) {
-        return '<article class="wallet-pass" aria-label="Gate QR pass">' +
+        return '<article class="wallet-pass' + (v.justArrived ? ' is-new' : '') + '" aria-label="Gate QR pass">' +
           '<div class="wallet-top">' +
             '<div class="wallet-header">' +
               '<span class="wallet-site">' + esc(p.name) + '</span>' +
@@ -10142,7 +10281,7 @@
       } else if (v.reply === 'pending') {
         subject = 'Invitation: Visit with ' + hostName + ' · ' + shortReadable(v.date);
         heroStart = 'Hi ' + firstName + ',';
-        lead = hostName + ' invited you to ' + p.name + ' for ' + v.purpose.toLowerCase() + '. Confirm below to unlock your gate pass.';
+        lead = hostName + ' invited you to ' + p.name + ' for ' + v.purpose.toLowerCase() + '. Pre-check in below to get your gate pass.';
       } else if (v.reply === 'declined') {
         subject = 'Invitation declined · ' + p.name;
         heroStart = 'Hi ' + firstName + ',';
@@ -10150,7 +10289,7 @@
       } else if (v.state === 0) {
         subject = 'Pre-check required · ' + p.name;
         heroStart = 'Hi ' + firstName + ',';
-        lead = 'Your room is confirmed with ' + hostName + '. Complete the brief pre-check below to receive your QR gate pass.';
+        lead = 'Your room is confirmed with ' + hostName + '. Pre-check in below to get your QR gate pass.';
       } else if (v.state === 2) {
         subject = 'Checked in at ' + gateShort + ' · ' + p.name;
         heroStart = 'Welcome on site, ' + firstName + '.';
@@ -10164,7 +10303,7 @@
       // Only things the visitor can carry or wear; completed requirements are shown separately.
       const bringText = 'Bring photo ID.' + (v.ppe ? ' Wear safety footwear.' : '');
       const backChev = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
-      const navArrows = '<span class="mail-nav-arrows" aria-hidden="true">' +
+      const navArrows = '<span class="mail-nav-arrows ios-pill" aria-hidden="true">' +
         '<svg class="is-muted" viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></svg>' +
         '<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>' +
       '</span>';
@@ -10182,20 +10321,36 @@
         : '';
       const iosMailToolbar = __isPhoneEmbed
         ? '<div class="ios-mail-toolbar" aria-hidden="true">' +
-            '<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/></svg>' +
-            '<svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>' +
-            '<svg viewBox="0 0 24 24"><path d="M9 14l-5-5 5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>' +
-            '<svg viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>' +
-            '<svg viewBox="0 0 24 24"><path d="M11 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>' +
+            '<span class="ios-pill ios-tool-group">' +
+              '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4"/></svg>' +
+              '<svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>' +
+              '<svg viewBox="0 0 24 24"><path d="M9 14l-5-5 5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>' +
+            '</span>' +
+            '<span class="ios-pill ios-tool-solo"><svg viewBox="0 0 24 24"><path d="M11 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></span>' +
           '</div>'
         : '';
       const iosHomeBar = __isPhoneEmbed ? '<div class="ios-home-bar" aria-hidden="true"><span></span></div>' : '';
 
-      return '<div class="visitor-email-stage">' +
+      if (precheckOpen) {
+        const lock = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+        return '<div class="visitor-email-stage pc-stage' + (pageAnim === 'push' ? ' is-push' : '') + '">' +
+          '<article class="mail-client-shell pc-page" aria-label="Pre-check in">' +
+            iosStatusBar +
+            '<div class="pc-bar"><button type="button" class="pc-done ios-pill" onclick="closeArrival()">Done</button><span class="pc-url">' + lock + 'visit.nordicvisitor.com</span><span class="pc-sp"></span></div>' +
+            '<div class="mail-canvas pc-canvas">' +
+              '<header class="pc-head"><span class="pc-brand">' + esc(p.name) + '</span><h1>' + (v.state >= 1 ? 'You’re all set, ' + esc(firstName) : 'Pre-check in') + '</h1>' +
+                '<p>' + (v.state >= 1 ? 'Show this at ' + esc(gateShort) + '. We’ve also emailed it to ' + esc(visitorEmail) + '.' : 'Visit with ' + esc(hostName) + ' · ' + esc(v.purpose)) + '</p></header>' +
+              visitorBody(v) +
+            '</div>' +
+            iosHomeBar +
+          '</article>' +
+        '</div>';
+      }
+      return '<div class="visitor-email-stage' + (pageAnim === 'pop' ? ' is-pop' : '') + '">' +
         '<article class="mail-client-shell" aria-label="Visitor invitation email">' +
           iosStatusBar +
           '<div class="mail-nav-bar">' +
-            '<span class="mail-back-cue">' + backChev + 'Inbox</span>' +
+            (__isPhoneEmbed ? '<span class="mail-back-cue ios-pill">' + backChev + '<span class="ios-count">12</span></span>' : '<span class="mail-back-cue">' + backChev + 'Inbox</span>') +
             (__isPhoneEmbed ? navArrows : '<span class="mail-inbox-addr">' + esc(visitorEmail) + '</span>') +
           '</div>' +
           '<header class="mail-envelope-head">' +
@@ -10461,6 +10616,7 @@
         gateFilter === 'Arrivals' ? within(v, today) && v.state <= 2 && v.opsApproval === 'approved' && v.reply !== 'declined'
           : gateFilter === 'On site' ? v.state === 2
             : gateFilter === 'Overstays' ? isOverstay(v)
+              : gateFilter === 'NDA permits' ? within(v, today) && v.nda && v.state >= 1 && v.state <= 2 && v.reply !== 'declined'
               : (v.state === 3 || (v.entries && v.entries.length) || v.opsApproval === 'declined')
       );
       const v = list.find(x => x.id === selected) || list[0];
@@ -10469,6 +10625,16 @@
       const arrCount = scopedVisits.filter(v => within(v, today) && v.state <= 2 && v.opsApproval === 'approved' && v.reply !== 'declined').length;
       const siteCount = scopedVisits.filter(v => v.state === 2).length;
       const overstayCount = scopedVisits.filter(v => isOverstay(v)).length;
+      const confirmedCount = scopedVisits.filter(v => within(v, today) && v.state === 1 && v.opsApproval === 'approved' && v.reply !== 'declined').length;
+      const ndaCount = scopedVisits.filter(v => within(v, today) && v.nda && v.state >= 1 && v.state <= 2 && v.reply !== 'declined').length;
+      // Same KPI strip as the admin register; each count filters the queue below
+      const kpi = (f, dot, label, n) => '<button type="button" class="ops-kpi-btn ' + (gateFilter === f ? 'is-active' : '') + '" aria-pressed="' + (gateFilter === f) + '" onclick="gateFilter=\'' + f + '\';tabletDetailOpen=false;render()"><span class="ops-kpi-lbl"><i class="dot ' + dot + '"></i>' + label + '</span><span class="ops-kpi-num">' + n + '</span></button>';
+      const gateKpis = '<section class="ops-summary-strip gate-kpis" aria-label="Gate status today"><div class="ops-kpi-row">' +
+        kpi('On site', 'green', 'Active on site', siteCount) +
+        kpi('Arrivals', 'blue', 'Confirmed arrivals', confirmedCount) +
+        kpi('Overstays', 'red', 'Overstays', overstayCount) +
+        kpi('NDA permits', 'slate', 'NDA permits', ndaCount) +
+        '</div></section>';
 
       const gateStatusCls = v
         ? (isOverstay(v) || v.opsApproval === 'declined' || v.reply === 'declined' ? 'is-bad'
@@ -10496,17 +10662,12 @@
         '<label class="search-pill">' + icon('search') + '<input name="q" aria-label="Search visitor or gate pass" required placeholder="Search visitor name, company, or gate ref…"></label>' +
         '<button class="pill-btn gate-lookup-btn">Find</button>' +
         '</form></div>' +
-        '<div class="gate-command-bar">' +
-        '<div class="gate-queue-tabs" role="tablist" aria-label="Gate queue filter">' +
-        '<button type="button" class="gate-queue-tab ' + (gateFilter === 'Arrivals' ? 'is-active' : '') + '" onclick="gateFilter=\'Arrivals\';tabletDetailOpen=false;render()">Arrivals <span class="gate-queue-count">' + arrCount + '</span></button>' +
-        '<button type="button" class="gate-queue-tab ' + (gateFilter === 'On site' ? 'is-active' : '') + '" onclick="gateFilter=\'On site\';tabletDetailOpen=false;render()">On site <span class="gate-queue-count">' + siteCount + '</span></button>' +
-        (overstayCount ? '<button type="button" class="gate-queue-tab is-alert ' + (gateFilter === 'Overstays' ? 'is-active' : '') + '" onclick="gateFilter=\'Overstays\';tabletDetailOpen=false;render()">Overstays <span class="gate-queue-count">' + overstayCount + '</span></button>' : '') +
-        '<button type="button" class="gate-queue-tab ' + (gateFilter === 'Checked out' ? 'is-active' : '') + '" onclick="gateFilter=\'Checked out\';tabletDetailOpen=false;render()">Checked out</button>' +
-        '</div></div>' +
+        gateKpis +
         '<div role="status" id="lookupmsg"></div>' +
         '<div class="sheet-split has-tablet-nav ' + (tabletDetailOpen ? 'is-detail-open' : '') + '">' +
         '<div class="split-col-left">' +
-        '<div class="col-header-row"><div class="col-heading-tabs"><span class="col-heading-title">' + esc(gateFilter) + ' queue</span></div><span class="col-meta-tag">Arrival · Status</span></div>' +
+        '<div class="col-header-row"><div class="col-heading-tabs"><span class="col-heading-title">' + esc(gateFilter) + '</span><span class="col-heading-sub">' + list.length + '</span></div>' +
+        '<button type="button" class="link-btn gate-out-link' + (gateFilter === 'Checked out' ? ' is-active' : '') + '" onclick="gateFilter=\'Checked out\';tabletDetailOpen=false;render()">Checked out</button></div>' +
         statusLegend(list) +
         '<div class="pill-list">' +
         (list.map((x, i) => nowLine(list, i) + '<button type="button" id="gate-row-' + x.id + '" class="visit-pill-row ' + (x.id === selected ? 'active' : '') + '" onclick="selectGateRow(\'' + x.id + '\')">' +
@@ -10942,6 +11103,71 @@
       v.reply = accept ? 'accepted' : 'declined';
       save(); render(); announce(accept ? 'Invitation accepted' : 'Invitation declined');
     }
+
+    // One short arrival step: optional vehicle, agreements, then slide to confirm the day
+    function arrivalCard(v) {
+      const okIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+      const agree = (key, text) => '<label class="arr-check"><input type="checkbox" data-agree="' + key + '" onchange="syncArrival()"><span class="arr-box">' + okIcon + '</span><span>' + text + '</span></label>';
+      return '<div class="mail-action-box arr-card" id="arr-card">' +
+        '<div class="arr-head"><h3>Confirm your visit</h3><span class="arr-when">' + esc(shortReadable(v.date)) + ' · ' + esc(v.time) + '</span></div>' +
+        '<label class="arr-field"><span class="arr-label">Vehicle number <em>Optional</em></span>' +
+          '<input id="arr-vehicle" maxlength="16" autocomplete="off" placeholder="MH 12 AB 4821" value="' + esc(v.vehicle || '') + '"></label>' +
+        '<p class="arr-hint">Add it now and the gate can wave you through faster.</p>' +
+        (v.nda ? agree('nda', 'I’ll keep plant drawings and processes confidential (NDA).') : '') +
+        (v.ppe ? agree('ppe', 'I’ll wear safety footwear in production areas.') : '') +
+        '<div class="arr-swipe" id="arr-swipe" aria-disabled="true" role="slider" aria-label="Slide to confirm visit" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();completeArrival()}">' +
+          '<span class="arr-fill"></span><span class="arr-text">Confirm visit</span>' +
+          '<span class="arr-knob"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>' +
+        '</div>' +
+        (v.reply === 'pending' ? '<button type="button" class="arr-decline" onclick="replyToInvite(false)">Can’t make it</button>' : '') +
+      '</div>';
+    }
+
+    let pageAnim = '';
+    function openArrival() { precheckOpen = true; pageAnim = 'push'; render(); pageAnim = ''; }
+    function closeArrival() { precheckOpen = false; pageAnim = 'pop'; render(); pageAnim = ''; }
+
+    function syncArrival() {
+      const card = $('#arr-card'); if (!card) return true;
+      const ok = [...card.querySelectorAll('[data-agree]')].every(c => c.checked);
+      const sw = $('#arr-swipe'); if (sw) sw.setAttribute('aria-disabled', ok ? 'false' : 'true');
+      return ok;
+    }
+
+    function completeArrival() {
+      if (!syncArrival()) { const c = $('#arr-card'); c?.classList.remove('arr-nudge'); void c?.offsetWidth; c?.classList.add('arr-nudge'); return; }
+      const v = get(visitorId);
+      if (v.opsApproval !== 'approved') return;
+      v.vehicle = String($('#arr-vehicle')?.value || '').trim().toUpperCase();
+      v.reply = 'accepted'; v.state = 1; v.justArrived = true; selected = v.id;
+      save(); render(); announce('Visit confirmed. Gate pass ready');
+      setTimeout(() => { v.justArrived = false; }, 50);
+    }
+
+    (function wireArrivalSwipe() {
+      let drag = null;
+      document.addEventListener('pointerdown', e => {
+        const knob = e.target.closest('.arr-knob'); if (!knob) return;
+        const sw = knob.closest('.arr-swipe');
+        if (!syncArrival()) { completeArrival(); return; }
+        const max = sw.clientWidth - knob.offsetWidth - 8;
+        drag = { sw, knob, x0: e.clientX, max, p: 0 };
+        sw.classList.add('is-drag'); knob.setPointerCapture?.(e.pointerId);
+      });
+      document.addEventListener('pointermove', e => {
+        if (!drag) return;
+        const dx = Math.max(0, Math.min(drag.max, e.clientX - drag.x0));
+        drag.p = dx / drag.max;
+        drag.sw.style.setProperty('--p', drag.p.toFixed(3)); drag.sw.style.setProperty('--x', dx + 'px');
+        drag.sw.setAttribute('aria-valuenow', Math.round(drag.p * 100));
+      });
+      document.addEventListener('pointerup', () => {
+        if (!drag) return;
+        const d = drag; drag = null; d.sw.classList.remove('is-drag');
+        if (d.p > 0.85) { d.sw.style.setProperty('--p', 1); d.sw.style.setProperty('--x', d.max + 'px'); d.sw.classList.add('is-done'); setTimeout(completeArrival, 280); }
+        else { d.sw.style.setProperty('--p', 0); d.sw.style.setProperty('--x', '0px'); }
+      });
+    })();
 
     function rsvpInner(v) {
       if (v.reply === 'pending') {

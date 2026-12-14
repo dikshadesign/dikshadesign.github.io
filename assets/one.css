@@ -2077,3 +2077,8 @@ html body #impact .info-pop { visibility: hidden; opacity: 0; transform: transla
 html body #impact .info-tip:hover .info-pop, html body #impact .info-tip:focus-within .info-pop { visibility: visible; opacity: 1; transform: none; transition: opacity .16s, transform .16s; pointer-events: auto; }
 @media (prefers-reduced-motion: reduce) { html body #impact .info-pop { transition: none; } }
 .info-btn svg { width: 18px; height: 18px; }
+
+/* no drawer: hero scrolls away normally */
+html body .hero-sticky-pin { position: relative !important; top: auto !important; }
+html body .hero-sliding-drawer { box-shadow: none !important; }
+html body #impact .info-btn { margin-left: -8px; }

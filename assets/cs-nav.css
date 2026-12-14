@@ -37,3 +37,29 @@ html body main { padding-top: 56px; }
 .cs-toc li.cs-sub { padding-left: 12px; margin-top: -8px; }
 .cs-toc li.cs-sub a { font-size: 14px; font-weight: 400; }
 .cs-bar-menu li.cs-sub a { padding-left: 24px; font-weight: 400; }
+/* Grouped stages: a rail with an active marker, parent stays lit while inside the group */
+@media (min-width: 1200px) {
+.cs-toc li.cs-sub { position: relative; margin-top: -10px; padding-left: 0; }
+.cs-toc li.cs-sub a { position: relative; padding: 6px 0 6px 16px; margin-left: 1px; line-height: 1.2; border-left: 1px solid #e5e5ea; transition: color .16s, border-color .16s; }
+.cs-toc li.cs-sub a.is-on { border-left: 2px solid #1d1d1f; margin-left: 0; color: #1d1d1f; font-weight: 500; }
+.cs-toc li.cs-sub a:hover { border-left-color: #a1a1a6; }
+.cs-toc li.cs-sub a.is-on:hover { border-left-color: #1d1d1f; }
+.cs-toc li:not(.cs-sub) + li.cs-sub { margin-top: -6px; }
+.cs-toc li.cs-sub + li:not(.cs-sub) { margin-top: 4px; }
+.cs-toc ol:has(li.cs-sub a.is-on) a[href="#context"] { color: #1d1d1f; }
+}
+@media (min-width: 1200px) {
+.cs-toc li.cs-sub { margin-top: -22px !important; }
+.cs-toc li:not(.cs-sub) + li.cs-sub { margin-top: -10px !important; }
+.cs-toc li.cs-sub a { padding: 8px 0 8px 16px; }
+}
+/* stages share the same left edge as the other items; rail sits just outside it */
+@media (min-width: 1200px) {
+.cs-toc li.cs-sub a { padding-left: 0 !important; margin-left: 0 !important; border-left: 0 !important; }
+.cs-toc li.cs-sub a::before { content: ""; position: absolute; left: -14px; top: 0; bottom: 0; width: 1px; background: #e5e5ea; transition: background-color .16s; }
+.cs-toc li.cs-sub a:hover::before { background: #a1a1a6; }
+.cs-toc li.cs-sub a.is-on::before { left: -14.5px; width: 2px; background: #1d1d1f; }
+}
+/* Contents rail stops at the footer instead of sliding over it */
+.cs-toc { transition: opacity .25s, visibility .25s; }
+.cs-toc.is-past { opacity: 0; visibility: hidden; pointer-events: none; }
