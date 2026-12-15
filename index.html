@@ -1217,7 +1217,8 @@
     }
     /* Homepage v2 additions */
     .work-intro { margin: 10px 0 0; max-width: 620px; font-size: 16px; line-height: 1.6; color: #525866; }
-    .work-tagline { margin: 6px 0 0; font-size: 17px; line-height: 1.4; font-weight: 500; color: #1d1d1f; letter-spacing: -0.01em; }
+    .work-proj { margin: 0; font-size: 15px; line-height: 1.4; color: #6e6e73; }
+    .work-tagline { margin: 4px 0 0; font-size: clamp(20px, 1.8vw, 24px); line-height: 1.3; font-weight: 500; color: #1d1d1f; letter-spacing: -0.01em; }
     .work-tags { display: block; margin: 0 0 12px; font-size: 13px; color: #86868b; }
     .footer-note { margin: 12px 0 0; max-width: 560px; font-size: 16px; line-height: 1.6; color: #525866; }
     a.hero-secondary-note { text-decoration: none; color: inherit; }
@@ -1268,6 +1269,7 @@
     .work-card .work-caption > :not(.work-cta) { grid-column: 1; }
     .work-card .work-caption > .work-cta { grid-column: 2; grid-row: 1 / span 2; white-space: nowrap; font-size: 0.9rem; font-weight: 500; color: var(--ink); }
       .work-card .work-cta { display: inline-flex; align-items: center; gap: 4px; }
+    @media (max-width: 640px) { html body .work-card .work-caption { grid-template-columns: minmax(0,1fr) !important; row-gap: 8px; } html body .work-card .work-caption > .work-cta { grid-column: 1; grid-row: auto; margin-top: 4px; } }
     .work-cta-icon { transition: transform 0.2s var(--ease-out); }
     .work-card:hover .work-cta-icon { transform: translateX(3px); }
       /* Nav: name left; Work, About and Resume grouped on the right */
@@ -1283,36 +1285,28 @@
     .hero-visual-x:hover img { transform: scale(1.02); }
     .hero-visual-x:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
     .hero-visual-cap { position: absolute; left: 12px; bottom: 12px; font-size: 0.8rem; font-weight: 500; color: #202124; background: rgba(255,255,255,.88); padding: 6px 10px; border-radius: 8px; }
-    @media (max-width: 899px) { .hero-visual-x { aspect-ratio: 16 / 10; } }
+    @media (max-width: 899px) { .hero-visual-x { aspect-ratio: 1 / 1; } .hero-visual-x img { object-position: 50% 8%; } }
     @media (prefers-reduced-motion: reduce) { .hero-visual-x img { transition: none; } }
+
+    /* Final hierarchy pass */
+    html body .hero-headline { font-size: clamp(2.25rem, 3.6vw, 3.25rem) !important; }
+    @media (min-width: 900px) { html body .hero-visual-x { width: 90%; justify-self: end; } }
+    html body .hero-primary-link { background: #1d1d1f !important; color: #fff !important; }
+    html body .hero-primary-link:hover { background: #000 !important; }
+    html body .home-nav-cta { background: transparent !important; color: inherit !important; padding-inline: 0 !important; box-shadow: none !important; border: 0 !important; }
+    html body .work-title { font-size: 16px !important; color: #48484a !important; }
+    html body .work-proj { font-size: 14px; font-weight: 500; }
+    html body .work-tagline { font-size: clamp(20px, 1.7vw, 24px); }
+    html body .work-summary { font-size: 16px !important; }
+    html body .pct { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif !important; font-weight: 500; margin-left: .04em; }
+    html body .work-card .work-caption > .work-cta { font-size: 15px; }
     /* One Resume style: nav matches footer secondary button */
     .home-nav-cta { background: var(--surface) !important; color: var(--ink) !important; }
     .home-nav-cta:hover { background: #e8e8ed !important; }
 
-    /* Hero inspection line drawing */
+    /* Hero portrait */
     .hero-visual-x { margin: 0; background: #f5f5f7; display: grid; place-items: center; }
     .hero-visual-x:hover img { transform: none; }
-    .insp { width: 88%; height: auto; overflow: visible; }
-    .insp .ln { fill: none; stroke: #202124; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-    .insp .fl { fill: rgba(132,152,182,.18); }
-    .insp .thin { stroke-width: 1; }
-    .insp .dotf { fill: #FF5A1F; stroke: none; }
-    .insp .cone { stroke: #9aa3af; stroke-width: 1; stroke-dasharray: 3 5; }
-    .insp .dims .dl { fill: none; stroke: #FF5A1F; stroke-width: 1.25; }
-    .insp text { font: 500 13px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #c2410c; font-variant-numeric: tabular-nums slashed-zero; }
-    .insp .ok rect { fill: #fff; stroke: #202124; stroke-width: 1.25; }
-    .insp .ok .okc { fill: none; stroke: #202124; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-    .insp .ok text { fill: #202124; font-family: inherit; font-size: 14px; }
-    .insp .scan { stroke: #FF5A1F; stroke-width: 2; stroke-linecap: round; }
-    .insp .part { animation: inspPart 7s cubic-bezier(.4,0,.2,1) infinite; }
-    .insp .dims { animation: inspDims 7s ease infinite; }
-    .insp .ok { animation: inspOk 7s cubic-bezier(.2,.8,.2,1) infinite; transform-origin: 200px 429px; }
-    .insp .scan { animation: inspScan 7s cubic-bezier(.4,0,.2,1) infinite; }
-    @keyframes inspPart { 0% { transform: translateX(-260px); opacity: 0; } 14%, 84% { transform: none; opacity: 1; } 100% { transform: translateX(260px); opacity: 0; } }
-    @keyframes inspScan { 0%, 20% { transform: none; opacity: 0; } 22% { opacity: 1; } 44% { transform: translateX(180px); opacity: 1; } 47%, 100% { transform: translateX(180px); opacity: 0; } }
-    @keyframes inspDims { 0%, 36% { opacity: 0; } 46%, 100% { opacity: 1; } }
-    @keyframes inspOk { 0%, 52% { opacity: 0; transform: translateY(6px); } 58%, 100% { opacity: 1; transform: none; } }
-    @media (prefers-reduced-motion: reduce) { .insp .part, .insp .dims, .insp .ok { animation: none; } .insp .scan { display: none; } }
 
     /* Short preloader */
     .pl { position: fixed; inset: 0; z-index: 9999; background: #fff; display: grid; place-items: center; transition: opacity .3s ease, visibility .3s; }
@@ -1408,8 +1402,8 @@
       <!-- Left Column: Display Statement, Credentials, Studio Contact Sheet -->
       <div class="hero-left">
         <div class="hero-copy-block">
-          <h1 class="hero-headline">Hi, I’m Diksha, a product designer.</h1>
-          <p class="hero-lead">I’m an Industrial Design graduate from NID, working across physical and digital products. At Nordic Design House, I design and build software that <strong>makes complex factory workflows easier to navigate.</strong></p>
+          <h1 class="hero-headline">Hi, I’m Diksha.<br>Product designer.</h1>
+          <p class="hero-lead">I design physical and digital products that make <strong style="white-space:nowrap">complex tasks feel simple.</strong></p>
           <div class="hero-actions">
             <a href="#work" class="hero-primary-link">
               <span>Explore my work</span>
@@ -1421,32 +1415,7 @@
       </div>
 
 
-      <figure class="hero-visual-x" aria-label="Animated line drawing: a bolt is scanned, measured and passes inspection">
-          <svg viewBox="0 0 400 480" role="img" aria-hidden="true" class="insp">
-            <g class="ln">
-              <path d="M70 48h260M70 54h260"/><path d="M200 54v14"/>
-              <rect x="166" y="68" width="68" height="44" rx="4" class="fl"/><path d="M174 78h18"/><circle cx="222" cy="80" r="2.5" class="dotf"/>
-              <rect x="186" y="112" width="28" height="14" rx="2"/><path d="M190 126v4h20v-4"/>
-              <path class="cone" d="M200 130L104 300M200 130L296 300"/>
-              <path d="M30 366h340"/><circle cx="60" cy="378" r="9"/><circle cx="100" cy="378" r="9"/><circle cx="140" cy="378" r="9"/><circle cx="180" cy="378" r="9"/><circle cx="220" cy="378" r="9"/><circle cx="260" cy="378" r="9"/><circle cx="300" cy="378" r="9"/><circle cx="340" cy="378" r="9"/><path d="M30 390h340"/>
-            </g>
-            <g class="part">
-              <g class="ln">
-                <path d="M118 300h34v62h-34z" class="fl"/><path d="M126 300v62M144 300v62" class="thin"/>
-                <path d="M152 314h118l8 8v14l-8 8H152z" class="fl"/>
-                <g class="thin"><path d="M158 316l6 26"/><path d="M167 316l6 26"/><path d="M176 316l6 26"/><path d="M185 316l6 26"/><path d="M194 316l6 26"/><path d="M203 316l6 26"/><path d="M212 316l6 26"/><path d="M221 316l6 26"/><path d="M230 316l6 26"/><path d="M239 316l6 26"/><path d="M248 316l6 26"/><path d="M257 316l6 26"/><path d="M266 316l6 26"/></g>
-              </g>
-              <g class="dims">
-                <path class="dl" d="M118 284h160"/><path class="dl" d="M118 278v12M278 278v12"/>
-                <text x="198" y="274" text-anchor="middle">42.00 mm</text>
-                <path class="dl" d="M296 314v30"/><path class="dl" d="M290 314h12M290 344h12"/>
-                <text x="310" y="333">Ø14.02</text>
-              </g>
-              <g class="ok"><rect x="148" y="414" width="104" height="30" rx="15"/><path d="M168 429l5 5 9-10" class="okc"/><text x="214" y="434" text-anchor="middle">Pass</text></g>
-            </g>
-            <path class="scan" d="M110 292v76"/>
-          </svg>
-        </figure>
+      <a href="/about" class="hero-visual-x" aria-label="More about Diksha"><img src="assets/images/hero/headshot.webp?v=2" alt="Portrait of Diksha Shinde" loading="eager" decoding="async"></a>
       </div>
   </section>
 
@@ -1475,14 +1444,10 @@
             </div>
             <div class="work-caption">
               <div class="work-title-group">
-                <h3 class="work-tagline" id="nordic-title">Reduced industrial inspection setup time by over 80%</h3>
+                <p class="work-proj">Nordic Vision</p>
+                <h3 class="work-tagline" id="nordic-title">Reduced industrial inspection setup time by over 80<span class="pct">%</span></h3>
               </div>
-              <div class="work-summary-group">
-                <p class="work-summary">
-                  Redesigned machine vision software to help factory teams configure and calibrate new components in 30–40 minutes, down from over 3.5 hours.
-                </p>
-              </div>
-              <span class="work-cta" aria-hidden="true">Read case study <svg class="work-cta-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+              <span class="work-cta" aria-hidden="true">Read case study</span>
             </div>
           </a>
         </article>
@@ -1509,14 +1474,10 @@
 
             <div class="work-caption">
               <div class="work-title-group">
+                <p class="work-proj">Nordic Visitor</p>
                 <h3 class="work-tagline" id="vms-title">Designed visitor management for high-security facilities</h3>
               </div>
-              <div class="work-summary-group">
-                <p class="work-summary">
-                  Connected the entire visitor journey, from invitation to checkout, through a single visit record.
-                </p>
-              </div>
-              <span class="work-cta" aria-hidden="true">Read case study <svg class="work-cta-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+              <span class="work-cta" aria-hidden="true">Read case study</span>
             </div>
           </a>
         </article>
@@ -1532,7 +1493,7 @@
     <div class="ft-in">
       <div class="ft-brand">
         <p class="ft-name">Diksha Shinde</p>
-        <p class="ft-desc">Product designer focused on clear workflows for complex industrial systems.</p>
+        <p class="ft-desc">Product designer working across digital experiences and physical products.</p>
       </div>
       <nav class="ft-col" aria-label="Footer links">
         <p class="ft-h">Links</p>

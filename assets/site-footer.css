@@ -18,3 +18,8 @@
   .ft-in { grid-template-columns: 1fr 1fr; gap: 32px 24px; }
   .ft-brand { grid-column: 1 / -1; }
 }
+
+/* Nothing is pinned: headers, back buttons and contents scroll with the page */
+html body .home-nav { position: relative !important; top: auto !important; }
+html body .cs-back, html body .cs-bar { position: absolute !important; }
+html body .cs-toc, html body .vms-scroll-progress, html body .scroll-progress-bar { display: none !important; }
