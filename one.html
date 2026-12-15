@@ -181,10 +181,10 @@
         <div>
           <h3 class="mc-h">My contribution</h3>
           <div class="mc-grid">
-            <div class="mc-item"><p class="pr-k">Research</p><p class="pr-t">Conducted <strong>on-site research</strong> to understand how people worked and where they faced difficulties.</p></div>
-            <div class="mc-item"><p class="pr-k">Collaboration</p><p class="pr-t">Worked with <strong>clients, stakeholders and engineers</strong> to shape requirements, then alongside developers to <strong>implement, test and ship the product</strong>.</p></div>
-            <div class="mc-item"><p class="pr-k">Journey</p><p class="pr-t">Mapped the <strong>end-to-end user journey</strong> and designed interfaces for each role.</p></div>
-            <div class="mc-item"><p class="pr-k">Prototyping</p><p class="pr-t">Used <strong>AI-assisted design and prototyping</strong> to explore ideas faster within a tight timeline.</p></div>
+            <div class="mc-item"><p class="pr-t">Conducted <strong>on-site research</strong> to understand how people worked and where they faced difficulties.</p></div>
+            <div class="mc-item"><p class="pr-t">Worked with <strong>clients, stakeholders and engineers</strong> to shape requirements, then alongside developers to <strong>implement, test and ship the product</strong>.</p></div>
+            <div class="mc-item"><p class="pr-t">Mapped the <strong>end-to-end user journey</strong> and designed interfaces for each role.</p></div>
+            <div class="mc-item"><p class="pr-t">Used <strong>AI-assisted design and prototyping</strong> to explore ideas faster within a tight timeline.</p></div>
           </div>
         </div>
       </div>
@@ -1076,52 +1076,718 @@
             <p class="role-name">02 / Machine operator</p>
             <h3 class="role-q">Is the component acceptable?</h3>
             <p class="role-d">Operators monitor live inspections and intervene when the model encounters an unfamiliar defect.</p>
-            <div class="rl-op">
-              <img width="2032" height="100" class="rl-op-stats" src="assets/projects/nordic/role-op-stats.png" alt="Shift counters: 2599 parts today, 48 rejected, 2 flagged, rate 200 ppm, 3 ppm defect rate" loading="lazy">
-              <dl class="rl-op-kpi" aria-hidden="true"><div><dt>Parts today</dt><dd>2599</dd></div><div><dt>Rejected</dt><dd class="is-r">48</dd></div><div><dt>Flagged</dt><dd class="is-a">02</dd></div><div><dt>Rate (ppm)</dt><dd>200</dd></div><div><dt>Defect rate</dt><dd>3ppm</dd></div></dl>
-              <ol class="rl-steps"><li><b>01 / Detect</b>The affected station is highlighted</li><li><b>02 / Review</b>The operator marks the component as OK or NG</li><li><b>03 / Learn</b>The decision is stored for future reference</li></ol>
-              <div class="rl-op-row">
-                <figure><img width="342" height="356" src="assets/projects/nordic/role-op-flag.png" alt="Station 5 feed outlined in red" loading="lazy"></figure>
-                <figure><img width="354" height="296" src="assets/projects/nordic/role-op-review.png" alt="Review card with OK and NG buttons" loading="lazy"></figure>
-              </div>
+            <div class="rl-op dd" id="defect-demo">
+          <link rel="preconnect" href="https://fonts.googleapis.com">
+          <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+              <div class="dd-ctrl">
+              <button class="dd-replay" type="button" id="dd-replay">Replay</button>
             </div>
+            <div class="dd-stage">
+            <div class="nv" id="dd" aria-hidden="true">
+              <header class="nv-top">
+                <img class="nv-logo" src="assets/nv-demo/logo.png" alt="">
+                <span class="nv-sp"></span>
+                <span class="nv-ap-k">ACTIVE PART</span>
+                <span class="nv-ap"><b>Part A · Rev A</b><small>M14 Precision Shoulder Bolt</small></span>
+                <span class="nv-online"><i></i>ONLINE</span>
+              </header>
+              <div class="nv-main">
+                <aside class="nv-left">
+                  <div class="nv-left-h">Live Inspection</div>
+                  <div class="nv-tabs"><span class="is-on">REVIEW</span><span>DETAILS</span></div>
+                  <div class="nv-empty">No findings to review</div>
+                  <div class="nv-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><b>Marked OK</b><small>Station 4 · saved for future matches</small></div>
+                  <div class="nv-find">
+                    <div class="nv-thumb"><img src="assets/nv-demo/find.webp" alt=""></div>
+                    <div class="nv-okng"><span class="nv-ok" id="dd-ok">OK</span><span class="nv-ng">NG</span></div>
+                    <p class="nv-hint" id="dd-hint">Classify this finding. Saved for future matches</p>
+                  </div>
+                  <div class="nv-user"><span class="nv-av">D</span><span><b>DEE</b><small>OPERATOR</small></span></div>
+                </aside>
+                <div class="nv-content">
+                  <div class="nv-kpis">
+                    <div><b id="dd-parts">2598</b><span>PARTS TODAY</span></div>
+                    <div><b class="r" id="dd-rej">48</b><span>REJECTED</span></div>
+                    <div><b class="o" id="dd-flag">02</b><span>FLAGGED</span></div>
+                    <div><b>200</b><span>RATE (PPM)</span></div>
+                  </div>
+                  <div class="nv-grid">
+                    <figure class="nv-st nv-st1"><figcaption>STATION 1<time>14:32:08</time></figcaption><div><img src="assets/nv-demo/s1.webp" alt=""><em class="nv-okb">OK</em></div></figure>
+                    <figure class="nv-st nv-st2"><figcaption>STATION 2<time>14:32:08</time></figcaption><div><img src="assets/nv-demo/s2.webp" alt=""><em class="nv-okb">OK</em></div></figure>
+                    <figure class="nv-st nv-st3"><figcaption>STATION 3<time>14:32:08</time></figcaption><div><img src="assets/nv-demo/s3.webp" alt=""><em class="nv-okb">OK</em></div></figure>
+                    <figure class="nv-st nv-st4"><figcaption>STATION 4<time>14:32:08</time></figcaption><div><img src="assets/nv-demo/s4.webp" alt=""><em class="nv-okb">OK</em><em class="nv-tag">Unknown finding</em></div></figure>
+                    <figure class="nv-st nv-st5"><figcaption>STATION 5<time>14:32:08</time></figcaption><div><img src="assets/nv-demo/s5.webp" alt=""><em class="nv-okb">OK</em></div></figure>
+                  </div>
+                </div>
+              </div>
+              <nav class="nv-nav"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>PART SELECTION</span><span class="is-on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>LIVE INSPECTION</span></nav>
+              <span class="dd-mk" data-m="1" aria-hidden="true">1</span><span class="dd-mk" data-m="2" aria-hidden="true">2</span><span class="dd-mk" data-m="3" aria-hidden="true">3</span><span class="dd-ptr"></span>
+            </div>
+          </div>
+              <ol class="rl-steps dd-steps"><li><b>01 / Detect</b>Station 4 flags an unfamiliar finding</li><li><b>02 / Review</b>The operator marks it OK on the same screen</li><li><b>03 / Learn</b>The decision is saved for future matches</li></ol>
+            </div>
+        <style>
+          .dd { margin-top: 24px; }
+          .dd .dd-ctrl { justify-content: flex-end; margin: 16px 0 12px; }
+          .dd-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 24px; }
+          .dd-head h3 { margin: 0 0 8px; }
+          .dd-head p { margin: 0; max-width: 640px; }
+          .dd-replay { flex: none; font: inherit; font-size: 14px; font-weight: 500; padding: 8px 16px; border-radius: 999px; border: 1px solid #d2d2d7; background: #fff; color: #1d1d1f; cursor: pointer; white-space: nowrap; }
+          .dd-replay:hover { background: #f5f5f7; }
+          .dd-replay:focus-visible { outline: 2px solid #0071e3; outline-offset: 2px; }
+          .dd-stage { padding: 40px 32px; border-radius: 24px; background: #e8e9ec; }
+
+          html body main #defect-demo .dd-steps { margin: 24px 0 0; }
+          html body main #defect-demo .dd-steps li { border-top-color: #d2d2d7; color: #6e6e73; transition: border-color .3s, color .3s; }
+          html body main #defect-demo .dd-steps li b { color: #6e6e73; transition: color .3s; }
+          html body main #defect-demo .dd-steps li.is-on { border-top-color: #202124; color: #515154; }
+          html body main #defect-demo .dd-steps li.is-on b { color: #1d1d1f; }
+          /* Nordic ONE Live Inspection, matched to the shipped screen */
+          html body main #defect-demo .nv-logo { width: auto; height: 13px; }
+          html body main #defect-demo .nv-st img { height: 100%; }
+          html body main #defect-demo .nv-thumb img { height: auto; }
+          #defect-demo.rl-op { gap: 0; }
+          html body #defect-demo .nv, html body #defect-demo .nv * { font-family: Inter, system-ui, sans-serif !important; }
+          .nv { --bd: rgba(0,0,0,.08); --or: #f97316; position: relative; overflow: hidden; border-radius: 12px; background: #f4f5f7;
+            box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 16px 40px rgba(30,40,60,.14); font-family: Inter, system-ui, sans-serif; color: #000; line-height: 1.3; }
+          .nv-top { display: flex; align-items: center; height: 40px; padding: 0 0 0 14px; background: #f4f5f7; border-bottom: 1px solid #dfe2e6; }
+          .nv-logo { height: 13px; width: auto; }
+          .nv-sp { flex: 1; }
+          .nv-ap-k { align-self: stretch; display: flex; align-items: center; padding: 0 12px; border-left: 1px solid #dfe2e6; font-size: 8px; font-weight: 700; letter-spacing: .12em; color: #3a3a3c; }
+          .nv-ap { align-self: stretch; display: flex; flex-direction: column; justify-content: center; padding: 0 28px 0 12px; border-left: 1px solid #dfe2e6; background: #fafbfc; }
+          .nv-ap b { font-size: 11px; font-weight: 700; } .nv-ap small { font-size: 7.5px; color: #3a3a3c; }
+          .nv-online { align-self: stretch; display: flex; align-items: center; gap: 5px; padding: 0 14px; border-left: 1px solid #dfe2e6; font-size: 8px; font-weight: 700; letter-spacing: .06em; color: #15803d; }
+          .nv-online i { width: 6px; height: 6px; border-radius: 50%; background: #16a34a; }
+          .nv-main { display: grid; grid-template-columns: 136px 1fr; gap: 8px; padding: 8px; }
+          .nv-left { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--bd); border-radius: 8px; overflow: hidden; }
+          .nv-left-h { padding: 12px 10px; background: #eaecee; font-size: 11px; font-weight: 700; }
+          .nv-tabs { display: flex; margin: 8px 8px 0; border-bottom: 1px solid #dfe2e6; }
+          .nv-tabs span { flex: 1; padding: 6px 0; text-align: center; font-size: 7.5px; font-weight: 700; color: #1c1c1e; }
+          .nv-tabs .is-on { color: #c2410c; box-shadow: inset 0 -2px #f97316; }
+          .nv-empty { padding: 16px 8px; font-size: 8px; color: #3a3a3c; text-align: center; }
+          .nv-find { display: none; margin: 8px; padding: 4px; border: 1px solid var(--bd); border-radius: 6px; }
+          .nv-thumb { overflow: hidden; border-radius: 4px; background: #000; }
+          .nv-thumb img { display: block; width: 100%; }
+          .nv-okng { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 4px; }
+          .nv-okng span { display: grid; place-items: center; height: 16px; font-size: 8.5px; font-weight: 700; border: 1px solid #d1d5db; color: #9ca3af; background: #fff; transition: background-color .2s, color .2s, transform .12s; }
+          .dd.s2 .nv-okng .nv-ok { background: #000; color: #fff; border-color: #000; }
+          .nv-ok.is-press { transform: scale(.94); }
+          html body .nv p.nv-hint { margin: 5px 0 0 !important; font-size: 7px !important; line-height: 1.3 !important; color: #3a3a3c !important; max-width: none !important; }
+          .nv-user { display: flex; align-items: center; gap: 6px; margin-top: auto; padding: 10px; border-top: 1px solid var(--bd); }
+          .nv-av { flex: none; display: grid; place-items: center; width: 20px; height: 20px; line-height: 1; border-radius: 4px; border: 1px solid #d1d5db; background: #f4f5f7; font-size: 8px; font-weight: 700; }
+          .nv-user > span:last-child { display: flex; flex-direction: column; justify-content: center; gap: 2px; height: 20px; }
+          .nv .nv-user b, .nv .nv-user small { display: block; margin: 0; line-height: 1; }
+          .nv-user b { font-size: 8px; } .nv-user small { font-size: 7px; letter-spacing: .1em; color: #3a3a3c; }
+          .nv-content { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+          .nv-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+          .nv-kpis div { display: flex; flex-direction: column; align-items: center; padding: 6px 0; background: #fff; border: 1px solid var(--bd); border-radius: 8px; }
+          .nv-kpis b { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; transition: transform .2s; }
+          .nv-kpis b.r { color: #dc2626; } .nv-kpis b.o { color: #f97316; }
+          .nv-kpis b.bump { animation: nvRoll .4s cubic-bezier(.2,.7,.2,1); }
+          @keyframes nvRoll { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+          .nv-kpis span { font-size: 7px; font-weight: 700; letter-spacing: .1em; }
+          .nv-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; padding: 8px; background: #fff; border: 1px solid var(--bd); border-radius: 8px; }
+          .nv-grid { grid-template-rows: 1fr 1fr; height: 440px; }
+          .nv-st { display: flex; flex-direction: column; margin: 0; grid-column: span 2; min-width: 0; min-height: 0; animation: nvIn .3s ease-out; }
+          .nv-st1 { grid-column: span 4; }
+          .dd-ctrl { display: flex; align-items: center; gap: 12px; flex: none; }
+          .nv-st figcaption { margin-bottom: 3px; font-size: 7.5px; }
+          .nv-st div { position: relative; flex: 1; min-height: 0; overflow: hidden; border-radius: 4px; background: #111; box-shadow: 0 0 0 1px rgba(0,0,0,.1); transition: box-shadow .25s; }
+          .nv-st img { display: block; width: 100%; height: 100%; object-fit: cover; }
+          .nv-st3 img, .nv-st4 img, .nv-st5 img { object-fit: contain; }
+          .nv-st3 div, .nv-st4 div, .nv-st5 div { background: #1e1f21; }
+          .nv-nav { display: grid; grid-template-columns: repeat(6, 1fr); border-top: 1px solid #dfe2e6; background: #eaecee; }
+          .nv-nav svg { width: 9px; height: 9px; flex: none; stroke-width: 2.5; }
+          html body #defect-demo .nv-nav span { line-height: 1; height: 33px; padding-top: 0; padding-bottom: 0; }
+          .nv-nav span { display: flex; align-items: center; justify-content: center; gap: 4px; padding: 10px 4px; text-align: center; font-size: 7.5px; font-weight: 700; letter-spacing: .08em; border-right: 1px solid #dfe2e6; white-space: nowrap; }
+          .nv-nav span:last-child { border-right: 0; }
+          .nv-nav .is-on { background: #f3e2d6; color: #ea580c; }
+
+          .dd.s1 .nv-st4 div { box-shadow: 0 0 0 3px #ef1d1d; }
+          .dd.s1 .nv-empty { display: none; } .dd.s1 .nv-find { display: block; animation: nvIn .3s ease-out; }
+          @keyframes nvIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+          .dd.s2 .nv-st4 div { box-shadow: 0 0 0 1px rgba(0,0,0,.1); }
+          .dd.s3 .nv-find { display: none; } .dd.s3 .nv-empty { display: block; animation: nvIn .3s ease-out; }
+
+          /* polish pass: aligned with the quality dashboard */
+          html body #defect-demo .nv-left-h, html body #defect-demo .nv-ap b { font-weight: 600; }
+          html body #defect-demo .nv-tabs span, html body #defect-demo .nv-kpis b, html body #defect-demo .nv-av, html body #defect-demo .nv-ap-k, html body #defect-demo .nv-online { font-weight: 600; }
+          html body #defect-demo .nv-kpis span { font-weight: 500; color: #3a3a3c; }
+          html body #defect-demo .nv-kpis b.r { color: #b91c1c; } html body #defect-demo .nv-kpis b.o { color: #c2410c; }
+          html body #defect-demo .nv-okng span { height: 18px; border-radius: 4px; color: #3a3a3c; border-color: #c7c7cc; font-weight: 600; }
+          html body #defect-demo .nv-find { padding: 4px; border-radius: 8px; } html body #defect-demo .nv-thumb { border-radius: 4px; }
+          html body #defect-demo .nv-nav span { font-weight: 600; color: #3a3a3c; position: relative; }
+          html body #defect-demo .nv-nav svg { stroke-width: 2; color: #6e6e73; }
+          html body #defect-demo .nv-nav .is-on { background: #fbefe6; color: #9a3412; } html body #defect-demo .nv-nav .is-on svg { color: #9a3412; }
+          html body #defect-demo .nv-nav .is-on::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1.5px; background: #ea580c; }
+          html body #defect-demo.s1:not(.s2) .nv-st4 div { box-shadow: 0 0 0 2px #dc2626; }
+          html body #defect-demo .nv-tag { position: absolute; left: 6px; top: 6px; padding: 2px 6px; border-radius: 4px; background: #dc2626; color: #fff; font-size: 7px; font-weight: 600; font-style: normal; opacity: 0; transform: translateY(-2px); transition: opacity .3s, transform .3s; }
+          html body #defect-demo.s1:not(.s2) .nv-tag { opacity: 1; transform: none; }
+          .nv-done { display: none; margin: 8px; padding: 12px 8px; border-radius: 8px; background: #f0fdf4; text-align: center; }
+          html body #defect-demo .nv-done svg { display: block; width: 12px; height: 12px; margin: 0 auto 6px; color: #15803d; }
+          html body #defect-demo .nv-done b { display: block; font-size: 8.5px; font-weight: 600; color: #14532d; }
+          html body #defect-demo .nv-done small { display: block; margin-top: 3px; font-size: 7px; line-height: 1.3; color: #3a3a3c; }
+          .dd.s3 .nv-done { display: block; animation: nvIn .3s ease-out; } html body #defect-demo.s3 .nv-empty { display: none; }
+          /* live capture + pass badges */
+          html body #defect-demo .nv-st figcaption { display: flex; justify-content: space-between; }
+          html body #defect-demo .nv-st time { font-size: 7px; color: #6e6e73; font-variant-numeric: tabular-nums; }
+          html body #defect-demo .nv-okb { position: absolute; right: 6px; top: 6px; z-index: 2; padding: 2px 5px; border-radius: 4px; background: #15803d; color: #fff; font-size: 7px; font-weight: 600; font-style: normal; letter-spacing: .04em; transition: opacity .3s; }
+          html body #defect-demo .nv-st4 .nv-okb { opacity: 0; } html body #defect-demo.s2 .nv-st4 .nv-okb { opacity: 1; }
+          html body #defect-demo .nv-st img { transition: transform .15s ease-out; }
+          .nv-st div::after { content: ""; position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+          .nv-st.cap div::after { animation: nvCap .3s ease-out; }
+          @keyframes nvCap { 0% { opacity: .28; } 100% { opacity: 0; } }
+          /* step markers, same as the quality demo at its on-screen size */
+          html body #defect-demo .dd-mk { position: absolute; left: 0; top: 0; z-index: 4; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #111; color: #fff; font-size: 9px; font-weight: 600; line-height: 1; box-shadow: 0 0 0 2px #fff, 0 2px 6px rgba(17,24,39,.2); opacity: 0; transform: translate(var(--mx), var(--my)) scale(.8); transition: opacity .4s cubic-bezier(.2,.7,.2,1), transform .4s cubic-bezier(.2,.7,.2,1); pointer-events: none; }
+          html body #defect-demo .dd-mk.is-on { opacity: 1; transform: translate(var(--mx), var(--my)); }
+          .dd-ptr { position: absolute; left: 0; top: 0; z-index: 3; width: 18px; height: 18px; border-radius: 50%; background: rgba(29,29,31,.85); border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.25); opacity: 0; transition: transform .7s cubic-bezier(.4,0,.2,1), opacity .2s; pointer-events: none; }
+          .dd-ptr::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid rgba(29,29,31,.5); opacity: 0; }
+          .dd-ptr.is-click::after { animation: ddRing .4s ease-out; }
+          @keyframes ddRing { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(2.2); } }
+          @media (max-width: 760px) {
+            .dd-head { flex-direction: column; align-items: flex-start; }
+            .dd-stage { padding: 16px 8px; border-radius: 16px; }
+            .nv-ap-k, .nv-online, .nv-nav, .nv-user { display: none; }
+            .nv-main { grid-template-columns: 1fr; }
+            .nv-left { order: 2; } .nv-find { max-width: 200px; }
+            .nv-grid { height: 300px; } .dd-ctrl { flex-wrap: wrap; }
+          }
+          @media (prefers-reduced-motion: reduce) {
+            .dd *, .dd *::after { transition: none !important; animation: none !important; }
+          }
+        </style>
+        <script>
+          (() => {
+            const root = document.getElementById('defect-demo'), app = document.getElementById('dd');
+            if (!root || !app) return;
+            const $ = s => app.querySelector(s), ptr = $('.dd-ptr'), ok = $('#dd-ok');
+            const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let timers = [], visible = false, playing = false, parts = 2598, sec = 8;
+            const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+            const set = (id, v) => { const el = $(id); el.textContent = v; el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); setTimeout(() => el.classList.remove('bump'), 400); };
+            const moveTo = el => {
+              const a = app.getBoundingClientRect(), r = el.getBoundingClientRect(), z = a.width / app.offsetWidth || 1;
+              ptr.style.transform = `translate(${(r.left - a.left + r.width * .5 - 9) / z}px, ${(r.top - a.top + r.height * .5 - 9) / z}px)`;
+            };
+            const reset = () => {
+              timers.forEach(clearTimeout); timers = [];
+              root.classList.remove('s1', 's2', 's3'); step(0); $('#dd-hint').textContent = 'Classify this finding. Saved for future matches';
+              parts = 2598; $('#dd-parts').textContent = parts; $('#dd-rej').textContent = '48'; $('#dd-flag').textContent = '02';
+              ptr.style.transition = 'none'; ptr.style.opacity = 0;
+              ptr.style.transform = `translate(${app.offsetWidth * .45}px, ${app.offsetHeight * .85}px)`;
+              void ptr.offsetWidth; ptr.style.transition = '';
+            };
+            const MK = { 1: '.nv-st4 div', 2: '.nv-okng', 3: '.nv-done' };
+            const place = () => app.querySelectorAll('.dd-mk').forEach(m => {
+              const el = $(MK[m.dataset.m]); if (!el.offsetWidth) return;
+              const a = app.getBoundingClientRect(), r = el.getBoundingClientRect(), z = a.width / app.offsetWidth || 1;
+              m.style.setProperty('--mx', ((r.right - a.left) / z - (m.dataset.m === '1' ? 28 : 12)) + 'px'); m.style.setProperty('--my', ((r.top - a.top) / z + (m.dataset.m === '1' ? 6 : -8)) + 'px');
+            });
+            const step = n => {
+              root.querySelectorAll('.dd-steps li').forEach((li, i) => li.classList.toggle('is-on', reduce || i === n - 1));
+              requestAnimationFrame(() => { place(); app.querySelectorAll('.dd-mk').forEach(m => m.classList.toggle('is-on', n > 0 && (reduce ? m.dataset.m === '1' : +m.dataset.m === n))); });
+            };
+            const flag = () => { step(1); root.classList.add('s1'); set('#dd-flag', '03'); };
+            const classify = () => { root.classList.add('s2'); $('#dd-hint').textContent = 'Saved as OK. Future matches pass automatically'; set('#dd-flag', '02'); };
+            const play = () => {
+              reset(); playing = true;
+              if (reduce) { flag(); return; }
+              at(900, flag);
+              at(2200, () => { step(2); ptr.style.opacity = 1; moveTo(ok); });
+              at(3100, () => { ptr.classList.remove('is-click'); void ptr.offsetWidth; ptr.classList.add('is-click'); ok.classList.add('is-press'); classify(); });
+              at(3250, () => ok.classList.remove('is-press'));
+              at(3900, () => { ptr.style.opacity = 0; });
+              at(5600, () => { root.classList.add('s3'); step(3); });
+              at(8000, () => { if (visible) play(); else playing = false; });
+            };
+            const figs = [...app.querySelectorAll('.nv-st')];
+            setInterval(() => {
+              if (reduce || !visible) return;
+              parts++; $('#dd-parts').textContent = parts; sec = (sec + 2) % 60;
+              const t = '14:32:' + String(sec).padStart(2, '0');
+              figs.forEach((f, i) => setTimeout(() => {
+                if (f.classList.contains('nv-st4') && root.classList.contains('s1') && !root.classList.contains('s2')) return;
+                f.querySelector('time').textContent = t;
+                f.querySelector('img').style.transform = `translate(${(Math.random() - .5) * 2}%, ${(Math.random() - .5) * 2}%) scale(1.02)`;
+                f.classList.remove('cap'); void f.offsetWidth; f.classList.add('cap');
+              }, i * 110));
+            }, 1600);
+            document.getElementById('dd-replay').addEventListener('click', play);
+            new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !playing) play(); }, { threshold: .4 }).observe(app);
+          })();
+        </script>
           </div>
           <div class="role-panel" id="role-panel-manager">
             <p class="role-name">03 / Plant manager</p>
             <h3 class="role-q">Where are we losing quality?</h3>
             <p class="role-d">Managers can trace production losses to specific stations and defect types, helping them prioritise corrective action.</p>
-            <button type="button" class="role-shot rbac-shot-btn" data-rbac-img="assets/projects/nordic/nordic-role-manager-quality-crop.png" data-rbac-title="Plant manager" aria-label="View Plant manager screen full size">
-              <img srcset="assets/projects/nordic/nordic-role-manager-quality-crop-960.webp 960w, assets/projects/nordic/nordic-role-manager-quality-crop-1900.webp 1900w, assets/projects/nordic/nordic-role-manager-quality-crop.png 2558w" sizes="(min-width: 1024px) 950px, calc(100vw - 32px)" width="2558" height="1622" src="assets/projects/nordic/nordic-role-manager-quality-crop.png" alt="Quality intelligence dashboard" loading="lazy">
-            </button>
-            <div class="rl-zoom">
-              <figure class="w"><img width="2088" height="218" src="assets/projects/nordic/role-mg-priority.png" alt="Priority investigation: inspect Station 1 thread tooling" loading="lazy"></figure>
-              <figure><img width="732" height="845" src="assets/projects/nordic/role-mg-pareto.png" alt="Defect distribution Pareto chart led by thread burrs" loading="lazy"></figure>
-              <div class="rl-zc">
-                <figure><img width="462" height="244" src="assets/projects/nordic/role-mg-yield.png" alt="First-pass yield 99.01%" loading="lazy"></figure>
-                <figure><img width="687" height="490" src="assets/projects/nordic/role-mg-station.png" alt="Defects by station, Station 1 at 46%" loading="lazy"></figure>
+            <div class="rl-op dd" id="qd-demo">
+              <div class="dd-ctrl"><button class="dd-replay" type="button" id="qd-replay">Replay</button></div>
+              <div class="dd-stage">
+                <div class="qx-fit" id="qx-fit">
+                <div class="qx" id="qd" aria-hidden="true">
+                  <header class="qx-top">
+                    <img class="qx-logo" src="assets/nv-demo/logo.png" alt="">
+                    <span class="qx-sp"></span>
+                    <span class="qx-apk">ACTIVE PART</span>
+                    <div class="qx-part"><span class="qx-ap"><b>Part A · Rev A</b><small>M14 Precision Shoulder Bolt</small></span></div>
+                    <span class="qx-on"><i></i>ONLINE</span>
+                  </header>
+                  <div class="qx-body">
+                    <aside class="qx-side">
+                      <div class="qx-side-h">Quality Intelligence</div>
+                      <ul>
+                        <li class="is-on"><i><svg viewBox="0 0 24 24"><path d="M12 3v18"/><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/></svg></i><span><small>QUALITY</small>Intelligence</span></li>
+                        <li><i><svg viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg></i><span><small>PRODUCTION</small>Overview</span></li>
+                        <li><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M22 12h-4M6 12H2M12 6V2M12 22v-4"/></svg></i><span><small>METROLOGY</small>SPC &amp; capability</span></li>
+                      </ul>
+                      <div class="qx-user"><span class="qx-av">D</span><span><b>DEE</b><small>PLANT MANAGER</small></span></div>
+                      <div class="qx-sbtn"><svg viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>ADMIN SETTINGS</div>
+                      <div class="qx-sbtn"><svg viewBox="0 0 24 24"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg>SIGN OUT</div>
+                    </aside>
+                    <div class="qx-main">
+                      <section class="qx-prio">
+                        <div class="qx-prio-in qx-prio-gen">
+                          <div class="qx-prio-t"><small class="g">SHIFT OVERVIEW · CURRENT SHIFT</small><b>26 defects across 5 stations</b><span>Select a defect type to trace it to a station</span></div>
+                          <div class="qx-ev"><small>SHIFT</small><div><span>Shift A · 06:00–14:00</span><span>2,628 inspected</span></div></div>
+                          <span class="qx-open qx-open--2">EXPORT REPORT</span>
+                        </div>
+                        <div class="qx-prio-in qx-prio-crit">
+                          <div class="qx-prio-t"><small>PRIORITY INVESTIGATION · CRITICAL</small><b>Inspect Station 1 thread tooling</b><span>11 thread burr defects (8 at Station 1) · Verify tool wear</span></div>
+                          <div class="qx-ev"><small>EVIDENCE &amp; RECORDS</small><div><span>11 Captures<svg viewBox="0 0 24 24" class="ar"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><span>Cpk 1.39<svg viewBox="0 0 24 24" class="ar"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><span>EQMS Draft<svg viewBox="0 0 24 24" class="ar"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div></div>
+                          <span class="qx-open" id="qd-open">OPEN INVESTIGATION<svg viewBox="0 0 24 24" class="ar"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+                        </div>
+                      </section>
+                      <div class="qx-grid">
+                        <div class="qx-col1">
+                          <section class="qx-card qx-par">
+                            <h4><svg viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>Defect distribution</h4>
+                            <div class="qx-plot">
+                              <div class="qx-yl"><em class="qx-at l">Defects</em><span>12</span><span>8</span><span>4</span><span>0</span></div>
+                              <div class="qx-bars"><i class="qx-gridl" aria-hidden="true"></i>
+                                <div class="b1" id="qd-burr" style="--v:11"><em>11</em><span><u>32%</u></span><small>Thread<br>burr</small></div>
+                                <div class="b2" style="--v:8"><em>8</em><span><u>56%</u></span><small>Surface<br>scratch</small></div>
+                                <div style="--v:5"><em>5</em><span></span><small>Chamfer<br>chip</small></div>
+                                <div style="--v:4"><em>4</em><span></span><small>Contam.<br>debris</small></div>
+                                <div style="--v:3"><em>3</em><span></span><small>Dim.<br>OOT</small></div>
+                                <div style="--v:2"><em>2</em><span></span><small>Hex<br>burr</small></div>
+                                <div style="--v:1"><em>1</em><span></span><small>Tool<br>mark</small></div>
+                                <svg class="qx-cum"><path id="qd-cum"/></svg>
+                                <div class="qx-pts">
+                                  <i style="--x:7.14;--y:68.1"></i><i style="--x:21.43;--y:44"></i><i style="--x:35.71;--y:29.1"><b>71%</b></i><i style="--x:50;--y:17.9"><b>82%</b></i><i style="--x:64.29;--y:9.1"><b>91%</b></i><i style="--x:78.57;--y:3"><b>97%</b></i><i style="--x:92.86;--y:0"><b>100%</b></i>
+                                </div>
+                              </div>
+                              <div class="qx-yr"><em class="qx-at r">Cumulative share</em><span>100%</span><span>50%</span><span>0%</span></div>
+                            </div>
+                          </section>
+                          <section class="qx-card qx-trend">
+                            <h4><svg viewBox="0 0 24 24"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></svg>Quality trend<em>LAST 7 SHIFTS</em></h4>
+                            <div class="qx-tr">
+                              <svg viewBox="0 0 460 90" preserveAspectRatio="none"><line class="tg" x1="0" x2="460" y1="70" y2="70"/><polyline pathLength="1" points="14,72 92,70 170,59 248,61 326,46 404,26 460,16"/></svg>
+                              <span class="qx-now-col"></span><span class="qx-tpts"><i style="left:3.04%;top:80.00%"></i><i style="left:20.00%;top:77.78%"></i><i style="left:36.96%;top:65.56%"></i><i style="left:53.91%;top:67.78%"></i><i style="left:70.87%;top:51.11%"></i><i style="left:87.83%;top:28.89%"></i></span><span class="qx-dot"></span>
+                              <span class="qx-tgt">TARGET 2,000</span><span class="qx-ty" style="top:17%">10k</span><span class="qx-ty" style="top:55%">5k</span><span class="qx-ty" style="top:93%">0</span><em class="qx-at t">PPM</em>
+                            </div>
+                            <div class="qx-trx"><span>6 shifts ago</span><span>3 shifts ago</span><b>NOW</b></div>
+                          </section>
+                        </div>
+                        <div class="qx-col2">
+                          <div class="qx-tiles">
+                            <section class="qx-card qx-tile">
+                              <h4><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>First-pass yield</h4>
+                              <div class="qx-big"><b id="qd-fpy">99.01%</b><span class="qx-chip">−0.14 pts vs prev</span></div>
+                              <p>2,602 / 2,628 passed</p>
+                            </section>
+                            <section class="qx-card qx-tile">
+                              <h4><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>Recorded defects</h4>
+                              <div class="qx-big"><b><span id="qd-def">26</span> parts</b><span class="qx-chip">Current shift</span></div>
+                              <p>0.99 per 100 inspections</p>
+                            </section>
+                            <section class="qx-card qx-tile">
+                              <h4><svg viewBox="0 0 24 24"><circle cx="19" cy="19" r="2"/><circle cx="5" cy="5" r="2"/><path d="M6.48 3.66a10 10 0 0 1 13.86 13.86"/><path d="m6.41 6.41 11.18 11.18"/><path d="M3.66 6.48a10 10 0 0 0 13.86 13.86"/></svg>Thread Ø control</h4>
+                              <div class="qx-big"><b class="m">Within limits</b><span class="qx-spc"><i></i>SPC limits</span></div>
+                              <p>30 subgroups checked</p>
+                            </section>
+                          </div>
+                          <div class="qx-lower">
+                            <div class="qx-colA">
+                              <section class="qx-card qx-cap">
+                                <h4><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>Hex-width capability<span class="qx-cpk">CPK 1.39</span></h4>
+                                <div class="qx-hist"><i style="--h:9"></i><i style="--h:18"></i><i style="--h:35"></i><i style="--h:53"></i><i style="--h:71"></i><i style="--h:88"></i><i class="c" style="--h:100"></i><i style="--h:88"></i><i style="--h:71"></i><i style="--h:53"></i><i style="--h:35"></i><i style="--h:18"></i><i style="--h:9"></i>
+                                  <span class="l">LSL</span><span class="n">14.00</span><span class="u">USL</span><em class="qx-at y">Parts</em><em class="qx-at x">Hex width, mm</em></div>
+                                <div class="qx-3"><div><small>Previous</small><b>1.52</b></div><div><small>Current</small><b>1.39</b></div><div><small>Minimum</small><b>1.33</b></div></div>
+                              </section>
+                              <section class="qx-card qx-ppm">
+                                <h4><svg viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>Defect rate · PPM<span class="qx-x495">4.95× TARGET</span></h4>
+                                <div class="qx-ppmv"><b id="qd-ppm">9,893</b><small>PPM</small></div>
+                                <div class="qx-3 qx-3b"><div><small>Target</small><b>2,000 PPM</b></div><div><small>Previous shift</small><b>8,473 PPM</b></div><div><small>Shift-over-shift</small><b>+16.8%</b></div></div>
+                                <div class="qx-gauge"><span class="f"></span><i class="t"></i><i class="a"></i></div>
+                                <div class="qx-gl"><span>0</span><span class="t">TARGET</span><span class="a">ACTUAL</span><span>12k</span></div>
+                              </section>
+                            </div>
+                            <div class="qx-colB">
+                              <section class="qx-card qx-evd">
+                                <h4><svg viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>Inspection evidence<span class="qx-pill">11 CAPTURES</span></h4>
+                                <div class="qx-photo"><img src="assets/nv-demo/q-evidence.webp" alt=""><span class="qx-ring"></span></div>
+                              </section>
+                              <section class="qx-card qx-st">
+                                <h4><svg viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 16h8"/><path d="M7 11h12"/><path d="M7 6h3"/></svg>Defects by station<em id="qd-st-k">26 TOTAL</em></h4>
+                                <div class="qx-rows">
+                                  <div><span>Station 1</span><p><i style="--a:8;--b:2;--c:1;--d:1"></i></p><b data-all="12|(46%)" data-burr="8|(73%)">12 <small>(46%)</small></b></div>
+                                  <div><span>Station 2</span><p><i style="--a:2;--b:2;--c:1;--d:1"></i></p><b data-all="6|(23%)" data-burr="2|(18%)">6 <small>(23%)</small></b></div>
+                                  <div><span>Station 3</span><p><i style="--a:1;--b:2;--c:0;--d:1"></i></p><b data-all="4|(15%)" data-burr="1|(9%)">4 <small>(15%)</small></b></div>
+                                  <div><span>Station 4</span><p><i style="--a:0;--b:1;--c:0;--d:1"></i></p><b data-all="2|(8%)" data-burr="0|">2 <small>(8%)</small></b></div>
+                                  <div><span>Station 5</span><p><i style="--a:0;--b:1;--c:0;--d:1"></i></p><b data-all="2|(8%)" data-burr="0|">2 <small>(8%)</small></b></div>
+                                </div>
+                                <div class="qx-leg"><span><i></i>Thread burr</span><span><i></i>Scratch</span><span><i></i>Contamination</span><span><i></i>Dim. OOT</span></div>
+                              </section>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <nav class="qx-nav">
+                    <span><svg viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>LIVE INSPECTION</span>
+                    <span class="is-on"><svg viewBox="0 0 24 24"><path d="M12 3v18"/><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/></svg>QUALITY</span>
+                  </nav>
+                  <aside class="qx-drawer">
+                    <div class="qx-dh"><div><small>INVESTIGATION · OPEN</small><b>Station 1 thread tooling</b></div><span class="qx-dx"><svg viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span></div>
+                    <dl class="qx-dm"><div><dt>Defect</dt><dd>Thread burr · 11 parts</dd></div><div><dt>Station</dt><dd>Station 1 · CAM 01</dd></div><div><dt>Opened</dt><dd>14:36 · Current shift</dd></div><div><dt>Owner</dt><dd>Line maintenance</dd></div></dl>
+                    <p class="qx-dl">Evidence attached</p>
+                    <div class="qx-dev"><img src="assets/nv-demo/q-evidence.webp" alt=""><div><b>11 captures</b><span>Thread burr · 92% confidence</span><span>Cpk 1.39 · above 1.33 target</span></div></div>
+                    <p class="qx-dl">Next steps</p>
+                    <ol class="qx-ds">
+                      <li class="done"><i><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i>Captures and Cpk linked</li>
+                      <li class="done"><i><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i>EQMS non-conformance draft created</li>
+                      <li><i></i>Inspect thread roll die for wear</li>
+                      <li><i></i>Re-run first-article check after tool change</li>
+                    </ol>
+                  </aside>
+                  <span class="qx-mk" data-m="1">1</span><span class="qx-mk" data-m="2">2</span><span class="qx-mk" data-m="3">3</span>
+                  <span class="qx-ptr"></span>
+                </div>
+                </div>
               </div>
+              <ol class="rl-steps dd-steps"><li><b>01 / Spot</b>Yield and defect counts update for the shift</li><li><b>02 / Trace</b>Thread burrs lead, mostly at Station 1</li><li><b>03 / Act</b>An investigation opens with the evidence attached</li></ol>
             </div>
+            <style>
+              #qd-demo.rl-op { gap: 0; }
+              html body main #qd-demo .dd-steps { margin: 24px 0 0; }
+              html body main #qd-demo .dd-steps li { border-top-color: #d2d2d7; color: #6e6e73; transition: border-color .3s, color .3s; }
+              html body main #qd-demo .dd-steps li b { color: #6e6e73; transition: color .3s; }
+              html body main #qd-demo .dd-steps li.is-on { border-top-color: #202124; color: #515154; }
+              html body main #qd-demo .dd-steps li.is-on b { color: #1d1d1f; }
+              /* Built at the reference size (1900 x 1205) and scaled to fit */
+              .qx { --qe: cubic-bezier(.2,.7,.2,1); }
+              .qx-fit { position: relative; aspect-ratio: 1900 / 1205; overflow: hidden; border-radius: 12px; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 16px 40px rgba(30,40,60,.14); }
+              .qx { position: absolute; left: 0; top: 0; width: 1900px; height: 1205px; transform-origin: 0 0; transform: scale(var(--k, .466)); display: flex; flex-direction: column; background: #f4f5f7; color: #000; line-height: 1.3; }
+              html body main #qd-demo .qx, html body main #qd-demo .qx * { font-family: Inter, system-ui, sans-serif !important; letter-spacing: normal; }
+              html body main #qd-demo .qx :is(h4, p, ul, li, small, b, em, span) { margin: 0; padding: 0; max-width: none; font-style: normal; }
+              html body main #qd-demo .qx li::before, html body main #qd-demo .qx li::marker { content: none; }
+              html body main #qd-demo .qx img { width: 100%; height: 100%; display: block; border-radius: 0; box-shadow: none; }
+              .qx svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+              .qx svg.ar { width: 14px; height: 14px; margin-left: 8px; vertical-align: -2px; }
+              html body main #qd-demo .qx .qx-x svg { width: 20px; height: 20px; }
+              html body main #qd-demo .qx .qx-open { display: inline-flex; align-items: center; }
+              html body main #qd-demo .qx .qx-open svg.ar { margin-left: 12px; }
+              .qx-top { flex: none; display: flex; align-items: stretch; height: 70px; border-bottom: 1px solid #dfe2e6; }
+              html body main #qd-demo .qx .qx-logo { width: 226px; height: 32px; align-self: center; margin: 0 0 0 24px; object-fit: contain; }
+              .qx-sp { flex: 1; }
+              html body main #qd-demo .qx .qx-apk { display: flex; align-items: center; padding: 0 16px; border-left: 1px solid #dfe2e6; font-size: 14px; font-weight: 600; letter-spacing: .14em; color: #3a3a3c; }
+              .qx-ap { display: flex; flex-direction: column; justify-content: center; width: 300px; padding: 0 20px; background: #fafbfc; border-left: 1px solid #dfe2e6; }
+              html body main #qd-demo .qx .qx-ap b { font-size: 21px; font-weight: 600; } html body main #qd-demo .qx .qx-ap small { font-size: 11px; color: #3a3a3c; }
+              html body main #qd-demo .qx .qx-draft { align-self: center; padding: 8px 12px; border: 1.5px solid #f97316; border-radius: 4px; color: #ea580c; font-size: 14px; font-weight: 700; letter-spacing: .04em; }
+              html body main #qd-demo .qx .qx-x { display: grid; place-items: center; width: 56px; font-size: 18px; }
+              html body main #qd-demo .qx .qx-on { display: flex; align-items: center; gap: 12px; padding: 0 24px; border-left: 1px solid #dfe2e6; color: #15803d; font-size: 14px; font-weight: 700; letter-spacing: .06em; }
+              .qx-on i { width: 12px; height: 12px; border-radius: 50%; background: #16a34a; }
+              .qx-body { flex: 1; display: grid; grid-template-columns: 296px 1fr; gap: 16px; padding: 24px 16px; min-height: 0; }
+              .qx-side { display: flex; flex-direction: column; background: #fff; border: 1px solid rgba(0,0,0,.08); border-radius: 14px; overflow: hidden; }
+              html body main #qd-demo .qx .qx-side-h { padding: 24px 24px; background: #eaecee; font-size: 22px; font-weight: 600; }
+              .qx-side ul { list-style: none; display: grid; gap: 12px; padding: 12px !important; }
+              html body main #qd-demo .qx .qx-side li { display: flex; align-items: center; gap: 16px; padding: 12px 12px; border-radius: 10px; font-size: 17px; font-weight: 600; color: #6e6e73; }
+              .qx-side li i { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid #d1d5db; color: #9ca3af; }
+              .qx-side li i svg { width: 16px; height: 16px; }
+              html body main #qd-demo .qx .qx-side li small { display: block; font-size: 12px; font-weight: 500; letter-spacing: .14em; color: #6e6e73; margin-bottom: 4px; }
+              html body main #qd-demo .qx .qx-side li.is-on { color: #000; }
+              .qx-side li.is-on i { border-color: #f97316; color: #ea580c; }
+              html body main #qd-demo .qx .qx-side li.is-on small { color: #3a3a3c; }
+              .qx-user { display: flex; align-items: center; gap: 12px; margin-top: auto; padding: 24px 20px 20px; border-top: 1px solid rgba(0,0,0,.08); }
+              html body main #qd-demo .qx .qx-av { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #d1d5db; border-radius: 8px; background: #f4f5f7; font-size: 16px; font-weight: 700; }
+              html body main #qd-demo .qx .qx-user b { display: block; font-size: 16px; font-weight: 600; } html body main #qd-demo .qx .qx-user small { display: block; margin-top: 8px; font-size: 13px; letter-spacing: .12em; color: #1c1c1e; }
+              html body main #qd-demo .qx .qx-sbtn { display: flex; align-items: center; justify-content: center; gap: 12px; height: 56px; margin: 0 20px 12px; border: 1.5px solid #d1d5db; font-size: 15px; font-weight: 700; letter-spacing: .06em; }
+              .qx-sbtn svg { width: 16px; height: 16px; } .qx-sbtn:last-child { margin-bottom: 20px; }
+              .qx-main { display: flex; flex-direction: column; gap: 16px; min-width: 0; min-height: 0; }
+              .qx-prio { position: relative; flex: none; height: 132px; }
+              .qx-prio-in { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 24px; background: #fff; border: 1px solid rgba(0,0,0,.08); border-radius: 18px; opacity: 0; transform: translateY(-10px); transition: opacity .4s var(--qe), transform .4s var(--qe); }
+              .qx-prio-t { flex: 1; }
+              html body main #qd-demo .qx .qx-prio-t small { display: block; font-size: 14px; font-weight: 700; letter-spacing: .06em; color: #ea580c; }
+              html body main #qd-demo .qx .qx-prio-t b { display: block; margin: 8px 0 8px; font-size: 27px; font-weight: 600; }
+              html body main #qd-demo .qx .qx-prio-t span { font-size: 17px; color: #3a3a3c; }
+              .qx-ev { padding: 0 16px 0 16px; border-left: 1px solid #ececf0; border-right: 1px solid #ececf0; margin-right: 16px; }
+              html body main #qd-demo .qx .qx-ev small { display: block; margin-bottom: 12px; font-size: 12px; font-weight: 600; letter-spacing: .12em; color: #6e6e73; }
+              .qx-ev div { display: flex; gap: 12px; }
+              html body main #qd-demo .qx .qx-ev span { padding: 8px 12px; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 14px; font-weight: 500; }
+              html body main #qd-demo .qx .qx-open { padding: 16px 24px; background: #111; color: #fff; border-radius: 8px; font-size: 14px; font-weight: 700; letter-spacing: .08em; transition: transform .15s var(--qe); }
+              .qx-open.is-press { transform: scale(.96); }
+              .qx-grid { flex: 1; display: grid; grid-template-columns: 530fr 1010fr; gap: 16px; min-height: 0; }
+              .qx-col1, .qx-col2, .qx-colA, .qx-colB { display: flex; flex-direction: column; gap: 16px; min-height: 0; min-width: 0; }
+              .qx-card { background: #fff; border: 1px solid rgba(0,0,0,.08); border-radius: 18px; padding: 24px; min-width: 0; }
+              html body main #qd-demo .qx .qx-card h4 { display: flex; align-items: center; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid #ececf0; font-size: 18px; font-weight: 600; }
+              .qx-card h4 svg { width: 17px; height: 17px; flex: none; color: #3a3a3c; }
+              html body main #qd-demo .qx .qx-card h4 em { margin-left: auto; font-size: 13px; font-weight: 600; letter-spacing: .08em; color: #3a3a3c; }
+              .qx-par { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+              .qx-plot { flex: 1; display: grid; grid-template-columns: 24px 1fr 40px; gap: 8px; padding-top: 32px; min-height: 0; }
+              .qx-yl, .qx-yr { display: flex; flex-direction: column; justify-content: space-between; padding: 16px 0 44px; font-size: 12px; color: #6e6e73; }
+              .qx-yr { padding-left: 8px; border-left: 1.5px dashed #d1d5db; }
+              .qx-bars { position: relative; display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; padding: 0 8px; }
+              .qx-bars > div { display: flex; flex-direction: column; justify-content: flex-end; transition: opacity .4s var(--qe); }
+              html body main #qd-demo .qx .qx-bars em { text-align: center; margin-bottom: 8px; font-size: 15px; color: #1c1c1e; }
+              .qx-bars span { position: relative; display: block; height: calc(var(--v) / 12 * (100% - 77px)); transform: scaleY(0); transform-origin: bottom; background: #d5dce6; border-radius: 4px 4px 0 0; transition: transform .8s var(--qe); }
+              .qx-bars .b1 span { background: #ea580c; }
+              .qx-bars .b2 span { background: #fdba8c; }
+              html body main #qd-demo .qx .qx-bars .b2 u { color: #7c2d12; }
+              html body main #qd-demo .qx .qx-bars u { position: absolute; left: 0; right: 0; text-align: center; text-decoration: none; font-size: 11px; font-weight: 700; color: #fff; }
+              .qx-bars .b1 u { bottom: 30%; } .qx-bars .b2 u { top: 18%; }
+              html body main #qd-demo .qx .qx-bars small { height: 52px; padding-top: 12px; text-align: center; font-size: 10.5px; line-height: 1.25; color: #3a3a3c; }
+              .qx-cum { position: absolute; left: 8px; right: 8px; top: 25px; height: calc(100% - 77px); overflow: visible; pointer-events: none; }
+              .qx-cum path { fill: none; stroke: #9ca3af; stroke-width: 1.4; stroke-dasharray: 5 6; opacity: 0; transition: opacity .4s var(--qe) .5s; }
+              .qx-pts { position: absolute; left: 8px; right: 8px; top: 25px; height: calc(100% - 77px); pointer-events: none; opacity: 0; transition: opacity .4s var(--qe) .6s; }
+              .qx-pts i { position: absolute; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; border: 1.5px solid #9ca3af; background: #fff; }
+              html body main #qd-demo .qx .qx-pts b { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); font-size: 11px; font-weight: 600; color: #3a3a3c; white-space: nowrap; }
+              .qx-trend { flex: none; display: flex; flex-direction: column; }
+              .qx-tr { position: relative; height: 96px; margin: 24px 12px 0 0; }
+              .qx-tr svg { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; overflow: visible; }
+              .qx-tpts, .qx-dot { z-index: 2; }
+              .qx-tr .tg { stroke: #e5e7eb; stroke-width: 1; vector-effect: non-scaling-stroke; }
+              .qx-tr polyline { fill: none; stroke: #111; stroke-width: 3; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .8s var(--qe) .4s; }
+              .qx-now-col { position: absolute; right: -12px; top: 0; bottom: 0; width: 40px; border-radius: 8px; background: linear-gradient(#f2f2f5, transparent); }
+              .qx-dot { position: absolute; right: -9px; top: calc(16 / 90 * 100% - 9px); width: 18px; height: 18px; border-radius: 50%; background: #111; box-shadow: 0 0 0 4px #fff, 0 0 0 5px #d1d5db; opacity: 0; transition: opacity .4s var(--qe) 1.4s; }
+              html body main #qd-demo .qx .qx-tgt { position: absolute; left: 0; top: calc(70 / 90 * 100% + 12px); font-size: 11px; font-weight: 500; letter-spacing: .04em; color: #6e6e73; }
+              .qx-trx { display: flex; align-items: center; margin-top: 16px; font-size: 12px; color: #6e6e73; }
+              html body main #qd-demo .qx .qx-trx span:nth-child(2) { margin-left: 40%; }
+              .qx-tpts { position: absolute; inset: 0; opacity: 0; transition: opacity .4s var(--qe) .8s; } .qx.go .qx-tpts { opacity: 1; }
+              .qx-tpts i { position: absolute; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: #111; box-shadow: 0 0 0 2px #fff; }
+              html body main #qd-demo .qx .qx-trx b { margin-left: auto; padding: 4px 12px; border-radius: 999px; background: #111; color: #fff; font-size: 12px; font-weight: 700; }
+              .qx-tiles { flex: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+              .qx-tile { display: flex; flex-direction: column; }
+              html body main #qd-demo .qx .qx-tile p { margin-top: auto; padding-top: 12px; }
+              .qx-big { display: flex; justify-content: space-between; align-items: center; height: 40px; margin-top: 16px; }
+              html body main #qd-demo .qx .qx-big b { font-size: 30px; font-weight: 600; font-variant-numeric: tabular-nums; } html body main #qd-demo .qx .qx-big b.m { font-size: 23px; }
+              html body main #qd-demo .qx .qx-chip { padding: 4px 12px; border-radius: 8px; background: #f4f5f7; font-size: 13px; font-weight: 500; color: #1c1c1e; white-space: nowrap; }
+              html body main #qd-demo .qx .qx-spc { display: flex; align-items: center; gap: 8px; padding: 4px 8px; border-radius: 8px; background: #ecfdf3; border: 1.5px solid #bbf7d0; color: #15803d; font-size: 12px; font-weight: 600; }
+              .qx-spc i { width: 8px; height: 8px; border-radius: 50%; background: #16a34a; }
+              html body main #qd-demo .qx .qx-tile p { margin-top: 12px; font-size: 14px; color: #3a3a3c; }
+              .qx-lower { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; min-height: 0; }
+              .qx-cap { flex: 1; display: flex; flex-direction: column; }
+              html body main #qd-demo .qx .qx-cpk, html body main #qd-demo .qx .qx-x495, html body main #qd-demo .qx .qx-pill { margin-left: auto; padding: 8px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; letter-spacing: .02em; }
+              html body main #qd-demo .qx .qx-cpk { background: #ecfdf3; border: 1.5px solid #bbf7d0; color: #15803d; }
+              html body main #qd-demo .qx .qx-x495 { background: #f2f4f7; border: 1.5px solid #d6dbe3; color: #3a3a3c; }
+              html body main #qd-demo .qx .qx-pill { border: 1.5px solid #e5e7eb; color: #1c1c1e; }
+              .qx-hist { position: relative; flex: 1; display: flex; align-items: flex-end; gap: 8px; margin: 16px 4px 0; padding: 0 12px 0; border-left: 1.5px dashed #c7c7cc; border-right: 1.5px dashed #c7c7cc; border-bottom: 1px solid #e5e7eb; min-height: 0; }
+              .qx-hist i { flex: 1; height: calc(var(--h) * 1%); transform: scaleY(0); transform-origin: bottom; background: #d5dce6; border-radius: 3px 3px 0 0; transition: transform .8s var(--qe); }
+              .qx-hist i.c { background: #1f2937; }
+              html body main #qd-demo .qx .qx-hist .l, html body main #qd-demo .qx .qx-hist .u { position: absolute; bottom: -20px; font-size: 11px; color: #6e6e73; } .qx-hist .l { left: -4px; } .qx-hist .u { right: -4px; }
+              html body main #qd-demo .qx .qx-hist .n { position: absolute; left: 50%; bottom: -14px; transform: translateX(-50%); padding: 4px 8px; background: #fff; border: 1px solid #d1d5db; border-radius: 4px; font-size: 12px; font-weight: 700; }
+              .qx-3 { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 32px; padding-top: 16px; border-top: 1px solid #ececf0; }
+              html body main #qd-demo .qx .qx-3 small { display: block; font-size: 13px; color: #3a3a3c; } html body main #qd-demo .qx .qx-3 b { display: block; margin-top: 8px; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+              .qx-ppm { flex: none; }
+              .qx-ppmv { display: flex; align-items: baseline; gap: 8px; margin-top: 16px; }
+              html body main #qd-demo .qx .qx-ppmv b { font-size: 36px; font-weight: 600; font-variant-numeric: tabular-nums; } html body main #qd-demo .qx .qx-ppmv small { font-size: 14px; color: #3a3a3c; }
+              .qx-3b { margin-top: 12px; padding: 12px 12px; border: 1px solid #ececf0; border-radius: 8px; background: #fafbfc; }
+              html body main #qd-demo .qx .qx-3b small { font-size: 12px; } html body main #qd-demo .qx .qx-3b b { font-size: 13px; margin-top: 8px; }
+              .qx-gauge { position: relative; height: 12px; margin-top: 24px; border-radius: 6px; background: #ececf0; }
+              .qx-gauge .f { position: absolute; left: 0; top: 0; bottom: 0; width: 82.4%; transform: scaleX(0); transform-origin: left; border-radius: 6px; background: linear-gradient(90deg, #a0aab8, #46505e); transition: transform .8s var(--qe) .2s; }
+              .qx-gauge i { position: absolute; top: -6px; width: 3px; height: 24px; border-radius: 2px; } .qx-gauge .t { left: 16.7%; background: #111; } .qx-gauge .a { left: 82.4%; background: #c2410c; }
+              .qx-gl { position: relative; display: flex; justify-content: space-between; margin-top: 12px; font-size: 11px; color: #6e6e73; }
+              html body main #qd-demo .qx .qx-gl .t { position: absolute; left: 20%; font-weight: 600; letter-spacing: .06em; } html body main #qd-demo .qx .qx-gl .a { position: absolute; left: 70%; font-weight: 700; letter-spacing: .06em; color: #000; }
+              .qx-evd { flex: none; }
+              .qx-photo { position: relative; height: 208px; margin-top: 16px; overflow: hidden; border-radius: 10px; background: #111; }
+              html body main #qd-demo .qx .qx-photo img { object-fit: cover; }
+              .qx-ring { position: absolute; left: 63.5%; top: 24.5%; width: 28%; height: 45%; border-radius: 4px; box-shadow: 0 0 0 2px #f97316; opacity: 0; transition: opacity .4s var(--qe); }
+              .qx-st { flex: 1; display: flex; flex-direction: column; }
+              .qx-rows { flex: 1; display: flex; flex-direction: column; justify-content: space-around; padding: 8px 0; }
+              .qx-rows > div { display: grid; grid-template-columns: 90px 1fr 70px; align-items: center; gap: 12px; font-size: 13px; font-weight: 500; transition: opacity .4s var(--qe); }
+              .qx-rows p { height: 14px; border-radius: 3px; background: #f1f3f5; overflow: hidden; }
+              .qx-rows p i { display: block; height: 100%; width: 100%; transform: scaleX(var(--w, 0)); transform-origin: left; transition: transform .8s var(--qe), background-color .4s var(--qe);
+                --t: calc(var(--a) + var(--b) + var(--c) + var(--d));
+                background: linear-gradient(90deg, #111 0 calc(var(--a) / var(--t) * 100%), #6b7a90 0 calc((var(--a) + var(--b)) / var(--t) * 100%), #9aa7b8 0 calc((var(--a) + var(--b) + var(--c)) / var(--t) * 100%), #c9d1dc 0); }
+              html body main #qd-demo .qx .qx-rows b { text-align: right; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; } html body main #qd-demo .qx .qx-rows b small { font-size: 11px; font-weight: 500; color: #6e6e73; }
+              .qx-leg { display: flex; gap: 12px; font-size: 11.5px; color: #3a3a3c; }
+              .qx-leg i { display: inline-block; width: 9px; height: 9px; margin-right: 4px; border-radius: 50%; background: #111; vertical-align: -1px; }
+              .qx-leg span:nth-child(2) i { background: #6b7a90; } .qx-leg span:nth-child(3) i { background: #9aa7b8; } .qx-leg span:nth-child(4) i { background: #c9d1dc; }
+              .qx-nav { flex: none; display: grid; grid-template-columns: repeat(6, 1fr); height: 78px; background: #eaecee; border-top: 1px solid #dfe2e6; }
+              html body main #qd-demo .qx .qx-nav span { display: flex; align-items: center; justify-content: center; gap: 12px; border-right: 1px solid #dfe2e6; font-size: 16px; font-weight: 700; letter-spacing: .08em; }
+              .qx-nav svg { width: 17px; height: 17px; }
+              html body main #qd-demo .qx .qx-nav span { position: relative; font-weight: 600; color: #3a3a3c; }
+              html body main #qd-demo .qx .qx-nav span:last-child { border-right: 1px solid #dfe2e6; }
+              .qx-nav svg { color: #6e6e73; stroke-width: 2; }
+              html body main #qd-demo .qx .qx-nav .is-on { background: #fbefe6; color: #9a3412; }
+              html body main #qd-demo .qx .qx-nav .is-on svg { color: #9a3412; }
+              html body main #qd-demo .qx .qx-nav .is-on::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 3px; background: #ea580c; }
+              .qx-ptr { position: absolute; left: 0; top: 0; z-index: 5; width: 40px; height: 40px; border-radius: 50%; background: rgba(29,29,31,.85); border: 4px solid #fff; box-shadow: 0 4px 12px rgba(0,0,0,.25); opacity: 0; transition: transform .8s var(--qe), opacity .2s var(--qe); pointer-events: none; }
+              .qx-ptr::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 4px solid rgba(29,29,31,.5); opacity: 0; }
+              .qx-ptr.is-click::after { animation: ddRing .4s ease-out; }
+              /* chart axes */
+              html body main #qd-demo .qx .qx-at { position: absolute; font-size: 11px; font-weight: 500; color: #6e6e73; white-space: nowrap; }
+              .qx-yl, .qx-yr { position: relative; }
+              html body main #qd-demo .qx .qx-at.l { left: -4px; top: -8px; } html body main #qd-demo .qx .qx-pts i:last-child b { left: auto; right: 14px; bottom: -7px; transform: none; } html body main #qd-demo .qx .qx-at.r { right: 0; top: -8px; }
+              html body main #qd-demo .qx .qx-bars .qx-gridl { position: absolute; left: 8px; right: 8px; top: 25px; height: calc(100% - 77px); pointer-events: none;
+                background: linear-gradient(#ececf0, #ececf0) 0 0 / 100% 1px no-repeat, linear-gradient(#ececf0, #ececf0) 0 33.33% / 100% 1px no-repeat, linear-gradient(#ececf0, #ececf0) 0 66.67% / 100% 1px no-repeat, linear-gradient(#d1d5db, #d1d5db) 0 100% / 100% 1px no-repeat; }
+              .qx-bars > div:not(.qx-pts) { position: relative; z-index: 1; }
+              html body main #qd-demo .qx .qx-at.y { left: -2px; top: -20px; } html body main #qd-demo .qx .qx-at.x { left: 50%; bottom: -44px; transform: translateX(-50%); }
+              html body main #qd-demo .qx .qx-cap .qx-3 { margin-top: 48px; padding-top: 12px; }
+              html body main #qd-demo .qx .qx-cap .qx-3 > div { display: flex; align-items: baseline; gap: 8px; }
+              html body main #qd-demo .qx .qx-cap .qx-3 small { display: inline; font-size: 13px; } html body main #qd-demo .qx .qx-cap .qx-3 b { display: inline; margin-top: 0; font-size: 15px; }
+              html body main #qd-demo .qx .qx-cap .qx-hist { margin-top: 28px; gap: 6px; }
+              html body main #qd-demo .qx .qx-cap .qx-at, html body main #qd-demo .qx .qx-hist .l, html body main #qd-demo .qx .qx-hist .u { font-size: 13px; }
+              html body main #qd-demo .qx .qx-hist .n { font-size: 13px; }
+              html body main #qd-demo .qx .qx-tr { margin-left: 40px; }
+              html body main #qd-demo .qx .qx-ty { position: absolute; left: -40px; width: 28px; transform: translateY(-50%); text-align: right; font-size: 11px; color: #6e6e73; font-variant-numeric: tabular-nums; }
+              html body main #qd-demo .qx .qx-at.t { left: -40px; top: -20px; }
+              html body main #qd-demo .qx .qx-trx { padding-left: 40px; }
+              html body main #qd-demo .qx .qx-trx span:nth-child(2) { margin-left: 30%; }
+              /* step markers, synced with the captions */
+              html body main #qd-demo .qx .qx-mk { position: absolute; left: 0; top: 0; z-index: 4; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #111; color: #fff; font-size: 20px; font-weight: 600; box-shadow: 0 0 0 4px #fff, 0 4px 12px rgba(17,24,39,.2); opacity: 0; transform: translate(var(--mx), var(--my)) scale(.8); transition: opacity .4s var(--qe), transform .4s var(--qe); pointer-events: none; }
+              html body main #qd-demo .qx .qx-mk.is-on { opacity: 1; transform: translate(var(--mx), var(--my)); }
+              /* header + sidebar polish */
+              .qx-part { display: flex; align-items: center; gap: 16px; padding: 0 8px 0 24px; background: #fafbfc; border-left: 1px solid #dfe2e6; }
+              html body main #qd-demo .qx .qx-part .qx-ap { width: auto; padding: 0; background: none; border: 0; min-width: 260px; }
+              html body main #qd-demo .qx .qx-ap b { font-size: 20px; font-weight: 600; } html body main #qd-demo .qx .qx-ap small { margin-top: 4px; font-size: 12px; color: #3a3a3c; }
+              html body main #qd-demo .qx .qx-apk { font-size: 12px; font-weight: 600; letter-spacing: .12em; color: #6e6e73; }
+              html body main #qd-demo .qx .qx-draft { padding: 4px 12px; border-radius: 8px; font-size: 13px; }
+              html body main #qd-demo .qx .qx-x { width: 40px; height: 40px; border-radius: 8px; color: #3a3a3c; }
+              html body main #qd-demo .qx .qx-on { font-size: 13px; }
+              html body main #qd-demo .qx .qx-side ul { gap: 8px; padding: 16px 24px 16px 16px !important; }
+              html body main #qd-demo .qx .qx-side li { position: relative; padding: 12px; border: 1px solid transparent; }
+              .qx-side li i { background: #f4f5f7; border-color: #e5e7eb; color: #6e6e73; }
+              html body main #qd-demo .qx .qx-side li.is-on { background: #fff; border-color: rgba(0,0,0,.06); box-shadow: 0 1px 2px rgba(17,24,39,.06), 0 4px 12px rgba(17,24,39,.06); }
+              html body main #qd-demo .qx .qx-side li.is-on::after { content: ""; position: absolute; right: -14px; top: 12px; bottom: 12px; width: 4px; border-radius: 2px; background: #f97316; }
+              .qx-side li.is-on i { background: #fff4ed; border-color: #fdba8c; color: #ea580c; }
+              html body main #qd-demo .qx .qx-sbtn { height: 48px; margin: 0 16px 8px; border-radius: 8px; font-size: 14px; }
+              html body main #qd-demo .qx .qx-sbtn:last-child { margin-bottom: 16px; }
+              .qx-user { padding: 24px 16px 16px; }
+              /* states */
+              .qx.go .qx-bars span { transform: none; }
+              .qx.go .qx-cum path, .qx.go .qx-pts { opacity: 1; }
+              .qx.go .qx-tr polyline { stroke-dashoffset: 0; } .qx.go .qx-dot { opacity: 1; }
+              .qx.go .qx-hist i { transform: none; }
+              .qx.go .qx-gauge .f { transform: none; }
+              .qx.go .qx-rows > div:nth-child(1) p i { --w: 1; } .qx.go .qx-rows > div:nth-child(2) p i { --w: .5; } .qx.go .qx-rows > div:nth-child(3) p i { --w: .333; } .qx.go .qx-rows > div:nth-child(n+4) p i { --w: .167; }
+              .qx.tr .qx-bars > div:not(.b1), .qx.tr .qx-cum path, .qx.tr .qx-pts { opacity: .25; }
+              .qx.tr .qx-rows p i { background: #111; }
+              .qx.tr .qx-rows > div:nth-child(1) p i { --w: .73; } .qx.tr .qx-rows > div:nth-child(2) p i { --w: .18; } .qx.tr .qx-rows > div:nth-child(3) p i { --w: .09; } .qx.tr .qx-rows > div:nth-child(n+4) p i { --w: 0; }
+              .qx.tr .qx-rows > div:nth-child(n+2) { opacity: .5; }
+              .qx.tr .qx-ring { opacity: 1; }
+              .qx-prio-gen { opacity: 1; transform: none; }
+              .qx.ac .qx-prio-crit { opacity: 1; transform: none; } .qx.ac .qx-prio-gen { opacity: 0; transform: translateY(8px); }
+              html body main #qd-demo .qx .qx-prio-t small.g { color: #3a3a3c; }
+              html body main #qd-demo .qx .qx-open--2 { background: #fff; color: #000; border: 1.5px solid #d1d5db; }
+              .qx-drawer { position: absolute; top: 70px; right: 0; bottom: 78px; z-index: 4; width: 600px; display: flex; flex-direction: column; gap: 16px; padding: 32px; background: #fff; border-left: 1px solid #dfe2e6; box-shadow: -24px 0 48px rgba(17,24,39,.12); transform: translateX(104%); transition: transform .4s var(--qe); }
+              .qx.dr .qx-drawer { transform: none; }
+              .qx-dh { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 24px; border-bottom: 1px solid #ececf0; }
+              html body main #qd-demo .qx .qx-dh small { display: block; font-size: 13px; font-weight: 700; letter-spacing: .08em; color: #ea580c; }
+              html body main #qd-demo .qx .qx-dh b { display: block; margin-top: 8px; font-size: 28px; font-weight: 600; }
+              .qx-dx { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid #e5e7eb; border-radius: 8px; } .qx-dx svg { width: 20px; height: 20px; }
+              .qx-dm { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0; }
+              html body main #qd-demo .qx .qx-dm dt { font-size: 13px; color: #3a3a3c; } html body main #qd-demo .qx .qx-dm dd { margin: 4px 0 0; font-size: 16px; font-weight: 600; }
+              html body main #qd-demo .qx .qx-dl { margin-top: 8px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #3a3a3c; }
+              .qx-dev { display: grid; grid-template-columns: 240px 1fr; gap: 16px; align-items: center; padding: 12px; border: 1px solid #ececf0; border-radius: 12px; }
+              html body main #qd-demo .qx .qx-dev img { height: 110px; border-radius: 8px; object-fit: cover; }
+              html body main #qd-demo .qx .qx-dev b { display: block; font-size: 18px; font-weight: 600; margin-bottom: 8px; } html body main #qd-demo .qx .qx-dev span { display: block; font-size: 14px; color: #3a3a3c; margin-top: 4px; }
+              .qx-ds { list-style: none; display: grid; gap: 12px; }
+              html body main #qd-demo .qx ol.qx-ds { margin: 0; padding: 0; }
+              html body main #qd-demo .qx .qx-ds li { padding: 0; margin: 0; }
+              html body main #qd-demo .qx .qx-ds li { display: flex; align-items: center; gap: 12px; font-size: 16px; color: #1c1c1e; }
+              .qx-ds i { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid #d1d5db; }
+              .qx-ds li.done i { background: #111; border-color: #111; color: #fff; } .qx-ds i svg { width: 14px; height: 14px; stroke-width: 3; }
+              html body main #qd-demo .qx .qx-ds li.done { color: #3a3a3c; }
+              @media (max-width: 760px) { .dd-stage:has(.qx-fit) { padding: 12px 8px; } }
+              @media (prefers-reduced-motion: reduce) { #qd-demo *, #qd-demo *::after { transition: none !important; animation: none !important; } }
+            </style>
+            <script>
+              (() => {
+                const root = document.getElementById('qd-demo'), app = document.getElementById('qd'), fit = document.getElementById('qx-fit');
+                if (!root || !app) return;
+                new ResizeObserver(() => app.style.setProperty('--k', fit.clientWidth / 1900)).observe(fit);
+                const CUM = [32, 56, 71, 82, 91, 97, 100];
+                const drawCum = () => {
+                  const svg = app.querySelector('.qx-cum'), pts = app.querySelectorAll('.qx-pts i'), bars = app.querySelectorAll('.qx-bars > div > span');
+                  const W = svg.clientWidth, H = svg.clientHeight; if (!W || !H) return;
+                  const sx = svg.getBoundingClientRect(), z = sx.width / W;
+                  const P = [...bars].map((b, i) => { const r = b.getBoundingClientRect(); return [(r.left + r.width / 2 - sx.left) / z, H * (1 - CUM[i] / 100)]; });
+                  let d = `M${P[0][0]},${P[0][1]}`;
+                  for (let i = 0; i < P.length - 1; i++) {
+                    const p0 = P[i - 1] || P[i], p1 = P[i], p2 = P[i + 1], p3 = P[i + 2] || p2;
+                    d += ` C${p1[0] + (p2[0] - p0[0]) / 6},${p1[1] + (p2[1] - p0[1]) / 6} ${p2[0] - (p3[0] - p1[0]) / 6},${p2[1] - (p3[1] - p1[1]) / 6} ${p2[0]},${p2[1]}`;
+                  }
+                  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); app.querySelector('#qd-cum').setAttribute('d', d);
+                  pts.forEach((p, i) => { p.style.left = P[i][0] + 'px'; p.style.top = P[i][1] + 'px'; });
+                };
+                drawCum(); document.fonts && document.fonts.ready.then(drawCum);
+                const $ = s => app.querySelector(s), ptr = $('.qx-ptr');
+                const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+                let timers = [], visible = false, playing = false, rafs = [];
+                const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+                const MK = { 1: ['#qd-fpy', 'tr'], 2: ['#qd-burr span', 'tr'], 3: ['.qx-prio', 'tl'] };
+                const place = () => app.querySelectorAll('.qx-mk').forEach(m => {
+                  const [sel, corner] = MK[m.dataset.m], a = app.getBoundingClientRect(), z = a.width / 1900;
+                  let el = $(sel); if (m.dataset.m === '1') el = el.closest('.qx-card');
+                  const r = el.getBoundingClientRect();
+                  const side = m.dataset.m === '2';
+                  const x = ((corner === 'tr' ? r.right : r.left) - a.left) / z - (side ? -12 : 22), y = (r.top - a.top) / z - (side ? -16 : 22);
+                  m.style.setProperty('--mx', x + 'px'); m.style.setProperty('--my', y + 'px');
+                });
+                const step = n => {
+                  root.querySelectorAll('.dd-steps li').forEach((li, i) => li.classList.toggle('is-on', reduce || i === n - 1));
+                  place(); app.querySelectorAll('.qx-mk').forEach(m => m.classList.toggle('is-on', n > 0 && (reduce || +m.dataset.m === n)));
+                };
+                const count = (el, to, fmt) => {
+                  if (reduce) { el.textContent = fmt(to); return; }
+                  const t0 = performance.now(), d = 1000;
+                  const f = t => { const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(to * e); if (k < 1) rafs.push(requestAnimationFrame(f)); };
+                  rafs.push(requestAnimationFrame(f));
+                };
+                const k = () => app.getBoundingClientRect().width / 1900;
+                const moveTo = el => {
+                  const a = app.getBoundingClientRect(), r = el.getBoundingClientRect(), z = k();
+                  ptr.style.transform = `translate(${(r.left - a.left + r.width * .5) / z - 20}px, ${(r.top - a.top + r.height * .55) / z - 20}px)`;
+                };
+                const click = () => { ptr.classList.remove('is-click'); void ptr.offsetWidth; ptr.classList.add('is-click'); };
+                const stations = burr => {
+                  app.querySelectorAll('.qx-rows b').forEach(b => { const [n, p] = (burr ? b.dataset.burr : b.dataset.all).split('|'); b.innerHTML = `${n} <small>${p}</small>`; });
+                  $('#qd-st-k').textContent = burr ? 'THREAD BURR · 11' : '26 TOTAL';
+                };
+                const reset = () => {
+                  timers.forEach(clearTimeout); timers = []; rafs.forEach(cancelAnimationFrame); rafs = [];
+                  app.classList.remove('go', 'tr', 'ac', 'dr'); step(0); stations(false);
+                  $('#qd-fpy').textContent = '0.00%'; $('#qd-def').textContent = '0'; $('#qd-ppm').textContent = '0';
+                  ptr.style.transition = 'none'; ptr.style.opacity = 0; ptr.style.transform = 'translate(1100px, 1100px)';
+                  void ptr.offsetWidth; ptr.style.transition = '';
+                };
+                const spot = () => { app.classList.add('go'); step(1);
+                  count($('#qd-fpy'), 99.01, v => v.toFixed(2) + '%'); count($('#qd-def'), 26, v => Math.round(v)); count($('#qd-ppm'), 9893, v => Math.round(v).toLocaleString('en-US')); };
+                const trace = () => { app.classList.add('tr'); step(2); stations(true); };
+                const act = () => { app.classList.add('ac'); step(3); };
+                const drawer = () => app.classList.add('dr');
+                const play = () => {
+                  reset(); playing = true;
+                  if (reduce) { spot(); trace(); act(); drawer(); return; }
+                  at(400, spot);
+                  at(2600, () => { ptr.style.opacity = 1; moveTo($('#qd-burr span')); });
+                  at(3500, () => { click(); trace(); });
+                  at(5400, act);
+                  at(6200, () => moveTo($('#qd-open')));
+                  at(7100, () => { click(); $('#qd-open').classList.add('is-press'); });
+                  at(7250, () => { $('#qd-open').classList.remove('is-press'); drawer(); });
+                  at(7800, () => { ptr.style.opacity = 0; });
+                  at(13000, () => { if (visible) play(); else playing = false; });
+                };
+                document.getElementById('qd-replay').addEventListener('click', play);
+                new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !playing) play(); }, { threshold: .4 }).observe(fit);
+              })();
+            </script>
           </div>
         </div>
-        </div>
-        <div class="rbac-lightbox" id="rbac-lightbox" role="dialog" aria-modal="true"
-          aria-labelledby="rbac-lightbox-title">
-          <div class="rbac-lightbox-dialog">
-            <div class="rbac-lightbox-bar">
-              <span id="rbac-lightbox-title">Screen Preview</span>
-              <div style="display: inline-flex; align-items: center; gap: 6px;">
-                <span id="rbac-lightbox-count" style="font-size: 11px; color: #595E68; margin-right: 6px;">01 /
-                  05</span>
-                <button type="button" class="rbac-lightbox-close" id="rbac-lightbox-prev" aria-label="Previous screen">&lt;
-                  Prev</button>
-                <button type="button" class="rbac-lightbox-close" id="rbac-lightbox-next" aria-label="Next screen">Next
-                 </button>
-                <button type="button" class="rbac-lightbox-close" id="rbac-lightbox-close"
-                  aria-label="Close screen preview">Close ×</button>
-              </div>
-            </div>
-            <img class="rbac-lightbox-img" id="rbac-lightbox-img" src="" alt="">
-          </div>
         </div>
       </div>
     </section>
@@ -1230,6 +1896,8 @@
               cross-app automation.</p>
           </div>
         </div>
+
+
 
         [!-- Floor UX · Design exploration --]
         <div class="floor-ux-panel" style="margin-top: 48px; border-top: 1px solid #e6e9ef; padding-top: 36px;">
@@ -2205,55 +2873,6 @@
       window.addEventListener('scroll', updateOnScroll, { passive: true });
       window.addEventListener('resize', updateOnScroll, { passive: true });
       updateOnScroll();
-    })();
-
-    // Role-Based Screenshot Lightbox Gallery (Prev / Next / Arrow Keys)
-    (function () {
-      var lb = document.getElementById('rbac-lightbox');
-      var lbImg = document.getElementById('rbac-lightbox-img');
-      var lbTitle = document.getElementById('rbac-lightbox-title');
-      var lbCount = document.getElementById('rbac-lightbox-count');
-      var lbPrev = document.getElementById('rbac-lightbox-prev');
-      var lbNext = document.getElementById('rbac-lightbox-next');
-      var lbClose = document.getElementById('rbac-lightbox-close');
-      var btns = Array.prototype.slice.call(document.querySelectorAll('.rbac-shot-btn'));
-      if (!lb || !lbImg || !btns.length) return;
-
-      var activeIdx = 0;
-
-      function openAt(idx) {
-        activeIdx = (idx + btns.length) % btns.length;
-        var btn = btns[activeIdx];
-        lbImg.src = btn.getAttribute('data-rbac-img') || '';
-        lbImg.alt = btn.getAttribute('data-rbac-title') || '';
-        if (lbTitle) lbTitle.textContent = btn.getAttribute('data-rbac-title') || 'Screen Preview';
-        if (lbCount) lbCount.textContent = '0' + (activeIdx + 1) + ' / 0' + btns.length;
-        lb.classList.add('is-open');
-      }
-
-      function closeLb() {
-        lb.classList.remove('is-open');
-        lbImg.src = '';
-      }
-
-      btns.forEach(function (btn, idx) {
-        btn.addEventListener('click', function () {
-          openAt(idx);
-        });
-      });
-
-      if (lbPrev) lbPrev.addEventListener('click', function () { openAt(activeIdx - 1); });
-      if (lbNext) lbNext.addEventListener('click', function () { openAt(activeIdx + 1); });
-      if (lbClose) lbClose.addEventListener('click', closeLb);
-      lb.addEventListener('click', function (e) {
-        if (e.target === lb) closeLb();
-      });
-      window.addEventListener('keydown', function (e) {
-        if (!lb.classList.contains('is-open')) return;
-        if (e.key === 'Escape') closeLb();
-        if (e.key === 'ArrowLeft') openAt(activeIdx - 1);
-        if (e.key === 'ArrowRight') openAt(activeIdx + 1);
-      });
     })();
 
     // Metrology Before / After Interactive Comparison Drawer
