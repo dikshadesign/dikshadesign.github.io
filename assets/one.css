@@ -1545,7 +1545,7 @@ html body .hero-sliding-drawer .meta-simple .spec-meta-cell:nth-child(odd){paddi
 .rc-flow-t{font-size:32px;font-weight:500;letter-spacing:-.03em;color: #1d1d1f;margin:2px 0 10px}
 .rc-flow-col.is-after .rc-flow-t{color:#C93400}
 .rc-bar{height:6px;background:#eef0f2;border-radius:3px;overflow:hidden;margin-bottom:16px}
-.rc-bar i{display:block;height:100%;background:#8498B6}
+.rc-bar i{display:block;height:100%;background:#3a3a3c}
 .rc-flow-col.is-after .rc-bar i{background:#FF5A1F}
 .mt{margin-top:28px}
 .mt-stage{position:relative;border-radius:12px;overflow:hidden;border:1px solid rgba(0,0,0,.08)}
