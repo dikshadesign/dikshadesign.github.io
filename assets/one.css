@@ -2000,3 +2000,16 @@ html body #impact .info-btn { margin-left: -8px; }
 .mc-item { position: relative; padding-left: 20px; }
 .mc-item::before { content: ""; position: absolute; left: 0; top: .6em; width: 8px; height: 8px; border-radius: 50%; background: #ff9500; }
 #principles .pr-t{white-space:nowrap}
+
+/* Mobile reading pass: phones only, desktop untouched */
+@media (max-width: 640px) {
+  /* Hero: crop to the Metrology monitor so the UI reads instead of a thin strip */
+  html body main #nordic-img-01 { aspect-ratio: 4 / 3; height: auto !important; object-fit: cover; object-position: 0% 50%; }
+  /* Principles: icon beside its line instead of a tall stack */
+  html body main .pr-grid { gap: 0; padding-top: 8px; }
+  html body main .pr-card { flex-direction: row; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid rgba(0,0,0,.06); }
+  html body main .pr-card:last-child { border-bottom: 0; }
+  html body main .pr-ico { width: 48px; height: 48px; margin: 0; flex: none; }
+  /* Reflection: body-sized lead so it reads as prose, not a slogan */
+  html body.soft-ui main #outcome .nx-reflect p.nx-lead { font-size: 19px !important; line-height: 1.5 !important; letter-spacing: -0.01em; }
+}

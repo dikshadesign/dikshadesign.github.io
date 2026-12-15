@@ -763,7 +763,7 @@
               /* Built at the reference size (1900 x 1205) and scaled to fit */
               .qx { --qe: cubic-bezier(.2,.7,.2,1); }
               .qx-fit { position: relative; aspect-ratio: 1900 / 1205; overflow: hidden; border-radius: 12px; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 16px 40px rgba(30,40,60,.14); }
-              .qx { transition: transform .8s var(--qe, ease); } @media (max-width: 640px) { html body main #qx-fit { aspect-ratio: 4 / 3; } } .qx { position: absolute; left: 0; top: 0; width: 1900px; height: 1205px; transform-origin: 0 0; transform: scale(var(--k, .466)); display: flex; flex-direction: column; background: #f4f5f7; color: #000; line-height: 1.3; }
+              .qx { transition: transform .8s var(--qe, ease); } .qx { position: absolute; left: 0; top: 0; width: 1900px; height: 1205px; transform-origin: 0 0; transform: scale(var(--k, .466)); display: flex; flex-direction: column; background: #f4f5f7; color: #000; line-height: 1.3; }
               html body main #ps-demo .qx, html body main #ps-demo .qx * { font-family: Inter, system-ui, sans-serif !important; letter-spacing: normal; }
               html body main #ps-demo .qx :is(h4, p, ul, li, small, b, em, span) { margin: 0; padding: 0; max-width: none; font-style: normal; }
               html body main #ps-demo .qx li::before, html body main #ps-demo .qx li::marker { content: none; }
@@ -1007,7 +1007,6 @@
               html body main #ps-demo .qx .ps-btn { letter-spacing: .04em; display: grid; place-items: center; height: 52px; padding: 0 28px; border-radius: 8px; background: #111; color: #fff; font-size: 16px; font-weight: 600; }
               html body main #ps-demo .qx .qx-main { display: block; }
               html body main #ps-demo .qx .qx-mk { opacity: 1; transform: translate(var(--mx), var(--my)); }
-              @media (max-width: 640px) { html body main #ps-fit { aspect-ratio: 4 / 3; } }
             </style>
               <div class="dd-stage">
                 <div class="qx-fit" id="ps-fit">
@@ -1057,7 +1056,7 @@
                 });
                 const fitk = () => {
                   const W = fit.clientWidth;
-                  if (W < 600) { const s = W / 1000; app.style.transform = `scale(${s})`; } else { app.style.transform = ''; app.style.setProperty('--k', W / 1900); }
+                  app.style.transform = ''; app.style.setProperty('--k', W / 1900);
                   place();
                 };
                 new ResizeObserver(fitk).observe(fit); document.fonts && document.fonts.ready.then(place);
@@ -1396,7 +1395,7 @@
               /* Built at the reference size (1900 x 1205) and scaled to fit */
               .qx { --qe: cubic-bezier(.2,.7,.2,1); }
               .qx-fit { position: relative; aspect-ratio: 1900 / 1205; overflow: hidden; border-radius: 12px; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 16px 40px rgba(30,40,60,.14); }
-              .qx { transition: transform .8s var(--qe, ease); } @media (max-width: 640px) { html body main #qx-fit { aspect-ratio: 4 / 3; } } .qx { position: absolute; left: 0; top: 0; width: 1900px; height: 1205px; transform-origin: 0 0; transform: scale(var(--k, .466)); display: flex; flex-direction: column; background: #f4f5f7; color: #000; line-height: 1.3; }
+              .qx { transition: transform .8s var(--qe, ease); } .qx { position: absolute; left: 0; top: 0; width: 1900px; height: 1205px; transform-origin: 0 0; transform: scale(var(--k, .466)); display: flex; flex-direction: column; background: #f4f5f7; color: #000; line-height: 1.3; }
               html body main #qa-demo .qx, html body main #qa-demo .qx * { font-family: Inter, system-ui, sans-serif !important; letter-spacing: normal; }
               html body main #qa-demo .qx :is(h4, p, ul, li, small, b, em, span) { margin: 0; padding: 0; max-width: none; font-style: normal; }
               html body main #qa-demo .qx li::before, html body main #qa-demo .qx li::marker { content: none; }
@@ -1688,7 +1687,6 @@
               @keyframes qaClk { 0% { transform: scale(.3); opacity: 1; } 100% { transform: scale(1.4); opacity: 0; } }
               html body main #qa-demo .qx .qx-mk { display: none; }
               html body main #qa-demo .dd-steps li { transition: opacity .4s; } html body main #qa-demo .dd-steps li:not(.is-on) { opacity: .35; }
-              @media (max-width: 640px) { html body main #qa-fit { aspect-ratio: 4 / 3; } }
               @media (prefers-reduced-motion: reduce) { html body main #qa-demo .qx, html body main #qa-demo .qx * { transition: none !important; animation: none !important; } }
             
               #qa-demo .qa-ov [data-o] { opacity: 0; transition: opacity .3s; } #qa-demo .qa-ov [data-o].on { opacity: 1; }
@@ -1756,7 +1754,7 @@
                 if (!root || !fit || !app) return;
                 const $ = q => app.querySelector(q), caps = root.querySelectorAll('.dd-steps li'), lis = app.querySelectorAll('#qa-steps li'), cur = $('#qa-cur');
                 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-                const base = () => fit.clientWidth / (fit.clientWidth < 600 ? 1000 : 1900);
+                const base = () => fit.clientWidth / 1900;
                 const nat = el => { const a = app.getBoundingClientRect(), z = a.width / 1900, r = el.getBoundingClientRect(); return { x: (r.left - a.left) / z, y: (r.top - a.top) / z, w: r.width / z, h: r.height / z }; };
                 const U = (...els) => { const rs = els.map(q => nat($(q))), x = Math.min(...rs.map(r => r.x)), y = Math.min(...rs.map(r => r.y)); return { x, y, w: Math.max(...rs.map(r => r.x + r.w)) - x, h: Math.max(...rs.map(r => r.y + r.h)) - y }; };
                 let shot = null;
@@ -1978,10 +1976,9 @@
           @media (max-width: 760px) {
             .dd-head { flex-direction: column; align-items: flex-start; }
             .dd-stage { padding: 16px 8px; border-radius: 16px; }
-            .nv-ap-k, .nv-online, .nv-nav, .nv-user { display: none; }
-            .nv-main { grid-template-columns: 1fr; }
-            .nv-left { order: 2; } .nv-find { max-width: 200px; }
-            .nv-grid { height: 300px; } .dd-ctrl { flex-wrap: wrap; }
+            .dd-ctrl { flex-wrap: wrap; }
+            .dd-stage { overflow: hidden; }
+            html body main #dd { width: 886px; max-width: none; transform-origin: 0 0; }
           }
           @media (prefers-reduced-motion: reduce) {
             .dd *, .dd *::after { transition: none !important; animation: none !important; }
@@ -1992,6 +1989,13 @@
             const root = document.getElementById('defect-demo'), app = document.getElementById('dd');
             if (!root || !app) return;
             const $ = s => app.querySelector(s), ptr = $('.dd-ptr'), ok = $('#dd-ok');
+            /* Phones: same desktop layout, scaled to fit */
+            const fitDD = () => {
+              const st = app.parentElement, cs = getComputedStyle(st), w = st.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+              if (matchMedia('(max-width: 760px)').matches) { const k = Math.min(1, w / 886); app.style.transform = `scale(${k})`; app.style.marginBottom = `${-(1 - k) * app.offsetHeight}px`; }
+              else { app.style.transform = ''; app.style.marginBottom = ''; }
+            };
+            fitDD(); new ResizeObserver(fitDD).observe(app.parentElement);
             const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
             let timers = [], visible = false, playing = false, parts = 2598, sec = 8;
             const at = (ms, fn) => timers.push(setTimeout(fn, ms));
@@ -2209,7 +2213,7 @@
               /* Built at the reference size (1900 x 1205) and scaled to fit */
               .qx { --qe: cubic-bezier(.2,.7,.2,1); }
               .qx-fit { position: relative; aspect-ratio: 1900 / 1205; overflow: hidden; border-radius: 12px; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 16px 40px rgba(30,40,60,.14); }
-              .qx { transition: transform .8s var(--qe, ease); } @media (max-width: 640px) { html body main #qx-fit { aspect-ratio: 4 / 3; } } .qx { position: absolute; left: 0; top: 0; width: 1900px; height: 1205px; transform-origin: 0 0; transform: scale(var(--k, .466)); display: flex; flex-direction: column; background: #f4f5f7; color: #000; line-height: 1.3; }
+              .qx { transition: transform .8s var(--qe, ease); } .qx { position: absolute; left: 0; top: 0; width: 1900px; height: 1205px; transform-origin: 0 0; transform: scale(var(--k, .466)); display: flex; flex-direction: column; background: #f4f5f7; color: #000; line-height: 1.3; }
               html body main #qd-demo .qx, html body main #qd-demo .qx * { font-family: Inter, system-ui, sans-serif !important; letter-spacing: normal; }
               html body main #qd-demo .qx :is(h4, p, ul, li, small, b, em, span) { margin: 0; padding: 0; max-width: none; font-style: normal; }
               html body main #qd-demo .qx li::before, html body main #qd-demo .qx li::marker { content: none; }
@@ -2442,7 +2446,7 @@
                 const FOCUS = { 1: '.qx-card:has(#qd-fpy)', 2: '.qx-par', 3: '.qx-drawer' };
                 const focus = n => {
                   focusN = n; const W = fit.clientWidth, k = W / 1900;
-                  if (W >= 600 || !n || !app.querySelector(FOCUS[n])) { app.style.transform = ''; return; }
+                  if (true) { app.style.transform = ''; return; }
                   const [x, y, w, h] = nat(app.querySelector(FOCUS[n]));
                   const rw = Math.max(w + 48, 760), s = W / rw, rh = Math.min(fit.clientHeight / s, 1205);
                   const cx = Math.min(Math.max(x + w / 2 - rw / 2, 0), 1900 - rw), cy = Math.min(Math.max(n === 3 ? y : y + h / 2 - rh / 2, 0), 1205 - rh);
