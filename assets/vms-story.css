@@ -1056,3 +1056,8 @@ html body main .fl-time { font-size: 11px; }
 /* Avatar initials: white on a darker grey */
 html body main .xv .xv-av, html body main #d1-live-widget .vms-lw-avatar { background: linear-gradient(#7c7c80, #636366) !important; }
 html body main .vms-discovery span { color: #9a4d00; }
+
+/* Mobile reading pass: phones only, desktop untouched */
+@media (max-width: 640px) {
+  html body main #project-brief h2 { line-height: 1.2 !important; }
+}
