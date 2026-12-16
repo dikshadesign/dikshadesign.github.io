@@ -2,6 +2,19 @@
 <html lang="en">
 
 <head>
+  <script>
+  /* Embedded as a preview: never move the host page. Focus calls from the auto-playing demo
+     scrolled the parent page; they now run only after someone interacts inside the frame, and never scroll. */
+  (function () {
+    if (!/[?&]embed=1/.test(location.search)) return;
+    var touched = false, mark = function () { touched = true; };
+    addEventListener('pointerdown', mark, true); addEventListener('keydown', mark, true);
+    var f = HTMLElement.prototype.focus;
+    HTMLElement.prototype.focus = function (o) { if (touched) f.call(this, Object.assign({}, o, { preventScroll: true })); };
+    var s = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = function () { if (touched) s.apply(this, arguments); };
+  })();
+  </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Nordic VMS · Visitor Management</title>

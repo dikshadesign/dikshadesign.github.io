@@ -9722,7 +9722,7 @@
   </style>
   <!-- Phone-only short version of the case study (see design-system/case-brief.*) -->
   <link rel="stylesheet" href="design-system/case-brief.css">
-  <script>(function(){try{if(window.matchMedia('(max-width: 760px)').matches&&sessionStorage.getItem('cs-full')!=='1')document.documentElement.classList.add('m-short')}catch(e){}})();</script>
+  <!-- Phones get the full case study (short version retired) -->
   <link rel="stylesheet" href="design-system/site-nav.css">
   <style>
     /* Compact project spec strip: one row of 4, small type, tight padding */
@@ -10481,7 +10481,7 @@
         <ul>
           <li><a href="/#work">Work</a></li>
           <li><a href="/#about">About</a></li>
-          <li><a href="assets/Diksha-Shinde-CV.pdf" target="_blank" rel="noopener">Resume</a></li>
+          <li><a href="assets/Diksha-Shinde-CV.pdf?v=2027" target="_blank" rel="noopener">Resume</a></li>
         </ul>
       </nav>
       <div class="ft-col">
@@ -11017,7 +11017,7 @@
       for (var c of 'MH 12 AB 4821') { input.value += c; await wait(70); }
       await wait(300);
       var checks = doc.querySelectorAll('.arr-check');
-      for (var j = 0; j < checks.length; j++) { await press(checks[j].querySelector('.arr-box')); checks[j].click(); await wait(250); }
+      for (var j = 0; j < checks.length; j++) { await press(checks[j].querySelector('.arr-box')); var cb = checks[j].querySelector('input'); cb.checked = true; cb.dispatchEvent(new Event('change', { bubbles: true })); await wait(250); }
       var sw = doc.getElementById('arr-swipe'), knob = sw.querySelector('.arr-knob');
       var p0 = await press(knob), max = sw.clientWidth - knob.offsetWidth - 8;
       sw.classList.add('is-drag');

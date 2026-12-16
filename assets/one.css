@@ -2013,3 +2013,6 @@ html body #impact .info-btn { margin-left: -8px; }
   /* Reflection: body-sized lead so it reads as prose, not a slogan */
   html body.soft-ui main #outcome .nx-reflect p.nx-lead { font-size: 19px !important; line-height: 1.5 !important; letter-spacing: -0.01em; }
 }
+
+/* Narrow phones (≤380px): key outcome figures wrap instead of pushing the page wide */
+@media (max-width: 380px) { html body main .wc-num, html body main .wc-label { white-space: normal; } html body main .wc-num { font-size: 22px; } }
