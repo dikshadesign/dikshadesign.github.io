@@ -8,3 +8,7 @@ Thumbs.db
 # Temporary / Scratch
 scratch/
 *.log
+
+# Unfinished projects: kept local until ready
+aera.html
+assets/projects/aera/
