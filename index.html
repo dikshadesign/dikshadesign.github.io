@@ -1680,7 +1680,16 @@
           }
         };
 
-        if (still) { vb3.classList.add('is-in'); }
+        // Still view: no walkthrough, show the finished phone state (the QR pass)
+        var passNow = function () {
+          var doc = phoneFrame.contentDocument, w = phoneFrame.contentWindow;
+          if (!doc || !w || !w.completeArrival || !(doc.getElementById('pc-open') || doc.getElementById('arr-vehicle'))) return setTimeout(passNow, 300);
+          if (doc.getElementById('pc-open')) w.openArrival();
+          var cbs = doc.querySelectorAll('.arr-check input'); cbs.forEach(function (cb) { cb.checked = true; cb.dispatchEvent(new Event('change', { bubbles: true })); });
+          w.completeArrival(); cleanFrame(doc);
+          setTimeout(function () { fit(doc.querySelector('.wallet-pass')); glass.classList.add('is-ready'); }, 50);
+        };
+        if (still) { vb3.classList.add('is-in'); passNow(); }
         else if ('IntersectionObserver' in window) {
           new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { vb3.classList.add('is-in'); o.disconnect(); setTimeout(runPhone, 600); } }, { threshold: 0.35 }).observe(vb3);
         } else { vb3.classList.add('is-in'); }

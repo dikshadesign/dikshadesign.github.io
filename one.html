@@ -1800,6 +1800,9 @@
                   }
                 };
                 new ResizeObserver(() => shot && cam(...shot)).observe(fit);
+                // Reduced motion: no walkthrough, just the finished setup with every measurement in place
+                const final = () => { reset(); app.classList.add('img', 'tools'); $('#qa-stat').textContent = 'Reference image loaded'; show('#e1', '#t1', '#e2', '#t2', '#d1', '#e3', '#t3', '#e4', '#t4', '#d2', '#sb', '#ch', '#d3'); $('#qa-lnpt').classList.add('is-sel'); $('#qa-tool').textContent = 'LN – PT'; step(5); store(3); cap(-1); cur.style.opacity = 0; cam(null); };
+                if (reduce) { new ResizeObserver(() => cam(null)).observe(fit); final(); return; }
                 new IntersectionObserver(([e]) => { run++; if (e.isIntersecting) play(run).catch(() => {}); }, { threshold: .3 }).observe(fit);
                 reset(); cam(null);
               })();
@@ -2022,13 +2025,13 @@
             });
             const step = n => {
               root.querySelectorAll('.dd-steps li').forEach((li, i) => li.classList.toggle('is-on', reduce || i === n - 1));
-              requestAnimationFrame(() => { place(); app.querySelectorAll('.dd-mk').forEach(m => m.classList.toggle('is-on', n > 0 && (reduce ? m.dataset.m === '1' : +m.dataset.m === n))); });
+              requestAnimationFrame(() => { place(); app.querySelectorAll('.dd-mk').forEach(m => m.classList.toggle('is-on', n > 0 && (reduce ? !!$(MK[m.dataset.m]).offsetWidth : +m.dataset.m === n))); });
             };
             const flag = () => { step(1); root.classList.add('s1'); set('#dd-flag', '03'); };
             const classify = () => { root.classList.add('s2'); $('#dd-hint').textContent = 'Saved as OK. Future matches pass automatically'; set('#dd-flag', '02'); };
             const play = () => {
               reset(); playing = true;
-              if (reduce) { flag(); return; }
+              if (reduce) { flag(); classify(); root.classList.add('s3'); step(3); return; }
               at(900, flag);
               at(2200, () => { step(2); ptr.style.opacity = 1; moveTo(ok); });
               at(3100, () => { ptr.classList.remove('is-click'); void ptr.offsetWidth; ptr.classList.add('is-click'); ok.classList.add('is-press'); classify(); });
@@ -4100,8 +4103,8 @@
 <script>
   (function(){var r=document.getElementById('rc-cams');if(!r||!r.querySelector('.rc-bnav'))return;var n=1,t=null;
     function set(k){n=k;r.dataset.cams=k;r.querySelectorAll('.rc-bnav span').forEach(function(sp){sp.classList.toggle('is-off',+sp.dataset.min>k);});}
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){set(3);return;}
     set(1);
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!t){t=setInterval(function(){set(n%3+1);},2200);}else if(!e.isIntersecting&&t){clearInterval(t);t=null;}});},{threshold:.5}).observe(r);
   })();
   </script>

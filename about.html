@@ -132,6 +132,8 @@
       transform: scale(0.97);
     }
 
+    /* Resume as a plain text link, matching the homepage */
+    html body .home-nav-cta { background: transparent !important; color: var(--ink) !important; padding-inline: 0 !important; box-shadow: none !important; border: 0 !important; }
     @media (max-width: 820px) { .home-nav-inner { grid-template-columns: 1fr auto; } .home-nav-links, .home-brand-role { display: none; } }
       /* Nav: name left; Work, About and Resume grouped on the right */
     .home-nav-inner { grid-template-columns: 1fr auto auto !important; gap: 28px !important; }
@@ -183,7 +185,7 @@
     html body .cv-actions { gap: 8px; margin-top: 24px; }
     html body .cv-actions .pill { text-transform: none; letter-spacing: -0.005em; font-size: 15px; font-weight: 500; padding: 10px 20px; white-space: nowrap; }
     @media (max-width: 820px) { html body .home-nav-links { display: flex !important; gap: 20px; } }
-    @media (max-width: 380px) { html body .home-nav-inner { column-gap: 12px !important; gap: 12px !important; } html body .home-nav-links { gap: 14px; } html body .home-nav-cta { padding-inline: 12px !important; } }
+    @media (max-width: 380px) { html body .home-nav-inner { column-gap: 12px !important; gap: 12px !important; } html body .home-nav-links { gap: 14px; } }
     /* About v3: three moments, more art direction */
     :root { --content-w: 920px; }
     .ab-hero { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 56px; align-items: center; padding-bottom: 32px; }

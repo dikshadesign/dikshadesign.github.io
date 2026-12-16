@@ -10980,7 +10980,18 @@
 (function () {
   var frameEl = document.getElementById('vp18'); if (!frameEl) return;
   var iframe = frameEl.querySelector('iframe'), tap = frameEl.querySelector('.vp18-tap');
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    // Reduced motion: skip the walkthrough and show the finished state, the QR pass
+    var fin = function () {
+      var doc = iframe.contentDocument, w = iframe.contentWindow, link = doc && doc.getElementById('pc-open');
+      if (!link || !w.completeArrival) return setTimeout(fin, 300);
+      link.click();
+      var input = doc.getElementById('arr-vehicle'); if (input) input.value = 'MH 12 AB 4821';
+      doc.querySelectorAll('.arr-check input').forEach(function (cb) { cb.checked = true; cb.dispatchEvent(new Event('change', { bubbles: true })); });
+      w.completeArrival();
+    };
+    fin(); return;
+  }
   var visible = false, running = false;
   var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
   var untilVisible = async function () { while (!visible) await wait(300); };
