@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 423 876">
+  <defs>
+    <linearGradient id="ti" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#2b2c2e"/><stop offset=".02" stop-color="#77787b"/><stop offset=".05" stop-color="#3a3b3e"/>
+      <stop offset=".5" stop-color="#4a4b4e"/><stop offset=".95" stop-color="#3a3b3e"/><stop offset=".98" stop-color="#6e6f72"/><stop offset="1" stop-color="#252628"/>
+    </linearGradient>
+    <linearGradient id="hl" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".3" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".25"/>
+    </linearGradient>
+    <linearGradient id="btn" x1="0" x2="1"><stop offset="0" stop-color="#2a2b2d"/><stop offset=".6" stop-color="#626366"/><stop offset="1" stop-color="#3a3b3d"/></linearGradient>
+    <mask id="m"><rect x="3" y="0" width="417" height="876" rx="67" fill="#fff"/><rect x="15" y="12" width="393" height="852" rx="55" fill="#000"/></mask>
+  </defs>
+  <rect x="0" y="150" width="4" height="30" rx="1.5" fill="url(#btn)"/>
+  <rect x="0" y="222" width="4" height="62" rx="1.5" fill="url(#btn)"/>
+  <rect x="0" y="298" width="4" height="62" rx="1.5" fill="url(#btn)"/>
+  <rect x="419" y="248" width="4" height="98" rx="1.5" fill="url(#btn)"/>
+  <g mask="url(#m)">
+    <rect x="3" y="0" width="417" height="876" rx="67" fill="url(#ti)"/>
+    <rect x="3.6" y=".6" width="415.8" height="874.8" rx="66.4" fill="none" stroke="url(#hl)" stroke-width="1.2"/>
+    <rect x="6.5" y="3.5" width="410" height="869" rx="63.5" fill="#161718"/>
+    <rect x="8" y="5" width="407" height="866" rx="62" fill="#030303"/>
+    <rect x="8.5" y="5.5" width="406" height="865" rx="61.5" fill="none" stroke="#fff" stroke-opacity=".06"/>
+  </g>
+</svg>

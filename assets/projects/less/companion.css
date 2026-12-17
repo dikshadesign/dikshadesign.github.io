@@ -1,0 +1,129 @@
+/* Less companion app. Designed at 393 x 852, 24px margins.
+   Language: editorial grotesk display, black hero panels, soft grey product tiles, lime for what is selected.
+   Spacing 4 8 12 16 24 32 48. Colours: #fff, ink #151A17, muted #737873, fill #F2F2F2, lime #D5FA39. */
+.lx {
+  --ink: #151a17; --mute: #737873; --fill: #f2f2f2; --lime: #d5fa39; --hair: rgba(21,26,23,.08);
+  --disp: "Inter Tight", "SF Pro Display", -apple-system, system-ui, sans-serif;
+  position: relative; display: flex; flex-direction: column; width: 393px; height: 852px; overflow: hidden;
+  background: #fff; color: var(--ink);
+  font: 400 15px/20px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter Tight", system-ui, sans-serif;
+  letter-spacing: -.01em; -webkit-font-smoothing: antialiased;
+}
+.lx * { box-sizing: border-box; margin: 0; }
+.lx img { display: block; }
+.lx-i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Status bar, safe areas */
+.lx-sb { flex: none; display: flex; align-items: center; justify-content: space-between; height: 54px; padding: 16px 32px 0 48px; font-size: 17px; font-weight: 600; }
+.lx-sb span { display: flex; gap: 6px; align-items: center; }
+.lx-sb svg { height: 12px; width: auto; }
+.lx-body { flex: 1; min-height: 0; overflow: hidden; padding: 12px 24px 0; }
+.lx-body.tabbed { padding-bottom: 120px; }
+.lx-home { position: absolute; z-index: 4; left: 50%; bottom: 8px; width: 140px; height: 5px; margin-left: -70px; border-radius: 3px; background: var(--ink); }
+.lx.dark .lx-sb { color: #fff; background: var(--ink); }
+
+/* Type */
+.lx-mark { font-family: var(--disp); font-size: 22px; font-weight: 500; letter-spacing: -.05em; }
+.lx-mark b { font-weight: inherit; color: var(--lime); }
+.lx-disp { font-family: var(--disp); font-size: 46px; line-height: 44px; font-weight: 500; letter-spacing: -.055em; }
+.lx-sub { margin-top: 12px; color: var(--mute); }
+.lx-h { display: flex; justify-content: space-between; align-items: baseline; margin: 32px 0 12px; font-family: var(--disp); font-size: 22px; line-height: 26px; font-weight: 500; letter-spacing: -.035em; }
+.lx-h span { font-family: inherit; font-size: 13px; letter-spacing: 0; color: var(--mute); font-variant-numeric: tabular-nums; }
+
+/* Controls: lime pill marks the selection */
+.lx-search { display: flex; align-items: center; gap: 8px; height: 48px; margin-top: 24px; padding: 0 18px; border-radius: 24px; background: var(--fill); color: var(--mute); }
+.lx-search .lx-i { width: 18px; height: 18px; }
+.lx-chips { display: flex; gap: 4px; margin: 16px -24px 0; padding: 0 24px; }
+.lx-chips span { display: grid; place-items: center; height: 40px; padding: 0 18px; border-radius: 20px; font-size: 15px; font-weight: 500; color: var(--mute); white-space: nowrap; }
+.lx-chips .on { background: var(--lime); color: var(--ink); }
+.lx-btn { display: flex; align-items: center; justify-content: space-between; height: 60px; padding: 0 8px 0 28px; border-radius: 30px; background: var(--ink); color: #fff; font-size: 17px; font-weight: 600; }
+.lx-btn b { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--lime); color: var(--ink); }
+.lx-btn .lx-i { width: 20px; height: 20px; stroke-width: 2; }
+
+/* Progress */
+.lx-prog { display: flex; align-items: center; justify-content: space-between; margin-bottom: 32px; font-size: 13px; color: var(--mute); }
+.lx-prog span { display: flex; gap: 4px; }
+.lx-prog i { width: 20px; height: 4px; border-radius: 2px; background: #e4e5e4; }
+.lx-prog i.on { width: 32px; background: var(--ink); }
+
+/* Screen 1: app tiles, like product tiles */
+.lx-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+.lx-tile { position: relative; display: flex; flex-direction: column; justify-content: space-between; height: 112px; padding: 16px; border-radius: 22px; background: var(--fill); }
+.lx-tile img { width: 40px; height: 40px; border-radius: 11px; }
+.lx-tile p { font-size: 15px; font-weight: 500; }
+.lx-tile small { display: block; font-size: 12px; color: var(--mute); letter-spacing: 0; }
+.lx-tile em { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #fff; font-style: normal; }
+.lx-tile.on em { background: var(--lime); }
+.lx-tile em .lx-i { width: 16px; height: 16px; stroke-width: 2.2; }
+.lx-foot { flex: none; padding: 12px 24px 34px; background: #fff; box-shadow: 0 -.5px 0 var(--hair); }
+
+/* Screen 2: black hero with the savings figure, white sheet above it */
+.lx-hero { flex: none; position: relative; padding: 16px 24px 56px; background: var(--ink); color: #fff; overflow: hidden; }
+.lx-hero .lx-top { display: flex; justify-content: space-between; align-items: center; }
+.lx-hero .lx-top span { font-size: 15px; color: rgba(255,255,255,.6); }
+.lx-hero .cap { margin-top: 32px; font-size: 15px; color: rgba(255,255,255,.6); }
+.lx-big { margin-top: 4px; font-family: var(--disp); font-size: 76px; line-height: 76px; font-weight: 500; letter-spacing: -.065em; font-variant-numeric: tabular-nums; }
+.lx-counts { display: flex; gap: 20px; margin-top: 16px; font-size: 15px; color: rgba(255,255,255,.6); }
+.lx-counts b { color: #fff; font-weight: 600; font-variant-numeric: tabular-nums; }
+.lx-burst { position: absolute; right: -28px; top: 64px; width: 132px; height: 132px; color: var(--lime); }
+.lx-sheet { flex: 1; min-height: 0; overflow: hidden; margin-top: -28px; padding: 24px 24px 120px; border-radius: 28px 28px 0 0; background: #fff; position: relative; z-index: 1; }
+.lx-feat { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 4px 12px; padding: 20px; border-radius: 22px; background: var(--fill); }
+.lx-feat .who { display: flex; align-items: center; gap: 10px; grid-column: 1 / -1; font-size: 15px; color: var(--mute); }
+.lx-feat .who img { width: 32px; height: 32px; border-radius: 9px; }
+.lx-feat .who em { margin-left: auto; padding: 6px 12px; border-radius: 16px; background: var(--lime); color: var(--ink); font-style: normal; font-size: 13px; font-weight: 600; }
+.lx-feat b { margin-top: 12px; font-family: var(--disp); font-size: 36px; line-height: 38px; font-weight: 500; letter-spacing: -.05em; }
+.lx-feat .code { font-size: 13px; color: var(--mute); font-variant-numeric: tabular-nums; }
+.lx-row { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 12px; min-height: 64px; }
+.lx-row img { width: 44px; height: 44px; border-radius: 12px; }
+.lx-row b { display: block; font-size: 17px; font-weight: 500; }
+.lx-row small { font-size: 13px; color: var(--mute); letter-spacing: 0; }
+.lx-row .r { font-size: 13px; color: var(--mute); font-variant-numeric: tabular-nums; }
+.lx-row .act { display: grid; place-items: center; height: 36px; padding: 0 16px; border-radius: 18px; background: var(--ink); color: #fff; font-size: 15px; font-weight: 600; }
+.lx-row.used { opacity: .4; }
+.lx-row.used b { text-decoration: line-through; }
+
+/* Screen 3: cards and grouped tiles */
+.lx-cards { display: flex; gap: 12px; margin: 24px -24px 0; padding: 0 24px; overflow: hidden; }
+.lx-card { flex: none; position: relative; display: flex; flex-direction: column; justify-content: space-between; width: 300px; height: 189px; padding: 20px 22px; border-radius: 18px; background: var(--ink); color: #fff; }
+.lx-card.g { background: #e9eae9; color: var(--ink); }
+.lx-card .bank { font-size: 15px; font-weight: 500; }
+.lx-card .net { position: absolute; top: 20px; right: 22px; font-size: 15px; font-weight: 600; font-style: italic; letter-spacing: .02em; }
+.lx-card .no { font-size: 17px; letter-spacing: .1em; font-variant-numeric: tabular-nums; }
+.lx-card .tag { display: inline-block; margin-top: 8px; padding: 4px 10px; border-radius: 12px; background: var(--lime); color: var(--ink); font-size: 12px; font-weight: 600; }
+.lx-dots { display: flex; gap: 6px; margin-top: 16px; }
+.lx-dots i { width: 6px; height: 6px; border-radius: 3px; background: #d4d6d4; }
+.lx-dots i.on { width: 20px; background: var(--ink); }
+.lx-list { padding: 4px 16px; border-radius: 22px; background: var(--fill); }
+.lx-list .lx-row { min-height: 60px; }
+.lx-list .lx-row img { width: 40px; height: 40px; border-radius: 11px; }
+.lx-list .lx-row .act { background: var(--lime); color: var(--ink); }
+.lx-ic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--ink); color: var(--lime); }
+.lx-chev { width: 16px; height: 16px; color: #a9aca9; }
+
+/* Floating tab bar: fixed geometry, lime marks the active tab */
+.lx-tab { position: absolute; z-index: 2; left: 50%; bottom: 34px; display: grid; grid-template-columns: repeat(3, 72px); gap: 4px; margin-left: -116px; padding: 6px; border-radius: 34px; background: rgba(21,26,23,.92); -webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4); box-shadow: 0 12px 28px rgba(21,26,23,.22); }
+.lx-tab span { display: grid; justify-items: center; align-content: center; gap: 2px; height: 52px; border-radius: 26px; font-size: 10px; font-weight: 500; color: rgba(255,255,255,.55); letter-spacing: 0; }
+.lx-tab .lx-i { width: 22px; height: 22px; }
+.lx-tab .on { background: var(--lime); color: var(--ink); }
+
+/* Presentation: sleek white device, hairline edge and a soft light shadow only */
+.lx-dev { --s: .72; width: calc(393px * var(--s) + 8px); padding: 4px; border-radius: calc(55px * var(--s) + 4px); background: #fff; box-shadow: 0 0 0 1px rgba(21,26,23,.07), 0 1px 2px rgba(21,26,23,.04), 0 24px 48px -20px rgba(21,26,23,.18); }
+.lx-fit { width: calc(393px * var(--s)); height: calc(852px * var(--s)); overflow: hidden; border-radius: calc(55px * var(--s)); }
+.lx-fit > .lx { transform: scale(var(--s)); transform-origin: 0 0; }
+.lx-fit > .lx::before { content: ""; position: absolute; z-index: 5; top: 11px; left: 50%; width: 124px; height: 36px; margin-left: -62px; border-radius: 18px; background: #000; }
+/* iOS scale pass: row titles 17 (Body), secondary 15 (Subhead), meta 13 (Footnote), caption 12, tab labels 10 */
+.lx-hero .lx-top .lx-mark { font-size: 22px; color: #fff; }
+.lx-list b, .lx-list .t { font-size: 17px; }
+.lx-list .act, .lx-list em { font-size: 15px; }
+.lx-prog > .lx-mark { display: inline; gap: 0; color: var(--ink); }
+/* spacing pass: 4pt grid, 24 margins, 16 control padding, 8/12/16/24/32 rhythm */
+.lx-search { padding: 0 16px; }
+.lx-chips { gap: 8px; }
+.lx-chips span { padding: 0 16px; }
+.lx-btn { padding: 0 8px 0 24px; }
+.lx-feat .who { gap: 12px; }
+.lx-tile, .lx-feat, .lx-list { border-radius: 20px; }
+.lx-card { padding: 20px; }
+.lx-card .tag { padding: 4px 8px; }
+.lx-dots { gap: 8px; }
+.lx .lx-feat .code { display: inline-flex; align-items: center; align-self: end; height: 32px; min-height: 0; padding: 0 12px; margin: 0; border: 1px dashed rgba(21,26,23,.3); border-radius: 16px; font-size: 13px; font-weight: 500; letter-spacing: .04em; color: var(--ink); line-height: 1; }
