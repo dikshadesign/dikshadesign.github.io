@@ -47,7 +47,6 @@
     /* Chapters */
     .sec { padding: 112px 0 0; }
     .label { display: flex; gap: 12px; margin: 0 0 12px; font-size: 13px; font-weight: 500; color: var(--accent); }
-    .label span { color: var(--muted); font-variant-numeric: tabular-nums; }
     h2 { margin: 0; font-size: 32px; line-height: 1.2; letter-spacing: -.015em; font-weight: 500; }
     h3 { margin: 64px 0 0; font-size: 22px; line-height: 1.3; letter-spacing: -.01em; font-weight: 500; }
     p { margin: 16px 0 0; color: var(--ink-2); }
@@ -58,7 +57,6 @@
     .fig-m { position: relative; border-radius: 16px; overflow: hidden; background: var(--surface); }
     .fig-m > img { width: 100%; height: 100%; object-fit: cover; }
     .fig figcaption { display: flex; gap: 12px; align-items: baseline; margin-top: 12px; font-size: 13px; line-height: 1.45; color: var(--muted); }
-    .fig-n { color: var(--ink); font-variant-numeric: tabular-nums; flex: none; }
     .fig-t { margin-left: auto; flex: none; font-size: 12px; color: var(--muted); }
     .r-16x9 { aspect-ratio: 16 / 9; } .r-4x3 { aspect-ratio: 4 / 3; } .r-4x5 { aspect-ratio: 4 / 5; }
     .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -104,7 +102,7 @@
     .cons b { color: var(--ink); }
 
     /* A finding that earns more weight than a paragraph */
-    .insight { margin-top: 64px; padding-left: 24px; border-left: 2px solid var(--accent); }
+    .insight { margin-top: 64px; }
     .insight .k { font-size: 13px; font-weight: 500; color: var(--accent); }
     .insight p { margin: 8px 0 0; font-size: 24px; line-height: 1.4; letter-spacing: -.01em; color: var(--ink); }
 
@@ -168,11 +166,11 @@
     .a-head span { font-size: 12px; color: var(--muted); }
     .a-btn { padding: 6px 12px; border-radius: 8px; background: var(--ink); color: #fff; font-size: 12px; }
     .a-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr; gap: 12px; margin-top: 16px; }
-    .a-card { padding: 14px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--line); }
+    .a-card { padding: 16px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--line); }
     .a-k { font-size: 11px; color: var(--muted); }
     .a-v { margin-top: 6px; font-size: 24px; font-variant-numeric: tabular-nums; }
     .a-v small { font-size: 12px; color: var(--muted); }
-    .a-big { display: flex; align-items: center; gap: 14px; }
+    .a-big { display: flex; align-items: center; gap: 16px; }
     .a-ring { width: 56px; height: 56px; }
     .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; flex: none; }
     .d-good { background: var(--good); } .d-mid { background: var(--mid); } .d-bad { background: var(--bad); }
@@ -184,13 +182,13 @@
     .z-panel h6 { margin: 4px 0 0; font-size: 16px; font-weight: 500; }
     .z-row { display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--line); font-size: 12.5px; }
     .z-row b { font-weight: 500; font-variant-numeric: tabular-nums; }
-    .u-tbl { width: 100%; margin-top: 14px; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+    .u-tbl { width: 100%; margin-top: 16px; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
     .u-tbl th { padding: 8px 10px; text-align: left; font-weight: 400; font-size: 11px; color: var(--muted); border-bottom: 1px solid var(--line); }
-    .u-tbl td { padding: 9px 10px; border-bottom: 1px solid var(--line); }
+    .u-tbl td { padding: 8px 12px; border-bottom: 1px solid var(--line); }
     .u-bar { width: 140px; height: 6px; border-radius: 3px; background: #eee; overflow: hidden; }
     .u-bar i { display: block; height: 100%; border-radius: 3px; background: var(--good); }
     .u-tbl tr.warn td { background: #fdf6ee; }
-    .u-task { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: var(--accent-soft); font-size: 13px; }
+    .u-task { display: flex; align-items: center; gap: 12px; margin-top: 16px; padding: 12px 16px; border-radius: 10px; background: var(--accent-soft); font-size: 13px; }
     .u-task .a-btn { margin-left: auto; background: var(--accent); }
 
     /* Decisions keyed to the views */
@@ -283,14 +281,14 @@
     .phones { display: grid; grid-template-columns: repeat(3, 300px); justify-content: center; gap: 32px; }
     .ph { position: relative; width: 300px; height: 640px; padding: 0 16px; border-radius: 48px; background: #f4f6f7; box-shadow: 0 0 0 8px #111, 0 24px 48px rgba(20,30,35,.18); overflow: hidden; color: var(--ink); font-size: 13px; line-height: 1.4; }
     .ph p { margin: 0; color: inherit; }
-    .ph-sb { display: flex; justify-content: space-between; align-items: center; padding: 14px 12px 0; font-size: 13px; font-weight: 500; }
+    .ph-sb { display: flex; justify-content: space-between; align-items: center; padding: 16px 12px 0; font-size: 13px; font-weight: 500; }
     .ph-sb-i { display: flex; gap: 4px; align-items: center; } .ph-sb-i i { width: 14px; height: 8px; border-radius: 2px; background: var(--ink); } .ph-sb-i b { width: 20px; height: 10px; border-radius: 3px; box-shadow: inset 0 0 0 1.5px var(--ink); }
     .ph-top { display: flex; align-items: center; justify-content: space-between; padding: 20px 4px 16px; }
     .ph-top span { display: block; font-size: 12px; color: var(--muted); }
     .ph-top b { display: block; margin-top: 2px; font-size: 24px; line-height: 1.15; letter-spacing: -.02em; }
     .ph-av { width: 36px; height: 36px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1px var(--line); display: grid !important; place-items: center; font-size: 12px !important; color: var(--ink) !important; }
     .ph-chip { padding: 6px 12px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); font-size: 12px !important; color: var(--ink) !important; }
-    .pill-card { position: relative; height: 272px; padding: 24px 22px; border-radius: 72px; overflow: hidden; color: #fff; isolation: isolate; box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); display: flex; flex-direction: column; }
+    .pill-card { position: relative; height: 272px; padding: 24px; border-radius: 72px; overflow: hidden; color: #fff; isolation: isolate; box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); display: flex; flex-direction: column; }
     .pill-card > *:not(.fld) { position: relative; }
     .pill-card p, .zc { color: #fff; }
     .fld { position: absolute; inset: -24%; z-index: -1; filter: blur(22px); }
@@ -304,7 +302,7 @@
     .pc-life { height: 4px; margin: 16px 0 8px; border-radius: 2px; background: rgba(255,255,255,.25); } .pc-life i { display: block; height: 100%; border-radius: 2px; background: #fff; }
     .ph-row { display: flex; justify-content: space-between; padding: 20px 4px 8px; font-size: 14px; } .ph-row span { color: var(--muted); }
     .zstrip { display: flex; gap: 8px; margin-right: -16px; }
-    .zc { position: relative; flex: none; width: 124px; height: 120px; padding: 14px; border-radius: 36px; overflow: hidden; isolation: isolate; color: #fff; display: flex; flex-direction: column; font-size: 11px; }
+    .zc { position: relative; flex: none; width: 124px; height: 120px; padding: 12px; border-radius: 36px; overflow: hidden; isolation: isolate; color: #fff; display: flex; flex-direction: column; font-size: 11px; }
     .zc span { opacity: .9; } .zc b { margin-top: auto; font-size: 15px; font-weight: 500; } .zc em { font-style: normal; opacity: .85; font-variant-numeric: tabular-nums; }
     .ph-list { margin-top: 16px; border-radius: 24px; background: #fff; padding: 4px 16px; }
     .ph-list > div { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 13px; }
@@ -314,7 +312,7 @@
     .ph-list .bar { grid-column: 1 / -1; display: block; height: 4px; border-radius: 2px; background: #edf0f1; } .ph-list .bar i { display: block; height: 100%; border-radius: 2px; background: var(--ink); }
     .ph-list .lnk b { color: var(--accent); }
     .ph-list.sm { margin-top: 12px; }
-    .ph-btn { display: block; margin-top: 16px; padding: 14px; border-radius: 999px; background: var(--ink); color: #fff; text-align: center; font-size: 14px; font-weight: 500; }
+    .ph-btn { display: block; margin-top: 16px; padding: 12px 16px; border-radius: 999px; background: var(--ink); color: #fff; text-align: center; font-size: 14px; font-weight: 500; }
     .ph-tabs { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); display: flex; gap: 4px; padding: 6px; border-radius: 999px; background: #111; }
     .ph-tabs span { display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 999px; font-size: 12px; color: #a1a1a6; }
     .ph-tabs span.on { background: #fff; color: var(--ink); }
@@ -324,7 +322,7 @@
     .ph-note { margin: 24px 0 0; text-align: center; font-size: 12px; color: var(--muted); }
     .hl-card { padding: 24px; display: flex; gap: 12px; overflow: hidden; background: linear-gradient(#eef1f2, #e3e7e9); }
     .pill-card.sm { flex: none; width: 220px; height: 236px; border-radius: 64px; padding: 20px; }
-    .pill-card.sm .pc-t { font-size: 15px; margin-top: 14px !important; }
+    .pill-card.sm .pc-t { font-size: 15px; margin-top: 12px !important; }
     .pill-card.sm .pc-big { font-size: 36px; }
     .pill-card.peek { width: 200px; }
     @media (max-width: 1100px) { .phones { justify-content: start; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px 8px 4px; margin: -8px; scrollbar-width: none; } .phones::-webkit-scrollbar { display: none; } .ph-col { scroll-snap-align: center; } }
@@ -351,15 +349,46 @@
     #reflection { padding-bottom:80px; }
     #sizing { scroll-margin-top:88px; }
     @media(min-width:1200px) { html body .cs-toc { top:min(120px,14vh); max-height:80vh; overflow:auto; } }
+    .cs-toc .cs-toc-h { text-transform: none; letter-spacing: 0; font-size: 13px; }
+    /* Story pass */
+    main { counter-reset: sec; }
+    .sec { counter-increment: sec; counter-reset: fig; }
+    .sec .fig { counter-increment: fig; }
+    .sec .fig > figcaption::before { content: counter(sec) "." counter(fig); color: var(--ink); font-variant-numeric: tabular-nums; flex: none; }
+    .dek { font-size: 20px !important; line-height: 1.5; color: var(--ink-2); }
+    .col > h2 + .dek { margin-top: 16px; }
+    .challenge { margin-top: 64px; padding: 32px; border-radius: 20px; background: var(--surface); }
+    .challenge .k { margin: 0; font-size: 13px; font-weight: 500; color: var(--accent); }
+    .challenge .ch-q { margin: 12px 0 0; font-size: 24px; line-height: 1.35; color: var(--ink); }
+    .prin, .take { display: grid; margin: 24px 0 0; padding: 0; list-style: none; }
+    .prin { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .prin li, .take li { display: flex; gap: 12px; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+    .prin b, .take b { flex: none; font-weight: 500; font-size: 13px; line-height: 24px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .prin strong, .take strong { display: block; font-weight: 500; font-size: 17px; color: var(--ink); }
+    .take li { padding: 16px 0; border-top: 1px solid var(--line); }
+    .take + .close { margin-top: 56px; }
+    .opt .pc { margin: 12px 0 0; padding: 0; list-style: none; font-size: 13px; line-height: 1.45; }
+    .opt .pc li { position: relative; padding-left: 20px; margin-bottom: 4px; color: var(--ink-2); }
+    .opt .pc li::before { position: absolute; left: 0; width: 12px; text-align: center; font-weight: 500; }
+    .opt .pc .y::before { content: "+"; color: #2f9e6e; }
+    .opt .pc .n::before { content: "\2212"; color: #c8553d; }
+    .opt .v { border-top: 0; padding-top: 8px; }
+    .next { display: grid; grid-template-columns: 1fr auto; gap: 4px 24px; margin-top: 96px; padding: 24px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+    .next span { font-size: 13px; color: var(--muted); }
+    .next b { grid-row: 2; font-size: 22px; font-weight: 500; line-height: 1.3; }
+    .next i { grid-row: 1 / 3; grid-column: 2; align-self: center; font-style: normal; font-size: 22px; transition: transform .2s var(--ease); }
+    .next:hover i { transform: translateX(4px); }
+    .next:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    @media (max-width: 760px) { .prin { grid-template-columns: 1fr; } .challenge { padding: 24px; } .challenge .ch-q { font-size: 20px; } .dek { font-size: 17px !important; } }
   </style>
 </head>
 <body>
   <a href="/" class="cs-back" aria-label="Back to homepage"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</a>
-  <nav class="cs-toc" aria-label="Contents"><div class="cs-toc-h">Contents</div><ol><li><a href="#hero-heading">Brief</a></li><li><a href="#highlights">Concept</a></li><li><a href="#context">Context</a></li><li><a href="#exploration">Exploration</a></li><li><a href="#product">Form</a></li><li><a href="#interface">Interface</a></li><li><a href="#final">System</a></li><li><a href="#store">Storefront</a></li><li><a href="#reflection">Reflection</a></li></ol></nav>
+  <nav class="cs-toc" aria-label="Contents"><div class="cs-toc-h">Contents</div><ol><li><a href="#hero-heading">Overview</a></li><li><a href="#highlights">Highlights</a></li><li><a href="#context">Context</a></li><li><a href="#exploration">Exploration</a></li><li><a href="#product">Form</a></li><li><a href="#interface">Interface</a></li><li><a href="#final">System</a></li><li><a href="#store">Storefront</a></li><li><a href="#reflection">Retrospective</a></li></ol></nav>
   <div class="cs-bar">
     <a href="/" class="cs-bar-back" aria-label="Back to homepage"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</a>
-    <button type="button" class="cs-bar-toggle" aria-expanded="false" aria-controls="cs-bar-menu"><span class="cs-bar-k">Contents</span><span class="cs-bar-cur">Brief</span><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
-    <nav class="cs-bar-menu" id="cs-bar-menu" aria-label="Contents" hidden><ol><li><a href="#hero-heading">Brief</a></li><li><a href="#highlights">Concept</a></li><li><a href="#context">Context</a></li><li><a href="#exploration">Exploration</a></li><li><a href="#product">Form</a></li><li><a href="#interface">Interface</a></li><li><a href="#final">System</a></li><li><a href="#store">Storefront</a></li><li><a href="#reflection">Reflection</a></li></ol></nav>
+    <button type="button" class="cs-bar-toggle" aria-expanded="false" aria-controls="cs-bar-menu"><span class="cs-bar-k">Contents</span><span class="cs-bar-cur">Overview</span><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+    <nav class="cs-bar-menu" id="cs-bar-menu" aria-label="Contents" hidden><ol><li><a href="#hero-heading">Overview</a></li><li><a href="#highlights">Highlights</a></li><li><a href="#context">Context</a></li><li><a href="#exploration">Exploration</a></li><li><a href="#product">Form</a></li><li><a href="#interface">Interface</a></li><li><a href="#final">System</a></li><li><a href="#store">Storefront</a></li><li><a href="#reflection">Retrospective</a></li></ol></nav>
   </div>
   <script>
   (function(){
@@ -401,21 +430,22 @@
     <!-- 02 Highlights -->
     <section class="sec" id="highlights" aria-labelledby="hl-h">
       <div class="col">
-        <p class="label"><span>02</span>Highlights</p>
-        <h2 id="hl-h">How AERA works across a floor</h2>
+        <p class="label">Highlights</p>
+        <h2 id="hl-h">Clean air, room by room, from the ceiling</h2>
+        <p class="dek">Modules sit in the ceiling grid where each room needs them. A phone shows which room is catching up and which filter is due.</p>
       </div>
       <div class="wide hl">
-        <figure class="fig"><div class="fig-m"><img src="assets/projects/aera/aera-outlet-detail.png" alt="Underside of the AERA module with its lit outlet" loading="lazy"></div><figcaption><span class="fig-n">2.1</span>The module from below, the view people actually have<span class="fig-t">Render</span></figcaption></figure>
-        <figure class="fig"><div class="fig-m hl-plan"><svg id="cov-hl" viewBox="0 0 960 540" role="img" aria-label="Eight AERA modules placed across seven zones of an office floor"></svg></div><figcaption><span class="fig-n">2.2</span>Eight modules placed by zone, so no room is left out<span class="fig-t">Plan</span></figcaption></figure>
-        <figure class="fig"><div class="fig-m hl-card"><div class="pill-card f-good sm"><div class="fld"></div><p class="pc-k">Level 3 · Floor air</p><p class="pc-t">Clean in 6 of 7 zones. One room is catching up.</p><p class="pc-big">Good</p></div><div class="pill-card f-mid sm peek"><div class="fld"></div><p class="pc-k">Meeting room B</p><p class="pc-t">CO₂ 1,050 ppm. Fan raised.</p></div></div><figcaption><span class="fig-n">2.3</span>On the phone, the colour of each card is the state of the air<span class="fig-t">Interface</span></figcaption></figure>
+        <figure class="fig"><div class="fig-m"><img src="assets/projects/aera/aera-outlet-detail.png" alt="Underside of the AERA module with its lit outlet" loading="lazy"></div><figcaption>The module from below, the view people actually have<span class="fig-t">Render</span></figcaption></figure>
+        <figure class="fig"><div class="fig-m hl-plan"><svg id="cov-hl" viewBox="0 0 960 540" role="img" aria-label="Eight AERA modules placed across seven zones of an office floor"></svg></div><figcaption>Eight modules placed by zone, so no room is left out<span class="fig-t">Plan</span></figcaption></figure>
+        <figure class="fig"><div class="fig-m hl-card"><div class="pill-card f-good sm"><div class="fld"></div><p class="pc-k">Level 3 · Floor air</p><p class="pc-t">Clean in 6 of 7 zones. One room is catching up.</p><p class="pc-big">Good</p></div><div class="pill-card f-mid sm peek"><div class="fld"></div><p class="pc-k">Meeting room B</p><p class="pc-t">CO₂ 1,050 ppm. Fan raised.</p></div></div><figcaption>On the phone, the colour of each card is the state of the air<span class="fig-t">Interface</span></figcaption></figure>
       </div>
     </section>
 
     <!-- 03 Context and problem -->
     <section class="sec" id="context" aria-labelledby="context-h">
       <div class="col">
-        <p class="label"><span>03</span>Context and problem</p>
-        <h2 id="context-h">Where does the air need attention?</h2>
+        <p class="label">Context and problem</p>
+        <h2 id="context-h">One purifier cannot follow people around a floor</h2>
         <p>People pass through reception in minutes and sit in a meeting room for hours. I mapped how those patterns change throughout the day to decide where each purifier should go.</p>
       </div>
       <figure class="fig wide">
@@ -427,10 +457,10 @@
           <div class="svgwrap"><svg id="cov1" viewBox="0 0 960 540" role="img" aria-label="Floor plan showing purification coverage"></svg></div>
           <div class="stat-row"><div><b data-cov-pct>0%</b>of the floor reached</div><div><b data-cov-units>1</b>units</div><div><b data-cov-floor>0.4 m²</b>floor space used</div></div>
         </div>
-        <figcaption><span class="fig-n">3.1</span>The rooms people sit in longest are the ones a single unit misses. Hatched areas are out of reach<span class="fig-t">Interactive</span></figcaption>
+        <figcaption>The rooms people sit in longest are the ones a single unit misses. Hatched areas are out of reach<span class="fig-t">Interactive</span></figcaption>
       </figure>
       <div class="col">
-        <h3>The problem also moves through the day</h3>
+        <h3>The problem moves through the day</h3>
         <p>In this illustrated workday, demand shifts from reception to the café and then to meeting rooms. That pattern led me to group the modules by room so each zone could respond independently.</p>
       </div>
       <figure class="fig wide">
@@ -441,10 +471,10 @@
           </div>
           <div class="svgwrap"><svg id="day" viewBox="0 0 960 360" role="img" aria-label="Air quality index across a working day"></svg></div>
         </div>
-        <figcaption><span class="fig-n">3.2</span>The 15:00 meeting surge is where one setting fails: the index climbs to more than twice the comfort target<span class="fig-t">Interactive</span></figcaption>
+        <figcaption>The 15:00 meeting surge is where one setting fails: the index climbs to more than twice the comfort target<span class="fig-t">Interactive</span></figcaption>
       </figure>
       <div class="col">
-        <h3>What the building told me</h3>
+        <h3>The building had already set the rules</h3>
         <p>I spoke with facility managers and an HVAC technician and looked at how ceilings are built and serviced. Each finding became a design decision.</p>
         <div class="finds">
           <div class="find"><div><h4>The ceiling is already a system</h4><p>Tiles, lights and diffusers share a fixed 600 mm grid.</p></div><span class="to" aria-hidden="true">→</span><p class="dec">Design within one tile and verify the support separately</p></div>
@@ -453,13 +483,24 @@
           <div class="find"><div><h4>Nobody can see the air</h4><p>Teams react only when people complain.</p></div><span class="to" aria-hidden="true">→</span><p class="dec">Give air quality and filter life a screen</p></div>
         </div>
       </div>
+      <div class="col">
+        <div class="challenge">
+          <p class="k">The challenge</p>
+          <p class="ch-q">Put clean air where people sit, without taking floor space or making upkeep harder.</p>
+          <ol class="prin">
+            <li><b>01</b><span><strong>Out of the way</strong>Fits one 600 mm tile. The floor stays clear.</span></li>
+            <li><b>02</b><span><strong>Follows people</strong>Managed by zone, so busy rooms get more air.</span></li>
+            <li><b>03</b><span><strong>Serviced from below</strong>A filter swap needs a ladder, not tools.</span></li>
+          </ol>
+        </div>
+      </div>
     </section>
 
     <!-- 04 Design exploration -->
     <section class="sec" id="exploration" aria-labelledby="exp-h">
       <div class="col">
-        <p class="label"><span>04</span>Design exploration</p>
-        <h2 id="exp-h">Why I chose the ceiling</h2>
+        <p class="label">Design exploration</p>
+        <h2 id="exp-h">Only the ceiling could follow the floor plan</h2>
         <p>I compared four options for a 5 × 5 × 2.8 m office. A floor unit would be easiest to move and service. The ceiling gave me more freedom to place modules above occupied areas, at the cost of harder access for maintenance.</p>
         <ul class="cons">
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg><span><b>Ceiling grid.</b> Anything overhead has to fit standard 600 × 600 mm tiles.</span></li>
@@ -473,37 +514,38 @@
           <div class="opt">
             <svg viewBox="0 0 240 150" aria-hidden="true"><path d="M0 24H240M0 136H240" stroke="#1d1d1f" stroke-width="1.5"/><rect x="40" y="96" width="26" height="40" rx="4" fill="#1d1d1f"/><path d="M66 132 Q120 140 180 134" stroke="#8e8e93" fill="none" stroke-dasharray="3 3"/><circle cx="53" cy="100" r="44" fill="#12a2b8" fill-opacity=".14"/><circle cx="170" cy="96" r="7" fill="none" stroke="#8e8e93" stroke-width="1.5"/><path d="M170 103v20M162 136l8-13 8 13" stroke="#8e8e93" stroke-width="1.5" fill="none"/></svg>
             <h4>Floor unit</h4>
-            <dl><dt>Reach</dt><dd>One spot in one room</dd><dt>Floor and cable</dt><dd>Takes floor space, trails a cable</dd><dt>Service</dt><dd>Easy, at floor level</dd></dl>
+            <ul class="pc"><li class="y">Easy to move and service</li><li class="n">Takes floor space and trails a cable</li><li class="n">Reaches one spot in one room</li></ul>
             <p class="v">The baseline: simple, but cannot follow people around a floor</p>
           </div>
           <div class="opt">
             <svg viewBox="0 0 240 150" aria-hidden="true"><path d="M0 24H240M0 136H240M8 24V136" stroke="#1d1d1f" stroke-width="1.5"/><rect x="8" y="40" width="20" height="44" rx="3" fill="#1d1d1f"/><circle cx="28" cy="62" r="50" fill="#12a2b8" fill-opacity=".14"/><circle cx="170" cy="96" r="7" fill="none" stroke="#8e8e93" stroke-width="1.5"/><path d="M170 103v20M162 136l8-13 8 13" stroke="#8e8e93" stroke-width="1.5" fill="none"/></svg>
             <h4>Wall unit</h4>
-            <dl><dt>Reach</dt><dd>Along the wall it hangs on</dd><dt>Floor and cable</dt><dd>Floor clear, needs a wall and power</dd><dt>Service</dt><dd>At height, by hand</dd></dl>
+            <ul class="pc"><li class="y">Floor stays clear</li><li class="n">Needs a wall and power</li><li class="n">Open plans have few walls where people sit</li></ul>
             <p class="v">Frees the floor, but open plans have few walls where people sit</p>
           </div>
           <div class="opt">
             <svg viewBox="0 0 240 150" aria-hidden="true"><rect x="0" y="6" width="240" height="14" fill="#e5e5ea"/><path d="M0 24H240M0 136H240" stroke="#1d1d1f" stroke-width="1.5"/><rect x="96" y="8" width="18" height="10" fill="#1d1d1f"/><path d="M190 24v8M196 24v8M202 24v8" stroke="#12a2b8" stroke-width="1.5"/><circle cx="196" cy="40" r="30" fill="#12a2b8" fill-opacity=".14"/><circle cx="90" cy="96" r="7" fill="none" stroke="#8e8e93" stroke-width="1.5"/><path d="M90 103v20M82 136l8-13 8 13" stroke="#8e8e93" stroke-width="1.5" fill="none"/></svg>
             <h4>Better HVAC filter</h4>
-            <dl><dt>Reach</dt><dd>Wherever the ducts supply</dd><dt>Floor and cable</dt><dd>Nothing in the room</dd><dt>Service</dt><dd>HVAC contractor, inside the system</dd></dl>
+            <ul class="pc"><li class="y">Nothing in the room</li><li class="n">Limited by the existing fans</li><li class="n">No control room by room</li></ul>
             <p class="v">Invisible, but limited by the existing fans and gives no room-level control</p>
           </div>
           <div class="opt pick">
             <svg viewBox="0 0 240 150" aria-hidden="true"><path d="M0 24H240M0 136H240" stroke="#1d1d1f" stroke-width="1.5"/><rect x="52" y="20" width="28" height="8" rx="2" fill="#0b7285"/><rect x="160" y="20" width="28" height="8" rx="2" fill="#0b7285"/><path d="M66 28v60M174 28v60" stroke="#12a2b8" stroke-width="1.5" stroke-dasharray="3 3"/><ellipse cx="66" cy="92" rx="44" ry="40" fill="#12a2b8" fill-opacity=".14"/><ellipse cx="174" cy="92" rx="44" ry="40" fill="#12a2b8" fill-opacity=".14"/><circle cx="120" cy="96" r="7" fill="none" stroke="#8e8e93" stroke-width="1.5"/><path d="M120 103v20M112 136l8-13 8 13" stroke="#8e8e93" stroke-width="1.5" fill="none"/></svg>
             <h4>Ceiling modules</h4>
-            <dl><dt>Reach</dt><dd>Placed where each zone needs it</dd><dt>Floor and cable</dt><dd>Floor clear, one tile per module</dd><dt>Service</dt><dd>Cartridge drops down, no tools</dd></dl>
+            <ul class="pc"><li class="y">Placed where each zone needs it</li><li class="y">Floor stays clear, one tile per module</li><li class="n">Harder to reach, so the cartridge drops down</li></ul>
             <p class="v">Chosen: coverage follows the plan, and each zone can be balanced</p>
           </div>
         </div>
-        <figcaption><span class="fig-n">4.1</span>Four places purification could live, judged on reach, floor space and service<span class="fig-t">Comparison</span></figcaption>
+        <figcaption>Four places purification could live, judged on reach, floor space and service<span class="fig-t">Comparison</span></figcaption>
       </figure>
     </section>
 
     <!-- 05 Product architecture -->
     <section class="sec" id="product" aria-labelledby="product-h">
       <div class="col">
-        <p class="label"><span>05</span>Industrial design</p>
-        <h2 id="product-h">A circular intake and a rounded-square outlet</h2>
+        <p class="label">Industrial design</p>
+        <h2 id="product-h">The air path drew the shape</h2>
+        <p class="dek">A circular intake at the rim and a rounded-square outlet at the centre keep used and clean air apart.</p>
         <p>I started with a cylindrical filter inside a 200 mm body. The wider rim draws air in around the perimeter. Below the filter, the housing narrows towards the outlet. A quarter-turn release would let a technician change the cartridge from underneath.</p>
       </div>
       <figure class="fig wide">
@@ -553,10 +595,10 @@
             </svg>
           </div>
         </div>
-        <figcaption><span class="fig-n">5.1</span>Intake at the rim and outlet at the centre keep clean and used air apart. Switch on the service position to see the swap<span class="fig-t">Interactive</span></figcaption>
+        <figcaption>Intake at the rim and outlet at the centre keep clean and used air apart. Switch on the service position to see the swap<span class="fig-t">Interactive</span></figcaption>
       </figure>
       <div class="wide split">
-        <figure class="fig"><div class="fig-m r-4x5"><img src="assets/projects/aera/aera-form-detail.png" alt="Side profile of the module tapering into the outlet" loading="lazy"></div><figcaption><span class="fig-n">5.2</span>The body tapers into the outlet, so the form follows the air path<span class="fig-t">Render</span></figcaption></figure>
+        <figure class="fig"><div class="fig-m r-4x5"><img src="assets/projects/aera/aera-form-detail.png" alt="Side profile of the module tapering into the outlet" loading="lazy"></div><figcaption>The body tapers into the outlet, so the form follows the air path<span class="fig-t">Render</span></figcaption></figure>
         <div>
           <h3 id="sizing">Sizing for a real room</h3>
           <p>Airflow targets were set around the 70 m³ office, not an abstract volume.</p>
@@ -572,17 +614,17 @@
         </div>
       </div>
       <div class="col">
-        <h3>Reading as part of the ceiling</h3>
+        <h3>Part of the ceiling, not a lamp</h3>
         <p>People see the underside from their desks and the silhouette from across the room. I used a soft square to frame the outlet and kept the sides curved so the body looks lighter in profile.</p>
       </div>
-      <figure class="fig wide"><div class="fig-m r-16x9"><img src="assets/projects/aera/aera-finish-exploration.png" alt="AERA module in a dark finish" loading="lazy"></div><figcaption><span class="fig-n">5.3</span>A dark finish for darker ceilings<span class="fig-t">Render</span></figcaption></figure>
+      <figure class="fig wide"><div class="fig-m r-16x9"><img src="assets/projects/aera/aera-finish-exploration.png" alt="AERA module in a dark finish" loading="lazy"></div><figcaption>A dark finish for darker ceilings<span class="fig-t">Render</span></figcaption></figure>
     </section>
 
     <!-- 06 Digital experience -->
     <section class="sec" id="interface" aria-labelledby="interface-h">
       <div class="col">
-        <p class="label"><span>06</span>Digital experience</p>
-        <h2 id="interface-h">Which room needs attention?</h2>
+        <p class="label">Digital experience</p>
+        <h2 id="interface-h">The app answers one question: which room needs me?</h2>
         <p>A facility manager walking between rooms needs a quick answer. The first screen gives a floor summary. A tap reveals individual rooms, what the fan is doing and when a filter needs replacing. Text labels accompany each colour so the status is clear at a glance.</p>
       </div>
       <figure class="fig wide">
@@ -652,7 +694,7 @@
           </div>
           <p class="ph-note">Prototype with illustrative data</p>
         </div>
-        <figcaption><span class="fig-n">6.1</span>One problem traced across three screens: Meeting room B is flagged, explained, then its filter is queued<span class="fig-t">Mobile interface</span></figcaption>
+        <figcaption>One problem traced across three screens: Meeting room B is flagged, explained, then its filter is queued<span class="fig-t">Mobile interface</span></figcaption>
       </figure>
       <div class="wide why">
         <div><div class="k">Air</div><h4>One answer before the detail</h4><p>A sentence, not a dashboard. Readings live one tap down, and the zone that needs a look comes first.</p></div>
@@ -667,15 +709,15 @@
             <div class="st warn"><div class="st-h"><span class="dot d-mid"></span>Service due</div><b>Module M5</b><div class="r">Filter 12% left · due Thu 17 Dec</div><div class="act">Replace filter · Assign</div><div class="who"><strong>A technician acts.</strong> One task, with the room and the ladder spot.</div></div>
           </div>
         </div>
-        <figcaption><span class="fig-n">6.2</span>Each state says who has to act, so the interface only asks for people when a person is needed<span class="fig-t">States</span></figcaption>
+        <figcaption>Each state says who has to act, so the interface only asks for people when a person is needed<span class="fig-t">States</span></figcaption>
       </figure>
     </section>
 
     <!-- 07 Final system -->
     <section class="sec" id="final" aria-labelledby="final-h">
       <div class="col">
-        <p class="label"><span>07</span>Final system</p>
-        <h2 id="final-h">From a sensor reading to a service task</h2>
+        <p class="label">Final system</p>
+        <h2 id="final-h">Each layer only passes up what the next one needs</h2>
         <p>A module reports to its room. The app groups those rooms into a floor view. When a filter reaches the end of its life, the technician can see which module to visit and what to replace.</p>
       </div>
       <figure class="fig wide">
@@ -686,15 +728,15 @@
             <div class="sys-n"><div class="sys-k">Screen</div><h4>Interface</h4><ul><li>Air quality by zone</li><li>Alerts and history</li><li>Filter countdowns</li></ul></div>
             <div class="sys-n"><div class="sys-k">People</div><h4>Facility team</h4><ul><li>Managers see the floor</li><li>Technicians get swap tasks</li><li>Occupants just breathe</li></ul></div>
           </div>
-          <p class="sys-foot">Each layer only passes up what the next one needs</p>
+          <p class="sys-foot">From a sensor reading to a service task</p>
         </div>
-        <figcaption><span class="fig-n">7.1</span>The system, from module to people<span class="fig-t">Diagram</span></figcaption>
+        <figcaption>The system, from module to people<span class="fig-t">Diagram</span></figcaption>
       </figure>
     </section>
 
     <section class="sec" id="store" aria-labelledby="store-h">
       <div class="col">
-        <p class="label"><span>08</span>Storefront</p>
+        <p class="label">Storefront</p>
         <h2 id="store-h">Choosing AERA before it reaches the ceiling</h2>
         <p>I designed a concept store around the questions a buyer would ask. How will it look overhead? How many units might a room need? What will the order cost? The first screen lets you compare finishes on the product itself. The configuration panel updates the subtotal as you change the quantity.</p>
         <div class="aera-links"><a href="aera-store.html" target="_blank" rel="noopener">Open the storefront ↗</a></div>
@@ -702,19 +744,29 @@
       <figure class="wide fig">
         <div class="store-frame"><div class="store-head"><span aria-hidden="true">● &nbsp;● &nbsp;●</span> AERA &nbsp; / &nbsp; Concept store</div>
         <iframe title="Interactive AERA store with simulated checkout" src="aera-store.html" loading="lazy"></iframe></div>
-        <figcaption><span class="fig-n">8.1</span>Try Graphite, then configure an order. Prices are illustrative and checkout is simulated.<span class="fig-t">Live prototype</span></figcaption>
+        <figcaption>Try Graphite, then configure an order. Prices are illustrative and checkout is simulated.<span class="fig-t">Live prototype</span></figcaption>
       </figure>
     </section>
 
     <section class="sec" id="reflection" aria-labelledby="reflection-h">
       <div class="col">
-        <p class="label"><span>09</span>Reflection</p>
-        <h2 id="reflection-h">What I would test first</h2>
+        <p class="label">Retrospective</p>
+        <h2 id="reflection-h">Moving air overhead moved the problem up a ladder</h2>
         <p>Moving the purifier overhead freed up the floor but put the filter out of reach. That trade-off changed how I designed both the release mechanism and the service screen. My first prototype test would follow a technician from the alert to the last turn of the cartridge.</p>
+        <h3>Takeaways</h3>
+        <ol class="take">
+          <li><b>01</b><span><strong>The building was the brief</strong>The 600 mm grid and the shared plenum decided more of the form than any sketch did.</span></li>
+          <li><b>02</b><span><strong>Design the service moment</strong>The filter swap shaped the release, the outlet and the Upkeep screen.</span></li>
+          <li><b>03</b><span><strong>Numbers need a room</strong>Two modules on paper are not two modules in a space. The targets stay targets until they are measured.</span></li>
+          <li><b>04</b><span><strong>Say when nobody needs to act</strong>Most of the time the right screen is a quiet one.</span></li>
+        </ol>
         <div class="close">
           <div><h4>Limitations</h4><ul><li>An 8-week academic concept, not tested in a building</li><li>CADR per module is a target, not a measurement</li><li>Interface data is illustrative</li></ul></div>
           <div><h4>Next steps</h4><ul><li>Test two modules in a real 70 m³ room</li><li>Measure drafts and noise below the outlet</li><li>Run the filter swap with facility staff on a ladder</li></ul></div>
         </div>
+      </div>
+      <div class="col">
+        <a class="next" href="glide.html"><span>Next project</span><b>GLIDE: Taking local businesses beyond the storefront</b><i aria-hidden="true">→</i></a>
       </div>
     </section>
   </main>
