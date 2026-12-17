@@ -1,0 +1,897 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AERA: Product Design | Diksha Shinde</title>
+  <meta name="description" content="Case study: AERA, a ceiling-integrated air purification system for commercial spaces with a digital interface for zones and maintenance.">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&display=swap">
+  <link rel="stylesheet" href="assets/cs-nav.css">
+  <link rel="stylesheet" href="assets/site-footer.css">
+  <style>
+    /* AERA case study. Portfolio system: Google Sans Flex, ink #1d1d1f, 16px media radius,
+       one accent per project (AERA: air teal), 4px spacing, sentence case.
+       Seven chapters; headlines state conclusions; every figure carries an argument. */
+    :root {
+      --ink: #1d1d1f; --ink-2: #48484a; --muted: #6e6e73; --line: rgba(0,0,0,.08);
+      --surface: #f5f5f7; --accent: #0b7285; --accent-2: #12a2b8; --accent-soft: #e6f4f6;
+      --good: #2f9e6e; --mid: #b8741a; --bad: #c8553d;
+      --text-w: 640px; --wide-w: 1040px; --gutter: 32px;
+      --ease: cubic-bezier(.2,.7,.2,1);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { margin: 0; background: #fff; color: var(--ink); font-family: "Google Sans Flex", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    button { font: inherit; }
+    :where(b, strong, h1, h2, h3, h4) { font-weight: 500; }
+
+    .col { width: min(var(--text-w), 100% - 2 * var(--gutter)); margin-inline: auto; }
+    .wide { width: min(var(--wide-w), 100% - 2 * var(--gutter)); margin-inline: auto; }
+
+    /* Hero */
+    .hero { padding: 96px 0 0; }
+    .hero h1 { margin: 0; font-size: 46px; line-height: 1.1; letter-spacing: -.02em; font-weight: 500; max-width: 800px; }
+    .hero-sub { margin: 16px 0 0; font-size: 20px; line-height: 1.5; color: var(--ink-2); max-width: 660px; }
+    .hero-banner { margin-top: 48px; border-radius: 16px; overflow: hidden; background: var(--surface); aspect-ratio: 16 / 8; }
+    .hero-banner img { width: 100%; height: 100%; object-fit: cover; }
+    .meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin: 32px 0 0; padding-bottom: 32px; border-bottom: 1px solid var(--line); }
+    .meta dt { font-size: 13px; color: var(--muted); margin: 0 0 4px; }
+    .meta dd { margin: 0; font-size: 15px; line-height: 1.5; }
+
+    /* Chapters */
+    .sec { padding: 112px 0 0; }
+    .label { display: flex; gap: 12px; margin: 0 0 12px; font-size: 13px; font-weight: 500; color: var(--accent); }
+    .label span { color: var(--muted); font-variant-numeric: tabular-nums; }
+    h2 { margin: 0; font-size: 32px; line-height: 1.2; letter-spacing: -.015em; font-weight: 500; }
+    h3 { margin: 64px 0 0; font-size: 22px; line-height: 1.3; letter-spacing: -.01em; font-weight: 500; }
+    p { margin: 16px 0 0; color: var(--ink-2); }
+    .col > h2 + p { margin-top: 24px; }
+
+    /* Figures: numbered by chapter, with a type tag */
+    .fig { margin: 40px auto 0; }
+    .fig-m { position: relative; border-radius: 16px; overflow: hidden; background: var(--surface); }
+    .fig-m > img { width: 100%; height: 100%; object-fit: cover; }
+    .fig figcaption { display: flex; gap: 12px; align-items: baseline; margin-top: 12px; font-size: 13px; line-height: 1.45; color: var(--muted); }
+    .fig-n { color: var(--ink); font-variant-numeric: tabular-nums; flex: none; }
+    .fig-t { margin-left: auto; flex: none; font-size: 12px; color: var(--muted); }
+    .r-16x9 { aspect-ratio: 16 / 9; } .r-4x3 { aspect-ratio: 4 / 3; } .r-4x5 { aspect-ratio: 4 / 5; }
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .pair .fig { margin-top: 40px; }
+
+    /* Split: figure beside its argument */
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; margin-top: 64px; }
+    .split .fig { margin: 0; }
+    .split h3 { margin-top: 0; }
+
+    /* Figure toolbar */
+    .fig-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px 0; }
+    .fig-bar .note { font-size: 13px; color: var(--muted); }
+    .seg { display: inline-flex; padding: 4px; gap: 4px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+    .seg button { border: 0; background: transparent; padding: 6px 14px; border-radius: 999px; font-size: 14px; color: var(--muted); cursor: pointer; transition: background-color .2s var(--ease), color .2s var(--ease); }
+    .seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+    .seg button:focus-visible, .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .chip { border: 0; padding: 6px 14px; border-radius: 999px; font-size: 14px; background: #fff; color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line); cursor: pointer; }
+    .chip[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); box-shadow: inset 0 0 0 1px rgba(11,114,133,.25); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* Highlights: one module, its coverage, its interface */
+    .hl { display: grid; grid-template-columns: 1.25fr 1fr; grid-template-rows: auto auto; gap: 16px 16px; margin-top: 40px; }
+    .hl .fig { margin: 0; min-width: 0; }
+    .hl .fig:first-child { grid-row: span 2; display: flex; flex-direction: column; }
+    .hl .fig:first-child .fig-m { flex: 1; min-height: 360px; }
+    .hl-plan { padding: 16px; }
+    .hl-plan svg { display: block; width: 100%; height: auto; }
+    .mini { padding: 20px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); border-radius: 16px; font-size: 13px; }
+    .mini-h { display: flex; align-items: center; gap: 12px; }
+    .mini-h svg { width: 40px; height: 40px; flex: none; }
+    .mini-h b { display: block; font-size: 16px; }
+    .mini-h span { font-size: 12px; color: var(--muted); }
+    .mini ul { margin: 12px 0 0; padding: 0; list-style: none; }
+    .mini li { display: flex; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+    .mini li span:last-child { margin-left: auto; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .mini-task { display: flex; gap: 8px; align-items: center; margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: var(--accent-soft); color: var(--ink); }
+
+    /* Constraint lines */
+    .cons { list-style: none; margin: 32px 0 0; padding: 0; border-top: 1px solid var(--line); }
+    .cons li { display: grid; grid-template-columns: 24px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 16px; line-height: 1.5; color: var(--ink-2); }
+    .cons svg { width: 20px; height: 20px; margin-top: 2px; stroke: var(--ink); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .cons b { color: var(--ink); }
+
+    /* A finding that earns more weight than a paragraph */
+    .insight { margin-top: 64px; padding-left: 24px; border-left: 2px solid var(--accent); }
+    .insight .k { font-size: 13px; font-weight: 500; color: var(--accent); }
+    .insight p { margin: 8px 0 0; font-size: 24px; line-height: 1.4; letter-spacing: -.01em; color: var(--ink); }
+
+    /* Findings: observation → decision */
+    .finds { margin-top: 40px; border-top: 1px solid var(--line); }
+    .find { display: grid; grid-template-columns: 1fr 24px 1fr; gap: 24px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--line); }
+    .find h4 { margin: 0; font-size: 17px; line-height: 1.4; font-weight: 500; }
+    .find h4 + p { margin: 4px 0 0; font-size: 15px; line-height: 1.55; color: var(--muted); }
+    .find .to { color: var(--accent); }
+    .find .dec { margin: 0; font-size: 16px; line-height: 1.5; color: var(--ink); }
+
+    /* Directions compared */
+    .opts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 40px; }
+    .opt { display: flex; flex-direction: column; padding: 16px; border-radius: 16px; background: var(--surface); }
+    .opt.pick { background: var(--accent-soft); box-shadow: inset 0 0 0 1px rgba(11,114,133,.25); }
+    .opt svg { display: block; width: 100%; height: auto; border-radius: 8px; background: #fff; }
+    .opt h4 { margin: 16px 0 0; font-size: 16px; font-weight: 500; }
+    .opt dl { margin: 12px 0 0; font-size: 13px; line-height: 1.45; }
+    .opt dt { color: var(--muted); }
+    .opt dd { margin: 0 0 8px; color: var(--ink); }
+    .opt .v { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-2); }
+    .opt.pick .v { color: var(--accent); }
+
+    /* Coverage plan, day chart, cross-section */
+    .svgwrap { padding: 16px 20px 20px; }
+    .svgwrap svg { display: block; width: 100%; height: auto; }
+    .stat-row { display: flex; flex-wrap: wrap; gap: 32px; padding: 0 20px 20px; font-size: 13px; color: var(--muted); }
+    .stat-row b { display: block; font-size: 22px; color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
+    .flow { stroke-dasharray: 6 10; animation: flow 1.6s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset: -32; } }
+    .xs-drop { transition: transform .6s var(--ease); }
+    .xs-air, .xs-parts { transition: opacity .3s var(--ease); }
+    .is-service .xs-drop { transform: translateY(96px); }
+    .is-service .xs-air, .is-service .xs-parts, .no-labels .xs-parts, .no-air .xs-air { opacity: 0; }
+    .chip:disabled { opacity: .4; cursor: default; }
+
+    /* Spec table */
+    .spec { width: 100%; margin-top: 24px; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+    .spec th { padding: 10px 0; text-align: left; font-weight: 400; font-size: 13px; color: var(--muted); border-bottom: 1px solid var(--line); }
+    .spec td { padding: 10px 0; border-bottom: 1px solid var(--line); color: var(--ink-2); }
+    .spec td + td { text-align: right; color: var(--ink); }
+
+    /* Interface prototype: drawn at 1000 × 620 and scaled to fit */
+    .app-fit { padding: 16px 20px 20px; }
+    .app-stage { position: relative; width: 100%; aspect-ratio: 1000 / 620; }
+    .app { position: absolute; top: 0; left: 0; width: 1000px; height: 620px; transform-origin: 0 0; display: grid; grid-template-columns: 184px 1fr; background: #fff; border-radius: 14px; box-shadow: 0 0 0 1px var(--line), 0 12px 32px rgba(0,0,0,.08); overflow: hidden; font-size: 13px; line-height: 1.4; color: var(--ink); }
+    .app p { margin: 0; color: inherit; }
+    .a-side { display: flex; flex-direction: column; gap: 4px; padding: 20px 12px; background: #fafafa; border-right: 1px solid var(--line); }
+    .a-logo { padding: 0 8px 16px; font-size: 16px; font-weight: 500; letter-spacing: .04em; }
+    .a-logo i { font-style: normal; color: var(--accent); }
+    .a-nav { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px; border: 0; border-radius: 8px; background: transparent; font-size: 13px; color: var(--ink-2); text-align: left; cursor: pointer; }
+    .a-nav svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .a-nav[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 0 0 1px var(--line); }
+    .a-nav .n { margin-left: auto; font-size: 11px; color: var(--bad); }
+    .a-site { margin-top: auto; padding: 8px; font-size: 12px; color: var(--muted); }
+    .a-main { position: relative; padding: 20px 24px; overflow: hidden; }
+    .a-view { position: absolute; inset: 20px 24px; opacity: 0; visibility: hidden; transition: opacity .3s var(--ease), visibility 0s .3s; }
+    .a-view.on { opacity: 1; visibility: visible; transition: opacity .3s var(--ease); }
+    .a-head { display: flex; align-items: baseline; gap: 12px; }
+    .a-head h5 { margin: 0; font-size: 18px; font-weight: 500; }
+    .a-head span { font-size: 12px; color: var(--muted); }
+    .a-btn { padding: 6px 12px; border-radius: 8px; background: var(--ink); color: #fff; font-size: 12px; }
+    .a-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr; gap: 12px; margin-top: 16px; }
+    .a-card { padding: 14px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--line); }
+    .a-k { font-size: 11px; color: var(--muted); }
+    .a-v { margin-top: 6px; font-size: 24px; font-variant-numeric: tabular-nums; }
+    .a-v small { font-size: 12px; color: var(--muted); }
+    .a-big { display: flex; align-items: center; gap: 14px; }
+    .a-ring { width: 56px; height: 56px; }
+    .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; flex: none; }
+    .d-good { background: var(--good); } .d-mid { background: var(--mid); } .d-bad { background: var(--bad); }
+    .a-two { display: grid; grid-template-columns: 1.55fr 1fr; gap: 12px; margin-top: 12px; }
+    .a-list { margin: 8px 0 0; padding: 0; list-style: none; }
+    .a-list li { display: flex; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); font-size: 12.5px; }
+    .a-list li span:last-child { margin-left: auto; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .z-panel { padding: 16px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--line); }
+    .z-panel h6 { margin: 4px 0 0; font-size: 16px; font-weight: 500; }
+    .z-row { display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--line); font-size: 12.5px; }
+    .z-row b { font-weight: 500; font-variant-numeric: tabular-nums; }
+    .u-tbl { width: 100%; margin-top: 14px; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+    .u-tbl th { padding: 8px 10px; text-align: left; font-weight: 400; font-size: 11px; color: var(--muted); border-bottom: 1px solid var(--line); }
+    .u-tbl td { padding: 9px 10px; border-bottom: 1px solid var(--line); }
+    .u-bar { width: 140px; height: 6px; border-radius: 3px; background: #eee; overflow: hidden; }
+    .u-bar i { display: block; height: 100%; border-radius: 3px; background: var(--good); }
+    .u-tbl tr.warn td { background: #fdf6ee; }
+    .u-task { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: var(--accent-soft); font-size: 13px; }
+    .u-task .a-btn { margin-left: auto; background: var(--accent); }
+
+    /* Decisions keyed to the views */
+    .why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 40px; }
+    .why .k { font-size: 13px; color: var(--accent); }
+    .why h4 { margin: 4px 0 0; font-size: 17px; font-weight: 500; line-height: 1.35; }
+    .why p { margin-top: 8px; font-size: 15px; line-height: 1.55; }
+
+    /* Zone states side by side */
+    .states { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 20px; }
+    .st { display: flex; flex-direction: column; padding: 20px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); font-size: 14px; }
+    .st-h { display: flex; align-items: center; font-size: 13px; color: var(--muted); }
+    .st b { margin-top: 8px; font-size: 18px; }
+    .st .r { margin-top: 4px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+    .st .who { margin-top: auto; padding-top: 16px; font-size: 13px; color: var(--muted); }
+    .st .who strong { color: var(--ink); }
+    .st .act { margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: var(--surface); color: var(--ink); font-size: 13px; }
+    .st.warn .act { background: var(--accent-soft); }
+
+    /* System diagram */
+    .sys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; padding: 32px; }
+    .sys-n { position: relative; padding: 20px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+    .sys-n:not(:last-child)::after { content: ""; position: absolute; top: 50%; right: -26px; width: 20px; height: 1.5px; background: var(--accent); }
+    .sys-n:not(:last-child)::before { content: ""; position: absolute; top: calc(50% - 4px); right: -27px; width: 7px; height: 7px; border-top: 1.5px solid var(--accent); border-right: 1.5px solid var(--accent); transform: rotate(45deg); }
+    .sys-k { font-size: 13px; color: var(--accent); }
+    .sys-n h4 { margin: 4px 0 0; font-size: 17px; font-weight: 500; }
+    .sys-n ul { margin: 12px 0 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+    .sys-n li + li { margin-top: 4px; }
+    .sys-foot { margin: 0; padding: 0 32px 28px; font-size: 13px; color: var(--muted); }
+
+    /* Close: limitations and next steps */
+    .close { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 48px; }
+    .close h4 { margin: 0; font-size: 13px; font-weight: 500; color: var(--muted); }
+    .close ul { margin: 12px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+    .close li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 16px; line-height: 1.5; color: var(--ink-2); }
+
+
+    main { padding-bottom: 120px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .flow { animation: none; stroke-dasharray: none; }
+      .xs-drop, .xs-parts, .xs-air, .a-view, .seg button { transition: none; }
+    }
+    @media (max-width: 860px) {
+      .meta { grid-template-columns: 1fr 1fr; }
+      .hl { grid-template-columns: 1fr; }
+      .hl .fig:first-child { grid-row: auto; }
+      .hl .fig:first-child .fig-m { flex: none; min-height: 0; aspect-ratio: 4 / 3; }
+      .opts { grid-template-columns: 1fr 1fr; }
+      .split { grid-template-columns: 1fr; gap: 24px; }
+      .sys { grid-template-columns: 1fr 1fr; }
+      .sys-n:nth-child(2)::after, .sys-n:nth-child(2)::before { display: none; }
+    }
+    @media (max-width: 640px) {
+      :root { --gutter: 20px; }
+      body { font-size: 16px; }
+      .hero { padding-top: 88px; }
+      .hero h1 { font-size: 34px; }
+      .hero-sub { font-size: 18px; }
+      .hero-banner { margin-top: 32px; aspect-ratio: 4 / 3; }
+      .meta { grid-template-columns: 1fr; gap: 16px; }
+      .sec { padding-top: 80px; }
+      h2 { font-size: 26px; }
+      h3 { margin-top: 48px; font-size: 20px; }
+      .pair, .opts, .why, .states, .close { grid-template-columns: 1fr; }
+      .pair { gap: 0; }
+      .insight p { font-size: 20px; }
+      .find { grid-template-columns: 1fr; gap: 8px; }
+      .find .to { display: none; }
+      .find .dec::before { content: "→ "; color: var(--accent); }
+      .fig figcaption { flex-wrap: wrap; gap: 4px 12px; }
+      .fig-t { margin-left: 0; }
+      .fig-bar, .svgwrap, .app-fit, .stat-row { padding-inline: 12px; }
+      .states { padding: 12px; }
+      .seg button { padding: 6px 10px; font-size: 13px; }
+      .sys { grid-template-columns: 1fr; gap: 28px; padding: 20px; }
+      .sys-n::after, .sys-n::before { display: block !important; }
+      .sys-n:not(:last-child)::after { top: auto; bottom: -22px; right: auto; left: 28px; width: 1.5px; height: 16px; }
+      .sys-n:not(:last-child)::before { top: auto; bottom: -22px; right: auto; left: 24.5px; transform: rotate(135deg); }
+      .sys-foot { padding: 0 20px 20px; }
+      /* Built figures keep a readable size and scroll sideways inside their frame */
+      .svgwrap, .app-fit { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+      .svgwrap::-webkit-scrollbar, .app-fit::-webkit-scrollbar { display: none; }
+      .svgwrap svg { min-width: 720px; }
+      .app-fit .app-stage { min-width: 760px; }
+      .fig-bar .note::after { content: " · Scroll sideways"; }
+    }
+    /* Mobile interface: stadium cards whose colour field is the air state */
+    .phones-m { padding: 48px 24px 24px; background: linear-gradient(#eef1f2, #e3e7e9); }
+    .phones { display: grid; grid-template-columns: repeat(3, 300px); justify-content: center; gap: 32px; }
+    .ph { position: relative; width: 300px; height: 640px; padding: 0 16px; border-radius: 48px; background: #f4f6f7; box-shadow: 0 0 0 8px #111, 0 24px 48px rgba(20,30,35,.18); overflow: hidden; color: var(--ink); font-size: 13px; line-height: 1.4; }
+    .ph p { margin: 0; color: inherit; }
+    .ph-sb { display: flex; justify-content: space-between; align-items: center; padding: 14px 12px 0; font-size: 13px; font-weight: 500; }
+    .ph-sb-i { display: flex; gap: 4px; align-items: center; } .ph-sb-i i { width: 14px; height: 8px; border-radius: 2px; background: var(--ink); } .ph-sb-i b { width: 20px; height: 10px; border-radius: 3px; box-shadow: inset 0 0 0 1.5px var(--ink); }
+    .ph-top { display: flex; align-items: center; justify-content: space-between; padding: 20px 4px 16px; }
+    .ph-top span { display: block; font-size: 12px; color: var(--muted); }
+    .ph-top b { display: block; margin-top: 2px; font-size: 24px; line-height: 1.15; letter-spacing: -.02em; }
+    .ph-av { width: 36px; height: 36px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1px var(--line); display: grid !important; place-items: center; font-size: 12px !important; color: var(--ink) !important; }
+    .ph-chip { padding: 6px 12px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); font-size: 12px !important; color: var(--ink) !important; }
+    .pill-card { position: relative; height: 272px; padding: 24px 22px; border-radius: 72px; overflow: hidden; color: #fff; isolation: isolate; box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); display: flex; flex-direction: column; }
+    .pill-card > *:not(.fld) { position: relative; }
+    .pill-card p, .zc { color: #fff; }
+    .fld { position: absolute; inset: -24%; z-index: -1; filter: blur(22px); }
+    .f-good .fld { background: radial-gradient(40% 36% at 62% 58%, #1fd1b5, transparent), radial-gradient(34% 30% at 28% 82%, #e4ece6, transparent 70%), radial-gradient(40% 40% at 82% 26%, #1d6f80, transparent), #6f9ea3; }
+    .f-mid .fld { background: radial-gradient(38% 34% at 68% 62%, #ff5a1f, transparent), radial-gradient(40% 36% at 40% 80%, #f7b23b, transparent), radial-gradient(30% 30% at 78% 28%, #c79a2a, transparent 80%), #16181b; }
+    .f-svc .fld { background: radial-gradient(40% 36% at 66% 64%, #8ea3ab, transparent), radial-gradient(34% 30% at 30% 30%, #4d5a61, transparent), radial-gradient(30% 26% at 76% 86%, #c9d3d6, transparent 75%), #23282c; }
+    .pc-k { text-align: center; font-size: 12px; opacity: .85; }
+    .pc-t { margin-top: 20px !important; font-size: 17px; line-height: 1.3; letter-spacing: -.01em; font-weight: 500; max-width: 92%; }
+    .pc-big { margin-top: auto !important; font-size: 44px; line-height: 1; letter-spacing: -.03em; font-weight: 500; font-variant-numeric: tabular-nums; }
+    .pc-ch { display: block; width: 100%; height: auto; margin-top: 12px; }
+    .pc-life { height: 4px; margin: 16px 0 8px; border-radius: 2px; background: rgba(255,255,255,.25); } .pc-life i { display: block; height: 100%; border-radius: 2px; background: #fff; }
+    .ph-row { display: flex; justify-content: space-between; padding: 20px 4px 8px; font-size: 14px; } .ph-row span { color: var(--muted); }
+    .zstrip { display: flex; gap: 8px; margin-right: -16px; }
+    .zc { position: relative; flex: none; width: 124px; height: 120px; padding: 14px; border-radius: 36px; overflow: hidden; isolation: isolate; color: #fff; display: flex; flex-direction: column; font-size: 11px; }
+    .zc span { opacity: .9; } .zc b { margin-top: auto; font-size: 15px; font-weight: 500; } .zc em { font-style: normal; opacity: .85; font-variant-numeric: tabular-nums; }
+    .ph-list { margin-top: 16px; border-radius: 24px; background: #fff; padding: 4px 16px; }
+    .ph-list > div { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 13px; }
+    .ph-list > div:first-child { border-top: 0; }
+    .ph-list b { font-weight: 500; font-variant-numeric: tabular-nums; }
+    .ph-list small { grid-column: 1 / -1; font-size: 11px; color: var(--muted); }
+    .ph-list .bar { grid-column: 1 / -1; display: block; height: 4px; border-radius: 2px; background: #edf0f1; } .ph-list .bar i { display: block; height: 100%; border-radius: 2px; background: var(--ink); }
+    .ph-list .lnk b { color: var(--accent); }
+    .ph-list.sm { margin-top: 12px; }
+    .ph-btn { display: block; margin-top: 16px; padding: 14px; border-radius: 999px; background: var(--ink); color: #fff; text-align: center; font-size: 14px; font-weight: 500; }
+    .ph-tabs { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); display: flex; gap: 4px; padding: 6px; border-radius: 999px; background: #111; }
+    .ph-tabs span { display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 999px; font-size: 12px; color: #a1a1a6; }
+    .ph-tabs span.on { background: #fff; color: var(--ink); }
+    .ph-tabs svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .ph-cap { display: flex; gap: 8px; margin: 24px 0 0; font-size: 13px; line-height: 1.45; color: var(--ink-2); max-width: 300px; }
+    .ph-cap span { flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-size: 11px; }
+    .ph-note { margin: 24px 0 0; text-align: center; font-size: 12px; color: var(--muted); }
+    .hl-card { padding: 24px; display: flex; gap: 12px; overflow: hidden; background: linear-gradient(#eef1f2, #e3e7e9); }
+    .pill-card.sm { flex: none; width: 220px; height: 236px; border-radius: 64px; padding: 20px; }
+    .pill-card.sm .pc-t { font-size: 15px; margin-top: 14px !important; }
+    .pill-card.sm .pc-big { font-size: 36px; }
+    .pill-card.peek { width: 200px; }
+    @media (max-width: 1100px) { .phones { justify-content: start; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px 8px 4px; margin: -8px; scrollbar-width: none; } .phones::-webkit-scrollbar { display: none; } .ph-col { scroll-snap-align: center; } }
+    @media (max-width: 640px) { .phones-m { padding: 32px 12px 16px; } .phones { gap: 24px; } .ph-note::after { content: " · Swipe for the next screen"; } }
+  </style>
+  <style>
+    @media (min-width: 1200px) {
+      html body .cs-toc { display: block !important; }
+      :root { --wide-w: min(1040px, 100% - 468px); }
+    }
+    @media (max-width: 1199px) {
+      #hero-heading, .sec[id] { scroll-margin-top: 76px; }
+    }
+  </style>
+  <style>
+    .aera-links { display:flex; align-items:center; flex-wrap:wrap; gap:16px 24px; margin-top:24px; font-size:15px; }
+    .aera-links a { text-underline-offset:4px; }
+    .aera-links a:first-child { background:var(--ink); color:white; border-radius:30px; padding:11px 20px; text-decoration:none; }
+    .aera-links a:first-child:hover { background:var(--accent); }
+    .store-frame { border:1px solid #dedede; border-radius:16px; overflow:hidden; }
+    .store-head { display:flex; gap:18px; align-items:center; font-size:12px; padding:10px 16px; background:#f6f6f6; }
+    .store-head span { color:#bfc3c2; font-size:10px; }
+    .store-frame iframe { display:block; width:100%; height:clamp(530px,65vh,740px); border:0; }
+    #reflection { padding-bottom:80px; }
+    #sizing { scroll-margin-top:88px; }
+    @media(min-width:1200px) { html body .cs-toc { top:min(120px,14vh); max-height:80vh; overflow:auto; } }
+  </style>
+</head>
+<body>
+  <a href="/" class="cs-back" aria-label="Back to homepage"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</a>
+  <nav class="cs-toc" aria-label="Contents"><div class="cs-toc-h">Contents</div><ol><li><a href="#hero-heading">Brief</a></li><li><a href="#highlights">Concept</a></li><li><a href="#context">Context</a></li><li><a href="#exploration">Exploration</a></li><li><a href="#product">Form</a></li><li><a href="#interface">Interface</a></li><li><a href="#final">System</a></li><li><a href="#store">Storefront</a></li><li><a href="#reflection">Reflection</a></li></ol></nav>
+  <div class="cs-bar">
+    <a href="/" class="cs-bar-back" aria-label="Back to homepage"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</a>
+    <button type="button" class="cs-bar-toggle" aria-expanded="false" aria-controls="cs-bar-menu"><span class="cs-bar-k">Contents</span><span class="cs-bar-cur">Brief</span><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+    <nav class="cs-bar-menu" id="cs-bar-menu" aria-label="Contents" hidden><ol><li><a href="#hero-heading">Brief</a></li><li><a href="#highlights">Concept</a></li><li><a href="#context">Context</a></li><li><a href="#exploration">Exploration</a></li><li><a href="#product">Form</a></li><li><a href="#interface">Interface</a></li><li><a href="#final">System</a></li><li><a href="#store">Storefront</a></li><li><a href="#reflection">Reflection</a></li></ol></nav>
+  </div>
+  <script>
+  (function(){
+    var t=document.querySelector('.cs-bar-toggle'),m=document.getElementById('cs-bar-menu');
+    function set(o){t.setAttribute('aria-expanded',o?'true':'false');m.hidden=!o;}
+    t.addEventListener('click',function(){set(m.hidden);});
+    m.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);t.focus();}});
+    document.addEventListener('click',function(e){if(!m.hidden&&!e.target.closest('.cs-bar'))set(false);});
+    var links=[].slice.call(document.querySelectorAll('.cs-toc a')),mlinks=[].slice.call(document.querySelectorAll('.cs-bar-menu a')),cb=document.querySelector('.cs-bar-cur');
+    function update(){
+      var y=innerHeight*.35,cur=0;
+      links.forEach(function(a,i){var s=document.getElementById(a.getAttribute('href').slice(1));if(s&&s.getBoundingClientRect().top<=y)cur=i;});
+      if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=links.length-1;
+      links.forEach(function(a,i){a.classList.toggle('is-on',i===cur);if(i===cur)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
+      mlinks.forEach(function(a,i){a.classList.toggle('is-on',i===cur);});
+      cb.textContent=links[cur].textContent;
+    }
+    addEventListener('scroll',update,{passive:true});addEventListener('resize',update);addEventListener('load',update);document.addEventListener('DOMContentLoaded',update);
+  })();
+  </script>
+
+  <main id="main-content">
+
+    <!-- 01 Overview -->
+    <header class="hero wide">
+      <h1 id="hero-heading">AERA. A ceiling purifier for shared spaces.</h1>
+      <p class="hero-sub">Where would you put an air purifier in a meeting room with glass walls and barely enough space for the chairs? I explored the ceiling, then designed the module, its controls and the experience of choosing one online.</p>
+      <div class="aera-links"><a href="aera-store.html" target="_blank" rel="noopener">Visit the concept store ↗</a><a href="#interface">Explore the app ↓</a></div>
+      <div class="hero-banner"><img src="assets/projects/aera/aera-hero.png" alt="AERA ceiling-integrated air purifier showing the proposed airflow" loading="eager"></div>
+      <dl class="meta">
+        <div><dt>My role</dt><dd>Industrial design, interaction design, physical prototyping</dd></div>
+        <div><dt>Scope</dt><dd>Purifier, floor planning, companion app and storefront prototype</dd></div>
+        <div><dt>Worked with</dt><dd>Faculty guide, two facility managers, one HVAC service technician</dd></div>
+        <div><dt>Timeline and status</dt><dd>8-week academic concept. Storefront added later.</dd></div>
+      </dl>
+    </header>
+
+    <!-- 02 Highlights -->
+    <section class="sec" id="highlights" aria-labelledby="hl-h">
+      <div class="col">
+        <p class="label"><span>02</span>Highlights</p>
+        <h2 id="hl-h">How AERA works across a floor</h2>
+      </div>
+      <div class="wide hl">
+        <figure class="fig"><div class="fig-m"><img src="assets/projects/aera/aera-outlet-detail.png" alt="Underside of the AERA module with its lit outlet" loading="lazy"></div><figcaption><span class="fig-n">2.1</span>The module from below, the view people actually have<span class="fig-t">Render</span></figcaption></figure>
+        <figure class="fig"><div class="fig-m hl-plan"><svg id="cov-hl" viewBox="0 0 960 540" role="img" aria-label="Eight AERA modules placed across seven zones of an office floor"></svg></div><figcaption><span class="fig-n">2.2</span>Eight modules placed by zone, so no room is left out<span class="fig-t">Plan</span></figcaption></figure>
+        <figure class="fig"><div class="fig-m hl-card"><div class="pill-card f-good sm"><div class="fld"></div><p class="pc-k">Level 3 · Floor air</p><p class="pc-t">Clean in 6 of 7 zones. One room is catching up.</p><p class="pc-big">Good</p></div><div class="pill-card f-mid sm peek"><div class="fld"></div><p class="pc-k">Meeting room B</p><p class="pc-t">CO₂ 1,050 ppm. Fan raised.</p></div></div><figcaption><span class="fig-n">2.3</span>On the phone, the colour of each card is the state of the air<span class="fig-t">Interface</span></figcaption></figure>
+      </div>
+    </section>
+
+    <!-- 03 Context and problem -->
+    <section class="sec" id="context" aria-labelledby="context-h">
+      <div class="col">
+        <p class="label"><span>03</span>Context and problem</p>
+        <h2 id="context-h">Where does the air need attention?</h2>
+        <p>People pass through reception in minutes and sit in a meeting room for hours. I mapped how those patterns change throughout the day to decide where each purifier should go.</p>
+      </div>
+      <figure class="fig wide">
+        <div class="fig-m">
+          <div class="fig-bar">
+            <div class="seg" role="group" aria-label="Purification approach"><button type="button" data-cov="floor" aria-pressed="true">One floor unit</button><button type="button" data-cov="aera" aria-pressed="false">AERA modules</button></div>
+            <span class="note">Illustrative layout, 24 × 13.5 m floor</span>
+          </div>
+          <div class="svgwrap"><svg id="cov1" viewBox="0 0 960 540" role="img" aria-label="Floor plan showing purification coverage"></svg></div>
+          <div class="stat-row"><div><b data-cov-pct>0%</b>of the floor reached</div><div><b data-cov-units>1</b>units</div><div><b data-cov-floor>0.4 m²</b>floor space used</div></div>
+        </div>
+        <figcaption><span class="fig-n">3.1</span>The rooms people sit in longest are the ones a single unit misses. Hatched areas are out of reach<span class="fig-t">Interactive</span></figcaption>
+      </figure>
+      <div class="col">
+        <h3>The problem also moves through the day</h3>
+        <p>In this illustrated workday, demand shifts from reception to the café and then to meeting rooms. That pattern led me to group the modules by room so each zone could respond independently.</p>
+      </div>
+      <figure class="fig wide">
+        <div class="fig-m">
+          <div class="fig-bar">
+            <div class="seg" role="group" aria-label="Day view"><button type="button" data-day="off" aria-pressed="true">Without zone balancing</button><button type="button" data-day="on" aria-pressed="false">With AERA</button></div>
+            <span class="note">Illustrative, not measured</span>
+          </div>
+          <div class="svgwrap"><svg id="day" viewBox="0 0 960 360" role="img" aria-label="Air quality index across a working day"></svg></div>
+        </div>
+        <figcaption><span class="fig-n">3.2</span>The 15:00 meeting surge is where one setting fails: the index climbs to more than twice the comfort target<span class="fig-t">Interactive</span></figcaption>
+      </figure>
+      <div class="col">
+        <h3>What the building told me</h3>
+        <p>I spoke with facility managers and an HVAC technician and looked at how ceilings are built and serviced. Each finding became a design decision.</p>
+        <div class="finds">
+          <div class="find"><div><h4>The ceiling is already a system</h4><p>Tiles, lights and diffusers share a fixed 600 mm grid.</p></div><span class="to" aria-hidden="true">→</span><p class="dec">Design within one tile and verify the support separately</p></div>
+          <div class="find"><div><h4>Air quality follows people</h4><p>Meeting rooms load up while corridors stay light.</p></div><span class="to" aria-hidden="true">→</span><p class="dec">Manage air by zone, not by unit</p></div>
+          <div class="find"><div><h4>Upkeep happens from a ladder</h4><p>Staff work overhead, often while the floor is in use.</p></div><span class="to" aria-hidden="true">→</span><p class="dec">Let the filter drop straight down, without tools</p></div>
+          <div class="find"><div><h4>Nobody can see the air</h4><p>Teams react only when people complain.</p></div><span class="to" aria-hidden="true">→</span><p class="dec">Give air quality and filter life a screen</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Design exploration -->
+    <section class="sec" id="exploration" aria-labelledby="exp-h">
+      <div class="col">
+        <p class="label"><span>04</span>Design exploration</p>
+        <h2 id="exp-h">Why I chose the ceiling</h2>
+        <p>I compared four options for a 5 × 5 × 2.8 m office. A floor unit would be easiest to move and service. The ceiling gave me more freedom to place modules above occupied areas, at the cost of harder access for maintenance.</p>
+        <ul class="cons">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg><span><b>Ceiling grid.</b> Anything overhead has to fit standard 600 × 600 mm tiles.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h8"/></svg><span><b>Airflow.</b> It shares the plenum with existing HVAC and must not cause drafts below.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg><span><b>Maintenance.</b> Facility staff change filters, often during working hours.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>Visibility.</b> Air quality is invisible, so nobody can tell whether a room is clean.</span></li>
+        </ul>
+      </div>
+      <figure class="fig wide">
+        <div class="opts">
+          <div class="opt">
+            <svg viewBox="0 0 240 150" aria-hidden="true"><path d="M0 24H240M0 136H240" stroke="#1d1d1f" stroke-width="1.5"/><rect x="40" y="96" width="26" height="40" rx="4" fill="#1d1d1f"/><path d="M66 132 Q120 140 180 134" stroke="#8e8e93" fill="none" stroke-dasharray="3 3"/><circle cx="53" cy="100" r="44" fill="#12a2b8" fill-opacity=".14"/><circle cx="170" cy="96" r="7" fill="none" stroke="#8e8e93" stroke-width="1.5"/><path d="M170 103v20M162 136l8-13 8 13" stroke="#8e8e93" stroke-width="1.5" fill="none"/></svg>
+            <h4>Floor unit</h4>
+            <dl><dt>Reach</dt><dd>One spot in one room</dd><dt>Floor and cable</dt><dd>Takes floor space, trails a cable</dd><dt>Service</dt><dd>Easy, at floor level</dd></dl>
+            <p class="v">The baseline: simple, but cannot follow people around a floor</p>
+          </div>
+          <div class="opt">
+            <svg viewBox="0 0 240 150" aria-hidden="true"><path d="M0 24H240M0 136H240M8 24V136" stroke="#1d1d1f" stroke-width="1.5"/><rect x="8" y="40" width="20" height="44" rx="3" fill="#1d1d1f"/><circle cx="28" cy="62" r="50" fill="#12a2b8" fill-opacity=".14"/><circle cx="170" cy="96" r="7" fill="none" stroke="#8e8e93" stroke-width="1.5"/><path d="M170 103v20M162 136l8-13 8 13" stroke="#8e8e93" stroke-width="1.5" fill="none"/></svg>
+            <h4>Wall unit</h4>
+            <dl><dt>Reach</dt><dd>Along the wall it hangs on</dd><dt>Floor and cable</dt><dd>Floor clear, needs a wall and power</dd><dt>Service</dt><dd>At height, by hand</dd></dl>
+            <p class="v">Frees the floor, but open plans have few walls where people sit</p>
+          </div>
+          <div class="opt">
+            <svg viewBox="0 0 240 150" aria-hidden="true"><rect x="0" y="6" width="240" height="14" fill="#e5e5ea"/><path d="M0 24H240M0 136H240" stroke="#1d1d1f" stroke-width="1.5"/><rect x="96" y="8" width="18" height="10" fill="#1d1d1f"/><path d="M190 24v8M196 24v8M202 24v8" stroke="#12a2b8" stroke-width="1.5"/><circle cx="196" cy="40" r="30" fill="#12a2b8" fill-opacity=".14"/><circle cx="90" cy="96" r="7" fill="none" stroke="#8e8e93" stroke-width="1.5"/><path d="M90 103v20M82 136l8-13 8 13" stroke="#8e8e93" stroke-width="1.5" fill="none"/></svg>
+            <h4>Better HVAC filter</h4>
+            <dl><dt>Reach</dt><dd>Wherever the ducts supply</dd><dt>Floor and cable</dt><dd>Nothing in the room</dd><dt>Service</dt><dd>HVAC contractor, inside the system</dd></dl>
+            <p class="v">Invisible, but limited by the existing fans and gives no room-level control</p>
+          </div>
+          <div class="opt pick">
+            <svg viewBox="0 0 240 150" aria-hidden="true"><path d="M0 24H240M0 136H240" stroke="#1d1d1f" stroke-width="1.5"/><rect x="52" y="20" width="28" height="8" rx="2" fill="#0b7285"/><rect x="160" y="20" width="28" height="8" rx="2" fill="#0b7285"/><path d="M66 28v60M174 28v60" stroke="#12a2b8" stroke-width="1.5" stroke-dasharray="3 3"/><ellipse cx="66" cy="92" rx="44" ry="40" fill="#12a2b8" fill-opacity=".14"/><ellipse cx="174" cy="92" rx="44" ry="40" fill="#12a2b8" fill-opacity=".14"/><circle cx="120" cy="96" r="7" fill="none" stroke="#8e8e93" stroke-width="1.5"/><path d="M120 103v20M112 136l8-13 8 13" stroke="#8e8e93" stroke-width="1.5" fill="none"/></svg>
+            <h4>Ceiling modules</h4>
+            <dl><dt>Reach</dt><dd>Placed where each zone needs it</dd><dt>Floor and cable</dt><dd>Floor clear, one tile per module</dd><dt>Service</dt><dd>Cartridge drops down, no tools</dd></dl>
+            <p class="v">Chosen: coverage follows the plan, and each zone can be balanced</p>
+          </div>
+        </div>
+        <figcaption><span class="fig-n">4.1</span>Four places purification could live, judged on reach, floor space and service<span class="fig-t">Comparison</span></figcaption>
+      </figure>
+    </section>
+
+    <!-- 05 Product architecture -->
+    <section class="sec" id="product" aria-labelledby="product-h">
+      <div class="col">
+        <p class="label"><span>05</span>Industrial design</p>
+        <h2 id="product-h">A circular intake and a rounded-square outlet</h2>
+        <p>I started with a cylindrical filter inside a 200 mm body. The wider rim draws air in around the perimeter. Below the filter, the housing narrows towards the outlet. A quarter-turn release would let a technician change the cartridge from underneath.</p>
+      </div>
+      <figure class="fig wide">
+        <div class="fig-m">
+          <div class="fig-bar">
+            <div class="chips" role="group" aria-label="Cross-section layers"><button type="button" class="chip" data-xs="air" aria-pressed="true">Airflow</button><button type="button" class="chip" data-xs="labels" aria-pressed="true">Parts</button><button type="button" class="chip" data-xs="service" aria-pressed="false">Service position</button></div>
+            <span class="note">Section through the module, not to scale</span>
+          </div>
+          <div class="svgwrap" id="xs-wrap">
+            <svg id="xs" viewBox="0 0 960 440" role="img" aria-label="Cross-section of the AERA module in a ceiling tile, showing intake, filter, impeller and outlet">
+              <defs>
+                <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v8" stroke="#c7c7cc" stroke-width="1.5"/></pattern>
+                <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#12a2b8"/></marker>
+                <marker id="ahi" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#8e8e93"/></marker>
+              </defs>
+              <rect x="0" y="24" width="960" height="28" fill="url(#hatch)"/>
+              <text x="24" y="80" font-size="13" fill="#8e8e93">Plenum, shared with HVAC</text>
+              <rect x="0" y="196" width="358" height="10" fill="#e5e5ea"/><rect x="602" y="196" width="358" height="10" fill="#e5e5ea"/>
+              <text x="24" y="232" font-size="13" fill="#8e8e93">Ceiling tile line</text>
+              <g class="xs-drop">
+                <path d="M372 112h216a12 12 0 0 1 12 12v72H360v-72a12 12 0 0 1 12-12z" fill="#fff" stroke="#1d1d1f" stroke-width="1.5"/>
+                <rect x="430" y="122" width="100" height="22" rx="4" fill="#f5f5f7" stroke="#1d1d1f" stroke-width="1.2"/>
+                <path d="M440 133h80M450 126v14M465 126v14M480 126v14M495 126v14M510 126v14" stroke="#8e8e93" stroke-width="1"/>
+                <rect x="408" y="150" width="144" height="44" rx="3" fill="#e6f4f6" stroke="#0b7285" stroke-width="1.2"/>
+                <path d="M420 150v44M432 150v44M444 150v44M456 150v44M468 150v44M480 150v44M492 150v44M504 150v44M516 150v44M528 150v44M540 150v44" stroke="#0b7285" stroke-opacity=".35" stroke-width="1"/>
+                <path d="M352 206h256l-22 22H374z" fill="#fff" stroke="#1d1d1f" stroke-width="1.5"/>
+                <path d="M436 214h88M440 220h80" stroke="#8e8e93" stroke-width="1.2"/>
+                <rect x="392" y="198" width="10" height="6" fill="#1d1d1f"/><rect x="558" y="198" width="10" height="6" fill="#1d1d1f"/>
+              </g>
+              <g class="xs-air" fill="none" stroke-width="2.2" stroke-linecap="round">
+                <path class="flow" d="M150 330 C 260 300, 330 260, 362 222" stroke="#8e8e93" marker-end="url(#ahi)"/>
+                <path class="flow" d="M810 330 C 700 300, 630 260, 598 222" stroke="#8e8e93" marker-end="url(#ahi)"/>
+                <path class="flow" d="M366 186 C 390 176, 400 170, 412 168" stroke="#8e8e93"/>
+                <path class="flow" d="M594 186 C 570 176, 560 170, 548 168" stroke="#8e8e93"/>
+                <path class="flow" d="M450 236 C 440 290, 420 340, 400 410" stroke="#12a2b8" marker-end="url(#ah)"/>
+                <path class="flow" d="M480 236 V 410" stroke="#12a2b8" marker-end="url(#ah)"/>
+                <path class="flow" d="M510 236 C 520 290, 540 340, 560 410" stroke="#12a2b8" marker-end="url(#ah)"/>
+              </g>
+              <g class="xs-parts" font-size="13" fill="#1d1d1f">
+                <path d="M530 133 H700" stroke="#c7c7cc"/><text x="708" y="137">Centrifugal impeller</text>
+                <path d="M552 172 H700" stroke="#c7c7cc"/><text x="708" y="176">Filter cartridge, Ø180 × 250 mm</text>
+                <path d="M568 201 L700 250" stroke="#c7c7cc"/><text x="708" y="254">Quarter-turn magnetic release</text>
+                <path d="M520 222 L700 290" stroke="#c7c7cc"/><text x="708" y="294" fill="#0b7285">Clean air curtain, from the centre</text>
+                <path d="M362 222 L250 270" stroke="#c7c7cc"/><text x="70" y="284" fill="#6e6e73">Room air in, around the rim</text>
+              </g>
+              <text id="xs-service" x="480" y="430" text-anchor="middle" font-size="13" fill="#0b7285" opacity="0">Cartridge lowered for replacement, no tools</text>
+            </svg>
+          </div>
+        </div>
+        <figcaption><span class="fig-n">5.1</span>Intake at the rim and outlet at the centre keep clean and used air apart. Switch on the service position to see the swap<span class="fig-t">Interactive</span></figcaption>
+      </figure>
+      <div class="wide split">
+        <figure class="fig"><div class="fig-m r-4x5"><img src="assets/projects/aera/aera-form-detail.png" alt="Side profile of the module tapering into the outlet" loading="lazy"></div><figcaption><span class="fig-n">5.2</span>The body tapers into the outlet, so the form follows the air path<span class="fig-t">Render</span></figcaption></figure>
+        <div>
+          <h3 id="sizing">Sizing for a real room</h3>
+          <p>Airflow targets were set around the 70 m³ office, not an abstract volume.</p>
+          <table class="spec">
+            <thead><tr><th>Design scenario, 5 × 5 × 2.8 m office</th><th></th></tr></thead>
+            <tbody><tr><td>Modules per office</td><td>2</td></tr><tr><td>CADR per module</td><td>175 m³/h, to validate</td></tr><tr><td>Combined target</td><td>350 m³/h</td></tr><tr><td>Equivalent air changes</td><td>5 per hour</td></tr><tr><td>Filter cartridge</td><td>Ø180 × 250 mm</td></tr></tbody>
+          </table>
+          <div class="insight">
+            <div class="k">Key discovery</div>
+            <p>Two modules at 175 m³/h do not simply add up to 350 m³/h in a real room.</p>
+          </div>
+          <p>Filter resistance, fan curves, placement and mixing all change the result, so the numbers have to be tested in the space.</p>
+        </div>
+      </div>
+      <div class="col">
+        <h3>Reading as part of the ceiling</h3>
+        <p>People see the underside from their desks and the silhouette from across the room. I used a soft square to frame the outlet and kept the sides curved so the body looks lighter in profile.</p>
+      </div>
+      <figure class="fig wide"><div class="fig-m r-16x9"><img src="assets/projects/aera/aera-finish-exploration.png" alt="AERA module in a dark finish" loading="lazy"></div><figcaption><span class="fig-n">5.3</span>A dark finish for darker ceilings<span class="fig-t">Render</span></figcaption></figure>
+    </section>
+
+    <!-- 06 Digital experience -->
+    <section class="sec" id="interface" aria-labelledby="interface-h">
+      <div class="col">
+        <p class="label"><span>06</span>Digital experience</p>
+        <h2 id="interface-h">Which room needs attention?</h2>
+        <p>A facility manager walking between rooms needs a quick answer. The first screen gives a floor summary. A tap reveals individual rooms, what the fan is doing and when a filter needs replacing. Text labels accompany each colour so the status is clear at a glance.</p>
+      </div>
+      <figure class="fig wide">
+        <div class="fig-m phones-m">
+          <div class="phones">
+            <div class="ph-col">
+              <div class="ph" aria-label="Air screen: Level 3 air is good">
+                <div class="ph-sb"><span>9:41</span><span class="ph-sb-i"><i></i><i></i><b></b></span></div>
+                <div class="ph-top"><div><span>Level 3 · Office floor</span><b>Air</b></div><span class="ph-av">FM</span></div>
+                <div class="pill-card f-good">
+                  <div class="fld"></div>
+                  <p class="pc-k">Floor air · 2 min ago</p>
+                  <p class="pc-t">Clean in 6 of 7 zones. One room is catching up.</p>
+                  <p class="pc-big">Good</p>
+                  <svg class="pc-ch" viewBox="0 0 220 60"><path d="M4 44 L40 38 L76 40 L112 30 L148 34 L184 26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 30H216" stroke="#fff" stroke-opacity=".45" stroke-dasharray="3 4"/><circle cx="184" cy="26" r="4" fill="#fff"/><text x="194" y="22" fill="#fff" font-size="11" font-family="ui-monospace,Menlo,monospace">now</text></svg>
+                </div>
+                <div class="ph-row"><b>Zones</b><span>7</span></div>
+                <div class="zstrip">
+                  <div class="zc f-mid"><div class="fld"></div><span>Room B</span><b>Catching up</b><em>CO₂ 1,050</em></div>
+                  <div class="zc f-good"><div class="fld"></div><span>Open office</span><b>Good</b><em>PM2.5 9</em></div>
+                  <div class="zc f-good"><div class="fld"></div><span>Café</span><b>Good</b><em>PM2.5 11</em></div>
+                </div>
+                <nav class="ph-tabs"><span class="on"><svg viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h8"/></svg>Air</span><span class=""><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 12h18M12 3v18"/></svg>Zones</span><span class=""><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>Upkeep</span></nav>
+              </div>
+              <p class="ph-cap"><span>1</span>The floor at a glance. One sentence, then the zone that needs a look</p>
+            </div>
+            <div class="ph-col">
+              <div class="ph" aria-label="Zone screen: Meeting room B is catching up">
+                <div class="ph-sb"><span>9:41</span><span class="ph-sb-i"><i></i><i></i><b></b></span></div>
+                <div class="ph-top"><div><span>‹ Zones</span><b>Meeting room B</b></div><span class="ph-chip">M5</span></div>
+                <div class="pill-card f-mid">
+                  <div class="fld"></div>
+                  <p class="pc-k">11 people · since 14:30</p>
+                  <p class="pc-t">CO₂ at 1,050 ppm. AERA has raised the fan, nothing to do.</p>
+                  <p class="pc-big">~15 min</p>
+                  <svg class="pc-ch" viewBox="0 0 220 60"><path d="M4 40 L36 30 L68 14 L96 10" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M96 10 C 130 14, 150 34, 208 40" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 5" stroke-linecap="round"/><path d="M4 38H216" stroke="#fff" stroke-opacity=".45" stroke-dasharray="3 4"/><circle cx="96" cy="10" r="4" fill="#fff"/><text x="106" y="8" fill="#fff" font-size="11" font-family="ui-monospace,Menlo,monospace">now</text></svg>
+                </div>
+                <div class="ph-list">
+                  <div><span>Fan speed</span><b>70%</b><i class="bar"><i style="width:70%"></i></i><small>Raised automatically at 14:52</small></div>
+                  <div><span>Back to good</span><b>~15 min</b></div>
+                  <div class="lnk"><span>M5 filter</span><b>12% left ›</b></div>
+                </div>
+                <nav class="ph-tabs"><span class=""><svg viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h8"/></svg>Air</span><span class="on"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 12h18M12 3v18"/></svg>Zones</span><span class=""><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>Upkeep</span></nav>
+              </div>
+              <p class="ph-cap"><span>2</span>Tap a zone. The system explains what it is already doing</p>
+            </div>
+            <div class="ph-col">
+              <div class="ph" aria-label="Upkeep screen: replace filter in M5">
+                <div class="ph-sb"><span>9:41</span><span class="ph-sb-i"><i></i><i></i><b></b></span></div>
+                <div class="ph-top"><div><span>8 modules</span><b>Upkeep</b></div></div>
+                <div class="pill-card f-svc">
+                  <div class="fld"></div>
+                  <p class="pc-k">Filter · Module M5</p>
+                  <p class="pc-t">Meeting room B. Replace by Thu 17 Dec, before air quality drops.</p>
+                  <p class="pc-big">12%</p>
+                  <div class="pc-life"><i style="width:12%"></i></div>
+                </div>
+                <span class="ph-btn">Assign to technician</span>
+                <div class="ph-list sm">
+                  <div><span>M2 · Café</span><b>39%</b><i class="bar"><i style="width:39%"></i></i></div>
+                  <div><span>M7 · Meeting room A</span><b>47%</b><i class="bar"><i style="width:47%"></i></i></div>
+                </div>
+                <nav class="ph-tabs"><span class=""><svg viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h8"/></svg>Air</span><span class=""><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 12h18M12 3v18"/></svg>Zones</span><span class="on"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>Upkeep</span></nav>
+              </div>
+              <p class="ph-cap"><span>3</span>Act on upkeep. One task, one button, sorted by what runs out first</p>
+            </div>
+          </div>
+          <p class="ph-note">Prototype with illustrative data</p>
+        </div>
+        <figcaption><span class="fig-n">6.1</span>One problem traced across three screens: Meeting room B is flagged, explained, then its filter is queued<span class="fig-t">Mobile interface</span></figcaption>
+      </figure>
+      <div class="wide why">
+        <div><div class="k">Air</div><h4>One answer before the detail</h4><p>A sentence, not a dashboard. Readings live one tap down, and the zone that needs a look comes first.</p></div>
+        <div><div class="k">Zones</div><h4>Say what the system is doing</h4><p>When AERA has already raised a fan, the screen says so, and that nobody needs to act.</p></div>
+        <div><div class="k">Upkeep</div><h4>Plan swaps, don't discover them</h4><p>Filter life is a countdown, so a swap is scheduled before air quality drops.</p></div>
+      </div>
+      <figure class="fig wide">
+        <div class="fig-m">
+          <div class="states">
+            <div class="st"><div class="st-h"><span class="dot d-good"></span>Good</div><b>Reception</b><div class="r">PM2.5 9 µg/m³ · CO₂ 610 ppm</div><div class="who"><strong>Nobody acts.</strong> The zone stays quiet in the interface.</div></div>
+            <div class="st"><div class="st-h"><span class="dot d-mid"></span>Moderate</div><b>Meeting room B</b><div class="r">11 people · CO₂ 1,050 ppm</div><div class="act">Fan raised to 70%, back to good in ~15 min</div><div class="who"><strong>The system acts.</strong> Staff see it happen, nothing to do.</div></div>
+            <div class="st warn"><div class="st-h"><span class="dot d-mid"></span>Service due</div><b>Module M5</b><div class="r">Filter 12% left · due Thu 17 Dec</div><div class="act">Replace filter · Assign</div><div class="who"><strong>A technician acts.</strong> One task, with the room and the ladder spot.</div></div>
+          </div>
+        </div>
+        <figcaption><span class="fig-n">6.2</span>Each state says who has to act, so the interface only asks for people when a person is needed<span class="fig-t">States</span></figcaption>
+      </figure>
+    </section>
+
+    <!-- 07 Final system -->
+    <section class="sec" id="final" aria-labelledby="final-h">
+      <div class="col">
+        <p class="label"><span>07</span>Final system</p>
+        <h2 id="final-h">From a sensor reading to a service task</h2>
+        <p>A module reports to its room. The app groups those rooms into a floor view. When a filter reaches the end of its life, the technician can see which module to visit and what to replace.</p>
+      </div>
+      <figure class="fig wide">
+        <div class="fig-m">
+          <div class="sys">
+            <div class="sys-n"><div class="sys-k">Ceiling</div><h4>Module</h4><ul><li>Air sensor</li><li>Fan and impeller</li><li>Filter with life tracking</li></ul></div>
+            <div class="sys-n"><div class="sys-k">Space</div><h4>Zone</h4><ul><li>Groups nearby modules</li><li>Balances fan speed to load</li><li>Holds the room's state</li></ul></div>
+            <div class="sys-n"><div class="sys-k">Screen</div><h4>Interface</h4><ul><li>Air quality by zone</li><li>Alerts and history</li><li>Filter countdowns</li></ul></div>
+            <div class="sys-n"><div class="sys-k">People</div><h4>Facility team</h4><ul><li>Managers see the floor</li><li>Technicians get swap tasks</li><li>Occupants just breathe</li></ul></div>
+          </div>
+          <p class="sys-foot">Each layer only passes up what the next one needs</p>
+        </div>
+        <figcaption><span class="fig-n">7.1</span>The system, from module to people<span class="fig-t">Diagram</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="sec" id="store" aria-labelledby="store-h">
+      <div class="col">
+        <p class="label"><span>08</span>Storefront</p>
+        <h2 id="store-h">Choosing AERA before it reaches the ceiling</h2>
+        <p>I designed a concept store around the questions a buyer would ask. How will it look overhead? How many units might a room need? What will the order cost? The first screen lets you compare finishes on the product itself. The configuration panel updates the subtotal as you change the quantity.</p>
+        <div class="aera-links"><a href="aera-store.html" target="_blank" rel="noopener">Open the storefront ↗</a></div>
+      </div>
+      <figure class="wide fig">
+        <div class="store-frame"><div class="store-head"><span aria-hidden="true">● &nbsp;● &nbsp;●</span> AERA &nbsp; / &nbsp; Concept store</div>
+        <iframe title="Interactive AERA store with simulated checkout" src="aera-store.html" loading="lazy"></iframe></div>
+        <figcaption><span class="fig-n">8.1</span>Try Graphite, then configure an order. Prices are illustrative and checkout is simulated.<span class="fig-t">Live prototype</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="sec" id="reflection" aria-labelledby="reflection-h">
+      <div class="col">
+        <p class="label"><span>09</span>Reflection</p>
+        <h2 id="reflection-h">What I would test first</h2>
+        <p>Moving the purifier overhead freed up the floor but put the filter out of reach. That trade-off changed how I designed both the release mechanism and the service screen. My first prototype test would follow a technician from the alert to the last turn of the cartridge.</p>
+        <div class="close">
+          <div><h4>Limitations</h4><ul><li>An 8-week academic concept, not tested in a building</li><li>CADR per module is a target, not a measurement</li><li>Interface data is illustrative</li></ul></div>
+          <div><h4>Next steps</h4><ul><li>Test two modules in a real 70 m³ room</li><li>Measure drafts and noise below the outlet</li><li>Run the filter swap with facility staff on a ladder</li></ul></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ft" id="contact">
+    <div class="ft-in">
+      <div class="ft-brand">
+        <p class="ft-name">Diksha Shinde</p>
+        <p class="ft-desc">Product designer working across digital experiences and physical products.</p>
+      </div>
+      <nav class="ft-col" aria-label="Footer links">
+        <p class="ft-h">Links</p>
+        <ul>
+          <li><a href="/#work">Work</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="assets/Diksha-Shinde-CV.pdf?v=2027" target="_blank" rel="noopener">Resume</a></li>
+        </ul>
+      </nav>
+      <div class="ft-col">
+        <p class="ft-h">Contact</p>
+        <ul>
+          <li><a href="mailto:dikshashinde1104@gmail.com">dikshashinde1104@gmail.com</a></li>
+        </ul>
+        <div class="ft-social">
+          <a href="https://www.linkedin.com/in/diksha-shinde-421a05260/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a href="https://www.instagram.com/_line.byline/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    var NS = 'http://www.w3.org/2000/svg';
+    var el = function (tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+
+    /* ---------- Coverage plan (illustrative 24 × 13.5 m floor at 40 px per metre) ---------- */
+    var ZONES = [
+      { n: 'Reception', x: 0, y: 0, w: 240, h: 200 },
+      { n: 'Café', x: 0, y: 200, w: 240, h: 340 },
+      { n: 'Corridor', x: 240, y: 230, w: 720, h: 80 },
+      { n: 'Open office', x: 240, y: 0, w: 480, h: 230 },
+      { n: 'Meeting room B', x: 720, y: 0, w: 240, h: 230 },
+      { n: 'Focus rooms', x: 240, y: 310, w: 400, h: 230 },
+      { n: 'Meeting room A', x: 640, y: 310, w: 320, h: 230 }
+    ];
+    var SETUPS = {
+      floor: { units: [[200, 470]], r: 210, floorM2: '0.4 m²' },
+      aera: { units: [[120, 100], [120, 380], [360, 110], [560, 110], [840, 110], [440, 420], [800, 420], [600, 270]], r: 140, floorM2: '0 m²' }
+    };
+    function coverage(svg, mode, opts) {
+      opts = opts || {};
+      svg.textContent = '';
+      var s = SETUPS[mode];
+      var defs = el('defs', {}, svg);
+      var g = el('radialGradient', { id: svg.id + '-g' }, defs);
+      el('stop', { offset: '0', 'stop-color': '#12a2b8', 'stop-opacity': '.42' }, g);
+      el('stop', { offset: '1', 'stop-color': '#12a2b8', 'stop-opacity': '0' }, g);
+      var pat = el('pattern', { id: svg.id + '-h', width: 10, height: 10, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, defs);
+      el('path', { d: 'M0 0v10', stroke: '#c8553d', 'stroke-opacity': '.28', 'stroke-width': 2 }, pat);
+      el('rect', { x: 0, y: 0, width: 960, height: 540, fill: '#fff' }, svg);
+      // 600 mm ceiling grid
+      var grid = el('g', { stroke: '#000', 'stroke-opacity': '.05' }, svg);
+      for (var x = 24; x < 960; x += 24) el('path', { d: 'M' + x + ' 0V540' }, grid);
+      for (var y = 24; y < 540; y += 24) el('path', { d: 'M0 ' + y + 'H960' }, grid);
+      // dead zones: 24 px cells further than r from every unit
+      var covered = 0, total = 0, dead = el('g', {}, svg);
+      for (var cx = 0; cx < 960; cx += 24) for (var cy = 0; cy < 540; cy += 24) {
+        total++;
+        var px = cx + 12, py = cy + 12, ok = s.units.some(function (u) { return Math.hypot(u[0] - px, u[1] - py) <= s.r; });
+        if (ok) covered++; else if (!opts.noDead) el('rect', { x: cx, y: cy, width: 24, height: 24, fill: 'url(#' + svg.id + '-h)' }, dead);
+      }
+      s.units.forEach(function (u) { el('circle', { cx: u[0], cy: u[1], r: s.r, fill: 'url(#' + svg.id + '-g)' }, svg); });
+      // walls and labels
+      var walls = el('g', { fill: 'none', stroke: '#1d1d1f', 'stroke-width': 2 }, svg);
+      el('rect', { x: 1, y: 1, width: 958, height: 538, rx: 6 }, walls);
+      ZONES.forEach(function (z) {
+        el('rect', { x: z.x, y: z.y, width: z.w, height: z.h, stroke: '#1d1d1f', 'stroke-opacity': '.35', 'stroke-width': 1.2 }, walls);
+        var t = el('text', { x: z.x + 14, y: z.y + 26, 'font-size': 15, fill: '#48484a' }, svg); t.textContent = z.n;
+      });
+      // units
+      s.units.forEach(function (u, i) {
+        if (mode === 'floor') { el('rect', { x: u[0] - 14, y: u[1] - 14, width: 28, height: 28, rx: 6, fill: '#1d1d1f' }, svg); var t = el('text', { x: u[0] + 22, y: u[1] + 5, 'font-size': 14, fill: '#1d1d1f' }, svg); t.textContent = 'Floor unit'; }
+        else {
+          var st = opts.status && opts.status[i] || 'good', col = { good: '#2f9e6e', mid: '#d08a1e' }[st];
+          el('circle', { cx: u[0], cy: u[1], r: 11, fill: '#fff', stroke: opts.status ? col : '#0b7285', 'stroke-width': 3 }, svg);
+          if (opts.labels) { var tt = el('text', { x: u[0], y: u[1] + 30, 'font-size': 13, 'text-anchor': 'middle', fill: '#6e6e73' }, svg); tt.textContent = 'M' + (i + 1); }
+        }
+      });
+      if (!opts.noDead && mode === 'floor') ZONES.forEach(function (z) {
+        var n = 0, m = 0;
+        for (var zx = z.x; zx < z.x + z.w; zx += 24) for (var zy = z.y; zy < z.y + z.h; zy += 24) { m++; if (s.units.some(function (u) { return Math.hypot(u[0] - zx - 12, u[1] - zy - 12) <= s.r; })) n++; }
+        if (n / m > .15) return;
+        var w = 104, px = z.x + z.w / 2 - w / 2, py = z.y + z.h / 2 - 2;
+        el('rect', { x: px, y: py, width: w, height: 28, rx: 14, fill: '#fff', stroke: '#c8553d', 'stroke-opacity': '.5' }, svg);
+        var pt = el('text', { x: px + w / 2, y: py + 19, 'text-anchor': 'middle', 'font-size': 13, fill: '#c8553d' }, svg); pt.textContent = 'Not reached';
+      });
+      return Math.round(covered / total * 100);
+    }
+    function bindCoverage(svgId) {
+      var svg = document.getElementById(svgId), fig = svg.closest('.fig');
+      var btns = fig.querySelectorAll('[data-cov]');
+      var set = function (mode) {
+        var pct = coverage(svg, mode);
+        btns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.cov === mode); });
+        fig.querySelector('[data-cov-pct]').textContent = pct + '%';
+        fig.querySelector('[data-cov-units]').textContent = SETUPS[mode].units.length;
+        fig.querySelector('[data-cov-floor]').textContent = SETUPS[mode].floorM2;
+      };
+      btns.forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.cov); }); });
+      set(fig.querySelector('[data-cov][aria-pressed="true"]').dataset.cov);
+    }
+    bindCoverage('cov1');
+    coverage(document.getElementById('cov-hl'), 'aera', { noDead: true, labels: true });
+
+    /* ---------- Day chart (illustrative index, 08:00–18:00) ---------- */
+    var HOURS = ['08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18'];
+    var OFF = [14, 24, 36, 40, 38, 52, 47, 58, 50, 44, 30];
+    var ON = [14, 19, 22, 21, 20, 26, 22, 27, 21, 20, 16];
+    var EVENTS = [[1, 'Arrivals'], [5, 'Lunch in the café'], [7, 'Meeting surge'], [9, 'Filter M5 at 12%']];
+    var SURGE = { off: 'Meeting surge, 2.3× the target', on: 'Meeting surge, held near target' };
+    function dayChart(svg, mode, compact) {
+      svg.textContent = '';
+      var W = compact ? 520 : 960, H = compact ? 190 : 360, L = compact ? 28 : 48, R = compact ? 8 : 24, T = compact ? 10 : 36, B = compact ? 24 : 40;
+      var X = function (i) { return L + i * (W - L - R) / (HOURS.length - 1); }, Y = function (v) { return T + (H - T - B) * (1 - v / 70); };
+      var axis = el('g', { 'font-size': compact ? 10 : 13, fill: '#8e8e93' }, svg);
+      [0, 25, 50].forEach(function (v) { el('path', { d: 'M' + L + ' ' + Y(v) + 'H' + (W - R), stroke: '#000', 'stroke-opacity': '.06' }, svg); var t = el('text', { x: L - 8, y: Y(v) + 4, 'text-anchor': 'end' }, axis); t.textContent = v; });
+      HOURS.forEach(function (h, i) { if (compact && i % 2) return; var t = el('text', { x: X(i), y: H - (compact ? 6 : 12), 'text-anchor': 'middle' }, axis); t.textContent = h + ':00'; });
+      // target band
+      el('path', { d: 'M' + L + ' ' + Y(25) + 'H' + (W - R), stroke: '#2f9e6e', 'stroke-dasharray': '4 4', 'stroke-width': 1.2 }, svg);
+      if (!compact) { var tl = el('text', { x: W - R, y: Y(25) + 18, 'text-anchor': 'end', 'font-size': 12, fill: '#2f9e6e' }, svg); tl.textContent = 'Comfort target'; }
+      var line = function (vals, stroke, width, dash) {
+        var d = vals.map(function (v, i) { return (i ? 'L' : 'M') + X(i) + ' ' + Y(v); }).join('');
+        return el('path', { d: d, fill: 'none', stroke: stroke, 'stroke-width': width, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', 'stroke-dasharray': dash || '' }, svg);
+      };
+      if (compact) { line(ON, '#0b7285', 2.2); return; }
+      line(OFF, mode === 'off' ? '#c8553d' : '#c7c7cc', mode === 'off' ? 2.5 : 1.5, mode === 'off' ? '' : '4 4');
+      if (mode === 'on') line(ON, '#0b7285', 2.5);
+      EVENTS.forEach(function (e) {
+        var i = e[0], v = mode === 'on' ? ON[i] : OFF[i];
+        el('circle', { cx: X(i), cy: Y(v), r: 5, fill: '#fff', stroke: '#1d1d1f', 'stroke-width': 1.5 }, svg);
+        var t = el('text', { x: X(i), y: Y(v) - 14, 'text-anchor': i === 9 ? 'start' : 'middle', dx: i === 9 ? 10 : 0, 'font-size': 13, fill: '#1d1d1f' }, svg); t.textContent = i === 7 ? SURGE[mode] : e[1]; if (i === 7) t.setAttribute('fill', mode === 'off' ? '#c8553d' : '#0b7285');
+      });
+      var yl = el('text', { x: L, y: 18, 'font-size': 12, fill: '#8e8e93' }, svg); yl.textContent = 'Air quality index, lower is better';
+    }
+    (function () {
+      var svg = document.getElementById('day'), fig = svg.closest('.fig'), btns = fig.querySelectorAll('[data-day]');
+      var set = function (m) { dayChart(svg, m); btns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.day === m); }); };
+      btns.forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.day); }); });
+      set('off');
+    })();
+
+    /* ---------- Cross-section layers ---------- */
+    (function () {
+      var wrap = document.getElementById('xs-wrap'), svc = document.getElementById('xs-service');
+      document.querySelectorAll('[data-xs]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var on = b.getAttribute('aria-pressed') !== 'true';
+          b.setAttribute('aria-pressed', on);
+          if (b.dataset.xs === 'air') wrap.classList.toggle('no-air', !on);
+          if (b.dataset.xs === 'labels') wrap.classList.toggle('no-labels', !on);
+          if (b.dataset.xs === 'service') { wrap.classList.toggle('is-service', on); svc.setAttribute('opacity', on ? 1 : 0); }
+          document.querySelectorAll('[data-xs="air"],[data-xs="labels"]').forEach(function (o) { o.disabled = wrap.classList.contains('is-service'); });
+        });
+      });
+    })();
+
+  })();
+  </script>
+<script>
+/* Hide the Contents rail once the footer reaches it */
+(function () {
+  var toc = document.querySelector('.cs-toc'), ft = document.getElementById('contact');
+  if (!toc || !ft) return;
+  var tick = function () { toc.classList.toggle('is-past', ft.getBoundingClientRect().top < toc.getBoundingClientRect().bottom + 48); };
+  addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick); tick();
+})();
+</script>
+</body>
+</html>
