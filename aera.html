@@ -60,7 +60,8 @@
     .fig-t { margin-left: auto; flex: none; font-size: 12px; color: var(--muted); }
     .r-16x9 { aspect-ratio: 16 / 9; } .r-4x3 { aspect-ratio: 4 / 3; } .r-4x5 { aspect-ratio: 4 / 5; }
     .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .pair .fig { margin-top: 40px; }
+    .pair > *, .goals > *, .opts > *, .states > * { min-width: 0; }
+    .pair .fig { margin: 40px 0 0; }
 
     /* Split: figure beside its argument */
     .split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; margin-top: 64px; }
@@ -295,6 +296,7 @@
       .svgwrap, .app-fit { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
       .svgwrap::-webkit-scrollbar, .app-fit::-webkit-scrollbar { display: none; }
       .svgwrap svg { min-width: 720px; }
+      .svgwrap.xw svg { min-width: 860px; }
       .app-fit .app-stage { min-width: 760px; }
       .fig-bar .note::after { content: " · Scroll sideways"; }
     }
@@ -577,7 +579,7 @@
             
             <span class="note">Section through the module, not to scale</span>
           </div>
-          <div class="svgwrap" id="xs-wrap">
+          <div class="svgwrap" id="xs-wrap" data-center>
             <svg id="xs" viewBox="0 0 960 440" role="img" aria-label="Cross-section of the suspended AERA module, showing intake, filter, impeller and outlet">
               <defs>
                 <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v8" stroke="#c7c7cc" stroke-width="1.5"/></pattern>
@@ -618,7 +620,7 @@
         </div>
         <figcaption>The cartridge releases from below through the outlet on a quarter-turn release, no tools<span class="fig-t">Diagram</span></figcaption>
       </figure>
-      <figure class="fig wide"><div class="fig-m"><svg viewBox="0 0 1355 637" role="img" aria-label="Exploded view of AERA: top cap with rim intake, intake grille, carbon filter, HEPA filter, centrifugal fan, outlet diffuser, ABS housing, outlet and LED ring" style="display:block;width:100%;height:auto"><image href="assets/projects/aera/aera-exploded.png" width="1355" height="637"/><g font-size="18" fill="#1d1d1f" stroke-width="1.2"><path d="M494 100H350" stroke="#8e8e93"/><circle cx="496" cy="100" r="3" fill="#1d1d1f"/><text x="340" y="106" text-anchor="end">Top cap, air in around the rim</text><path d="M516 225H372" stroke="#8e8e93"/><circle cx="518" cy="225" r="3" fill="#1d1d1f"/><text x="362" y="231" text-anchor="end">Carbon filter</text><path d="M534 322H390" stroke="#8e8e93"/><circle cx="536" cy="322" r="3" fill="#1d1d1f"/><text x="380" y="328" text-anchor="end">Centrifugal fan</text><path d="M480 470H336" stroke="#8e8e93"/><circle cx="482" cy="470" r="3" fill="#1d1d1f"/><text x="326" y="476" text-anchor="end">Housing, ABS</text><path d="M590 590H446" stroke="#8e8e93"/><circle cx="592" cy="590" r="3" fill="#1d1d1f"/><text x="436" y="596" text-anchor="end">LED ring around the outlet</text><path d="M806 172H950" stroke="#8e8e93"/><circle cx="804" cy="172" r="3" fill="#1d1d1f"/><text x="960" y="178">Intake grille</text><path d="M792 270H936" stroke="#8e8e93"/><circle cx="790" cy="270" r="3" fill="#1d1d1f"/><text x="946" y="276">HEPA filter</text><path d="M716 385H860" stroke="#8e8e93"/><circle cx="714" cy="385" r="3" fill="#1d1d1f"/><text x="870" y="391">Outlet diffuser</text><path d="M748 548H892" stroke="#8e8e93"/><circle cx="746" cy="548" r="3" fill="#1d1d1f"/><text x="902" y="554">Clean air out</text></g></svg></div><figcaption>Air enters around the top rim, passes the carbon and HEPA filters, and the fan pushes it down through the diffuser and out of the lit outlet. The housing stays on the rod; filters are swapped from below<span class="fig-t">Exploded view</span></figcaption></figure>
+      <figure class="fig wide"><div class="fig-m"><div class="fig-bar"><span class="note">Exploded view, not to scale</span></div><div class="svgwrap xw" data-center><svg viewBox="0 0 1355 637" role="img" aria-label="Exploded view of AERA: top cap with rim intake, intake grille, carbon filter, HEPA filter, centrifugal fan, outlet diffuser, ABS housing, outlet and LED ring" style="display:block;width:100%;height:auto"><image href="assets/projects/aera/aera-exploded.png" width="1355" height="637"/><g font-size="18" fill="#1d1d1f" stroke-width="1.2"><path d="M494 100H350" stroke="#8e8e93"/><circle cx="496" cy="100" r="3" fill="#1d1d1f"/><text x="340" y="106" text-anchor="end">Top cap, air in around the rim</text><path d="M516 225H372" stroke="#8e8e93"/><circle cx="518" cy="225" r="3" fill="#1d1d1f"/><text x="362" y="231" text-anchor="end">Carbon filter</text><path d="M534 322H390" stroke="#8e8e93"/><circle cx="536" cy="322" r="3" fill="#1d1d1f"/><text x="380" y="328" text-anchor="end">Centrifugal fan</text><path d="M480 470H336" stroke="#8e8e93"/><circle cx="482" cy="470" r="3" fill="#1d1d1f"/><text x="326" y="476" text-anchor="end">Housing, ABS</text><path d="M590 590H446" stroke="#8e8e93"/><circle cx="592" cy="590" r="3" fill="#1d1d1f"/><text x="436" y="596" text-anchor="end">LED ring around the outlet</text><path d="M806 172H950" stroke="#8e8e93"/><circle cx="804" cy="172" r="3" fill="#1d1d1f"/><text x="960" y="178">Intake grille</text><path d="M792 270H936" stroke="#8e8e93"/><circle cx="790" cy="270" r="3" fill="#1d1d1f"/><text x="946" y="276">HEPA filter</text><path d="M716 385H860" stroke="#8e8e93"/><circle cx="714" cy="385" r="3" fill="#1d1d1f"/><text x="870" y="391">Outlet diffuser</text><path d="M748 548H892" stroke="#8e8e93"/><circle cx="746" cy="548" r="3" fill="#1d1d1f"/><text x="902" y="554">Clean air out</text></g></svg></div></div><figcaption>Air enters around the top rim, passes the carbon and HEPA filters, and the fan pushes it down through the diffuser and out of the lit outlet. The housing stays on the rod; filters are swapped from below<span class="fig-t">Exploded view</span></figcaption></figure>
       <div class="wide split">
         <div>
           <h3 id="sizing">Sizing for a real room</h3>
@@ -909,7 +911,8 @@
 
 
   })();
-  </script>
+    document.querySelectorAll('[data-center]').forEach(function (w) { w.scrollLeft = (w.scrollWidth - w.clientWidth) / 2; });
+</script>
 <script>
 /* Hide the Contents rail once the footer reaches it */
 (function () {
