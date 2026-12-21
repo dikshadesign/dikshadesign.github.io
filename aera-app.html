@@ -145,6 +145,12 @@
   .rl::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
   .rl.due::before { background: var(--amber-fill); }
   .rl[aria-pressed="true"] { background: var(--ink); color: #fff; box-shadow: none; }
+  .rl { opacity: 0; transition: opacity .2s, background .2s, color .2s; }
+  .rl[aria-pressed="true"], .rl:focus-visible { opacity: 1; }
+  .zone { fill: #087a70; fill-opacity: 0; cursor: pointer; transition: fill-opacity .25s; }
+  .zone:hover { fill-opacity: .04; }
+  .zone.sel { fill-opacity: .07; }
+  .zone.due.sel { fill: #f29a2e; fill-opacity: .09; }
   .rl:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
   .home .stats { margin-top: 4px; gap: 1px; border-radius: 16px; overflow: hidden; background: var(--n100); border: 1px solid var(--n100); }
   .home .stats div { display: flex; flex-direction: column; min-height: 92px; padding: 12px 14px 14px !important; background: #fff; box-shadow: none !important; font-size: 13px; }
@@ -426,23 +432,36 @@
   // Home floor: whole level
   (function () {
     var el = document.getElementById('floor'); if (!el) return;
-    var s = 18, I = new Iso(165, 78, s), out = '';
+    var s = 15.5, I0 = new Iso(196, 66, s), out = '';
+    var I = { s: s, p: function (x, y, z) { return I0.p(x, y * 1.5, z); } }; // square plan: stretch depth 8 → 12
     // slab
     out += poly([I.p(0, 8, 0), I.p(12, 8, 0), I.p(12, 8, -0.3), I.p(0, 8, -0.3)], COL.slabL);
     out += poly([I.p(12, 0, 0), I.p(12, 8, 0), I.p(12, 8, -0.3), I.p(12, 0, -0.3)], COL.slabR);
     out += poly([I.p(0, 0, 0), I.p(12, 0, 0), I.p(12, 8, 0), I.p(0, 8, 0)], COL.floor, COL.line, 0.75);
     var order = ['open', 'meetA', 'recep', 'meetB'];
-    order.forEach(function (k) { out += roomScene(I, ROOMS[k], { floorOnly: true }); });
+    // abstract: room zones (selectable), hairline divisions, airflow, suspended modules
+    order.forEach(function (k) { var R = ROOMS[k]; out += '<polygon class="zone' + (k === 'meetB' ? ' due' : '') + '" data-room="' + k + '" points="' + pts([I.p(R.x, R.y, 0), I.p(R.x + R.w, R.y, 0), I.p(R.x + R.w, R.y + R.d, 0), I.p(R.x, R.y + R.d, 0)]) + '"/>'; });
+    out += '<g stroke="' + COL.line + '" stroke-width="1" fill="none" pointer-events="none">'
+      + '<polyline points="' + pts([I.p(0, 4, 0), I.p(12, 4, 0)]) + '"/><polyline points="' + pts([I.p(7, 0, 0), I.p(7, 8, 0)]) + '"/></g>';
+    var mods = [];
+    order.forEach(function (k) { ROOMS[k].modules.forEach(function (m) { mods.push(m); out += pool(I, m[0], m[1], 1.1, m[3]); }); });
+    mods.sort(function (a, b) { return (a[0] + a[1]) - (b[0] + b[1]); });
+    out += '<g pointer-events="none">' + mods.map(function (m) { return module(I, m[0], m[1], 1.4, 0.5, m[3]); }).join('') + '</g>';
     // callout for M5
     var m = ROOMS.meetB.modules[0], t = I.p(m[0], m[1], 2.1);
-    var rodTop = I.p(m[0], m[1], 3.7);
+    var rodTop = I.p(m[0], m[1], 3.0);
     out += '<path d="M' + rodTop[0] + ' ' + (rodTop[1] - 2) + ' V 18 H ' + (rodTop[0] + 14) + '" fill="none" stroke="#a85f00" stroke-width="1"/>';
     out += '<text x="' + (rodTop[0] + 18) + '" y="23" font-family="Google Sans Flex, sans-serif" font-size="15" font-weight="500" fill="#a85f00">M5 · 12%</text>';
     el.innerHTML = svg(393, 270, out);
     var NAMES = { open: 'Open office', meetA: 'Meeting room A', recep: 'Reception', meetB: 'Meeting room B' };
-    order.forEach(function (k) { var R = ROOMS[k], c = I.p(R.x + R.w / 2, R.y + R.d / 2 + .9, 0), due = k === 'meetB'; el.insertAdjacentHTML('beforeend', '<button type="button" class="rl' + (due ? ' due' : '') + '" aria-pressed="' + due + '" style="left:' + c[0] + 'px;top:' + c[1] + 'px">' + NAMES[k] + '</button>'); });
+    order.forEach(function (k) { var R = ROOMS[k], c = I.p(R.x + R.w / 2 + .8, R.y + R.d / 2 + .8, 0), due = k === 'meetB'; el.insertAdjacentHTML('beforeend', '<button type="button" data-room="' + k + '" class="rl' + (due ? ' due' : '') + '" aria-pressed="false" style="left:' + c[0] + 'px;top:' + c[1] + 'px">' + NAMES[k] + '</button>'); });
     el.setAttribute('role', 'group');
-    el.addEventListener('click', function (e) { var b = e.target.closest('.rl'); if (!b) return; el.querySelectorAll('.rl').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); });
+    el.addEventListener('click', function (e) {
+      var t = e.target.closest('.rl, .zone'); if (!t) return;
+      var k = t.getAttribute('data-room'), b = el.querySelector('.rl[data-room="' + k + '"]'), on = b.getAttribute('aria-pressed') !== 'true';
+      el.querySelectorAll('.rl').forEach(function (x) { x.setAttribute('aria-pressed', on && x === b); });
+      el.querySelectorAll('.zone').forEach(function (z) { z.classList.toggle('sel', on && z.getAttribute('data-room') === k); });
+    });
   })();
 
   // Room illustrations (tiles + detail)
