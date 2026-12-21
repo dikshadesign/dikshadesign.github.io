@@ -14,7 +14,7 @@
 
   <style>
     /* Same tokens as index.html so About matches the homepage */
-    :root { --bg: #ffffff; --surface: #f5f5f7; --surface-hover: #ededf0; --ink: #1d1d1f; --ink-secondary: #515154; --ink-muted: #86868b; --line: rgba(0, 0, 0, 0.08); --radius-lg: 22px; --max-w: 1200px; --content-w: 800px; --gutter: clamp(20px, 4vw, 56px); --ease-out: cubic-bezier(0.22, 1, 0.36, 1); }
+    :root { --bg: #ffffff; --surface: #f5f5f7; --surface-hover: #ededf0; --ink: #1d1d1f; --ink-secondary: #515154; --ink-muted: #86868b; --line: rgba(0, 0, 0, 0.08); --radius-lg: 22px; --max-w: 1200px; --content-w: 1100px; --gutter: clamp(20px, 4vw, 56px); --ease-out: cubic-bezier(0.22, 1, 0.36, 1); }
     *, *::before, *::after { box-sizing: border-box; font-family: "Google Sans Flex", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important; }
     html { background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
     body { margin: 0; background: var(--bg); color: var(--ink); }
@@ -187,10 +187,10 @@
     @media (max-width: 820px) { html body .home-nav-links { display: flex !important; gap: 20px; } }
     @media (max-width: 380px) { html body .home-nav-inner { column-gap: 12px !important; gap: 12px !important; } html body .home-nav-links { gap: 14px; } }
     /* About v3: three moments, more art direction */
-    :root { --content-w: 920px; }
+    :root { --content-w: 1100px; }
     .ab-hero { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 56px; align-items: center; padding-bottom: 32px; }
     .ab-h1 { font-size: clamp(44px, 5.4vw, 72px); line-height: 1; letter-spacing: -0.045em; font-weight: 500; margin: 0 0 20px; }
-    .ab-sub { font-size: clamp(20px, 2vw, 26px); line-height: 1.3; letter-spacing: -0.02em; color: var(--ink); margin: 0 0 16px; max-width: 520px; }
+    .ab-sub { font-size: clamp(20px, 2vw, 26px); line-height: 1.3; letter-spacing: -0.02em; color: var(--ink); margin: 0 0 16px; max-width: 520px; text-wrap: balance; }
     .ab-portrait { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 20px; }
     .ab-sec { padding: 80px 0 0; }
     .ab-sec .cv-h2 { margin: 0 0 24px; }
@@ -234,17 +234,20 @@
   <style>
     .pg-back { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 20px 0 16px; margin-bottom: 32px; border-radius: 999px; border: 1px solid rgba(0,0,0,.08); color: var(--ink); font-size: 14px; font-weight: 500; text-decoration: none; transition: background-color .16s, border-color .16s; }
     .pg-back:hover { background: #f1f3f4; border-color: #d2d4d9; }
+    @media (min-width: 1200px) { .pg-back { position: fixed; top: 84px; left: 32px; z-index: 50; width: 100px; justify-content: center; padding: 0; margin: 0; background: rgba(255,255,255,.82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); } }
     .pg-hero { margin-bottom: 56px; }
-    .pj { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 24px; margin: 0 0 96px; padding: 0; list-style: none; }
+    .pj { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 24px; margin: 0 0 80px; padding: 0; list-style: none; }
     .pj-card { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; font: inherit; color: inherit; }
-    .pj-img { display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 14px; background: var(--surface); }
+    .pj-img { display: block; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 14px; background: var(--surface); }
+     .pj-img { position: relative; } .pj-img::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); pointer-events: none; }
     .pj-img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease-out, ease); }
     .pj-card:hover .pj-img img { transform: scale(1.03); }
     .pj-cap { display: flex; justify-content: space-between; gap: 12px; padding-top: 16px; }
     .pj-cap b { display: block; font-size: 18px; font-weight: 500; letter-spacing: -.02em; color: var(--ink); }
     .pj-cap small { display: block; margin-top: 4px; font-size: 14px; color: var(--ink-muted); }
+    .pj-cap em { font-style: normal; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: var(--ink-muted); margin-left: 8px; white-space: nowrap; }
     .pj-cap i { font-style: normal; font-size: 18px; color: var(--ink-muted); transition: transform .2s, color .2s; }
-    .pj-card:hover .pj-cap i { color: var(--ink); transform: translate(2px, -2px); }
+    .pj-card:hover .pj-cap i { color: var(--ink); transform: scale(1.1); }
     .pv { width: min(1040px, 94vw); max-height: 90vh; padding: 0; border: 0; border-radius: 20px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.25); }
     .pv::backdrop { background: rgba(255,255,255,.7); backdrop-filter: blur(6px); }
     .pv-in { display: grid; grid-template-columns: minmax(0, 1fr) 320px; height: min(620px, 86vh); }
@@ -264,11 +267,16 @@
     .pv-t { margin: 0 0 14px; font-size: 28px; font-weight: 500; letter-spacing: -.02em; color: var(--ink); }
     .pv-d { margin: 0; font-size: 16px; line-height: 1.55; color: var(--ink-secondary); }
     .pv-n { margin: auto 0 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-muted); }
-    .as { margin: 0 0 96px; }
+    .as { margin: 0 0 48px; }
     .as .cv-h2 { margin: 0 0 6px; }
     .as .cv-lead { margin: 0 0 20px; }
-    .as-strip { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 12px; scroll-snap-type: x proximity; scrollbar-width: thin; }
-    .as-strip img { flex: none; height: 340px; width: auto; border-radius: 14px; scroll-snap-align: start; }
+    .as-wrap { position: relative; }
+    .as-strip { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+    .as-strip::-webkit-scrollbar { display: none; }
+    .as-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 1; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid rgba(0,0,0,.08); border-radius: 50%; background: rgba(255,255,255,.92); color: var(--ink); cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.08); transition: background-color .16s, opacity .16s; }
+    .as-btn:hover { background: #fff; }
+    .as-prev { left: 12px; } .as-next { right: 12px; }
+    .as-strip img { flex: none; height: 300px; width: auto; border-radius: 14px; scroll-snap-align: start; }
     @media (max-width: 760px) { .as-strip img { height: 220px; } .pj { grid-template-columns: 1fr; } .pv-in { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; height: 86vh; } .pv-side { padding: 20px; } .pv-n { margin-top: 12px; } }
   </style>
 </head>
@@ -287,10 +295,9 @@
     </div>
   </header>
   <main class="cv">
-    <a href="/" class="pg-back" aria-label="Back to homepage"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7M19 12H5"/></svg>Back</a>
-    <header class="pg-hero"><h1 class="ab-h1">Playground</h1><p class="ab-sub">Things I make for the love of it: home décor, automotive sketches and the process in between.</p></header>
-<ul class="pj"><li><button type="button" class="pj-card" data-k="0"><span class="pj-img"><img src="assets/play/decor/d-43.jpg" alt="Dwaar lamp, carved arch with a glowing globe" loading="lazy"></span><span class="pj-cap"><span><b>Home décor</b><small>Furniture & accessories</small></span><i aria-hidden="true">↗</i></span></button></li><li><button type="button" class="pj-card" data-k="1"><span class="pj-img"><img src="assets/play/render/r-31.jpg" alt="Basin mixer render on stone" loading="lazy"></span><span class="pj-cap"><span><b>Basin mixer</b><small>Product render</small></span><i aria-hidden="true">↗</i></span></button></li></ul>
-<section class="as"><h2 class="cv-h2">Automotive sketches</h2><p class="cv-lead">Because I love anything with an engine.</p><div class="as-strip" tabindex="0" aria-label="Automotive sketches"><img src="assets/play/auto/sketch-26.webp" alt="Pen sketch, side view" loading="lazy"><img src="assets/play/auto/sketch-27.webp" alt="Blue pencil sketch, front three-quarter" loading="lazy"><img src="assets/play/auto/sketch-28.webp" alt="Blue pencil sketch, rear three-quarter" loading="lazy"><img src="assets/play/auto/sketch-25.webp" alt="Delivery pod explorations, digital sketches" loading="lazy"><img src="assets/play/auto/sketch-29.webp" alt="Wheel module, sketches to render" loading="lazy"></div></section>
+    <header class="pg-hero"><h1 class="ab-sub">Things I make for the love of it</h1></header>
+<ul class="pj"><li><button type="button" class="pj-card" data-k="0"><span class="pj-img"><img src="assets/play/decor/d-42.jpg" alt="Dwaar lamp, close-up of the carved base" loading="lazy"></span><span class="pj-cap"><span><b>Home décor</b></span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></i></span></button></li><li><button type="button" class="pj-card" data-k="1"><span class="pj-img"><img src="assets/play/bag/b-47.jpg" alt="Backpack sketches" loading="lazy" style="object-position: 38% 50%"></span><span class="pj-cap"><span><b>Backpack</b></span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></i></span></button></li><li><button type="button" class="pj-card" data-k="2"><span class="pj-img"><img src="assets/play/render/r-31.jpg" alt="Basin mixer render on stone" loading="lazy"></span><span class="pj-cap"><span><b>Basin mixer</b></span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></i></span></button></li></ul>
+<section class="as"><h2 class="cv-h2">Automotive sketches</h2><div class="as-wrap"><button type="button" class="as-btn as-prev" aria-label="Previous sketch"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" class="as-btn as-next" aria-label="Next sketch"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button><div class="as-strip" tabindex="0" aria-label="Automotive sketches"><img src="assets/play/auto/sketch-26.webp" alt="Pen sketch, side view" loading="lazy"><img src="assets/play/auto/sketch-27.webp" alt="Blue pencil sketch, front three-quarter" loading="lazy"><img src="assets/play/auto/sketch-28.webp" alt="Blue pencil sketch, rear three-quarter" loading="lazy"><img src="assets/play/auto/sketch-25.webp" alt="Delivery pod explorations, digital sketches" loading="lazy"><img src="assets/play/auto/sketch-29.webp" alt="Wheel module, sketches to render" loading="lazy"><img src="assets/play/auto/sketch-30.webp" alt="Concept vehicle render on black" loading="lazy"><img src="assets/play/auto/sketch-31.webp" alt="Sketchbook page of car side profiles in black and red pen" loading="lazy"><img src="assets/play/auto/sketch-32.webp" alt="Sketchbook page of car concepts drawn on the road" loading="lazy"></div></div></section>
   </main>
 <dialog class="pv" aria-label="Project"><div class="pv-in"><div class="pv-media"><div class="pv-stage"><img alt=""><button class="pv-nav pv-prev" aria-label="Previous">‹</button><button class="pv-nav pv-next" aria-label="Next">›</button></div><div class="pv-thumbs"></div></div><div class="pv-side"><button class="pv-x" aria-label="Close">×</button><p class="pv-c"></p><h2 class="pv-t"></h2><p class="pv-d"></p><p class="pv-n"></p></div></div></dialog>
 
@@ -320,7 +327,7 @@
     </div>
   </footer>
 <script>
-const P=[{"t":"Home décor","c":"Furniture & accessories","d":"Lamps, candle stands, lacquerware and trays, carved and finished by hand, with a look behind the scenes of the stepped tray.","i":[["decor/d-43.jpg","Dwaar lamp, carved arch with a glowing globe"],["decor/d-42.jpg","Dwaar lamp, close-up of the carved base"],["decor/d-37.jpg","Carved arch candle stand"],["decor/d-41.jpg","Gilded arch stand styled with candles and flowers"],["decor/d-38.jpg","Lacquered bowls with brass finials"],["decor/d-39.jpg","Lacquered bowls beside a candle"],["decor/d-40.jpg","Stepped serving tray with brass studs"],["tray/t-32.jpg","Render of the stepped tray with a brass handle"],["tray/t-33.jpg","Carving test for the stepped pattern"],["tray/t-34.jpg","Stepped tray blanks stacked"],["tray/t-35.jpg","Checking the stepped edge by hand"],["tray/t-36.jpg","Setting the brass studs along the edge"]]},{"t":"Basin mixer","c":"Product render","d":"A basin mixer with a patterned lever, rendered on stone.","i":[["render/r-31.jpg","Basin mixer render on stone"],["render/r-30.jpg","Basin mixer, close-up of the patterned lever"]]}];
+const P=[{"t":"Home décor","c":"Furniture & accessories","d":"Lamps, candle stands, lacquerware and trays, carved and finished by hand, with early sketches and a look behind the scenes of the stepped tray.","i":[["decor/d-42.jpg","Dwaar lamp, close-up of the carved base"],["decor/s-54.jpg","Sketches for a table candle holder"],["decor/d-43.jpg","Dwaar lamp, carved arch with a glowing globe"],["decor/s-55.jpg","Sketches for a long floor candle stand"],["decor/d-37.jpg","Carved arch candle stand"],["decor/s-56.jpg","Side table sketches with panels and storage"],["decor/d-41.jpg","Gilded arch stand styled with candles and flowers"],["decor/d-38.jpg","Lacquered bowls with brass finials"],["decor/d-39.jpg","Lacquered bowls beside a candle"],["decor/d-40.jpg","Stepped serving tray with brass studs"],["tray/t-32.jpg","Render of the stepped tray with a brass handle"],["tray/t-33.jpg","Carving test for the stepped pattern"],["tray/t-34.jpg","Stepped tray blanks stacked"],["tray/t-35.jpg","Checking the stepped edge by hand"],["tray/t-36.jpg","Setting the brass studs along the edge"]]},{"t":"Backpack","c":"Product sketches","d":"Sketch exploration for a backpack, from early thumbnails to form, compartments and how it is carried.","i":[["bag/b-47.jpg","Shaded concept sketches"],["bag/b-50.jpg","Backpack front, back and side views with carry scenarios"],["bag/b-52.jpg","Backpack family in perspective"],["bag/b-51.jpg","Backpack front sketches with logo placement"],["bag/b-48.jpg","Orthographic views of the backpack"],["bag/b-49.jpg","Compartment zoning over the orthographic views"],["bag/b-46.jpg","Early backpack thumbnails"]]},{"t":"Basin mixer","c":"Product render","d":"A basin mixer with a patterned lever, rendered on stone.","i":[["render/r-31.jpg","Basin mixer render on stone"],["render/r-30.jpg","Basin mixer, close-up of the patterned lever"]]}];
 const dl=document.querySelector('.pv'),im=dl.querySelector('.pv-stage img'),th=dl.querySelector('.pv-thumbs');let k=0,j=0;
 function show(){const p=P[k];im.src='assets/play/'+p.i[j][0];im.alt=p.i[j][1];dl.querySelector('.pv-c').textContent=p.c;dl.querySelector('.pv-t').textContent=p.t;dl.querySelector('.pv-d').textContent=p.d;dl.querySelector('.pv-n').textContent=(j+1)+' / '+p.i.length;[...th.children].forEach((b,x)=>b.classList.toggle('on',x===j));}
 function open(n){k=n;j=0;th.innerHTML='';P[k].i.forEach((x,y)=>{const b=document.createElement('button');b.innerHTML='<img src="assets/play/'+x[0]+'" alt="">';b.setAttribute('aria-label','Image '+(y+1));b.onclick=()=>{j=y;show()};th.append(b)});show();dl.showModal();}
@@ -328,6 +335,13 @@ const step=d=>{j=(j+d+P[k].i.length)%P[k].i.length;show()};
 document.querySelectorAll('.pj-card').forEach(c=>c.onclick=()=>open(+c.dataset.k));
 dl.querySelector('.pv-prev').onclick=()=>step(-1);dl.querySelector('.pv-next').onclick=()=>step(1);dl.querySelector('.pv-x').onclick=()=>dl.close();
 dl.addEventListener('click',e=>{if(e.target===dl)dl.close()});dl.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+(()=>{const s=document.querySelector('.as-strip');if(!s)return;const imgs=[...s.querySelectorAll('img')];
+const cur=()=>{let i=0;imgs.forEach((m,k)=>{if(m.offsetLeft-s.offsetLeft<=s.scrollLeft+4)i=k});return i};
+const go=d=>{const max=s.scrollWidth-s.clientWidth;let i=cur()+d;if(d>0&&s.scrollLeft>=max-4)i=0;if(i<0)i=imgs.length-1;s.scrollLeft=Math.min(imgs[i].offsetLeft-s.offsetLeft,max)};
+document.querySelector('.as-prev').onclick=()=>go(-1);document.querySelector('.as-next').onclick=()=>go(1);
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;let paused=false;const w=s.parentElement;
+w.addEventListener('mouseenter',()=>paused=true);w.addEventListener('mouseleave',()=>paused=false);w.addEventListener('focusin',()=>paused=true);w.addEventListener('focusout',()=>paused=false);
+setInterval(()=>{if(!paused&&!document.hidden)go(1)},3000)})();
 </script>
 </body>
 </html>
