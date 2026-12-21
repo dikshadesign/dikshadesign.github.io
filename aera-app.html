@@ -162,9 +162,6 @@
   .home .svc .art { width: 54px; height: 45px; }
   .home .svc .t b { font-weight: 500; }
   .home .svc .meter { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 13px; color: var(--amber); font-variant-numeric: tabular-nums; }
-  .home .svc .seg { display: grid; grid-template-columns: repeat(24, 1fr); gap: 2px; margin-top: 8px; }
-  .home .svc .seg i { height: 10px; border-radius: 2px; background: var(--n200); }
-  .home .svc .seg i.on { background: var(--amber-fill); }
   .home .svc .meter { margin-top: 6px; }
   .home .svc .go { width: 34px; height: 34px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--blue); color: #fff; }
   .home .svc .go .i { width: 18px; height: 18px; stroke-width: 2; }
@@ -195,6 +192,24 @@
   .home .rl { font-weight: 600; }
   .home .floor text { font-family: Manrope, sans-serif; font-weight: 600; }
 
+  /* Filter health: one component, compact (room) / card (home) / expanded (module) */
+  .fh-art { --fh-media: #fde7c8; --fh-pleat: #e39a45; display: block; }
+  .fh-art.ok { --fh-media: #e2f6f3; --fh-pleat: #3fc7b8; }
+  .fh-seg { display: grid; grid-template-columns: repeat(24, 1fr); gap: 2px; }
+  .fh-seg i { height: 8px; border-radius: 2px; background: var(--n200); }
+  .fh-seg i.on { background: var(--blue); }
+  .fh-seg.due i.on { background: var(--amber-fill); }
+  .fh-meta { margin-top: 6px; font-size: 13px; line-height: 16px; font-weight: 500; color: var(--n500); font-variant-numeric: tabular-nums; }
+  .fh-meta.due { color: var(--amber); }
+  .fh-pct { font-variant-numeric: tabular-nums; }
+  .fh-pct.due { color: var(--amber); }
+  .fl { align-items: start; row-gap: 0; }
+  .fl .fh-seg { margin-top: 6px; }
+  .fl .fh-meta { grid-column: 2 / 4; margin-top: 4px; }
+  .life { align-items: center; }
+  .life .fh-art { width: 88px; height: 73px; }
+  .life .fh-seg { margin-top: 12px; width: 200px; }
+
   @media (prefers-reduced-motion: reduce) { .auto .i, .pulse, .halo { animation: none !important; } }
   .pulse { transform-box: fill-box; transform-origin: center; opacity: 0; }
   .identifying .pulse { animation: ring 1.6s cubic-bezier(.2,.7,.2,1) infinite; }
@@ -224,6 +239,7 @@
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
     <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.5 5.5a4 4 0 0 0-4.9 5.2L4.5 15.8a1.8 1.8 0 0 0 2.5 2.5l5.1-5.1a4 4 0 0 0 5.2-4.9l-2.4 2.4-2.2-.6-.6-2.2z"/></symbol>
 
+    <symbol id="filter" viewBox="0 0 48 40" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M4 18v7l20 10v-7z" fill="#e0e9ee" stroke="#0d2230" stroke-width="1.3"/><path d="M24 28v7l20-10v-7z" fill="#fff" stroke="#0d2230" stroke-width="1.3"/><path d="M25.5 28.7 L25.67 32.77 L27.33 27.53 L29.00 31.10 L30.67 25.87 L32.33 29.43 L34.00 24.20 L35.67 27.77 L37.33 22.53 L39.00 26.10 L40.67 20.87 L42.33 24.43 L44.00 19.20" style="stroke:var(--fh-pleat)" stroke-width="1"/><path d="M4 18 24 8l20 10-20 10z" fill="#fff" stroke="#0d2230" stroke-width="1.3"/><path d="M9 18 24 10.5 39 18 24 25.5z" style="fill:var(--fh-media)"/><path d="M10.88,17.06 25.88,24.56M12.75,16.13 27.75,23.63M14.63,15.19 29.63,22.69M16.5,14.25 31.5,21.75M18.38,13.31 33.38,20.81M20.25,12.38 35.25,19.88M22.13,11.44 37.13,18.94" style="stroke:var(--fh-pleat)" stroke-width="1"/></symbol>
     <!-- Flat panel filter: isometric, frame + pleated media -->
     <symbol id="cartridge" viewBox="0 0 72 64">
       <path d="M6 34v8l26 13v-8z" fill="#e0e9ee" stroke="#2e3e4a" stroke-width="1.25" stroke-linejoin="round"/>
@@ -257,8 +273,8 @@
       </div>
       <div class="sec-h"><h2 class="h">Upcoming service</h2></div>
       <div class="svc">
-        <span class="art-wrap"><svg class="art" viewBox="0 0 48 40" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M4 18v7l20 10v-7z" fill="#e0e9ee" stroke="#0d2230" stroke-width="1.3"/><path d="M24 28v7l20-10v-7z" fill="#fff" stroke="#0d2230" stroke-width="1.3"/><path d="M25.5 28.7 L25.67 32.77 L27.33 27.53 L29.00 31.10 L30.67 25.87 L32.33 29.43 L34.00 24.20 L35.67 27.77 L37.33 22.53 L39.00 26.10 L40.67 20.87 L42.33 24.43 L44.00 19.20" stroke="#e39a45" stroke-width="1"/><path d="M4 18 24 8l20 10-20 10z" fill="#fff" stroke="#0d2230" stroke-width="1.3"/><path d="M9 18 24 10.5 39 18 24 25.5z" fill="#fde7c8"/><path d="M10.88,17.06 25.88,24.56M12.75,16.13 27.75,23.63M14.63,15.19 29.63,22.69M16.5,14.25 31.5,21.75M18.38,13.31 33.38,20.81M20.25,12.38 35.25,19.88M22.13,11.44 37.13,18.94" stroke="#e39a45" stroke-width="1"/></svg></span>
-        <div class="t"><b>Filter replacement</b><p class="s" style="color:var(--n700)">Meeting room B · M5</p><div class="seg" role="img" aria-label="Filter life 12%"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="meter">12% · Due Thursday</div></div>
+        <span class="art-wrap"><svg class="art fh-art" viewBox="0 0 48 40"><use href="#filter"/></svg></span>
+        <div class="t"><b>Filter replacement</b><p class="s" style="color:var(--n700)">Meeting room B · M5</p><div class="fh-seg due" role="img" aria-label="Filter life 12%"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="fh-meta due">12% · Due Thu, 24 Dec</div></div>
         <span class="go" aria-label="Open service"><svg class="i"><use href="#i-chev"/></svg></span>
       </div>
       <div class="sec-h"><h2 class="h">Rooms</h2><a href="#">View all</a></div>
@@ -285,8 +301,8 @@
       </div>
       <div class="auto"><svg class="i"><use href="#i-fan"/></svg>Fan raised automatically</div>
       <div class="sec-h" style="margin-top:24px"><h2 class="h">Filters</h2></div>
-      <div class="fl"><span class="id">M5</span><span class="tr"><i class="due" style="width:12%"></i></span><span class="v amber">12% · Thu</span></div>
-      <div class="fl"><span class="id">M6</span><span class="tr"><i style="width:74%"></i></span><span class="v">74%</span></div>
+      <div class="fl"><span class="id">M5</span><div class="fh-seg due" role="img" aria-label="Filter life 12%"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="v fh-pct due">12%</span><div class="fh-meta due">Due Thu, 24 Dec</div></div>
+      <div class="fl"><span class="id">M6</span><div class="fh-seg" role="img" aria-label="Filter life 74%"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="v fh-pct">74%</span></div>
       <div class="foot"><button class="btn" type="button">Review M5</button></div>
     </div>
     <div class="home-ind"></div>
@@ -303,8 +319,8 @@
       <h1 class="large" style="margin-top:24px">Module M5</h1>
       <p class="s" style="margin-top:4px">Above the meeting table · Grid C4</p>
       <div class="life">
-        <svg class="art" viewBox="0 0 72 64"><use href="#cartridge"/><path d="M11 34.2 14.5 32.5 35.5 42.9 32 44.6z" fill="#f29a2e"/></svg>
-        <div><div class="big amber">12<small>%</small></div><p class="p" style="margin-top:4px">Filter life</p><p class="s">Replace by Thu, 17 Dec</p></div>
+        <svg class="fh-art" viewBox="0 0 48 40"><use href="#filter"/></svg>
+        <div><div class="big fh-pct due">12<small>%</small></div><p class="p" style="margin-top:4px">Filter life</p><div class="fh-seg due" role="img" aria-label="Filter life 12%"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="fh-meta due">Due Thu, 24 Dec</div></div>
       </div>
       <div style="margin-top:16px">
         <div class="row"><svg class="i"><use href="#i-auto"/></svg><span class="lbl">Mode</span><span class="val">Automatic</span></div>
