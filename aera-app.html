@@ -210,6 +210,16 @@
   .life .fh-art { width: 88px; height: 73px; }
   .life .fh-seg { margin-top: 12px; width: 200px; }
 
+  /* Air quality trends (room detail) */
+  .aq-spark { display: block; width: 100%; max-width: 156px; height: auto; margin-top: 6px; overflow: visible; }
+  .aq-spark text { font: 400 11px var(--font); fill: var(--n500); }
+  .scr[aria-label="Meeting room B"] .roomart.big { margin-top: 0; }
+  .scr[aria-label="Meeting room B"] .auto { margin-top: 12px; }
+  .scr[aria-label="Meeting room B"] .sec-h { margin-top: 16px !important; }
+  .scr[aria-label="Meeting room B"] .fl { margin-top: 12px; }
+  .scr[aria-label="Meeting room B"] .foot { padding-top: 12px; }
+  .aq-note { margin: 4px 0 0; font-size: 11px; line-height: 14px; color: var(--n500); }
+
   @media (prefers-reduced-motion: reduce) { .auto .i, .pulse, .halo { animation: none !important; } }
   .pulse { transform-box: fill-box; transform-origin: center; opacity: 0; }
   .identifying .pulse { animation: ring 1.6s cubic-bezier(.2,.7,.2,1) infinite; }
@@ -296,9 +306,10 @@
       <p class="s" style="margin-top:4px">2 modules · Booked until 16:00</p>
       <div class="roomart big" data-room="meetB" data-big="1" data-labels="1"></div>
       <div class="air">
-        <div><p class="s">PM2.5</p><div class="n">35<small>µg/m³</small></div></div>
-        <div><p class="s">CO₂</p><div class="n">780<small>ppm</small></div></div>
+        <div><p class="s">PM2.5</p><div class="n">35<small>µg/m³</small></div><svg class="aq-spark" viewBox="0 0 156 38" role="img" aria-label="PM2.5 trend since 08:00, illustrative"><line x1="0" y1="22" x2="156" y2="22" stroke="#e6edf1"/><path d="M0.0 15.2 L15.0 14.8 L30.0 15.2 L45.0 14.0 L60.0 12.8 L75.0 11.2 L90.0 9.6 L105.0 8.4 L120.0 7.6 L135.0 6.8 L150.0 6.0" fill="none" stroke="#087a70" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"/><circle cx="150.0" cy="6.0" r="3" fill="#fff" stroke="#0d2230" stroke-width="1.5"/><text x="0" y="36">08:00</text><text x="156" y="36" text-anchor="end">Now</text></svg></div>
+        <div><p class="s">CO₂</p><div class="n">780<small>ppm</small></div><svg class="aq-spark" viewBox="0 0 156 38" role="img" aria-label="CO2 trend since 08:00, illustrative"><line x1="0" y1="22" x2="156" y2="22" stroke="#e6edf1"/><path d="M0.0 18.0 L15.0 17.2 L30.0 15.2 L45.0 13.6 L60.0 12.0 L75.0 10.4 L90.0 8.4 L105.0 7.2 L120.0 6.0 L135.0 5.2 L150.0 4.8" fill="none" stroke="#087a70" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"/><circle cx="150.0" cy="4.8" r="3" fill="#fff" stroke="#0d2230" stroke-width="1.5"/><text x="0" y="36">08:00</text><text x="156" y="36" text-anchor="end">Now</text></svg></div>
       </div>
+      <p class="aq-note">Trends: illustrative prototype data</p>
       <div class="auto"><svg class="i"><use href="#i-fan"/></svg>Fan raised automatically</div>
       <div class="sec-h" style="margin-top:24px"><h2 class="h">Filters</h2></div>
       <div class="fl"><span class="id">M5</span><div class="fh-seg due" role="img" aria-label="Filter life 12%"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="v fh-pct due">12%</span><div class="fh-meta due">Due Thu, 24 Dec</div></div>
