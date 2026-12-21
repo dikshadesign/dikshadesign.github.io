@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AERA · App screens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&display=swap">
+<style>
+  :root {
+    --white: #ffffff;
+    --n50: #f5f7fa;
+    --n100: #ebeef3;
+    --n200: #dde2e9;
+    --n300: #c4ccd6;
+    --n500: #6a7584;
+    --n700: #3a4350;
+    --ink: #121821;
+    --blue: #2457d6;        /* AERA blue: modules, air, actions */
+    --blue-soft: #e9effc;
+    --amber: #a85f00;       /* maintenance text (AA on white) */
+    --amber-fill: #f29a2e;
+    --amber-soft: #fdf2e3;
+    --m: 20px;              /* horizontal margin */
+    --font: "Google Sans Flex", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 40px; background: #fff; font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+  .board { display: flex; flex-wrap: wrap; gap: 40px; }
+  .scr { position: relative; width: 393px; height: 852px; overflow: hidden; background: var(--white); outline: 1px solid var(--n100); display: flex; flex-direction: column; }
+
+  /* System */
+  .sb { flex: none; height: 54px; display: flex; justify-content: space-between; align-items: center; padding: 6px 32px 0 40px; font-size: 17px; font-weight: 500; }
+  .sb .st { display: flex; gap: 6px; align-items: center; }
+  .sb svg { fill: var(--ink); }
+  .home-ind { position: absolute; left: 50%; bottom: 8px; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: var(--ink); }
+  .body { flex: 1; min-height: 0; padding: 0 var(--m); display: flex; flex-direction: column; }
+
+  /* Icons: 24 grid, 1.75 stroke */
+  .i { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .i.sm { width: 20px; height: 20px; }
+
+  /* Type scale (8pt rhythm): 34 / 22 / 17 / 15 */
+  .eyebrow { margin: 8px 0 0; font-size: 15px; color: var(--n500); }
+  .large { margin: 0; font-size: 34px; line-height: 41px; font-weight: 500; letter-spacing: -.02em; }
+  .h { margin: 0; font-size: 22px; line-height: 28px; font-weight: 500; letter-spacing: -.01em; }
+  .p { margin: 0; font-size: 17px; line-height: 24px; }
+  .s { margin: 0; font-size: 15px; line-height: 20px; color: var(--n500); }
+
+  .nav { height: 44px; display: flex; align-items: center; justify-content: space-between; margin: 0 -8px; }
+  .back { display: inline-flex; align-items: center; gap: 2px; font-size: 17px; color: var(--blue); }
+  .back .i { width: 28px; height: 28px; stroke-width: 2; }
+  .icon-btn { width: 44px; height: 44px; display: grid; place-items: center; color: var(--ink); position: relative; }
+  .icon-btn .dot { position: absolute; top: 10px; right: 11px; width: 8px; height: 8px; border-radius: 50%; background: var(--amber-fill); box-shadow: 0 0 0 2px #fff; }
+
+  .picker { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 17px; color: var(--n700); }
+  .picker .i { color: var(--n500); }
+
+  .btn { display: flex; align-items: center; justify-content: center; gap: 8px; height: 52px; width: 100%; border: 0; border-radius: 26px; background: var(--blue); color: #fff; font: 500 17px/1 var(--font); cursor: pointer; transition: transform .12s ease, filter .2s ease; }
+  .btn:active { transform: scale(.98); }
+  .btn:hover { filter: brightness(1.06); }
+  .btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+  .btn.sec { background: var(--n50); color: var(--ink); box-shadow: inset 0 0 0 1px var(--n200); }
+  .btn.sec[aria-pressed="true"] { background: var(--ink); color: #ffd59a; box-shadow: none; }
+  .foot { margin-top: auto; padding: 16px 0 34px; display: grid; gap: 8px; }
+
+  .row { display: flex; align-items: center; gap: 16px; min-height: 56px; }
+  .row + .row { box-shadow: 0 -1px 0 var(--n100); }
+  .row .lbl { flex: 1; font-size: 17px; }
+  .row .val { font-size: 17px; color: var(--n700); }
+  .row .i { color: var(--n500); }
+  .chev { color: var(--n300) !important; width: 20px !important; height: 20px !important; }
+
+  .amber { color: var(--amber) !important; }
+  .due-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--amber-fill); margin-right: 8px; vertical-align: 1px; }
+
+  /* Tab bar */
+  .tabs { position: absolute; left: 0; right: 0; bottom: 0; height: 83px; padding: 8px 8px 0; display: grid; grid-template-columns: repeat(4, 1fr); background: rgba(255,255,255,.94); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: 0 -1px 0 var(--n100); }
+  .tabs span { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 500; color: var(--n500); }
+  .tabs span.on { color: var(--blue); }
+
+  /* Home */
+  .floor { margin: 8px calc(-1 * var(--m)) 0; }
+  .floor svg, .roomart svg { display: block; width: 100%; height: auto; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 8px; }
+  .stats div { font-size: 15px; color: var(--n500); }
+  .stats div + div { padding-left: 16px; box-shadow: -1px 0 0 var(--n100); }
+  .stats b { display: block; margin-top: 4px; font-size: 28px; line-height: 32px; font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .sec-h { display: flex; justify-content: space-between; align-items: baseline; margin-top: 32px; }
+  .sec-h a { font-size: 17px; color: var(--blue); text-decoration: none; }
+  .svc { display: flex; align-items: center; gap: 16px; margin-top: 16px; }
+  .svc .art { width: 64px; height: 64px; flex: none; }
+  .svc .t { flex: 1; }
+  .svc .t b { display: block; font-size: 17px; line-height: 24px; font-weight: 500; }
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+  .tile .roomart { background: var(--n50); border-radius: 20px; padding: 8px 4px 0; }
+  .tile b { display: block; margin-top: 8px; font-size: 17px; line-height: 24px; font-weight: 500; }
+
+  /* Room */
+  .roomart.big { margin: 16px calc(-1 * var(--m)) 0; }
+  .air { display: grid; grid-template-columns: 1fr 1fr; margin-top: 16px; }
+  .air div + div { padding-left: 16px; box-shadow: -1px 0 0 var(--n100); }
+  .air .n { margin-top: 4px; font-size: 34px; line-height: 40px; font-weight: 500; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .air .n small { font-size: 15px; font-weight: 400; color: var(--n500); letter-spacing: 0; margin-left: 4px; }
+  .auto { display: flex; align-items: center; gap: 12px; margin-top: 16px; font-size: 17px; color: var(--blue); }
+  .auto .i { animation: spin 4s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .fl { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 16px; margin-top: 16px; }
+  .fl .id { font-size: 15px; font-weight: 500; }
+  .fl .tr { height: 8px; border-radius: 4px; background: var(--n100); overflow: hidden; }
+  .fl .tr i { display: block; height: 100%; border-radius: 4px; background: var(--n500); }
+  .fl .tr i.due { background: var(--amber-fill); }
+  .fl .v { font-size: 17px; font-variant-numeric: tabular-nums; min-width: 96px; text-align: right; }
+
+  /* Module */
+  .hero { position: relative; height: 336px; margin: -54px calc(-1 * var(--m)) 0; background: var(--n50); flex: none; overflow: hidden; }
+  .hero #modart, .hero #modart svg { display: block; width: 100%; height: 100%; }
+  .hero .nav { position: absolute; left: 12px; right: 12px; top: 54px; margin: 0; }
+  .glass { display: inline-flex; align-items: center; gap: 4px; height: 40px; padding: 0 16px 0 8px; border-radius: 20px; background: rgba(255,255,255,.8); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); font-size: 17px; color: var(--ink); }
+  .glass.ok { padding: 0 16px; gap: 8px; }
+  .glass.ok::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #1f9d60; }
+  .life { display: flex; align-items: center; gap: 16px; margin-top: 24px; }
+  .life .art { width: 88px; height: 78px; flex: none; }
+  .life .big { font-size: 48px; line-height: 48px; font-weight: 500; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .life .big small { font-size: 22px; letter-spacing: 0; }
+
+  /* Find */
+  .warmbtn .i { color: inherit; }
+  .route-note { margin-top: 16px; }
+
+  @media (prefers-reduced-motion: reduce) { .auto .i, .pulse, .halo { animation: none !important; } }
+  .pulse { transform-box: fill-box; transform-origin: center; opacity: 0; }
+  .identifying .pulse { animation: ring 1.6s cubic-bezier(.2,.7,.2,1) infinite; }
+  .identifying .pulse.b { animation-delay: .55s; }
+  @keyframes ring { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(2.6); } }
+  .identifying .cone { opacity: 1; }
+  .cone { opacity: 0; transition: opacity .3s ease; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5"/><path d="M6 9v10.5h12V9"/><path d="M10 19.5v-5h4v5"/></symbol>
+    <symbol id="i-spaces" viewBox="0 0 24 24"><path d="M12 4 20 8.5 12 13 4 8.5z"/><path d="M4 12.5 12 17l8-4.5"/><path d="M4 16.5 12 21l8-4.5"/></symbol>
+    <symbol id="i-service" viewBox="0 0 24 24"><path d="M3 12.5 13 7.5l8 4-10 5z"/><path d="M3 12.5V15l8 4 10-5v-2.5"/><path d="M7.5 11.2l6.5 3.2M11 9.5l6.5 3.2"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3.5 12h3.5l2.5-6 4 12 2.5-6h4.5"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 1 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="i-level" viewBox="0 0 24 24"><path d="M4 9 12 5l8 4-8 4z"/><path d="M4 9v3.5l8 4 8-4V9"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+    <symbol id="i-fan" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.6"/><path d="M12 10.4c0-3 1-6 3.4-6 1.8 0 2.4 1.9.8 3.6M13.6 12c3 0 6 1 6 3.4 0 1.8-1.9 2.4-3.6.8M12 13.6c0 3-1 6-3.4 6-1.8 0-2.4-1.9-.8-3.6M10.4 12c-3 0-6-1-6-3.4 0-1.8 1.9-2.4 3.6-.8"/></symbol>
+    <symbol id="i-auto" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 0 1 13-5.1M19.5 12a7.5 7.5 0 0 1-13 5.1"/><path d="M17.5 3.5v3.4h-3.4M6.5 20.5v-3.4h3.4"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+    <symbol id="i-beacon" viewBox="0 0 24 24"><path d="M12 3v3"/><path d="M6.5 9.5c0-1.4 2.5-2.5 5.5-2.5s5.5 1.1 5.5 2.5L16 14c-.6 1-2.1 1.6-4 1.6S8.6 15 8 14z"/><path d="M6 19c1.7.9 3.7 1.4 6 1.4s4.3-.5 6-1.4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.5 5.5a4 4 0 0 0-4.9 5.2L4.5 15.8a1.8 1.8 0 0 0 2.5 2.5l5.1-5.1a4 4 0 0 0 5.2-4.9l-2.4 2.4-2.2-.6-.6-2.2z"/></symbol>
+
+    <!-- Flat panel filter: isometric, frame + pleated media -->
+    <symbol id="cartridge" viewBox="0 0 72 64">
+      <path d="M6 34v8l26 13v-8z" fill="#e3e8ef" stroke="#3a4350" stroke-width="1.25" stroke-linejoin="round"/>
+      <path d="M32 47v8l34-17v-8z" fill="#d2d9e2" stroke="#3a4350" stroke-width="1.25" stroke-linejoin="round"/>
+      <path d="M6 34 40 17l26 13-34 17z" fill="#fff" stroke="#3a4350" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M11 34.2 40 19.8l21 10.4-29 14.4z" fill="none" stroke="#9aa4b1" stroke-width="1" stroke-linejoin="round"/>
+      <g stroke="#9aa4b1" stroke-width="1"><path d="M14.2 32.6 35.2 43M17.4 31 38.4 41.4M20.6 29.4 41.6 39.8M23.8 27.8 44.8 38.2M27 26.2 48 36.6M30.2 24.6 51.2 35M33.4 23 54.4 33.4M36.6 21.4 57.6 31.8"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="board">
+
+  <!-- 01 HOME -->
+  <section class="scr" aria-label="Home">
+    <div class="sb"><span>9:41</span><span class="st"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="4" fill="none" stroke="#121821" opacity=".35"/><rect x="2.5" y="2.5" width="17" height="8" rx="2"/><rect x="25" y="4.5" width="1.5" height="4" rx=".75" opacity=".4"/></svg></span></div>
+    <div class="body">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div>
+          <p class="eyebrow">Monday, 21 December</p>
+          <h1 class="large">Riverside</h1>
+          <span class="picker"><svg class="i"><use href="#i-level"/></svg>Level 03<svg class="i sm"><use href="#i-down"/></svg></span>
+        </div>
+        <span class="icon-btn" style="margin-top:16px" aria-label="Notifications"><svg class="i"><use href="#i-bell"/></svg><span class="dot"></span></span>
+      </div>
+      <div class="floor" id="floor" role="img" aria-label="Level 03: open office, reception, meeting room A and meeting room B, with six ceiling modules. Module M5 in meeting room B needs service."></div>
+      <div class="stats">
+        <div>Modules<b>6</b></div>
+        <div>Rooms<b>4</b></div>
+        <div>Service<b class="amber">1</b></div>
+      </div>
+      <div class="sec-h"><h2 class="h">Upcoming service</h2></div>
+      <div class="svc">
+        <svg class="art" viewBox="0 0 72 64"><use href="#cartridge"/></svg>
+        <div class="t"><b>Filter replacement</b><p class="s" style="color:var(--n700)">Meeting room B · M5</p><p class="s amber" style="margin-top:2px"><span class="due-dot"></span>Due Thursday</p></div>
+        <svg class="i chev"><use href="#i-chev"/></svg>
+      </div>
+      <div class="sec-h"><h2 class="h">Rooms</h2><a href="#">View all</a></div>
+      <div class="tiles">
+        <div class="tile"><div class="roomart" data-room="meetB"></div><b>Meeting room B</b><p class="s amber">Service due</p></div>
+        <div class="tile"><div class="roomart" data-room="open"></div><b>Open office</b><p class="s">Normal</p></div>
+      </div>
+    </div>
+    <nav class="tabs"><span class="on"><svg class="i"><use href="#i-home"/></svg>Home</span><span><svg class="i"><use href="#i-spaces"/></svg>Spaces</span><span><svg class="i"><use href="#i-service"/></svg>Service</span><span><svg class="i"><use href="#i-activity"/></svg>Activity</span></nav>
+    <div class="home-ind"></div>
+  </section>
+
+  <!-- 02 ROOM -->
+  <section class="scr" aria-label="Meeting room B">
+    <div class="sb"><span>9:41</span><span class="st"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="4" fill="none" stroke="#121821" opacity=".35"/><rect x="2.5" y="2.5" width="17" height="8" rx="2"/><rect x="25" y="4.5" width="1.5" height="4" rx=".75" opacity=".4"/></svg></span></div>
+    <div class="body">
+      <div class="nav"><span class="back"><svg class="i"><use href="#i-back"/></svg>Level 03</span></div>
+      <h1 class="large">Meeting room B</h1>
+      <p class="s" style="margin-top:4px">2 modules · Booked until 16:00</p>
+      <div class="roomart big" data-room="meetB" data-big="1" data-labels="1"></div>
+      <div class="air">
+        <div><p class="s">PM2.5</p><div class="n">35<small>µg/m³</small></div></div>
+        <div><p class="s">CO₂</p><div class="n">780<small>ppm</small></div></div>
+      </div>
+      <div class="auto"><svg class="i"><use href="#i-fan"/></svg>Fan raised automatically</div>
+      <div class="sec-h" style="margin-top:24px"><h2 class="h">Filters</h2></div>
+      <div class="fl"><span class="id">M5</span><span class="tr"><i class="due" style="width:12%"></i></span><span class="v amber">12% · Thu</span></div>
+      <div class="fl"><span class="id">M6</span><span class="tr"><i style="width:74%"></i></span><span class="v">74%</span></div>
+      <div class="foot"><button class="btn" type="button">Review M5</button></div>
+    </div>
+    <div class="home-ind"></div>
+  </section>
+
+  <!-- 03 MODULE -->
+  <section class="scr" aria-label="Module M5">
+    <div class="sb" style="position:relative;z-index:2"><span>9:41</span><span class="st"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="4" fill="none" stroke="#121821" opacity=".35"/><rect x="2.5" y="2.5" width="17" height="8" rx="2"/><rect x="25" y="4.5" width="1.5" height="4" rx=".75" opacity=".4"/></svg></span></div>
+    <div class="body">
+      <div class="hero">
+        <div id="modart" role="img" aria-label="Module M5 hanging above the meeting table"></div>
+        <div class="nav"><span class="glass"><svg class="i"><use href="#i-back"/></svg>Room B</span><span class="glass ok">Online</span></div>
+      </div>
+      <h1 class="large" style="margin-top:24px">Module M5</h1>
+      <p class="s" style="margin-top:4px">Above the meeting table · Grid C4</p>
+      <div class="life">
+        <svg class="art" viewBox="0 0 72 64"><use href="#cartridge"/><path d="M11 34.2 14.5 32.5 35.5 42.9 32 44.6z" fill="#f29a2e"/></svg>
+        <div><div class="big amber">12<small>%</small></div><p class="p" style="margin-top:4px">Filter life</p><p class="s">Replace by Thu, 17 Dec</p></div>
+      </div>
+      <div style="margin-top:16px">
+        <div class="row"><svg class="i"><use href="#i-auto"/></svg><span class="lbl">Mode</span><span class="val">Automatic</span></div>
+        <div class="row"><svg class="i"><use href="#i-cal"/></svg><span class="lbl">Room free</span><span class="val">After 16:00</span></div>
+        <div class="row"><svg class="i"><use href="#i-service"/></svg><span class="lbl">Cartridge</span><span class="val">M5-compatible</span></div>
+      </div>
+      <div class="foot"><button class="btn" type="button">Schedule replacement</button></div>
+    </div>
+    <div class="home-ind"></div>
+  </section>
+
+  <!-- 06 FIND -->
+  <section class="scr" aria-label="Find module M5">
+    <div class="sb"><span>9:41</span><span class="st"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="4" fill="none" stroke="#121821" opacity=".35"/><rect x="2.5" y="2.5" width="17" height="8" rx="2"/><rect x="25" y="4.5" width="1.5" height="4" rx=".75" opacity=".4"/></svg></span></div>
+    <div class="body">
+      <div class="nav"><span class="back"><svg class="i"><use href="#i-back"/></svg>My tasks</span></div>
+      <h1 class="large">Find module M5</h1>
+      <p class="s" style="margin-top:4px">Meeting room B · Level 03 · Grid C4</p>
+      <div class="roomart big" id="findart" data-room="meetB" data-big="1" data-route="1" data-labels="1"></div>
+      <p class="p route-note">Above the meeting table, the unit closest to the door.</p>
+      <div class="foot">
+        <button class="btn sec" type="button" id="identify" aria-pressed="false"><svg class="i"><use href="#i-beacon"/></svg><span>Identify module</span></button>
+        <button class="btn" type="button"><svg class="i"><use href="#i-check"/></svg>I found M5</button>
+      </div>
+      <p id="live" class="s" aria-live="polite" style="position:absolute;left:-9999px"></p>
+    </div>
+    <div class="home-ind"></div>
+  </section>
+</div>
+
+<script>
+/* Isometric drawing engine: one geometry for every AERA illustration. */
+(function () {
+  var C = Math.cos(Math.PI / 6), Sn = 0.5;
+  var COL = { floor: '#ffffff', slabL: '#e3e8ef', slabR: '#d2d9e2', wallTop: '#3a4350', wallL: '#eef1f5', wallR: '#dfe4eb', furn: '#ffffff', furnL: '#e9edf2', furnR: '#dbe1e8', line: '#b4bdc9', ink: '#121821', blue: '#2457d6', amber: '#f29a2e' };
+
+  function Iso(ox, oy, s) { this.ox = ox; this.oy = oy; this.s = s; }
+  Iso.prototype.p = function (x, y, z) { z = z || 0; return [this.ox + (x - y) * C * this.s, this.oy + (x + y) * Sn * this.s - z * this.s]; };
+  function pts(a) { return a.map(function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' '); }
+  function poly(a, fill, stroke, sw) { return '<polygon points="' + pts(a) + '" fill="' + fill + '"' + (stroke ? ' stroke="' + stroke + '" stroke-width="' + (sw || 1) + '" stroke-linejoin="round"' : '') + '/>'; }
+
+  function box(I, x, y, z, w, d, h, c) {
+    c = c || {};
+    var P = I.p.bind(I), st = c.stroke || COL.line, sw = c.sw || 0.75;
+    return poly([P(x, y + d, z), P(x + w, y + d, z), P(x + w, y + d, z + h), P(x, y + d, z + h)], c.l || COL.furnL, st, sw)
+      + poly([P(x + w, y, z), P(x + w, y + d, z), P(x + w, y + d, z + h), P(x + w, y, z + h)], c.r || COL.furnR, st, sw)
+      + poly([P(x, y, z + h), P(x + w, y, z + h), P(x + w, y + d, z + h), P(x, y + d, z + h)], c.t || COL.furn, st, sw);
+  }
+
+  /* AERA module, true profile: wide rim, tapering body, soft-square outlet. r in world units. */
+  function module(I, x, y, z, r, state, label) {
+    var P = I.p.bind(I), s = I.s, top = P(x, y, z), rx = 1.2247 * r * s, ry = 0.7071 * r * s;
+    var bz = z - 0.62 * r, bot = P(x, y, bz), rx2 = rx * 0.5, ry2 = ry * 0.5;
+    var rod = P(x, y, z + 1.6);
+    var outlet = state === 'due' ? COL.amber : COL.ink;
+    var g = '<g>';
+    g += '<line x1="' + rod[0].toFixed(1) + '" y1="' + rod[1].toFixed(1) + '" x2="' + top[0].toFixed(1) + '" y2="' + top[1].toFixed(1) + '" stroke="' + COL.ink + '" stroke-width="1.2"/>';
+    g += '<path d="M' + (top[0] - rx) + ' ' + top[1] + ' C ' + (top[0] - rx) + ' ' + (top[1] + ry * 1.6) + ', ' + (bot[0] - rx2 * 1.25) + ' ' + (bot[1] - ry2) + ', ' + (bot[0] - rx2) + ' ' + bot[1]
+      + ' A ' + rx2 + ' ' + ry2 + ' 0 0 0 ' + (bot[0] + rx2) + ' ' + bot[1]
+      + ' C ' + (bot[0] + rx2 * 1.25) + ' ' + (bot[1] - ry2) + ', ' + (top[0] + rx) + ' ' + (top[1] + ry * 1.6) + ', ' + (top[0] + rx) + ' ' + top[1] + ' Z" fill="#fff" stroke="' + COL.ink + '" stroke-width="1"/>';
+    g += '<ellipse cx="' + top[0] + '" cy="' + top[1] + '" rx="' + rx + '" ry="' + ry + '" fill="#f5f7fa" stroke="' + COL.ink + '" stroke-width="1"/>';
+    g += '<ellipse cx="' + bot[0] + '" cy="' + bot[1] + '" rx="' + (rx2 * 0.78) + '" ry="' + (ry2 * 0.78) + '" fill="' + outlet + '"/>';
+    if (label) {
+      var lx = top[0] - rx - 6, ly = top[1] - ry - 2, col = state === 'due' ? '#a85f00' : COL.ink;
+      g += '<text x="' + lx + '" y="' + ly + '" font-family="Google Sans Flex, sans-serif" font-size="' + Math.max(13, s * 0.4) + '" font-weight="500" text-anchor="end" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round" fill="' + col + '">' + label + '</text>';
+    }
+    return g + '</g>';
+  }
+  function pool(I, x, y, r, state) {
+    var c = I.p(x, y, 0.01), rx = 1.2247 * r * I.s, ry = 0.7071 * r * I.s, col = state === 'due' ? COL.amber : COL.blue;
+    return '<ellipse class="halo" cx="' + c[0] + '" cy="' + c[1] + '" rx="' + rx + '" ry="' + ry + '" fill="' + col + '" fill-opacity=".12"/>'
+      + '<ellipse cx="' + c[0] + '" cy="' + c[1] + '" rx="' + rx * .5 + '" ry="' + ry * .5 + '" fill="' + col + '" fill-opacity=".14"/>';
+  }
+
+  /* Furniture by room type */
+  function furniture(I, type, x, y, w, d) {
+    var out = [];
+    if (type === 'meeting') {
+      var tw = w * 0.56, td = d * 0.32, tx = x + (w - tw) / 2, ty = y + (d - td) / 2;
+      var n = Math.max(3, Math.round(tw / 0.8));
+      for (var i = 0; i < n; i++) { var cx = tx + 0.15 + i * (tw - 0.5) / (n - 1); out.push([cx + ty - 0.45, box.bind(null, I, cx, ty - 0.5, 0, 0.36, 0.32, 0.32)]); }
+      out.push([tx + ty + td / 2, box.bind(null, I, tx, ty, 0, tw, td, 0.42, { t: '#fff' })]);
+      for (var j = 0; j < n; j++) { var cx2 = tx + 0.15 + j * (tw - 0.5) / (n - 1); out.push([cx2 + ty + td + 0.4, box.bind(null, I, cx2, ty + td + 0.18, 0, 0.36, 0.32, 0.32)]); }
+    } else if (type === 'office') {
+      for (var r = 0; r < 2; r++) for (var c = 0; c < 2; c++) {
+        var dx = x + 0.7 + c * (w / 2), dy = y + 0.8 + r * (d / 2.2), dw = w / 2 - 1.2, dd = 0.7;
+        out.push([dx + dy + 0.3, box.bind(null, I, dx, dy, 0, dw, dd, 0.42)]);
+        out.push([dx + dy + 0.31, box.bind(null, I, dx + dw * 0.35, dy + 0.12, 0.42, dw * 0.3, 0.06, 0.26, { t: '#3a4350', l: '#3a4350', r: '#2a313b', stroke: '#2a313b' })]);
+        out.push([dx + dy + 1.2, box.bind(null, I, dx + dw * 0.4, dy + dd + 0.15, 0, 0.36, 0.32, 0.32)]);
+      }
+    } else if (type === 'reception') {
+      out.push([x + 1 + y + 1, box.bind(null, I, x + 0.8, y + 0.8, 0, 2.2, 0.6, 0.55)]);
+      out.push([x + 0.8 + y + 1.6, box.bind(null, I, x + 0.8, y + 1.4, 0, 0.6, 1.2, 0.55)]);
+      out.push([x + w - 2 + y + d - 1, box.bind(null, I, x + w - 2.6, y + d - 1.4, 0, 1.8, 0.7, 0.3)]);
+      out.push([x + w - 2 + y + d - 1.3, box.bind(null, I, x + w - 2.6, y + d - 1.4, 0.3, 1.8, 0.18, 0.3)]);
+    }
+    return out;
+  }
+
+  /* A room: slab, back walls (with door gap), furniture, ceiling modules, airflow pools */
+  function roomScene(I, R, opts) {
+    var H = 0.9, T = 0.14, items = [], out = '';
+    var x = R.x, y = R.y, w = R.w, d = R.d;
+    if (!opts.floorOnly) {
+      out += poly([I.p(x, y + d, 0), I.p(x + w, y + d, 0), I.p(x + w, y + d, -0.22), I.p(x, y + d, -0.22)], COL.slabL);
+      out += poly([I.p(x + w, y, 0), I.p(x + w, y + d, 0), I.p(x + w, y + d, -0.22), I.p(x + w, y, -0.22)], COL.slabR);
+      out += poly([I.p(x, y, 0), I.p(x + w, y, 0), I.p(x + w, y + d, 0), I.p(x, y + d, 0)], COL.floor, COL.line, 0.75);
+    }
+    (R.modules || []).forEach(function (m) { out += pool(I, m[0], m[1], 1.1, m[3]); });
+    if (opts.route) {
+      var a = I.p(x, y + R.door + 0.5, 0.02), b = I.p(R.modules[0][0], R.modules[0][1], 0.02);
+      out += '<path d="M' + a[0] + ' ' + a[1] + ' Q ' + ((a[0] + b[0]) / 2) + ' ' + (a[1] + 6) + ' ' + b[0] + ' ' + b[1] + '" fill="none" stroke="#2457d6" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/>';
+      out += '<circle cx="' + a[0] + '" cy="' + a[1] + '" r="4" fill="#2457d6"/>';
+    }
+    if (!opts.noWalls) {
+      // back wall along x (y = y0)
+      items.push([x + y - 1, box.bind(null, I, x, y - T, 0, w, T, H, { t: COL.wallTop, l: COL.wallL, r: COL.wallR, stroke: '#8b96a4', sw: .6 })]);
+      // side wall along y (x = x0) with door gap
+      var g0 = R.door, g1 = R.door + 1.1;
+      items.push([x + y - 1, box.bind(null, I, x - T, y - T, 0, T, g0 + T, H, { t: COL.wallTop, l: COL.wallL, r: COL.wallR, stroke: '#8b96a4', sw: .6 })]);
+      items.push([x + y + g1, box.bind(null, I, x - T, y + g1, 0, T, d - g1, H, { t: COL.wallTop, l: COL.wallL, r: COL.wallR, stroke: '#8b96a4', sw: .6 })]);
+      // door leaf, open into the room
+      var dA = I.p(x, y + g0, 0.01), dB = I.p(x + 1.0, y + g0, 0.01), dC = I.p(x, y + g1, 0.01);
+      out += '<path d="M' + dA[0] + ' ' + dA[1] + ' L ' + dB[0] + ' ' + dB[1] + ' Q ' + (dB[0] - 2) + ' ' + (dC[1] + 2) + ' ' + dC[0] + ' ' + dC[1] + '" fill="none" stroke="#8b96a4" stroke-width=".9" stroke-dasharray="2 2"/>';
+    }
+    furniture(I, R.type, x, y, w, d).forEach(function (f) { items.push(f); });
+    items.sort(function (p, q) { return p[0] - q[0]; });
+    items.forEach(function (it) { out += it[1](); });
+    (R.modules || []).forEach(function (m) { out += module(I, m[0], m[1], 2.1, 0.42, m[3], opts.labels ? m[2] : null); });
+    return out;
+  }
+
+  var ROOMS = {
+    open:  { x: 0, y: 0, w: 7, d: 4, type: 'office', door: 1.4, modules: [[2.1, 2.1, 'M1'], [5.1, 2.1, 'M2']] },
+    meetA: { x: 7, y: 0, w: 5, d: 4, type: 'meeting', door: 1.4, modules: [[9.5, 2, 'M3']] },
+    recep: { x: 0, y: 4, w: 7, d: 4, type: 'reception', door: 1.4, modules: [[3.6, 6.1, 'M4']] },
+    meetB: { x: 7, y: 4, w: 5, d: 4, type: 'meeting', door: 1.4, modules: [[8.5, 6, 'M5', 'due'], [10.6, 6, 'M6']] }
+  };
+
+  function svg(w, h, inner, cls) { return '<svg viewBox="0 0 ' + w + ' ' + h + '"' + (cls ? ' class="' + cls + '"' : '') + ' xmlns="http://www.w3.org/2000/svg">' + inner + '</svg>'; }
+
+  // Home floor: whole level
+  (function () {
+    var el = document.getElementById('floor'); if (!el) return;
+    var s = 18, I = new Iso(165, 78, s), out = '';
+    // slab
+    out += poly([I.p(0, 8, 0), I.p(12, 8, 0), I.p(12, 8, -0.3), I.p(0, 8, -0.3)], COL.slabL);
+    out += poly([I.p(12, 0, 0), I.p(12, 8, 0), I.p(12, 8, -0.3), I.p(12, 0, -0.3)], COL.slabR);
+    out += poly([I.p(0, 0, 0), I.p(12, 0, 0), I.p(12, 8, 0), I.p(0, 8, 0)], COL.floor, COL.line, 0.75);
+    var order = ['open', 'meetA', 'recep', 'meetB'];
+    order.forEach(function (k) { out += roomScene(I, ROOMS[k], { floorOnly: true }); });
+    // callout for M5
+    var m = ROOMS.meetB.modules[0], t = I.p(m[0], m[1], 2.1);
+    var rodTop = I.p(m[0], m[1], 3.7);
+    out += '<path d="M' + rodTop[0] + ' ' + (rodTop[1] - 2) + ' V 18 H ' + (rodTop[0] + 14) + '" fill="none" stroke="#a85f00" stroke-width="1"/>';
+    out += '<text x="' + (rodTop[0] + 18) + '" y="23" font-family="Google Sans Flex, sans-serif" font-size="15" font-weight="500" fill="#a85f00">M5 · 12%</text>';
+    el.innerHTML = svg(393, 270, out);
+  })();
+
+  // Room illustrations (tiles + detail)
+  document.querySelectorAll('.roomart[data-room]').forEach(function (el) {
+    var R0 = ROOMS[el.dataset.room], big = el.dataset.big, R = Object.assign({}, R0, { x: 0, y: 0 });
+    R.modules = R0.modules.map(function (m) { return [m[0] - R0.x, m[1] - R0.y, m[2], m[3]]; });
+    var route = !!el.dataset.route;
+    var s = big ? (route ? 44 : 38) : (R.w > 6 ? 13 : 16.5);
+    var W = big ? 393 : 170, H = big ? (route ? 340 : 300) : 128;
+    var span = (R.w + R.d) * C * s, ox = (W - span) / 2 + R.d * C * s, oy = big ? (route ? 118 : 104) : 46;
+    var I = new Iso(ox, oy, s);
+    el.innerHTML = svg(W, H, roomScene(I, R, { labels: !!el.dataset.labels, route: !!el.dataset.route }) + (el.dataset.route ? identifyLayer(I, R) : ''));
+  });
+
+  // Module detail: M5 close-up above its corner of the meeting table
+  (function () {
+    var el = document.getElementById('modart'); if (!el) return;
+    var I = new Iso(205, 236, 50), out = '';
+    // floor patch and table corner
+    out += poly([I.p(-1.6, -1.2, 0), I.p(1.8, -1.2, 0), I.p(1.8, 2.2, 0), I.p(-1.6, 2.2, 0)], '#ffffff', '#dde2e9', 1);
+    out += pool(I, 0, 0.5, 1.5, 'due');
+    out += box(I, -0.6, -0.75, 0, 0.36, 0.32, 0.32);
+    out += box(I, 0.5, -0.75, 0, 0.36, 0.32, 0.32);
+    out += box(I, -1.2, -0.3, 0, 3.0, 1.1, 0.3, { t: '#fff' });
+    out += box(I, -0.6, 1.0, 0, 0.36, 0.32, 0.32);
+    out += box(I, 0.5, 1.0, 0, 0.36, 0.32, 0.32);
+    // airflow lines from the outlet down to the table
+    var o = I.p(0, 0.5, 2.1 - 0.62 * 0.62);
+    out += '<g fill="none" stroke="#2457d6" stroke-width="1.5" stroke-linecap="round" opacity=".45">'
+      + '<path d="M' + o[0] + ' ' + (o[1] + 6) + ' V ' + (o[1] + 70) + '"/>'
+      + '<path d="M' + (o[0] - 12) + ' ' + (o[1] + 6) + ' Q ' + (o[0] - 22) + ' ' + (o[1] + 40) + ' ' + (o[0] - 34) + ' ' + (o[1] + 66) + '"/>'
+      + '<path d="M' + (o[0] + 12) + ' ' + (o[1] + 6) + ' Q ' + (o[0] + 22) + ' ' + (o[1] + 40) + ' ' + (o[0] + 34) + ' ' + (o[1] + 66) + '"/></g>';
+    out += module(I, 0, 0.5, 2.1, 0.62, 'due');
+    el.innerHTML = svg(393, 336, out);
+  })();
+
+  function identifyLayer(I, R) {
+    var m = R.modules[0], b = I.p(m[0], m[1], 2.1 - 0.62 * 0.42), f = I.p(m[0], m[1], 0), rx = 1.2247 * 0.42 * I.s * 0.4, ry = rx * 0.577;
+    return '<g><path class="cone" d="M' + (b[0] - rx) + ' ' + b[1] + ' L ' + (f[0] - rx * 3) + ' ' + f[1] + ' A ' + rx * 3 + ' ' + ry * 3 + ' 0 0 0 ' + (f[0] + rx * 3) + ' ' + f[1] + ' L ' + (b[0] + rx) + ' ' + b[1] + ' Z" fill="#ffd59a" fill-opacity=".35"/>'
+      + '<ellipse class="pulse" cx="' + b[0] + '" cy="' + b[1] + '" rx="' + rx * 1.4 + '" ry="' + ry * 1.4 + '" fill="none" stroke="#f29a2e" stroke-width="2.5"/>'
+      + '<ellipse class="pulse b" cx="' + b[0] + '" cy="' + b[1] + '" rx="' + rx * 1.4 + '" ry="' + ry * 1.4 + '" fill="none" stroke="#f29a2e" stroke-width="2"/></g>';
+  }
+
+  // Identify module
+  var btn = document.getElementById('identify'), art = document.getElementById('findart'), live = document.getElementById('live');
+  btn.addEventListener('click', function () {
+    var on = btn.getAttribute('aria-pressed') !== 'true';
+    btn.setAttribute('aria-pressed', String(on));
+    art.classList.toggle('identifying', on);
+    btn.querySelector('span').textContent = on ? 'Stop identifying' : 'Identify module';
+    live.textContent = on ? 'M5’s light ring is pulsing' : '';
+  });
+})();
+</script>
+</body>
+</html>
