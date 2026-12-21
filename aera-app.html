@@ -7,7 +7,7 @@
 <title>AERA · App screens</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&family=Manrope:wght@200..800&display=swap">
 <style>
   :root {
     --white: #ffffff;
@@ -159,7 +159,7 @@
   .home .sec-h { margin-top: 28px; }
   .home .svc { gap: 14px; padding: 14px; border-radius: 20px; background: var(--n50); }
   .home .svc .art-wrap { position: relative; width: 64px; height: 64px; flex: none; border-radius: 16px; background: var(--amber-soft); display: grid; place-items: center; }
-  .home .svc .art { width: 48px; height: 43px; }
+  .home .svc .art { width: 54px; height: 45px; }
   .home .svc .t b { font-weight: 500; }
   .home .svc .meter { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 13px; color: var(--amber); font-variant-numeric: tabular-nums; }
   .home .svc .seg { display: grid; grid-template-columns: repeat(24, 1fr); gap: 2px; margin-top: 8px; }
@@ -177,6 +177,23 @@
   .home .tabs span { gap: 5px; font-size: 11px; }
   .home .tabs .i { width: 26px; height: 26px; }
   .home .tabs span.on .i { stroke-width: 2; }
+
+  /* Home iteration: typography (Manrope, A + B numerals) */
+  .home { --font: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-family: var(--font); }
+  .home .eyebrow { font-size: 15px; line-height: 20px; }
+  .home .large { font-size: 40px; line-height: 44px; font-weight: 400; letter-spacing: -.035em; }
+  .home .h { font-size: 20px; line-height: 24px; font-weight: 400; letter-spacing: -.015em; }
+  .home .sec-h a { font-size: 15px; font-weight: 500; }
+  .home .s { font-size: 15px; line-height: 20px; }
+  .home .stats div { font-size: 13px; line-height: 16px; }
+  .home .stats b, .home .svc .meter { font-variant-numeric: tabular-nums; }
+  .home .stats b { font-size: 44px; line-height: 44px; font-weight: 350; letter-spacing: -.04em; }
+  .home .svc .t b, .home .tile b { font-size: 16px; line-height: 20px; font-weight: 600; letter-spacing: -.01em; }
+  .home .svc .meter { font-size: 13px; font-weight: 500; }
+  .home .tile .s { font-size: 13px; line-height: 16px; }
+  .home .tabs span { font-size: 11px; font-weight: 600; }
+  .home .rl { font-weight: 600; }
+  .home .floor text { font-family: Manrope, sans-serif; font-weight: 600; }
 
   @media (prefers-reduced-motion: reduce) { .auto .i, .pulse, .halo { animation: none !important; } }
   .pulse { transform-box: fill-box; transform-origin: center; opacity: 0; }
@@ -240,7 +257,7 @@
       </div>
       <div class="sec-h"><h2 class="h">Upcoming service</h2></div>
       <div class="svc">
-        <span class="art-wrap"><svg class="art" viewBox="0 0 72 64"><use href="#cartridge"/><path d="M11 34.2 14.5 32.5 35.5 42.9 32 44.6z" fill="#f29a2e"/></svg></span>
+        <span class="art-wrap"><svg class="art" viewBox="0 0 48 40" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M4 18v7l20 10v-7z" fill="#e0e9ee" stroke="#0d2230" stroke-width="1.3"/><path d="M24 28v7l20-10v-7z" fill="#fff" stroke="#0d2230" stroke-width="1.3"/><path d="M25.5 28.7 L25.67 32.77 L27.33 27.53 L29.00 31.10 L30.67 25.87 L32.33 29.43 L34.00 24.20 L35.67 27.77 L37.33 22.53 L39.00 26.10 L40.67 20.87 L42.33 24.43 L44.00 19.20" stroke="#e39a45" stroke-width="1"/><path d="M4 18 24 8l20 10-20 10z" fill="#fff" stroke="#0d2230" stroke-width="1.3"/><path d="M9 18 24 10.5 39 18 24 25.5z" fill="#fde7c8"/><path d="M10.88,17.06 25.88,24.56M12.75,16.13 27.75,23.63M14.63,15.19 29.63,22.69M16.5,14.25 31.5,21.75M18.38,13.31 33.38,20.81M20.25,12.38 35.25,19.88M22.13,11.44 37.13,18.94" stroke="#e39a45" stroke-width="1"/></svg></span>
         <div class="t"><b>Filter replacement</b><p class="s" style="color:var(--n700)">Meeting room B · M5</p><div class="seg" role="img" aria-label="Filter life 12%"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="meter">12% · Due Thursday</div></div>
         <span class="go" aria-label="Open service"><svg class="i"><use href="#i-chev"/></svg></span>
       </div>
@@ -356,6 +373,23 @@
     }
     return g + '</g>';
   }
+  /* AERA module v2, from the renders: flat top with dark rim, concave body, collar with seam, outlet light ring */
+  function aera(I, x, y, z, r, state) {
+    var P = I.p.bind(I), s = I.s, t = P(x, y, z), X = t[0], Y = t[1];
+    var rx = 1.2247 * r * s, ry = 0.7071 * r * s, hb = 0.78 * r * s, cw = rx * 0.56, ch = ry * 0.56, cy = Y + hb, by = cy + 0.16 * r * s;
+    var rod = P(x, y, z + 1.6), col = state === 'due' ? COL.amber : '#3fc7b8', f = function (n) { return n.toFixed(1); };
+    var g = '<g>';
+    g += '<line x1="' + f(rod[0]) + '" y1="' + f(rod[1]) + '" x2="' + f(X) + '" y2="' + f(Y) + '" stroke="' + COL.ink + '" stroke-width="1"/>';
+    g += '<ellipse cx="' + f(X) + '" cy="' + f(by + 1.5) + '" rx="' + f(cw * 1.1) + '" ry="' + f(ch * 1.2) + '" fill="' + col + '" fill-opacity=".28"/>';
+    g += '<path d="M' + f(X - rx) + ' ' + f(Y) + ' C ' + f(X - rx * 1.03) + ' ' + f(Y + hb * .6) + ' ' + f(X - cw * 1.08) + ' ' + f(cy - hb * .12) + ' ' + f(X - cw) + ' ' + f(cy)
+      + ' L ' + f(X - cw) + ' ' + f(by) + ' A ' + f(cw) + ' ' + f(ch) + ' 0 0 0 ' + f(X + cw) + ' ' + f(by) + ' L ' + f(X + cw) + ' ' + f(cy)
+      + ' C ' + f(X + cw * 1.08) + ' ' + f(cy - hb * .12) + ' ' + f(X + rx * 1.03) + ' ' + f(Y + hb * .6) + ' ' + f(X + rx) + ' ' + f(Y) + ' Z" fill="url(#aeraBody)" stroke="' + COL.ink + '" stroke-width=".8" stroke-linejoin="round"/>';
+    g += '<path d="M' + f(X - cw) + ' ' + f(cy) + ' A ' + f(cw) + ' ' + f(ch) + ' 0 0 0 ' + f(X + cw) + ' ' + f(cy) + '" fill="none" stroke="#94a6b2" stroke-width=".7"/>';
+    g += '<path d="M' + f(X - cw * .9) + ' ' + f(by + ch * .15) + ' A ' + f(cw * .9) + ' ' + f(ch * .9) + ' 0 0 0 ' + f(X + cw * .9) + ' ' + f(by + ch * .15) + '" fill="none" stroke="' + col + '" stroke-width="1.6" stroke-linecap="round"/>';
+    g += '<ellipse cx="' + f(X) + '" cy="' + f(Y) + '" rx="' + f(rx) + '" ry="' + f(ry) + '" fill="#fbfdfe" stroke="' + COL.ink + '" stroke-width="1.1"/>';
+    return g + '</g>';
+  }
+  var AERA_DEFS = '<defs><linearGradient id="aeraBody" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#eef3f6"/><stop offset="1" stop-color="#c3d0d8"/></linearGradient></defs>';
   function pool(I, x, y, r, state) {
     var c = I.p(x, y, 0.01), rx = 1.2247 * r * I.s, ry = 0.7071 * r * I.s, col = state === 'due' ? COL.amber : COL.blue;
     return '<ellipse class="halo" cx="' + c[0] + '" cy="' + c[1] + '" rx="' + rx + '" ry="' + ry + '" fill="' + col + '" fill-opacity=".12"/>'
@@ -446,13 +480,13 @@
     var mods = [];
     order.forEach(function (k) { ROOMS[k].modules.forEach(function (m) { mods.push(m); out += pool(I, m[0], m[1], 1.1, m[3]); }); });
     mods.sort(function (a, b) { return (a[0] + a[1]) - (b[0] + b[1]); });
-    out += '<g pointer-events="none">' + mods.map(function (m) { return module(I, m[0], m[1], 1.4, 0.5, m[3]); }).join('') + '</g>';
+    out += '<g pointer-events="none">' + mods.map(function (m) { return aera(I, m[0], m[1], 1.5, 0.6, m[3]); }).join('') + '</g>';
     // callout for M5
     var m = ROOMS.meetB.modules[0], t = I.p(m[0], m[1], 2.1);
     var rodTop = I.p(m[0], m[1], 3.0);
     out += '<path d="M' + rodTop[0] + ' ' + (rodTop[1] - 2) + ' V 18 H ' + (rodTop[0] + 14) + '" fill="none" stroke="#a85f00" stroke-width="1"/>';
     out += '<text x="' + (rodTop[0] + 18) + '" y="23" font-family="Google Sans Flex, sans-serif" font-size="15" font-weight="500" fill="#a85f00">M5 · 12%</text>';
-    el.innerHTML = svg(393, 270, out);
+    el.innerHTML = svg(393, 270, AERA_DEFS + out);
     var NAMES = { open: 'Open office', meetA: 'Meeting room A', recep: 'Reception', meetB: 'Meeting room B' };
     order.forEach(function (k) { var R = ROOMS[k], c = I.p(R.x + R.w / 2 + .8, R.y + R.d / 2 + .8, 0), due = k === 'meetB'; el.insertAdjacentHTML('beforeend', '<button type="button" data-room="' + k + '" class="rl' + (due ? ' due' : '') + '" aria-pressed="false" style="left:' + c[0] + 'px;top:' + c[1] + 'px">' + NAMES[k] + '</button>'); });
     el.setAttribute('role', 'group');
