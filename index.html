@@ -1371,10 +1371,15 @@
   .lg { padding: 72px var(--gutter) 8px; }
   .lg-in { max-width: var(--max-w); margin: 0 auto; }
   .lg p { margin: 0 0 20px; font-size: 13px; color: var(--ink-muted); }
-  .lg ul { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px 28px; margin: 0; padding: 0; list-style: none; }
+  .lg-mq { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.lg-track { width: max-content; animation: lg-scroll 40s linear infinite; }
+.lg-mq:hover .lg-track { animation-play-state: paused; }
+@keyframes lg-scroll { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .lg-track { animation: none; } }
+.lg ul { display: flex; flex-wrap: nowrap; align-items: center; gap: 0; margin: 0; padding: 0; list-style: none; }
   .lg img[alt="Tata Motors"] { max-height: 20px; }
   .lg img[alt="Nordic Design House"] { max-height: 20px; }
-  .lg li { display: flex; align-items: center; gap: 8px; height: 80px; }
+  .lg li { display: flex; align-items: center; gap: 8px; height: 80px; flex: none; padding-right: 64px; }
   .lg-zen b { font-size: 17px; font-weight: 500; letter-spacing: .08em; color: #000; opacity: .6; }
   .lg-zen img { max-height: 26px !important; }
   .lg img[alt="Samsung IREX"] { max-height: 34px; }
@@ -1447,7 +1452,7 @@
       </div>
   </section>
 
-  <section class="lg" aria-label="Worked with"><div class="lg-in"><p>Worked &amp; collaborated with</p><ul><li><img class="" src="assets/nordic-one-logo.png" alt="Nordic Design House" loading="lazy"></li><li><img class="" src="assets/logos/tata-motors.svg" alt="Tata Motors" loading="lazy"></li><li><img class="xl" src="assets/logos/lune.png" alt="The Lune Living" loading="lazy"></li><li><img class="inv" src="assets/logos/futuring.png" alt="Futuring Design Studio" loading="lazy"></li><li><img class="xl" src="assets/logos/arushi.png" alt="Arushi" loading="lazy"></li><li><img src="assets/logos/samsung-irex.png" alt="Samsung IREX" loading="lazy"></li><li class="lg-zen"><img src="assets/logos/zentara-mark.png" alt="" loading="lazy"><b>ZENTARA</b></li></ul></div></section>
+  <section class="lg" aria-label="Worked with"><div class="lg-in"><p>Worked &amp; collaborated with</p><div class="lg-mq"><ul class="lg-track"><li><img class="" src="assets/nordic-one-logo.png" alt="Nordic Design House" loading="lazy"></li><li><img class="" src="assets/logos/tata-motors.svg" alt="Tata Motors" loading="lazy"></li><li><img class="xl" src="assets/logos/lune.png" alt="The Lune Living" loading="lazy"></li><li><img class="inv" src="assets/logos/futuring.png" alt="Futuring Design Studio" loading="lazy"></li><li><img class="xl" src="assets/logos/arushi.png" alt="Arushi" loading="lazy"></li><li><img src="assets/logos/samsung-irex.png" alt="Samsung IREX" loading="lazy"></li><li class="lg-zen"><img src="assets/logos/zentara-mark.png" alt="" loading="lazy"><b>ZENTARA</b></li><li class="lg-zen"><img src="assets/logos/sentiments-mark.png" alt="" loading="lazy"><b>SENTIMENTS</b></li><li class="lg-zen"><img src="assets/logos/garuda-ss.png" alt="" loading="lazy"><b>GARUDA SS</b></li><li class="lg-zen"><img src="assets/logos/naksha.png" alt="" loading="lazy"><b>NAKSHA OUTPOST</b></li><li aria-hidden="true"><img class="" src="assets/nordic-one-logo.png" alt="Nordic Design House" loading="lazy"></li><li aria-hidden="true"><img class="" src="assets/logos/tata-motors.svg" alt="Tata Motors" loading="lazy"></li><li aria-hidden="true"><img class="xl" src="assets/logos/lune.png" alt="The Lune Living" loading="lazy"></li><li aria-hidden="true"><img class="inv" src="assets/logos/futuring.png" alt="Futuring Design Studio" loading="lazy"></li><li aria-hidden="true"><img class="xl" src="assets/logos/arushi.png" alt="Arushi" loading="lazy"></li><li aria-hidden="true"><img src="assets/logos/samsung-irex.png" alt="Samsung IREX" loading="lazy"></li><li aria-hidden="true" class="lg-zen"><img src="assets/logos/zentara-mark.png" alt="" loading="lazy"><b>ZENTARA</b></li><li aria-hidden="true" class="lg-zen"><img src="assets/logos/sentiments-mark.png" alt="" loading="lazy"><b>SENTIMENTS</b></li><li aria-hidden="true" class="lg-zen"><img src="assets/logos/garuda-ss.png" alt="" loading="lazy"><b>GARUDA SS</b></li><li aria-hidden="true" class="lg-zen"><img src="assets/logos/naksha.png" alt="" loading="lazy"><b>NAKSHA OUTPOST</b></li></ul></div></div></section>
 
   <!-- ========================================================================
        SELECTED WORK · STRICT MAX-2-COLUMN EDITORIAL RHYTHM
