@@ -133,10 +133,11 @@
   /* Home iteration 2 (scoped) */
   .home .body { overflow-y: auto; scrollbar-width: none; padding-bottom: 107px; }
   .home .body::-webkit-scrollbar { display: none; }
+  .home .body > * { flex-shrink: 0; }
   .home .eyebrow { margin-top: 4px; }
   .home .large { font-size: 40px; line-height: 44px; font-weight: 400; letter-spacing: -.03em; }
   .home .h { font-weight: 400; }
-  .home .picker { height: 32px; margin-top: 12px; padding: 0 10px 0 8px; gap: 6px; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--n200); font-size: 15px; font-weight: 500; color: var(--ink); }
+  .home .picker { height: 34px; margin-top: 12px; padding: 0 12px 0 10px; gap: 6px; border-radius: 17px; background: var(--n50); font-size: 14px; font-weight: 500; color: var(--ink); }
   .home .picker .i { width: 18px; height: 18px; color: var(--blue); }
   .home .picker .i.sm { width: 16px; height: 16px; color: var(--n500); }
   .home .floor { position: relative; margin-top: 0; }
@@ -145,17 +146,27 @@
   .rl.due::before { background: var(--amber-fill); }
   .rl[aria-pressed="true"] { background: var(--ink); color: #fff; box-shadow: none; }
   .rl:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-  .home .stats { margin-top: 4px; padding: 16px 0; box-shadow: 0 -1px 0 var(--n100), 0 1px 0 var(--n100); }
-  .home .stats div { display: flex; flex-direction: column-reverse; font-size: 13px; }
-  .home .stats b { margin: 0 0 2px; font-size: 32px; line-height: 36px; font-weight: 400; letter-spacing: -.02em; }
+  .home .stats { margin-top: 4px; gap: 1px; border-radius: 16px; overflow: hidden; background: var(--n100); border: 1px solid var(--n100); }
+  .home .stats div { display: flex; flex-direction: column; min-height: 92px; padding: 12px 14px 14px !important; background: #fff; box-shadow: none !important; font-size: 13px; }
+  .home .stats div.due { background: var(--amber-soft); color: var(--amber); }
+  .home .stats b { margin-top: auto; font-size: 40px; line-height: 40px; font-weight: 400; letter-spacing: -.02em; }
   .home .sec-h { margin-top: 28px; }
-  .home .svc { gap: 14px; }
+  .home .svc { gap: 14px; padding: 14px; border-radius: 20px; background: var(--n50); }
   .home .svc .art-wrap { position: relative; width: 64px; height: 64px; flex: none; border-radius: 16px; background: var(--amber-soft); display: grid; place-items: center; }
   .home .svc .art { width: 48px; height: 43px; }
   .home .svc .t b { font-weight: 500; }
   .home .svc .meter { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 13px; color: var(--amber); font-variant-numeric: tabular-nums; }
-  .home .svc .meter i { width: 56px; height: 4px; border-radius: 2px; background: var(--n100); overflow: hidden; }
-  .home .svc .meter i::before { content: ''; display: block; width: 12%; height: 100%; background: var(--amber-fill); }
+  .home .svc .seg { display: grid; grid-template-columns: repeat(24, 1fr); gap: 2px; margin-top: 8px; }
+  .home .svc .seg i { height: 10px; border-radius: 2px; background: var(--n200); }
+  .home .svc .seg i.on { background: var(--amber-fill); }
+  .home .svc .meter { margin-top: 6px; }
+  .home .svc .go { width: 34px; height: 34px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--blue); color: #fff; }
+  .home .svc .go .i { width: 18px; height: 18px; stroke-width: 2; }
+  .home .svc .art-wrap { background: #fff; }
+  .home .tile { padding: 10px 12px 12px; border-radius: 18px; box-shadow: inset 0 0 0 1px var(--n100); }
+  .home .tile .roomart { background: none; padding: 0; }
+  .home .tile b { margin-top: 4px; font-size: 15px; }
+  .home .tile .s { font-size: 13px; }
   .home .tabs { padding-top: 10px; }
   .home .tabs span { gap: 5px; font-size: 11px; }
   .home .tabs .i { width: 26px; height: 26px; }
@@ -219,13 +230,13 @@
       <div class="stats">
         <div>Modules<b>6</b></div>
         <div>Rooms<b>4</b></div>
-        <div>Service<b class="amber">1</b></div>
+        <div class="due">Service<b class="amber">1</b></div>
       </div>
       <div class="sec-h"><h2 class="h">Upcoming service</h2></div>
       <div class="svc">
         <span class="art-wrap"><svg class="art" viewBox="0 0 72 64"><use href="#cartridge"/><path d="M11 34.2 14.5 32.5 35.5 42.9 32 44.6z" fill="#f29a2e"/></svg></span>
-        <div class="t"><b>Filter replacement</b><p class="s" style="color:var(--n700)">Meeting room B · M5</p><div class="meter"><i></i>12% · Due Thursday</div></div>
-        <svg class="i chev"><use href="#i-chev"/></svg>
+        <div class="t"><b>Filter replacement</b><p class="s" style="color:var(--n700)">Meeting room B · M5</p><div class="seg" role="img" aria-label="Filter life 12%"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="meter">12% · Due Thursday</div></div>
+        <span class="go" aria-label="Open service"><svg class="i"><use href="#i-chev"/></svg></span>
       </div>
       <div class="sec-h"><h2 class="h">Rooms</h2><a href="#">View all</a></div>
       <div class="tiles">
