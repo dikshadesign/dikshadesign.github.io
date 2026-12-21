@@ -146,7 +146,7 @@
     .sr + .sr { margin-top: 32px; }
     .sn { margin: 4px 0 0; }
     .sn img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; background: var(--surface); }
-    .sn-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 4px; }
+    .sn-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 4px; }
     @media (max-width: 720px) {
       .sn-row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin-left: calc(-1 * var(--gutter)); margin-right: calc(-1 * var(--gutter)); padding: 0 var(--gutter) 4px; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
       .sn-row::-webkit-scrollbar { display: none; }
@@ -232,27 +232,44 @@
   </style>
   <style id="weight-cap">/* Site rule: no font weight above 500 */ :where(b,strong,h1,h2,h3,h4,h5,h6,th,dt,legend,optgroup){font-weight:500}</style>
   <style>
-    .pg { display: block !important; max-width: 1200px; margin: 0 auto; padding: clamp(32px, 5vw, 64px) var(--gutter, 24px) 0; }
-    .pg-hero { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 56px; }
-    .pg-hero h1 { margin: 0; font-size: clamp(44px, 6vw, 80px); line-height: 1; letter-spacing: -.04em; font-weight: 500; color: var(--ink); }
-    .pg-hero p { margin: 0; max-width: 40ch; font-size: 17px; line-height: 1.55; color: var(--ink-secondary); }
-    .wrap { max-width: none; padding: 0; }
-    .strip-h { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin: 0 0 16px; }
-    .strip-h h2 { margin: 0; font-size: clamp(1.25rem, 2vw, 1.5rem); font-weight: 500; letter-spacing: -.02em; color: var(--ink); }
-    .strip-h small { font-size: 14px; color: var(--ink-muted); }
-    .car { position: relative; margin: 0 0 72px; width: 100%; }
-    .pg > .wrap, .pg > .car, .pg > .pg-hero { width: 100%; }
-    .strip { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; border-radius: var(--radius-lg, 22px); background: var(--surface); }
-    .strip::-webkit-scrollbar { display: none; }
-    .strip figure { flex: 0 0 100%; margin: 0; scroll-snap-align: center; cursor: pointer; }
-    .strip img { display: block; width: 100%; height: min(68vh, 600px); object-fit: contain; }
-    .car-btn { position: absolute; top: calc(50% - 14px); transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.12); cursor: pointer; display: grid; place-items: center; font-size: 18px; color: var(--ink); transition: opacity .2s; }
-    .car-btn[disabled] { opacity: .3; cursor: default; }
-    .car-prev { left: 16px; } .car-next { right: 16px; }
-    .car-dots { display: flex; gap: 6px; justify-content: center; margin-top: 14px; }
-    .car-dots button { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 50%; background: #cfd1d4; cursor: pointer; transition: width .2s; }
-    .car-dots button.on { background: var(--ink); width: 20px; border-radius: 4px; }
-    @media (max-width: 720px) { .strip img { height: 320px; } .car-btn { width: 36px; height: 36px; } }
+    .pg-back { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 20px 0 16px; margin-bottom: 32px; border-radius: 999px; border: 1px solid rgba(0,0,0,.08); color: var(--ink); font-size: 14px; font-weight: 500; text-decoration: none; transition: background-color .16s, border-color .16s; }
+    .pg-back:hover { background: #f1f3f4; border-color: #d2d4d9; }
+    .pg-hero { margin-bottom: 56px; }
+    .pj { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 24px; margin: 0 0 96px; padding: 0; list-style: none; }
+    .pj-card { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; font: inherit; color: inherit; }
+    .pj-img { display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 14px; background: var(--surface); }
+    .pj-img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease-out, ease); }
+    .pj-card:hover .pj-img img { transform: scale(1.03); }
+    .pj-cap { display: flex; justify-content: space-between; gap: 12px; padding-top: 16px; }
+    .pj-cap b { display: block; font-size: 18px; font-weight: 500; letter-spacing: -.02em; color: var(--ink); }
+    .pj-cap small { display: block; margin-top: 4px; font-size: 14px; color: var(--ink-muted); }
+    .pj-cap i { font-style: normal; font-size: 18px; color: var(--ink-muted); transition: transform .2s, color .2s; }
+    .pj-card:hover .pj-cap i { color: var(--ink); transform: translate(2px, -2px); }
+    .pv { width: min(1040px, 94vw); max-height: 90vh; padding: 0; border: 0; border-radius: 20px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.25); }
+    .pv::backdrop { background: rgba(255,255,255,.7); backdrop-filter: blur(6px); }
+    .pv-in { display: grid; grid-template-columns: minmax(0, 1fr) 320px; height: min(620px, 86vh); }
+    .pv-media { display: flex; flex-direction: column; min-width: 0; background: #f4f4f2; }
+    .pv-stage { position: relative; flex: 1; min-height: 0; display: grid; place-items: center; }
+    .pv-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+    .pv-in > * { min-height: 0; }
+    .pv-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 50%; border: 0; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.12); font-size: 20px; line-height: 1; cursor: pointer; color: var(--ink); }
+    .pv-prev { left: 14px; } .pv-next { right: 14px; }
+    .pv-thumbs { display: flex; gap: 8px; padding: 10px; overflow-x: auto; }
+    .pv-thumbs button { flex: none; width: 64px; height: 48px; padding: 0; border: 2px solid transparent; border-radius: 8px; overflow: hidden; background: none; cursor: pointer; opacity: .6; }
+    .pv-thumbs button.on { border-color: var(--ink); opacity: 1; }
+    .pv-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pv-side { position: relative; display: flex; flex-direction: column; padding: 44px 32px 28px; }
+    .pv-x { position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: #fff; font-size: 20px; line-height: 1; cursor: pointer; color: var(--ink); }
+    .pv-c { margin: 0 0 10px; font-size: 13px; color: var(--ink-muted); }
+    .pv-t { margin: 0 0 14px; font-size: 28px; font-weight: 500; letter-spacing: -.02em; color: var(--ink); }
+    .pv-d { margin: 0; font-size: 16px; line-height: 1.55; color: var(--ink-secondary); }
+    .pv-n { margin: auto 0 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-muted); }
+    .as { margin: 0 0 96px; }
+    .as .cv-h2 { margin: 0 0 6px; }
+    .as .cv-lead { margin: 0 0 20px; }
+    .as-strip { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 12px; scroll-snap-type: x proximity; scrollbar-width: thin; }
+    .as-strip img { flex: none; height: 340px; width: auto; border-radius: 14px; scroll-snap-align: start; }
+    @media (max-width: 760px) { .as-strip img { height: 220px; } .pj { grid-template-columns: 1fr; } .pv-in { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; height: 86vh; } .pv-side { padding: 20px; } .pv-n { margin-top: 12px; } }
   </style>
 </head>
 <body>
@@ -263,46 +280,20 @@
       </a>
       <nav class="home-nav-links" aria-label="Primary navigation">
         <a href="/#work">Work</a>
+        <a href="/play" aria-current="page">Playground</a>
         <a href="/about">About</a>
       </nav>
       <a href="assets/Diksha-Shinde-CV.pdf?v=2027" target="_blank" rel="noopener" class="home-nav-cta">Resume</a>
     </div>
   </header>
-  <main class="pg">
-    <header class="pg-hero"><h1>Playground</h1><p>Things I make for the love of it: home décor, automotive sketches and the process in between.</p></header>
-<div class="wrap"><div class="strip-h"><h2>Home décor</h2><small>Lamps, candle stands, lacquerware and trays</small></div></div>
-<div class="car"><div class="strip" tabindex="0" aria-label="Home décor">
-  <figure><img src="assets/play/decor/d-43.jpg" alt="Dwaar lamp, carved arch with a glowing globe" loading="lazy"></figure>
-  <figure><img src="assets/play/decor/d-42.jpg" alt="Dwaar lamp, close-up of the carved base" loading="lazy"></figure>
-  <figure><img src="assets/play/decor/d-37.jpg" alt="Carved arch candle stand" loading="lazy"></figure>
-  <figure><img src="assets/play/decor/d-41.jpg" alt="Gilded arch stand styled with candles and flowers" loading="lazy"></figure>
-  <figure><img src="assets/play/decor/d-38.jpg" alt="Lacquered bowls with brass finials, festive setting" loading="lazy"></figure>
-  <figure><img src="assets/play/decor/d-39.jpg" alt="Lacquered bowls beside a candle" loading="lazy"></figure>
-  <figure><img src="assets/play/decor/d-40.jpg" alt="Stepped serving tray with brass studs" loading="lazy"></figure>
-</div><button class="car-btn car-prev" aria-label="Previous">←</button><button class="car-btn car-next" aria-label="Next">→</button><div class="car-dots"></div></div>
-<div class="wrap"><div class="strip-h"><h2>Automotive sketches</h2><small>Because I love anything with an engine</small></div></div>
-<div class="car"><div class="strip" tabindex="0" aria-label="Automotive sketches">
-  <figure><img src="assets/play/auto/sketch-26.webp" alt="Pen sketch, side view" loading="lazy"></figure>
-  <figure><img src="assets/play/auto/sketch-27.webp" alt="Blue pencil sketch, front three-quarter" loading="lazy"></figure>
-  <figure><img src="assets/play/auto/sketch-28.webp" alt="Blue pencil sketch, rear three-quarter" loading="lazy"></figure>
-  <figure><img src="assets/play/auto/sketch-25.webp" alt="Delivery pod explorations, digital sketches" loading="lazy"></figure>
-  <figure><img src="assets/play/auto/sketch-29.webp" alt="Wheel module, sketches to render" loading="lazy"></figure>
-</div><button class="car-btn car-prev" aria-label="Previous">←</button><button class="car-btn car-next" aria-label="Next">→</button><div class="car-dots"></div></div>
-<div class="wrap"><div class="strip-h"><h2>A stepped tray, from carving to render</h2><small>Process</small></div></div>
-<div class="car"><div class="strip" tabindex="0" aria-label="A stepped tray, from carving to render">
-  <figure><img src="assets/play/tray/t-33.jpg" alt="Carving test for the stepped pattern" loading="lazy"></figure>
-  <figure><img src="assets/play/tray/t-34.jpg" alt="Stepped tray blanks stacked" loading="lazy"></figure>
-  <figure><img src="assets/play/tray/t-35.jpg" alt="Checking the stepped edge by hand" loading="lazy"></figure>
-  <figure><img src="assets/play/tray/t-36.jpg" alt="Setting the brass studs along the edge" loading="lazy"></figure>
-  <figure><img src="assets/play/tray/t-32.jpg" alt="Render of the stepped tray with a brass handle" loading="lazy"></figure>
-</div><button class="car-btn car-prev" aria-label="Previous">←</button><button class="car-btn car-next" aria-label="Next">→</button><div class="car-dots"></div></div>
-<div class="wrap"><div class="strip-h"><h2>Product renders</h2><small>Basin mixer</small></div></div>
-<div class="car"><div class="strip" tabindex="0" aria-label="Product renders">
-  <figure><img src="assets/play/render/r-31.jpg" alt="Basin mixer render on stone" loading="lazy"></figure>
-  <figure><img src="assets/play/render/r-30.jpg" alt="Basin mixer, close-up of the patterned lever" loading="lazy"></figure>
-</div><button class="car-btn car-prev" aria-label="Previous">←</button><button class="car-btn car-next" aria-label="Next">→</button><div class="car-dots"></div></div>
-
+  <main class="cv">
+    <a href="/" class="pg-back" aria-label="Back to homepage"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7M19 12H5"/></svg>Back</a>
+    <header class="pg-hero"><h1 class="ab-h1">Playground</h1><p class="ab-sub">Things I make for the love of it: home décor, automotive sketches and the process in between.</p></header>
+<ul class="pj"><li><button type="button" class="pj-card" data-k="0"><span class="pj-img"><img src="assets/play/decor/d-43.jpg" alt="Dwaar lamp, carved arch with a glowing globe" loading="lazy"></span><span class="pj-cap"><span><b>Home décor</b><small>Furniture & accessories</small></span><i aria-hidden="true">↗</i></span></button></li><li><button type="button" class="pj-card" data-k="1"><span class="pj-img"><img src="assets/play/render/r-31.jpg" alt="Basin mixer render on stone" loading="lazy"></span><span class="pj-cap"><span><b>Basin mixer</b><small>Product render</small></span><i aria-hidden="true">↗</i></span></button></li></ul>
+<section class="as"><h2 class="cv-h2">Automotive sketches</h2><p class="cv-lead">Because I love anything with an engine.</p><div class="as-strip" tabindex="0" aria-label="Automotive sketches"><img src="assets/play/auto/sketch-26.webp" alt="Pen sketch, side view" loading="lazy"><img src="assets/play/auto/sketch-27.webp" alt="Blue pencil sketch, front three-quarter" loading="lazy"><img src="assets/play/auto/sketch-28.webp" alt="Blue pencil sketch, rear three-quarter" loading="lazy"><img src="assets/play/auto/sketch-25.webp" alt="Delivery pod explorations, digital sketches" loading="lazy"><img src="assets/play/auto/sketch-29.webp" alt="Wheel module, sketches to render" loading="lazy"></div></section>
   </main>
+<dialog class="pv" aria-label="Project"><div class="pv-in"><div class="pv-media"><div class="pv-stage"><img alt=""><button class="pv-nav pv-prev" aria-label="Previous">‹</button><button class="pv-nav pv-next" aria-label="Next">›</button></div><div class="pv-thumbs"></div></div><div class="pv-side"><button class="pv-x" aria-label="Close">×</button><p class="pv-c"></p><h2 class="pv-t"></h2><p class="pv-d"></p><p class="pv-n"></p></div></div></dialog>
+
 
   <footer class="ft" id="contact">
     <div class="ft-in">
@@ -329,12 +320,14 @@
     </div>
   </footer>
 <script>
-document.querySelectorAll('.car').forEach(c=>{const st=c.querySelector('.strip'),fs=[...st.children],dots=c.querySelector('.car-dots'),p=c.querySelector('.car-prev'),n=c.querySelector('.car-next');
-fs.forEach((f,i)=>{const d=document.createElement('button');d.setAttribute('aria-label','Image '+(i+1));d.onclick=()=>go(i);dots.append(d);f.onclick=()=>go(i+1<fs.length?i+1:0)});
-const cur=()=>Math.round(st.scrollLeft/st.clientWidth);const go=i=>st.scrollTo({left:i*st.clientWidth});
-const upd=()=>{const i=cur();[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i));p.disabled=i===0;n.disabled=i===fs.length-1};
-p.onclick=()=>go(cur()-1);n.onclick=()=>go(cur()+1);st.addEventListener('scroll',()=>requestAnimationFrame(upd));
-st.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur()+1);if(e.key==='ArrowLeft')go(cur()-1)});upd()});
+const P=[{"t":"Home décor","c":"Furniture & accessories","d":"Lamps, candle stands, lacquerware and trays, carved and finished by hand, with a look behind the scenes of the stepped tray.","i":[["decor/d-43.jpg","Dwaar lamp, carved arch with a glowing globe"],["decor/d-42.jpg","Dwaar lamp, close-up of the carved base"],["decor/d-37.jpg","Carved arch candle stand"],["decor/d-41.jpg","Gilded arch stand styled with candles and flowers"],["decor/d-38.jpg","Lacquered bowls with brass finials"],["decor/d-39.jpg","Lacquered bowls beside a candle"],["decor/d-40.jpg","Stepped serving tray with brass studs"],["tray/t-32.jpg","Render of the stepped tray with a brass handle"],["tray/t-33.jpg","Carving test for the stepped pattern"],["tray/t-34.jpg","Stepped tray blanks stacked"],["tray/t-35.jpg","Checking the stepped edge by hand"],["tray/t-36.jpg","Setting the brass studs along the edge"]]},{"t":"Basin mixer","c":"Product render","d":"A basin mixer with a patterned lever, rendered on stone.","i":[["render/r-31.jpg","Basin mixer render on stone"],["render/r-30.jpg","Basin mixer, close-up of the patterned lever"]]}];
+const dl=document.querySelector('.pv'),im=dl.querySelector('.pv-stage img'),th=dl.querySelector('.pv-thumbs');let k=0,j=0;
+function show(){const p=P[k];im.src='assets/play/'+p.i[j][0];im.alt=p.i[j][1];dl.querySelector('.pv-c').textContent=p.c;dl.querySelector('.pv-t').textContent=p.t;dl.querySelector('.pv-d').textContent=p.d;dl.querySelector('.pv-n').textContent=(j+1)+' / '+p.i.length;[...th.children].forEach((b,x)=>b.classList.toggle('on',x===j));}
+function open(n){k=n;j=0;th.innerHTML='';P[k].i.forEach((x,y)=>{const b=document.createElement('button');b.innerHTML='<img src="assets/play/'+x[0]+'" alt="">';b.setAttribute('aria-label','Image '+(y+1));b.onclick=()=>{j=y;show()};th.append(b)});show();dl.showModal();}
+const step=d=>{j=(j+d+P[k].i.length)%P[k].i.length;show()};
+document.querySelectorAll('.pj-card').forEach(c=>c.onclick=()=>open(+c.dataset.k));
+dl.querySelector('.pv-prev').onclick=()=>step(-1);dl.querySelector('.pv-next').onclick=()=>step(1);dl.querySelector('.pv-x').onclick=()=>dl.close();
+dl.addEventListener('click',e=>{if(e.target===dl)dl.close()});dl.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 </script>
 </body>
 </html>
