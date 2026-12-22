@@ -398,5 +398,6 @@ const settle=()=>{g.classList.add('fg-init');place();requestAnimationFrame(()=>r
 new ResizeObserver(settle).observe(g);label()});
 document.querySelectorAll('.rl-play').forEach(b=>b.onclick=()=>{const f=document.createElement('iframe');f.src=b.dataset.src;f.title=b.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.setAttribute('scrolling','no');b.replaceWith(f)});
 </script>
+<script src="assets/scribble.js?v=4" defer></script>
 </body>
 </html>
