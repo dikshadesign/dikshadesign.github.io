@@ -4766,6 +4766,22 @@
       pointer-events: auto;
     }
 
+    /* Loading shimmer over embedded screens, ported from the loader set's skeleton:
+       a slow eased sweep that rests for the last 30% so it sits quietly. */
+    .vms-screen-viewport::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(90deg, transparent, rgba(29, 29, 31, .06), transparent);
+      translate: -100% 0;
+      animation: vms-shimmer 1.6s cubic-bezier(.45, 0, .55, 1) infinite;
+      transition: opacity .2s ease-out;
+    }
+    .vms-screen-viewport.is-loaded::after { opacity: 0; animation: none; }
+    @keyframes vms-shimmer { 70%, 100% { translate: 100% 0; } }
+    @keyframes vms-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
+    @media (prefers-reduced-motion: reduce) {
+      .vms-screen-viewport::after { translate: 0 0; background: rgba(29, 29, 31, .04); animation: vms-pulse 1.6s ease-in-out infinite; }
+    }
+
     .vms-s6-caption-card {
       background: #ffffff;
       border: 1px solid rgba(20, 24, 31, 0.08);
@@ -10208,7 +10224,7 @@
               <strong>Verifying visitors at their assigned entry gate</strong>
             </h2>
             <p class="vms-stage-lead">
-              Each gate tablet filters strictly to its own entrance, blocks wrong-gate passes with one-tap recovery, and owns live overstay and emergency muster tracking.
+              Each gate tablet filters strictly to its own entrance and blocks wrong-gate passes with one-tap recovery.
             </p>
             <p class="vms-decision-inline"><span><svg class="vms-ic-s" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /><path d="M9 18h6" /><path d="M10 22h4" /></svg>Decision</span><strong>In-person identity verification.</strong> Guards check physical ID at entry, so sensitive documents are never collected or stored.</p>
           </div>
@@ -10268,62 +10284,6 @@
                 </div>
               </div>
             </div>
-
-            <!-- Live Plant Safety: Overstays & Emergency Muster -->
-            <details class="vms-ops-block vms-ops-details" id="sys-ops-safety">
-              <summary class="vms-ops-block-head">
-                <span class="vms-ops-block-label">Live plant safety · Overstays and emergency muster</span>
-                <span class="vms-ops-block-sub">&gt; 4h duration alerts and instant site roll call</span>
-              <span class="vms-ops-toggle" aria-hidden="true"></span></summary>
-              <div class="vms-sys-safety-grid">
-                <div class="vms-sys-safety-card">
-                  <div class="vms-sys-col-head">
-                    <span>Overstay alert</span>
-                    <code>&gt; 4h policy</code>
-                  </div>
-                  <div class="vms-sys-overstay-alert">
-                    <strong>Overstay (&gt; 4h) · Still on site</strong>
-                    <span>Rohan Das (NV-2402 · Gate 02) passed the 4-hour window. Call host Vikram Nair or log exit.</span>
-                  </div>
-                  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:auto;">
-                    <span class="vms-sys-safety-meta">Auto-surfaces in Gate Console after 4h.</span>
-                    <div style="display:flex;gap:8px;"><button type="button" class="vms-s5-btn-ghost">Log exit</button><button type="button" class="vms-s5-btn-dark" id="sys-overstay-ping">Call host</button></div>
-                  </div>
-                </div>
-
-                <div class="vms-sys-safety-card">
-                  <div class="vms-sys-col-head">
-                    <span>Emergency muster roster</span>
-                    <div class="vms-s5-seg" role="tablist" aria-label="Toggle emergency muster scope">
-                      <button type="button" class="vms-s5-seg-btn is-active" id="sys-muster-local" role="tab" aria-selected="true">Gate 02 (1)</button>
-                      <button type="button" class="vms-s5-seg-btn" id="sys-muster-all" role="tab" aria-selected="false">All sites (2)</button>
-                    </div>
-                  </div>
-
-                  <table class="vms-sys-muster-table" aria-label="On-site emergency muster list">
-                    <thead>
-                      <tr>
-                        <th>Visitor</th>
-                        <th>Zone · Gate</th>
-                        <th>Host</th>
-                      </tr>
-                    </thead>
-                    <tbody id="sys-muster-tbody">
-                      <tr>
-                        <td><strong>Rohan Das</strong></td>
-                        <td>Assembly hall · Gate 02</td>
-                        <td>Vikram Nair <span class="vms-sys-overdue">· Overstay</span></td>
-                      </tr>
-                    </tbody>
-                  </table>
-
-                  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;">
-                    <span class="vms-sys-safety-meta" id="sys-muster-note">Guards tick off each visitor at the assembly point</span>
-                    <button type="button" class="vms-s5-btn-ghost" id="sys-muster-export">Start roll call</button>
-                  </div>
-                </div>
-              </div>
-            </details>
           </div>
         </section>
 
@@ -10619,6 +10579,14 @@
         vp.style.height = Math.round(vh * scale) + 'px';
       }
       function syncAllScreens() { screenViewports.forEach(syncScreenViewport); }
+      // Drop the loading shimmer once each embedded screen has loaded.
+      screenViewports.forEach(function (vp) {
+        var f = vp.querySelector('.vms-screen-iframe');
+        if (!f) return;
+        var done = function () { vp.classList.add('is-loaded'); };
+        f.addEventListener('load', done);
+        try { if (f.contentDocument && f.contentDocument.readyState === 'complete' && f.contentDocument.URL !== 'about:blank') done(); } catch (e) { done(); }
+      });
       if (typeof ResizeObserver !== 'undefined') {
         var screenRO = new ResizeObserver(function (entries) {
           entries.forEach(function (entry) { syncScreenViewport(entry.target); });

@@ -2017,3 +2017,12 @@ html body #impact .info-btn { margin-left: -8px; }
 
 /* Narrow phones (≤380px): key outcome figures wrap instead of pushing the page wide */
 @media (max-width: 380px) { html body main .wc-num, html body main .wc-label { white-space: normal; } html body main .wc-num { font-size: 22px; } }
+
+/* Grey panels to break up long white runs; same fill and radius as the Impact stats */
+.vision-steps{background:#f2f3f5;border:0;border-radius:16px;padding:28px 16px}
+html body main .pr-grid{background:#f2f3f5;border:0;border-radius:16px;padding:28px 32px}
+#rc-mode .rc-cmp-col{background:#f2f3f5;border-color:transparent}
+@media (max-width:720px){
+  .vision-steps{padding:20px 8px}
+  html body main .pr-grid{padding:8px 20px}
+}

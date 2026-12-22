@@ -184,8 +184,6 @@
     html body .cv .cv-lead { font-size: 17px; line-height: 1.6; color: var(--ink-secondary); max-width: 680px; }
     html body .cv-actions { gap: 8px; margin-top: 24px; }
     html body .cv-actions .pill { text-transform: none; letter-spacing: -0.005em; font-size: 15px; font-weight: 500; padding: 10px 20px; white-space: nowrap; }
-    @media (max-width: 820px) { html body .home-nav-links { display: flex !important; gap: 20px; } }
-    @media (max-width: 380px) { html body .home-nav-inner { column-gap: 12px !important; gap: 12px !important; } html body .home-nav-links { gap: 14px; } }
     /* About v3: three moments, more art direction */
     :root { --content-w: 1100px; }
     .ab-hero { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 56px; align-items: center; padding-bottom: 32px; }
@@ -283,17 +281,43 @@
     .rl-media iframe { position: absolute; left: 0; width: 100%; border: 0; }
     .rl-wide iframe { top: 0; height: 100%; }
     .rl-ig iframe { top: -54px; height: calc(100% + 260px); }
-    @media (max-width: 760px) { .rl-grid { grid-template-columns: 1fr; } .rl-wide { grid-column: auto; } .rl-wide .rl-media { aspect-ratio: 16 / 9; } }
+    @media (max-width: 760px) { .rl-grid { grid-template-columns: minmax(0, 1fr); } .rl-wide { grid-column: auto; } .rl-wide .rl-media { aspect-ratio: 16 / 9; } }
     .as .cv-h2 { margin: 0 0 6px; }
     .as .cv-lead { margin: 0 0 20px; }
-    .as-wrap { position: relative; }
-    .as-strip { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
-    .as-strip::-webkit-scrollbar { display: none; }
+    /* Flip gallery: one viewer, every other sketch as a thumbnail. Picking one swaps the two;
+       each picture lives in one layer over the layout and flies between places, so nothing reloads. */
+    .fg { position: relative; display: grid; gap: 8px; margin-top: 24px; }
+    .cv-lead + .fg { margin-top: 0; }
+    .fg-view { position: relative; height: clamp(240px, 40vw, 520px); border-radius: 14px; background: var(--surface); }
+    .fg-thumbs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .fg-slot { display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0; border: 0; border-radius: 10px; background: var(--surface); cursor: pointer; }
+    .fg-slot:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    .fg-layer { position: absolute; inset: 0; pointer-events: none; }
+    .fg-frame { position: absolute; top: 0; left: 0; z-index: 1; overflow: hidden; border-radius: 10px; background: var(--surface);
+      transition: left .7s cubic-bezier(.65, 0, .35, 1), top .7s cubic-bezier(.65, 0, .35, 1), width .7s cubic-bezier(.65, 0, .35, 1), height .7s cubic-bezier(.65, 0, .35, 1), border-radius .7s; }
+    .fg-frame::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .06); pointer-events: none; }
+    .fg-frame img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale .5s cubic-bezier(.22, 1, .36, 1); }
+    .fg-frame.is-hover img { scale: 1.06; }
+    .fg-frame.is-on { z-index: 3; border-radius: 14px; } .fg-frame.is-off { z-index: 2; }
+    .fg-init .fg-frame, .fg-init .fg-frame img { transition: none; }
+    .fg .as-btn { z-index: 4; }
+    .fg-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    @media (max-width: 760px) { .fg { gap: 6px; } .fg-thumbs { gap: 4px; } .fg-slot { aspect-ratio: 1; border-radius: 6px; } .fg .as-btn { width: 40px; height: 40px; } .fg .as-prev { left: 8px; } .fg .as-next { right: 8px; } }
+    @media (prefers-reduced-motion: reduce) { .fg-frame, .fg-frame img { transition: none; } }
     .as-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 1; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid rgba(0,0,0,.08); border-radius: 50%; background: rgba(255,255,255,.92); color: var(--ink); cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.08); transition: background-color .16s, opacity .16s; }
     .as-btn:hover { background: #fff; }
     .as-prev { left: 12px; } .as-next { right: 12px; }
-    .as-strip img { flex: none; height: 300px; width: auto; border-radius: 14px; scroll-snap-align: start; }
-    @media (max-width: 760px) { .as-strip img { height: 220px; } .pj { grid-template-columns: 1fr; } .pv-in { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; height: 86vh; } .pv-side { padding: 20px; } .pv-n { margin-top: 12px; } }
+    @media (max-width: 760px) { .pj { grid-template-columns: 1fr; } .pv-in { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; height: 86vh; } .pv-side { padding: 20px; } .pv-n { margin-top: 12px; } }
+  </style>
+  <style id="nav-mobile">
+    /* Phone nav, shared by index/about/play: brand + Resume on row 1, links on row 2, 40px tap rows */
+    @media(max-width:820px){
+      html body .home-nav{height:auto;padding:4px 0}
+      html body .home-nav-inner{grid-template-columns:1fr auto !important;gap:0 12px !important}
+      html body .home-nav-links{display:flex !important;gap:24px;grid-row:2;grid-column:1/-1;justify-self:start !important}
+      html body .home-nav-links a,html body .home-brand,html body .home-nav-cta{display:inline-flex;align-items:center;min-height:40px}
+      html body .home-nav-cta{grid-column:2;grid-row:1}
+    }
   </style>
 </head>
 <body>
@@ -315,7 +339,7 @@
 <section class="rl"><h2 class="cv-h2">Collaborations</h2><div class="rl-grid"><figure class="rl-item rl-wide"><div class="rl-media"><button type="button" class="rl-play" data-src="https://www.youtube-nocookie.com/embed/jsDoZ07BpVE?rel=0&amp;autoplay=1&amp;start=25" aria-label="Play Samsung Irex video"><img src="assets/play/collab/irex-room.jpg" alt="Samsung Irex 3D visualization" loading="lazy"><span class="rl-pi" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M6 3.5v17l14-8.5z"/></svg></span></button></div><span class="pj-cap"><span><b>Samsung Irex</b></span></span></figure><figure class="rl-item"><div class="rl-media rl-ig"><button type="button" class="rl-play" data-src="https://www.instagram.com/reel/DV88YeVEkDa/embed/" aria-label="Play Sentiments reel"><img src="assets/play/collab/sentiments.jpg" alt="Shoe render on a floating rock for Sentiments" loading="lazy"><span class="rl-pi" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M6 3.5v17l14-8.5z"/></svg></span></button></div><span class="pj-cap"><span><b>Sentiments</b></span></span></figure></div></section>
 <h2 class="cv-h2 pj-h">Projects</h2>
 <ul class="pj"><li><button type="button" class="pj-card" data-k="0"><span class="pj-img"><img src="assets/play/decor/d-42.jpg" alt="Dwaar lamp, close-up of the carved base" loading="lazy"></span><span class="pj-cap"><span><b>Home décor</b></span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></i></span></button></li><li><button type="button" class="pj-card" data-k="1"><span class="pj-img"><img src="assets/play/bag/b-47.jpg" alt="Backpack sketches" loading="lazy" style="object-position: 38% 50%"></span><span class="pj-cap"><span><b>Backpack</b></span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></i></span></button></li><li><button type="button" class="pj-card" data-k="2"><span class="pj-img"><img src="assets/play/render/r-31.jpg" alt="Basin mixer render on stone" loading="lazy"></span><span class="pj-cap"><span><b>Blender renders</b></span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></i></span></button></li></ul>
-<section class="as"><h2 class="cv-h2">Automotive sketches</h2><div class="as-wrap"><button type="button" class="as-btn as-prev" aria-label="Previous sketch"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" class="as-btn as-next" aria-label="Next sketch"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button><div class="as-strip" tabindex="0" aria-label="Automotive sketches"><img src="assets/play/auto/sketch-26.webp" alt="Pen sketch, side view" loading="lazy"><img src="assets/play/auto/sketch-27.webp" alt="Blue pencil sketch, front three-quarter" loading="lazy"><img src="assets/play/auto/sketch-28.webp" alt="Blue pencil sketch, rear three-quarter" loading="lazy"><img src="assets/play/auto/sketch-25.webp" alt="Delivery pod explorations, digital sketches" loading="lazy"><img src="assets/play/auto/sketch-29.webp" alt="Wheel module, sketches to render" loading="lazy"><img src="assets/play/auto/sketch-30.webp" alt="Concept vehicle render on black" loading="lazy"><img src="assets/play/auto/sketch-31.webp" alt="Sketchbook page of car side profiles in black and red pen" loading="lazy"><img src="assets/play/auto/sketch-32.webp" alt="Sketchbook page of car concepts drawn on the road" loading="lazy"></div></div></section>
+<section class="as"><h2 class="cv-h2">Automotive sketches</h2><div class="fg fg-init" aria-roledescription="carousel" aria-label="Automotive sketches" tabindex="0"><div class="fg-view"><button type="button" class="as-btn as-prev" aria-label="Previous image"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" class="as-btn as-next" aria-label="Next image"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div><ul class="fg-thumbs"><li><button type="button" class="fg-slot"></button></li><li><button type="button" class="fg-slot"></button></li><li><button type="button" class="fg-slot"></button></li><li><button type="button" class="fg-slot"></button></li><li><button type="button" class="fg-slot"></button></li><li><button type="button" class="fg-slot"></button></li><li><button type="button" class="fg-slot"></button></li><li><button type="button" class="fg-slot"></button></li><li><button type="button" class="fg-slot"></button></li><li><button type="button" class="fg-slot"></button></li></ul><div class="fg-layer" aria-hidden="true"><div class="fg-frame" data-alt="Grey coupe concept render with SOLVO graphics, top three-quarter view"><img src="assets/play/auto/sketch-33.webp" alt="" width="627" height="395" loading="lazy" decoding="async"></div><div class="fg-frame" data-alt="Pen sketch, side view"><img src="assets/play/auto/sketch-26.webp" alt="" width="1400" height="561" loading="lazy" decoding="async"></div><div class="fg-frame" data-alt="Blue pencil sketch, front three-quarter"><img src="assets/play/auto/sketch-27.webp" alt="" width="3840" height="1494" loading="lazy" decoding="async"></div><div class="fg-frame" data-alt="Blue pencil sketch, rear three-quarter"><img src="assets/play/auto/sketch-28.webp" alt="" width="3840" height="1516" loading="lazy" decoding="async"></div><div class="fg-frame" data-alt="Delivery pod explorations, digital sketches"><img src="assets/play/auto/sketch-25.webp" alt="" width="808" height="632" loading="lazy" decoding="async"></div><div class="fg-frame" data-alt="Wheel module, sketches to render"><img src="assets/play/auto/sketch-29.webp" alt="" width="3508" height="1356" loading="lazy" decoding="async"></div><div class="fg-frame" data-alt="Concept vehicle render on black"><img src="assets/play/auto/sketch-30.webp" alt="" width="1092" height="889" loading="lazy" decoding="async"></div><div class="fg-frame" data-alt="Sketchbook page of car side profiles in black and red pen"><img src="assets/play/auto/sketch-31.webp" alt="" width="900" height="1600" loading="lazy" decoding="async"></div><div class="fg-frame" data-alt="Sketchbook page of car concepts drawn on the road"><img src="assets/play/auto/sketch-32.webp" alt="" width="900" height="1600" loading="lazy" decoding="async"></div><div class="fg-frame" data-alt="Tata city pod render in mint and black, over its pencil sketch"><img src="assets/play/auto/sketch-34.webp" alt="" width="702" height="394" loading="lazy" decoding="async"></div><div class="fg-frame" data-alt="Sheet of pen sketches exploring SUV front and rear forms"><img src="assets/play/auto/sketch-35.webp" alt="" width="1042" height="394" loading="lazy" decoding="async"></div></div><p class="fg-live" aria-live="polite"></p></div></section>
   </main>
 <dialog class="pv" aria-label="Project"><div class="pv-in"><div class="pv-media"><div class="pv-stage"><img alt=""><button class="pv-nav pv-prev" aria-label="Previous"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button class="pv-nav pv-next" aria-label="Next"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div><div class="pv-thumbs"></div></div><div class="pv-side"><button class="pv-x" aria-label="Close">×</button><p class="pv-c"></p><h2 class="pv-t"></h2><p class="pv-d"></p><p class="pv-n"></p></div></div></dialog>
 
@@ -353,13 +377,24 @@ const step=d=>{j=(j+d+P[k].i.length)%P[k].i.length;show()};
 document.querySelectorAll('.pj-card').forEach(c=>c.onclick=()=>open(+c.dataset.k));
 dl.querySelector('.pv-prev').onclick=()=>step(-1);dl.querySelector('.pv-next').onclick=()=>step(1);dl.querySelector('.pv-x').onclick=()=>dl.close();
 dl.addEventListener('click',e=>{if(e.target===dl)dl.close()});dl.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
-(()=>{const s=document.querySelector('.as-strip');if(!s)return;const imgs=[...s.querySelectorAll('img')];
-const cur=()=>{let i=0;imgs.forEach((m,k)=>{if(m.offsetLeft-s.offsetLeft<=s.scrollLeft+4)i=k});return i};
-const go=d=>{const max=s.scrollWidth-s.clientWidth;let i=cur()+d;if(d>0&&s.scrollLeft>=max-4)i=0;if(i<0)i=imgs.length-1;s.scrollLeft=Math.min(imgs[i].offsetLeft-s.offsetLeft,max)};
-document.querySelector('.as-prev').onclick=()=>go(-1);document.querySelector('.as-next').onclick=()=>go(1);
-if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;let paused=false;const w=s.parentElement;
-w.addEventListener('mouseenter',()=>paused=true);w.addEventListener('mouseleave',()=>paused=false);w.addEventListener('focusin',()=>paused=true);w.addEventListener('focusout',()=>paused=false);
-setInterval(()=>{if(!paused&&!document.hidden)go(1)},3000)})();
+document.querySelectorAll('.fg').forEach(g=>{
+const alts=[...g.querySelectorAll('.fg-frame')].map(f=>f.dataset.alt),view=g.querySelector('.fg-view'),slotEls=[...g.querySelectorAll('.fg-slot')],fr=[...g.querySelectorAll('.fg-frame')],live=g.querySelector('.fg-live'),n=fr.length;
+let active=0,slots=fr.map((_,i)=>i).slice(1);
+// Fit the picture on show inside the viewer at its own shape, so no sketch is cropped there.
+const place=()=>{const b=g.getBoundingClientRect();fr.forEach((f,i)=>{let r,x,y,w,h;
+  if(i===active){r=view.getBoundingClientRect();const im=f.firstChild,k=im.getAttribute('width')/im.getAttribute('height');w=r.width;h=w/k;if(h>r.height){h=r.height;w=h*k}x=r.left+(r.width-w)/2;y=r.top+(r.height-h)/2}
+  else{r=slotEls[slots.indexOf(i)].getBoundingClientRect();x=r.left;y=r.top;w=r.width;h=r.height}
+  Object.assign(f.style,{left:x-b.left+'px',top:y-b.top+'px',width:w+'px',height:h+'px'})})};
+const label=()=>{slotEls.forEach((b,k)=>b.setAttribute('aria-label','Show: '+alts[slots[k]]));live.textContent=alts[active]+', '+(active+1)+' of '+n};
+const show=t=>{t=(t%n+n)%n;if(t===active)return;const old=active;slots=slots.map(s=>s===t?old:s);active=t;
+  fr.forEach((f,i)=>{f.classList.toggle('is-on',i===t);f.classList.toggle('is-off',i===old)});setTimeout(()=>fr[old].classList.remove('is-off'),700);
+  fr[t].firstChild.loading='eager';place();label()};
+fr[0].classList.add('is-on');
+slotEls.forEach((b,k)=>{b.onclick=()=>show(slots[k]);b.onpointerenter=()=>fr[slots[k]].classList.add('is-hover');b.onpointerleave=()=>fr[slots[k]].classList.remove('is-hover')});
+g.querySelector('.as-prev').onclick=()=>show(active-1);g.querySelector('.as-next').onclick=()=>show(active+1);
+g.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(active-1);else if(e.key==='ArrowRight')show(active+1)});
+const settle=()=>{g.classList.add('fg-init');place();requestAnimationFrame(()=>requestAnimationFrame(()=>g.classList.remove('fg-init')))};
+new ResizeObserver(settle).observe(g);label()});
 document.querySelectorAll('.rl-play').forEach(b=>b.onclick=()=>{const f=document.createElement('iframe');f.src=b.dataset.src;f.title=b.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.setAttribute('scrolling','no');b.replaceWith(f)});
 </script>
 </body>
