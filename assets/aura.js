@@ -1,13 +1,15 @@
-/* Aura: a soft glow with one crisp curved edge, slowly drifting behind a page's top section.
-   One WebGL fragment shader on a canvas.
+/* Aura: a soft glow with one crisp curved edge, slowly drifting behind a section.
+   One WebGL fragment shader on a canvas. Add one script tag per section that should glow.
 
-   Per page, set on the script tag:
+   Per section, set on the script tag:
      data-host   CSS selector of the section to sit behind   (default .hero-section)
      data-color  main colour, hex                              (default #6b85ff)
      data-pos    centre as "x y", 0..1: x across the window, y down the host (default "0.6 0.35"; y from the top)
      data-size   glow size multiplier                          (default 1)
      data-alpha  overall strength 0..1                         (default 0.75)
-   To remove it from a page, delete that page's <script src="assets/aura.js"> line. */
+     data-tone   "dark" for a section with a dark background    (default light)
+     data-bleed  px the glow may spill above/below the section (default 80; 0 keeps it inside)
+   To remove a glow, delete its <script src="assets/aura.js"> line. */
 (() => {
   const me = document.currentScript || document.querySelector('script[src*="aura.js"]');
   const cfg = (k, d) => (me && me.dataset[k]) || d;
@@ -24,8 +26,11 @@
   const rgb = [0, 2, 4].map(i => parseInt(full.slice(i, i + 2), 16) / 255);
   const [px, py] = cfg('pos', '0.6 0.35').split(/\s+/).map(Number);
   const size = +cfg('size', 1), alpha = +cfg('alpha', 0.75);
+  const dark = cfg('tone', 'light') === 'dark', bleed = parseFloat(cfg('bleed', 80)) || 0;
 
+  if (!document.getElementById('aura-css')) {
   const css = document.createElement('style');
+  css.id = 'aura-css';
   css.textContent = `
     .aura-host { position: relative; isolation: isolate; }
     .aura-canvas { position: absolute; top: -80px; bottom: -80px; left: calc(50% - 50vw); width: 100vw; max-width: none; height: auto; max-height: none; z-index: -1; pointer-events: none;
@@ -34,16 +39,18 @@
     html, body { overflow-x: clip; } /* the canvas spans the full window; never let it add sideways scroll */
   `;
   document.head.append(css);
+  }
   if (getComputedStyle(host).position === 'static') host.classList.add('aura-host');
   else host.style.isolation = 'isolate';
   // Inline and important, so page rules like canvas { width: 100% } can't shrink it.
-  for (const [k, v] of Object.entries({ position: 'absolute', top: '-80px', bottom: '-80px', left: 'calc(50% - 50vw)', width: '100vw', 'max-width': 'none', height: 'auto', 'max-height': 'none', margin: '0', padding: '0' })) cv.style.setProperty(k, v, 'important');
+  for (const [k, v] of Object.entries({ position: 'absolute', top: -bleed + 'px', bottom: -bleed + 'px', left: 'calc(50% - 50vw)', width: '100vw', 'max-width': 'none', height: 'auto', 'max-height': 'none', margin: '0', padding: '0' })) cv.style.setProperty(k, v, 'important');
+  if (!bleed) host.style.overflow = 'hidden'; // keep the glow inside this section
   host.prepend(cv);
 
   const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
   const fs = `
     precision mediump float;
-    uniform vec2 res; uniform float t; uniform vec3 col; uniform vec2 pos; uniform float sz, amt, unit;
+    uniform vec2 res; uniform float t; uniform vec3 col; uniform vec2 pos; uniform float sz, amt, unit, dk;
     // A large circle whose rim is the crisp edge; light falls off softly inward from it.
     float lobe(vec2 p, vec2 c, float r, float soft, float cut) {
       float s = length(p - c) - r;               // < 0 inside the circle
@@ -61,7 +68,7 @@
       vec2 m = (p - C) / (vec2(.8, .5) * sz);
       float mask = exp(-dot(m, m) * 2.4);
       float i = clamp((g1 * .85 + g2 * .35) * mask, 0., 1.);
-      vec3 soft = mix(col, vec3(1.), .75);
+      vec3 soft = mix(mix(col, vec3(1.), .75), col * .35, dk); // light: pale tint; dark: deep tint
       vec3 c = mix(soft, col, smoothstep(.35, 1., i));
       float al = smoothstep(0., 1., i) * amt;
       gl_FragColor = vec4(c * al, al);
@@ -84,6 +91,7 @@
   gl.uniform2f(U('pos'), px, 1 - py);
   gl.uniform1f(U('sz'), size);
   gl.uniform1f(U('amt'), alpha);
+  gl.uniform1f(U('dk'), dark ? 1 : 0);
 
   // The sheet is soft, so render at reduced resolution: cheaper, and looks the same.
   const SCALE = 0.5;
