@@ -215,6 +215,9 @@
     .pz-story { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 14px; background: rgba(255,255,255,.94); border-radius: 2px; font-size: 14px; line-height: 1.45; color: #1d1d1f; opacity: 0; transition: opacity .3s cubic-bezier(.2,.7,.2,1); }
     .pz[aria-expanded="true"] .pz-story { opacity: 1; }
     html body .pz-cap { display: block; margin-top: 10px; font-family: "Caveat", cursive !important; font-size: 22px; line-height: 1.1; color: #3a3a3c; }
+    .ab-swipe { display: none; }
+    html body .ab-note span { font: inherit !important; color: inherit; }
+    @media (max-width: 860px) { .ab-swipe { display: inline; } }
     .ab-note { text-align: center; font-family: "Caveat", cursive !important; font-size: 20px; color: #6e6e73; max-width: none; margin-top: 16px; }
     @media (max-width: 860px) { .ab-pf { order: -1; max-width: 240px; } .ab-note { text-align: left; } }
     @media (max-width: 860px) {
@@ -222,6 +225,9 @@
       .pz-row { justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 calc(-1 * var(--gutter)); padding: 24px calc(var(--gutter) + 14px) 24px; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
       .pz-row::-webkit-scrollbar { display: none; }
       .pz { flex-basis: 64%; scroll-snap-align: start; }
+      /* Room below for the polaroid shadows, which the scroll box would otherwise clip */
+      .pz-row { padding-bottom: 56px; margin-bottom: -32px; }
+      .ab-tap { display: none; }
       .col { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: 140px; }
       .col img { grid-column: auto !important; grid-row: auto !important; } .col .c-s { grid-column: span 2 !important; grid-row: span 2 !important; order: -1; } .col .c-t, .col .c-h { grid-row: span 2 !important; }
       .ab-sec { padding-top: 56px; }
@@ -283,7 +289,7 @@
         <button type="button" class="pz" aria-expanded="false"><span class="pz-ph"><img src="assets/about/arushi-play.webp" alt="The Arushi Montessori room with a wooden climbing frame, activity table, soft seating and painted walls" loading="lazy" decoding="async"><img class="pz-alt" src="assets/about/arushi-wall.webp" alt="Jungle mural and soft seating in the Arushi Montessori room" loading="lazy" decoding="async"><span class="pz-story">Arushi, a Montessori space for children with disabilities. I led its design with five others, and it is now open.</span></span><span class="pz-cap">Designing a Montessori</span></button>
         <button type="button" class="pz" aria-expanded="false"><span class="pz-ph"><img src="assets/about/tata.webp" alt="Diksha outside the Tata Motors Design studio" loading="lazy" decoding="async"><img class="pz-alt" src="assets/about/tata-desk.webp" alt="Diksha's desk at Tata Motors covered in car sketches" loading="lazy" decoding="async"><span class="pz-story">My internship in automotive design. Watching designers work every day taught me more about design and its ethics than any classroom.</span></span><span class="pz-cap">Interning at Tata</span></button>
       </div>
-      <p class="ab-note">Tap a photo for the story</p>
+      <p class="ab-note"><span class="ab-swipe">Swipe for more, then tap</span><span class="ab-tap">Tap</span> a photo for the story</p>
     </section>
 
     <section class="ab-sec">
@@ -310,6 +316,7 @@
         <p class="ft-h">Links</p>
         <ul>
           <li><a href="/#work">Work</a></li>
+          <li><a href="/play">Playground</a></li>
           <li><a href="/about" aria-current="page">About</a></li>
         </ul>
       </nav>
