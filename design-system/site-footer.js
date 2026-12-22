@@ -26,7 +26,7 @@
         '<nav class="sf-links" aria-label="Footer">' +
           '<a href="/#work">Work</a>' +
           '<a href="/about">About</a>' +
-          '<a href="assets/Diksha-Shinde-CV.pdf" target="_blank" rel="noopener">Résumé</a>' +
+          '<a href="assets/Diksha-Shinde-CV.pdf?v=2" target="_blank" rel="noopener">Résumé</a>' +
           // TODO: add LinkedIn once the profile URL is ready
           '<a href="#" class="sf-top-link">Back to top</a>' +
         '</nav>' +

@@ -24,7 +24,7 @@
     --amber-fill: #f29a2e;
     --amber-soft: #fdf2e3;
     --m: 20px;              /* horizontal margin */
-    --font: "Google Sans Flex", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
   * { box-sizing: border-box; }
   body { margin: 0; padding: 40px; background: #fff; font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
@@ -44,8 +44,8 @@
 
   /* Type scale (8pt rhythm): 34 / 22 / 17 / 15 */
   .eyebrow { margin: 8px 0 0; font-size: 15px; color: var(--n500); }
-  .large { margin: 0; font-size: 34px; line-height: 41px; font-weight: 500; letter-spacing: -.02em; }
-  .h { margin: 0; font-size: 22px; line-height: 28px; font-weight: 500; letter-spacing: -.01em; }
+  .large { margin: 0; font-size: 34px; line-height: 40px; font-weight: 400; letter-spacing: -.03em; }
+  .h { margin: 0; font-size: 20px; line-height: 24px; font-weight: 400; letter-spacing: -.015em; }
   .p { margin: 0; font-size: 17px; line-height: 24px; }
   .s { margin: 0; font-size: 15px; line-height: 20px; color: var(--n500); }
 
@@ -58,7 +58,7 @@
   .picker { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 17px; color: var(--n700); }
   .picker .i { color: var(--n500); }
 
-  .btn { display: flex; align-items: center; justify-content: center; gap: 8px; height: 52px; width: 100%; border: 0; border-radius: 26px; background: var(--blue); color: #fff; font: 500 17px/1 var(--font); cursor: pointer; transition: transform .12s ease, filter .2s ease; }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 8px; height: 52px; width: 100%; border: 0; border-radius: 16px; background: var(--blue); color: #fff; font: 600 16px/1 var(--font); cursor: pointer; transition: transform .12s ease, filter .2s ease; }
   .btn:active { transform: scale(.98); }
   .btn:hover { filter: brightness(1.06); }
   .btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
@@ -115,12 +115,12 @@
   .fl .v { font-size: 17px; font-variant-numeric: tabular-nums; min-width: 96px; text-align: right; }
 
   /* Module */
-  .hero { position: relative; height: 336px; margin: -54px calc(-1 * var(--m)) 0; background: var(--n50); flex: none; overflow: hidden; }
+  .hero { position: relative; height: 300px; margin: -54px calc(-1 * var(--m)) 0; background: var(--n50); flex: none; overflow: hidden; }
   .hero #modart, .hero #modart svg { display: block; width: 100%; height: 100%; }
   .hero .nav { position: absolute; left: 12px; right: 12px; top: 54px; margin: 0; }
   .glass { display: inline-flex; align-items: center; gap: 4px; height: 40px; padding: 0 16px 0 8px; border-radius: 20px; background: rgba(255,255,255,.8); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); font-size: 17px; color: var(--ink); }
   .glass.ok { padding: 0 16px; gap: 8px; }
-  .glass.ok::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #1f9d60; }
+  .glass.ok::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--blue); }
   .life { display: flex; align-items: center; gap: 16px; margin-top: 24px; }
   .life .art { width: 88px; height: 78px; flex: none; }
   .life .big { font-size: 48px; line-height: 48px; font-weight: 500; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
@@ -172,8 +172,6 @@
   .home .tile .s { font-size: 13px; }
   .home .tabs { padding-top: 10px; }
   .home .tabs span { gap: 5px; font-size: 11px; }
-  .home .tabs .i { width: 26px; height: 26px; }
-  .home .tabs span.on .i { stroke-width: 2; }
 
   /* Home iteration: typography (Manrope, A + B numerals) */
   .home { --font: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-family: var(--font); }
@@ -220,6 +218,37 @@
   .scr[aria-label="Meeting room B"] .foot { padding-top: 12px; }
   .aq-note { margin: 4px 0 0; font-size: 11px; line-height: 14px; color: var(--n500); }
 
+  /* Final polish pass */
+  .home .large { font-weight: 400; }
+  .home .stats { margin-top: 4px; gap: 0; border: 0; border-radius: 0; background: none; overflow: visible; }
+  .home .stats div { min-height: 0; padding: 0 !important; background: none !important; color: var(--n500); }
+  .home .stats div + div { padding-left: 20px !important; }
+  .home .stats .i { color: var(--n500); }
+  .home .stats .due .i { color: var(--amber); }
+  .home .stats b { margin: 8px 0 2px; }
+  .home .sec-h { margin-top: 32px; }
+  .home .svc { margin-top: 12px; padding: 16px; gap: 16px; }
+  .home .svc .t { min-width: 0; }
+  .svc-sub { margin-top: 2px !important; color: var(--n700) !important; }
+  .home .svc .fh-seg { margin-top: 12px; }
+  .home .svc .fh-meta { margin-top: 8px; }
+  .home .tiles { margin-top: 12px; }
+  .aq-h { margin-top: 16px !important; }
+  .aq-tag { font-size: 12px; line-height: 16px; font-weight: 600; color: var(--n500); padding: 2px 8px; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--n200); }
+  .air { margin-top: 8px; }
+  .aq-spark .ref { font-size: 10px; fill: var(--n500); }
+  .fl-h { margin-top: 24px !important; }
+  .hero-img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; transform: scale(1.12); }
+  .life { display: grid; grid-template-columns: 72px 1fr; column-gap: 16px; align-items: center; margin-top: 20px; }
+  .life .fh-art { width: 72px; height: 60px; }
+  .life .big { margin-top: 2px; }
+  .life .fh-seg { grid-column: 1 / -1; width: auto; margin-top: 16px; }
+  .life .fh-meta { grid-column: 1 / -1; margin-top: 8px; }
+  .id-live { margin: 12px 0 0; font-size: 15px; line-height: 20px; font-weight: 500; color: var(--amber); min-height: 20px; }
+  .id-live:not(:empty)::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--amber-fill); vertical-align: 1px; animation: blink 1.6s ease-in-out infinite; }
+  @keyframes blink { 50% { opacity: .3; } }
+
+  @media (prefers-reduced-motion: reduce) { .id-live::before { animation: none !important; } }
   @media (prefers-reduced-motion: reduce) { .auto .i, .pulse, .halo { animation: none !important; } }
   .pulse { transform-box: fill-box; transform-origin: center; opacity: 0; }
   .identifying .pulse { animation: ring 1.6s cubic-bezier(.2,.7,.2,1) infinite; }
@@ -277,14 +306,14 @@
       </div>
       <div class="floor" id="floor" role="img" aria-label="Level 03: open office, reception, meeting room A and meeting room B, with six ceiling modules. Module M5 in meeting room B needs service."></div>
       <div class="stats">
-        <div>Modules<b>6</b></div>
-        <div>Rooms<b>4</b></div>
-        <div class="due">Service<b class="amber">1</b></div>
+        <div><svg class="i sm"><use href="#i-beacon"/></svg><b>6</b>Modules</div>
+        <div><svg class="i sm"><use href="#i-spaces"/></svg><b>4</b>Rooms</div>
+        <div class="due"><svg class="i sm"><use href="#i-wrench"/></svg><b class="amber">1</b>Service due</div>
       </div>
       <div class="sec-h"><h2 class="h">Upcoming service</h2></div>
       <div class="svc">
         <span class="art-wrap"><svg class="art fh-art" viewBox="0 0 48 40"><use href="#filter"/></svg></span>
-        <div class="t"><b>Filter replacement</b><p class="s" style="color:var(--n700)">Meeting room B · M5</p><div class="fh-seg due" role="img" aria-label="Filter life 12%"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="fh-meta due">12% · Due Thu, 24 Dec</div></div>
+        <div class="t"><b>Filter replacement</b><p class="s svc-sub">Meeting room B · M5</p><div class="fh-seg due" role="img" aria-label="Filter life 12%"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="fh-meta due">12% · Due Thu, 24 Dec</div></div>
         <span class="go" aria-label="Open service"><svg class="i"><use href="#i-chev"/></svg></span>
       </div>
       <div class="sec-h"><h2 class="h">Rooms</h2><a href="#">View all</a></div>
@@ -305,13 +334,13 @@
       <h1 class="large">Meeting room B</h1>
       <p class="s" style="margin-top:4px">2 modules · Booked until 16:00</p>
       <div class="roomart big" data-room="meetB" data-big="1" data-labels="1"></div>
+      <div class="sec-h aq-h"><h2 class="h">Air quality</h2><span class="aq-tag">Prototype data</span></div>
       <div class="air">
-        <div><p class="s">PM2.5</p><div class="n">35<small>µg/m³</small></div><svg class="aq-spark" viewBox="0 0 156 38" role="img" aria-label="PM2.5 trend since 08:00, illustrative"><line x1="0" y1="22" x2="156" y2="22" stroke="#e6edf1"/><path d="M0.0 15.2 L15.0 14.8 L30.0 15.2 L45.0 14.0 L60.0 12.8 L75.0 11.2 L90.0 9.6 L105.0 8.4 L120.0 7.6 L135.0 6.8 L150.0 6.0" fill="none" stroke="#087a70" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"/><circle cx="150.0" cy="6.0" r="3" fill="#fff" stroke="#0d2230" stroke-width="1.5"/><text x="0" y="36">08:00</text><text x="156" y="36" text-anchor="end">Now</text></svg></div>
-        <div><p class="s">CO₂</p><div class="n">780<small>ppm</small></div><svg class="aq-spark" viewBox="0 0 156 38" role="img" aria-label="CO2 trend since 08:00, illustrative"><line x1="0" y1="22" x2="156" y2="22" stroke="#e6edf1"/><path d="M0.0 18.0 L15.0 17.2 L30.0 15.2 L45.0 13.6 L60.0 12.0 L75.0 10.4 L90.0 8.4 L105.0 7.2 L120.0 6.0 L135.0 5.2 L150.0 4.8" fill="none" stroke="#087a70" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"/><circle cx="150.0" cy="4.8" r="3" fill="#fff" stroke="#0d2230" stroke-width="1.5"/><text x="0" y="36">08:00</text><text x="156" y="36" text-anchor="end">Now</text></svg></div>
+        <div><p class="s">PM2.5</p><div class="n">35<small>µg/m³</small></div><svg class="aq-spark" viewBox="0 0 156 60" role="img" aria-label="PM2.5 since 08:00, prototype data: peaked at 44, falling after the fan was raised"><line x1="0" y1="44" x2="156" y2="44" stroke="#e6edf1"/><line x1="0" y1="29.2" x2="156" y2="29.2" stroke="#94a6b2" stroke-dasharray="2 3"/><text class="ref" x="0" y="25.2">WHO guideline 15</text><line x1="105" y1="2" x2="105" y2="44" stroke="#087a70" stroke-opacity=".35"/><path d="M0 32.8 L15 32.1 L30 29.9 L45 24.2 L60 17.7 L75 12.6 L90 9.8 L105 8.3 L120 10.5 L135 13.4 L150 14.8" fill="none" stroke="#087a70" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"/><circle cx="150" cy="14.8" r="3" fill="#fff" stroke="#0d2230" stroke-width="1.5"/><text x="0" y="58">08:00</text><text x="78" y="58" text-anchor="middle">12:00</text><text x="156" y="58" text-anchor="end">Now</text></svg></div>
+        <div><p class="s">CO₂</p><div class="n">780<small>ppm</small></div><svg class="aq-spark" viewBox="0 0 156 60" role="img" aria-label="CO2 since 08:00, prototype data: rising while the room is booked"><line x1="0" y1="44" x2="156" y2="44" stroke="#e6edf1"/><line x1="0" y1="9.1" x2="156" y2="9.1" stroke="#94a6b2" stroke-dasharray="2 3"/><text class="ref" x="0" y="5.1">Ventilation 1000</text><path d="M0 38.5 L15 36.9 L30 32.8 L45 29.2 L60 27.1 L75 25.1 L90 23.5 L105 22.3 L120 21.5 L135 20.9 L150 20.5" fill="none" stroke="#087a70" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"/><circle cx="150" cy="20.5" r="3" fill="#fff" stroke="#0d2230" stroke-width="1.5"/><text x="0" y="58">08:00</text><text x="78" y="58" text-anchor="middle">12:00</text><text x="156" y="58" text-anchor="end">Now</text></svg></div>
       </div>
-      <p class="aq-note">Trends: illustrative prototype data</p>
       <div class="auto"><svg class="i"><use href="#i-fan"/></svg>Fan raised automatically</div>
-      <div class="sec-h" style="margin-top:24px"><h2 class="h">Filters</h2></div>
+      <div class="sec-h fl-h"><h2 class="h">Filters</h2></div>
       <div class="fl"><span class="id">M5</span><div class="fh-seg due" role="img" aria-label="Filter life 12%"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="v fh-pct due">12%</span><div class="fh-meta due">Due Thu, 24 Dec</div></div>
       <div class="fl"><span class="id">M6</span><div class="fh-seg" role="img" aria-label="Filter life 74%"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="v fh-pct">74%</span></div>
       <div class="foot"><button class="btn" type="button">Review M5</button></div>
@@ -324,16 +353,16 @@
     <div class="sb" style="position:relative;z-index:2"><span>9:41</span><span class="st"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="4" fill="none" stroke="#0d2230" opacity=".35"/><rect x="2.5" y="2.5" width="17" height="8" rx="2"/><rect x="25" y="4.5" width="1.5" height="4" rx=".75" opacity=".4"/></svg></span></div>
     <div class="body">
       <div class="hero">
-        <div id="modart" role="img" aria-label="Module M5 hanging above the meeting table"></div>
+        <img class="hero-img" src="assets/projects/aera/aera-render-3.png" alt="AERA module M5">
         <div class="nav"><span class="glass"><svg class="i"><use href="#i-back"/></svg>Room B</span><span class="glass ok">Online</span></div>
       </div>
-      <h1 class="large" style="margin-top:24px">Module M5</h1>
+      <h1 class="large" style="margin-top:20px">Module M5</h1>
       <p class="s" style="margin-top:4px">Above the meeting table · Grid C4</p>
       <div class="life">
         <svg class="fh-art" viewBox="0 0 48 40"><use href="#filter"/></svg>
-        <div><div class="big fh-pct due">12<small>%</small></div><p class="p" style="margin-top:4px">Filter life</p><div class="fh-seg due" role="img" aria-label="Filter life 12%"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="fh-meta due">Due Thu, 24 Dec</div></div>
+        <div><p class="s">Filter life</p><div class="big fh-pct due">12<small>%</small></div></div><div class="fh-seg due" role="img" aria-label="Filter life 12%"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="fh-meta due">Due Thu, 24 Dec</div>
       </div>
-      <div style="margin-top:16px">
+      <div style="margin-top:8px">
         <div class="row"><svg class="i"><use href="#i-auto"/></svg><span class="lbl">Mode</span><span class="val">Automatic</span></div>
         <div class="row"><svg class="i"><use href="#i-cal"/></svg><span class="lbl">Room free</span><span class="val">After 16:00</span></div>
         <div class="row"><svg class="i"><use href="#i-service"/></svg><span class="lbl">Cartridge</span><span class="val">M5-compatible</span></div>
@@ -352,11 +381,12 @@
       <p class="s" style="margin-top:4px">Meeting room B · Level 03 · Grid C4</p>
       <div class="roomart big" id="findart" data-room="meetB" data-big="1" data-route="1" data-labels="1"></div>
       <p class="p route-note">Above the meeting table, the unit closest to the door.</p>
+      <p id="live" class="id-live" aria-live="polite"></p>
       <div class="foot">
         <button class="btn sec" type="button" id="identify" aria-pressed="false"><svg class="i"><use href="#i-beacon"/></svg><span>Identify module</span></button>
         <button class="btn" type="button"><svg class="i"><use href="#i-check"/></svg>I found M5</button>
       </div>
-      <p id="live" class="s" aria-live="polite" style="position:absolute;left:-9999px"></p>
+      
     </div>
     <div class="home-ind"></div>
   </section>
@@ -396,7 +426,7 @@
     g += '<ellipse cx="' + bot[0] + '" cy="' + bot[1] + '" rx="' + (rx2 * 0.78) + '" ry="' + (ry2 * 0.78) + '" fill="' + outlet + '"/>';
     if (label) {
       var lx = top[0] - rx - 6, ly = top[1] - ry - 2, col = state === 'due' ? '#a85f00' : COL.ink;
-      g += '<text x="' + lx + '" y="' + ly + '" font-family="Google Sans Flex, sans-serif" font-size="' + Math.max(13, s * 0.4) + '" font-weight="500" text-anchor="end" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round" fill="' + col + '">' + label + '</text>';
+      g += '<text x="' + lx + '" y="' + ly + '" font-family="Manrope, sans-serif" font-size="' + Math.max(13, s * 0.4) + '" font-weight="500" text-anchor="end" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round" fill="' + col + '">' + label + '</text>';
     }
     return g + '</g>';
   }
@@ -450,7 +480,7 @@
 
   /* A room: slab, back walls (with door gap), furniture, ceiling modules, airflow pools */
   function roomScene(I, R, opts) {
-    var H = 0.9, T = 0.14, items = [], out = '';
+    var H = 0.9, T = 0.14, items = [], out = '', entr = '';
     var x = R.x, y = R.y, w = R.w, d = R.d;
     if (!opts.floorOnly) {
       out += poly([I.p(x, y + d, 0), I.p(x + w, y + d, 0), I.p(x + w, y + d, -0.22), I.p(x, y + d, -0.22)], COL.slabL);
@@ -461,7 +491,8 @@
     if (opts.route) {
       var a = I.p(x, y + R.door + 0.5, 0.02), b = I.p(R.modules[0][0], R.modules[0][1], 0.02);
       out += '<path d="M' + a[0] + ' ' + a[1] + ' Q ' + ((a[0] + b[0]) / 2) + ' ' + (a[1] + 6) + ' ' + b[0] + ' ' + b[1] + '" fill="none" stroke="#087a70" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/>';
-      out += '<circle cx="' + a[0] + '" cy="' + a[1] + '" r="4" fill="#087a70"/>';
+      out += '<circle cx="' + a[0] + '" cy="' + a[1] + '" r="5" fill="#fff" stroke="#087a70" stroke-width="2"/><circle cx="' + a[0] + '" cy="' + a[1] + '" r="2" fill="#087a70"/>';
+      var entr = '<text x="' + (a[0] - 12) + '" y="' + (a[1] + 4) + '" text-anchor="end" font-family="Manrope, sans-serif" font-size="13" font-weight="600" fill="#087a70" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">Entrance</text>';
     }
     if (!opts.noWalls) {
       // back wall along x (y = y0)
@@ -477,8 +508,8 @@
     furniture(I, R.type, x, y, w, d).forEach(function (f) { items.push(f); });
     items.sort(function (p, q) { return p[0] - q[0]; });
     items.forEach(function (it) { out += it[1](); });
-    (R.modules || []).forEach(function (m) { out += module(I, m[0], m[1], 2.1, 0.42, m[3], opts.labels ? m[2] : null); });
-    return out;
+    (R.modules || []).forEach(function (m, i) { var dim = opts.route && i > 0; out += (dim ? '<g opacity=".35">' : '') + module(I, m[0], m[1], 2.1, 0.42, m[3], opts.labels ? m[2] : null) + (dim ? '</g>' : ''); });
+    return out + entr;
   }
 
   var ROOMS = {
@@ -493,7 +524,7 @@
   // Home floor: whole level
   (function () {
     var el = document.getElementById('floor'); if (!el) return;
-    var s = 15.5, I0 = new Iso(196, 66, s), out = '';
+    var s = 15.5, I0 = new Iso(196, 44, s), out = '';
     var I = { s: s, p: function (x, y, z) { return I0.p(x, y * 1.5, z); } }; // square plan: stretch depth 8 → 12
     // slab
     out += poly([I.p(0, 8, 0), I.p(12, 8, 0), I.p(12, 8, -0.3), I.p(0, 8, -0.3)], COL.slabL);
@@ -511,9 +542,9 @@
     // callout for M5
     var m = ROOMS.meetB.modules[0], t = I.p(m[0], m[1], 2.1);
     var rodTop = I.p(m[0], m[1], 3.0);
-    out += '<path d="M' + rodTop[0] + ' ' + (rodTop[1] - 2) + ' V 18 H ' + (rodTop[0] + 14) + '" fill="none" stroke="#a85f00" stroke-width="1"/>';
-    out += '<text x="' + (rodTop[0] + 18) + '" y="23" font-family="Google Sans Flex, sans-serif" font-size="15" font-weight="500" fill="#a85f00">M5 · 12%</text>';
-    el.innerHTML = svg(393, 270, AERA_DEFS + out);
+    out += '<path d="M' + rodTop[0] + ' ' + (rodTop[1] - 2) + ' V ' + (rodTop[1] - 14) + ' H ' + (rodTop[0] + 10) + '" fill="none" stroke="#a85f00" stroke-width="1"/>';
+    out += '<text x="' + (rodTop[0] + 14) + '" y="' + (rodTop[1] - 9.5) + '" font-family="Manrope, sans-serif" font-size="13" font-weight="600" fill="#a85f00">M5 · 12%</text>';
+    el.innerHTML = svg(393, 236, AERA_DEFS + out);
     var NAMES = { open: 'Open office', meetA: 'Meeting room A', recep: 'Reception', meetB: 'Meeting room B' };
     order.forEach(function (k) { var R = ROOMS[k], c = I.p(R.x + R.w / 2 + .8, R.y + R.d / 2 + .8, 0), due = k === 'meetB'; el.insertAdjacentHTML('beforeend', '<button type="button" data-room="' + k + '" class="rl' + (due ? ' due' : '') + '" aria-pressed="false" style="left:' + c[0] + 'px;top:' + c[1] + 'px">' + NAMES[k] + '</button>'); });
     el.setAttribute('role', 'group');
@@ -531,8 +562,8 @@
     R.modules = R0.modules.map(function (m) { return [m[0] - R0.x, m[1] - R0.y, m[2], m[3]]; });
     var route = !!el.dataset.route;
     var s = big ? (route ? 44 : 38) : (R.w > 6 ? 13 : 16.5);
-    var W = big ? 393 : 170, H = big ? (route ? 340 : 300) : 128;
-    var span = (R.w + R.d) * C * s, ox = (W - span) / 2 + R.d * C * s, oy = big ? (route ? 118 : 104) : 46;
+    var W = big ? 393 : 170, H = big ? (route ? 340 : 248) : 128;
+    var span = (R.w + R.d) * C * s, ox = (W - span) / 2 + R.d * C * s, oy = big ? (route ? 118 : 64) : 46;
     var I = new Iso(ox, oy, s);
     el.innerHTML = svg(W, H, roomScene(I, R, { labels: !!el.dataset.labels, route: !!el.dataset.route }) + (el.dataset.route ? identifyLayer(I, R) : ''));
   });
