@@ -1,58 +1,80 @@
 /* Scribble: a hand-drawn loop that runs along the header links, a pen cursor, and a
-   layer visitors can draw on. Plain JS port of the scribble-loop-nav component. */
+   the same loop around any link or button on hover. Plain JS port of the scribble-loop-nav component. */
 (() => {
   const INK = '#C93400';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const fine = matchMedia('(pointer: fine)');
 
   /* ---------- Styles ---------- */
-  const pen = (fill) => `url("data:image/svg+xml,${encodeURIComponent(
-    `<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><path d='M3 21l1.6-5.2L16.4 4a2 2 0 0 1 2.8 0l.8.8a2 2 0 0 1 0 2.8L8.2 19.4z' fill='${fill}' stroke='%23fff' stroke-width='1.4' stroke-linejoin='round'/><path d='M3 21l1.6-5.2 3.6 3.6z' fill='${INK}'/></svg>`
-  ).replace(/%2523/g, '%23')}") 3 21`;
   const css = document.createElement('style');
   css.textContent = `
     @media (pointer: fine) {
-      html, body { cursor: ${pen('#1d1d1f')}, auto; }
-      a, button, [role="button"], summary, label, select { cursor: pointer; }
-      input, textarea, [contenteditable] { cursor: text; }
-      html.scribbling, html.scribbling * { cursor: ${pen(INK)}, crosshair !important; }
+      html.sc-on, html.sc-on * { cursor: none !important; }
+      html.sc-on input, html.sc-on textarea, html.sc-on [contenteditable], html.sc-on select { cursor: text !important; }
     }
     .sn-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
     .sn-svg path { fill: none; stroke: ${INK}; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-    .scr-canvas { position: fixed; inset: 0; z-index: 2147483000; touch-action: none; display: none; }
-    html.scribbling .scr-canvas { display: block; }
-    html.scr-free .scr-canvas { display: block; pointer-events: none; }
-    html.scr-free .scr-btn, html.scr-free .scr-tip { display: none; }
-    html.scr-drawing, html.scr-drawing * { user-select: none !important; -webkit-user-select: none !important; }
-    .scr-btn { position: fixed; right: 20px; bottom: 20px; z-index: 2147483001; width: 44px; height: 44px; display: grid; place-items: center;
-      border: 1px solid rgba(0,0,0,.08); border-radius: 50%; background: rgba(255,255,255,.92); color: #1d1d1f;
-      box-shadow: 0 2px 10px rgba(0,0,0,.1); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-      transition: background-color .16s ease-out, color .16s ease-out, scale .16s ease-out; }
-    .scr-btn:hover { background: #fff; }
-    .scr-btn:active { scale: .94; }
-    .scr-btn:focus-visible { outline: 2px solid #1d1d1f; outline-offset: 3px; }
-    .scr-btn[aria-pressed="true"] { background: ${INK}; color: #fff; border-color: transparent; }
-    .scr-tip { position: fixed; right: 72px; bottom: 30px; z-index: 2147483001; padding: 6px 10px; border-radius: 8px; background: #1d1d1f; color: #fff;
-      font: 500 13px/1.3 inherit; white-space: nowrap; pointer-events: none; opacity: 0; translate: 4px 0; transition: opacity .16s ease-out, translate .16s ease-out; }
-    html.scribbling .scr-tip { opacity: 1; translate: 0 0; }
-    @media (max-width: 760px) { .scr-btn { right: 16px; bottom: 16px; } .scr-tip { right: 68px; bottom: 26px; } }
-    @media (prefers-reduced-motion: reduce) { .scr-btn, .scr-tip { transition: none; } }
+    .sh-svg { position: fixed; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 2147483000; }
+    .sh-svg path { fill: none; stroke: ${INK}; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;
+      stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: opacity .2s ease-out; }
+    .sh-svg.on path { opacity: 1; stroke-dashoffset: 0; transition: stroke-dashoffset .55s cubic-bezier(.3,.7,.3,1), opacity 0s; }
+    @media (prefers-reduced-motion: reduce) { .sh-svg.on path { transition: none; } }
+    .sc-cur { position: fixed; left: 0; top: 0; z-index: 2147483647; pointer-events: none; width: 26px; height: 30px; opacity: 0;
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,.22)); transition: opacity .15s ease-out; will-change: transform; }
+    html.sc-on .sc-cur.in { opacity: 1; }
+    .sc-cur svg { display: block; transform-origin: 2px 2px; transition: scale .18s cubic-bezier(.3,.7,.3,1); }
+    .sc-cur.hot svg { scale: 1.18; }
+    .sc-cur.down svg { scale: .88; }
+    html.sc-text .sc-cur { opacity: 0 !important; }
   `;
   document.head.append(css);
 
+  /* ---------- Smooth cursor (after 21st.dev's Smooth Cursor) ---------- */
+  if (matchMedia('(pointer: fine)').matches) {
+    const root = document.documentElement;
+    const cur = document.createElement('div');
+    cur.className = 'sc-cur';
+    cur.setAttribute('aria-hidden', 'true');
+    // The arrow's tip is at (2,2): that point sits exactly on the pointer.
+    cur.innerHTML = '<svg width="26" height="30" viewBox="0 0 26 30"><path d="M2 2l20 9.6-8.6 2.4L9 22.6z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+    const svgEl = cur.firstChild;
+    document.body.append(cur);
+    root.classList.add('sc-on');
+    let x = -100, y = -100, px = x, py = y, rot = 0, rv = 0, goal = 0, raf = 0;
+    const HOT = 'a, button, [role="button"], summary, label';
+    const TEXT = 'input, textarea, [contenteditable], select';
+    const tick = () => {
+      // Tilt toward the direction of travel with a soft spring; position is never delayed.
+      const dx = x - px, dy = y - py; px = x; py = y;
+      if (Math.hypot(dx, dy) > 1.5) goal = Math.max(-28, Math.min(28, dx * 1.6));
+      else goal *= 0.85;
+      rv = (rv + (goal - rot) * 0.18) * 0.7; rot += rv;
+      cur.style.transform = `translate(${x - 2}px, ${y - 2}px)`;
+      svgEl.style.rotate = `${rot.toFixed(2)}deg`;
+      raf = Math.abs(rv) > 0.01 || Math.abs(goal) > 0.05 ? requestAnimationFrame(tick) : 0;
+    };
+    addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      x = e.clientX; y = e.clientY;
+      cur.classList.add('in');
+      cur.style.transform = `translate(${x - 2}px, ${y - 2}px)`;
+      if (!raf) raf = requestAnimationFrame(tick);
+    }, { passive: true });
+    addEventListener('pointerover', e => {
+      const t = e.target;
+      cur.classList.toggle('hot', !!(t.closest && t.closest(HOT)));
+      root.classList.toggle('sc-text', !!(t.closest && t.closest(TEXT)));
+    });
+    addEventListener('pointerdown', () => cur.classList.add('down'));
+    addEventListener('pointerup', () => cur.classList.remove('down'));
+    document.addEventListener('mouseleave', () => cur.classList.remove('in'));
+    addEventListener('blur', () => cur.classList.remove('in'));
+  }
+
   /* ---------- Scribble loop nav ---------- */
   const nav = document.querySelector('.home-nav-links');
-  if (nav) {
-    const links = [...nav.querySelectorAll('a')];
-    const NS = 'http://www.w3.org/2000/svg';
-    const svg = document.createElementNS(NS, 'svg');
-    svg.setAttribute('class', 'sn-svg');
-    svg.setAttribute('aria-hidden', 'true');
-    const path = document.createElementNS(NS, 'path');
-    svg.append(path);
-    if (getComputedStyle(nav).position === 'static') nav.style.position = 'relative';
-    nav.append(svg);
-
+  const NS = 'http://www.w3.org/2000/svg';
+  {
     // Shape, scaled by the link font size (values from the component's defaults, tightened for a header).
     const A = { padX: 55, height: 230, startAngle: 240, sweep: 310, spiral: 4, leadIn: 90, curl: 60, topFlatten: 8, bottomBulge: 6, tilt: -2, seed: 7, detail: 120, sag: 12, moveMs: 700, skip: 30, drawMs: 550, stretch: 0.35 };
     const TAU = Math.PI * 2, DEG = Math.PI / 180;
@@ -67,7 +89,7 @@
       const pts = [], starts = [], sDir = [], ends = [], eDir = [];
       boxes.forEach((b, i) => {
         const r = rng(A.seed * 977 + i * 131 + 1), p1 = r() * TAU, p2 = r() * TAU, tj = r() - 0.5;
-        const cx = b.x + b.w / 2, cy = b.y + b.h / 2, rx = b.w / 2 + f * A.padX / 100, ry = f * A.height / 200;
+        const cx = b.x + b.w / 2, cy = b.y + b.h / 2, rx = b.w / 2 + f * A.padX / 100, ry = Math.max(f * A.height / 200, b.h / 2 + f * 0.3);
         const th0 = A.startAngle * DEG, th1 = th0 + A.sweep * DEG, tr = (A.tilt + tj * 4) * DEG, ct = Math.cos(tr), st = Math.sin(tr);
         const at = (th, t) => {
           const k = 1 + 0.035 * Math.sin(2 * th + p1) + 0.022 * Math.sin(3 * th + p2) + A.spiral / 100 * (t - 0.5);
@@ -99,6 +121,54 @@
       for (let i = 0; i < n; i++) { xs[i] = all[i].x; ys[i] = all[i].y; cum[i] = i ? cum[i - 1] + Math.hypot(xs[i] - xs[i - 1], ys[i] - ys[i - 1]) : 0; }
       return { xs, ys, cum, bounds: idx.map(k => cum[k]) };
     };
+    /* ---------- The same loop around any link or button on hover ---------- */
+    const TARGETS = 'a, button, [role="button"], summary';
+    if (fine.matches) {
+      const hs = document.createElementNS(NS, 'svg');
+      hs.setAttribute('class', 'sh-svg');
+      hs.setAttribute('aria-hidden', 'true');
+      const hp = document.createElementNS(NS, 'path');
+      hp.setAttribute('pathLength', '1');
+      hs.append(hp);
+      document.body.append(hs);
+      let el = null, timer = 0;
+      const place = () => {
+        if (!el) return;
+        const r = el.getBoundingClientRect(), f = parseFloat(getComputedStyle(el).fontSize) || 14;
+        const ch = build([{ x: r.left, y: r.top, w: r.width, h: r.height }], f);
+        let d = `M${ch.xs[0].toFixed(1)} ${ch.ys[0].toFixed(1)}`;
+        for (let i = 1; i < ch.xs.length; i++) d += `L${ch.xs[i].toFixed(1)} ${ch.ys[i].toFixed(1)}`;
+        hp.setAttribute('d', d);
+      };
+      const show = (t) => {
+        clearTimeout(timer);
+        el = t; place();
+        hs.classList.remove('on'); void hp.getBoundingClientRect(); // restart the draw
+        hs.classList.add('on');
+      };
+      const off = () => { hs.classList.remove('on'); timer = setTimeout(() => { el = null; }, 250); };
+      addEventListener('pointerover', e => {
+        const t = e.target.closest && e.target.closest(TARGETS);
+        if (!t || t === el || t.closest('.home-nav-links, .scr-btn')) return;
+        const r = t.getBoundingClientRect();
+        if (r.width > 420 || r.height > 72 || t.querySelector('img, video, picture, svg:not(:only-child)')) return; // cards and media stay clean
+        show(t);
+      });
+      addEventListener('pointerout', e => { if (el && !el.contains(e.relatedTarget)) off(); });
+      addEventListener('scroll', place, { passive: true });
+      addEventListener('resize', place);
+    }
+
+    if (nav) {
+    const links = [...nav.querySelectorAll('a')];
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'sn-svg');
+    svg.setAttribute('aria-hidden', 'true');
+    const path = document.createElementNS(NS, 'path');
+    svg.append(path);
+    if (getComputedStyle(nav).position === 'static') nav.style.position = 'relative';
+    nav.append(svg);
+
     const search = (cum, s) => { let lo = 0, hi = cum.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (cum[m] <= s) lo = m; else hi = m - 1; } return lo; };
     const pointAt = (ch, s) => { const n = ch.cum.length, i = search(ch.cum, s); if (i >= n - 1) return { x: ch.xs[n - 1], y: ch.ys[n - 1] }; const t = clamp((s - ch.cum[i]) / (ch.cum[i + 1] - ch.cum[i] || 1), 0, 1); return { x: ch.xs[i] + (ch.xs[i + 1] - ch.xs[i]) * t, y: ch.ys[i] + (ch.ys[i + 1] - ch.ys[i]) * t }; };
     const uToS = (ch, u) => { const last = ch.bounds.length - 1, uu = clamp(u, 0, last), m = Math.min(Math.floor(uu), last - 1); return ch.bounds[m] + (uu - m) * (ch.bounds[m + 1] - ch.bounds[m]); };
@@ -163,115 +233,7 @@
     nav.addEventListener('pointerleave', () => { inside = false; rest(); });
     addEventListener('resize', wake);
     document.fonts && document.fonts.ready.then(wake);
+    }
   }
 
-  /* ---------- Scribble on the page ---------- */
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'scr-btn';
-  btn.setAttribute('aria-pressed', 'false');
-  btn.setAttribute('aria-label', 'Scribble on the page');
-  btn.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-5.2L16.4 4a2 2 0 0 1 2.8 0l.8.8a2 2 0 0 1 0 2.8L8.2 19.4z"/><path d="M14.5 6l3.5 3.5"/></svg>';
-  const tip = document.createElement('span');
-  tip.className = 'scr-tip';
-  tip.setAttribute('aria-hidden', 'true');
-  tip.textContent = 'Draw anywhere · Esc to stop';
-  const cv = document.createElement('canvas');
-  cv.className = 'scr-canvas';
-  cv.setAttribute('aria-hidden', 'true');
-  document.body.append(cv, tip, btn);
-
-  const ctx = cv.getContext('2d');
-  const LIFE = 650; // each bit of line erases itself this long after it is drawn, so the tail chases the pen
-  const W = 3.4;     // full ink width at the pen tip
-  let strokes = [], live = null, dpr = 1, loop = 0;
-  const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; };
-  // The trail is one filled ribbon: full width at the pen, tapering to nothing at the tail.
-  // A single shape has no overlapping caps, so it stays one clean, even colour.
-  const ribbon = (p, now) => {
-    const n = p.length, L = [], R = [];
-    for (let i = 0; i < n; i++) {
-      const a = p[Math.max(0, i - 1)], b = p[Math.min(n - 1, i + 1)];
-      let tx = b.x - a.x, ty = b.y - a.y; const l = Math.hypot(tx, ty) || 1; tx /= l; ty /= l;
-      const age = Math.min(1, (now - p[i].t) / LIFE), k = 1 - age * age * (3 - 2 * age); // smoothstep fade-out
-      const h = W * p[i].w * k * Math.min(1, (i + 1) / 3) / 2; // round in from the very tail end
-      L.push({ x: p[i].x - ty * h, y: p[i].y + tx * h }); R.push({ x: p[i].x + ty * h, y: p[i].y - tx * h });
-    }
-    const side = (q, first) => {
-      if (first) ctx.moveTo(q[0].x, q[0].y); else ctx.lineTo(q[0].x, q[0].y);
-      for (let i = 1; i < q.length - 1; i++) ctx.quadraticCurveTo(q[i].x, q[i].y, (q[i].x + q[i + 1].x) / 2, (q[i].y + q[i + 1].y) / 2);
-      ctx.lineTo(q[q.length - 1].x, q[q.length - 1].y);
-    };
-    ctx.beginPath(); side(L, true); side(R.reverse(), false); ctx.closePath(); ctx.fill();
-    const tip = p[n - 1], r = W * tip.w * (1 - Math.min(1, (now - tip.t) / LIFE)) / 2; // rounded pen tip
-    if (r > 0.2) { ctx.beginPath(); ctx.arc(tip.x, tip.y, r, 0, TAU2); ctx.fill(); }
-  };
-  const TAU2 = Math.PI * 2;
-  const draw = (now) => {
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, innerWidth, innerHeight);
-    ctx.fillStyle = INK;
-    for (const s of strokes) {
-      const p = s.pts;
-      while (p.length > 2 && now - p[1].t > LIFE) p.shift();
-      if (s !== live && now - p[p.length - 1].t > LIFE) p.length = 0;
-      if (p.length > 1) ribbon(p, now);
-    }
-    strokes = strokes.filter(s => s === live || s.pts.length);
-    loop = strokes.length ? requestAnimationFrame(draw) : 0;
-  };
-  // Smooth the pointer before it becomes ink: ease toward each sample and skip sub-pixel jitter.
-  const add = (x, y) => {
-    const p = live.pts, last = p[p.length - 1], now = performance.now();
-    const sx = last.x + (x - last.x) * 0.55, sy = last.y + (y - last.y) * 0.55, d = Math.hypot(sx - last.x, sy - last.y);
-    if (d < 1.2) return;
-    const v = d / Math.max(1, now - last.t); // px per ms
-    p.push({ x: sx, y: sy, t: now, w: last.w + (Math.max(0.55, Math.min(1, 1.15 - v * 0.18)) - last.w) * 0.3 });
-  };
-  const kick = () => { if (!loop) loop = requestAnimationFrame(draw); };
-  const start = (x, y) => { live = { pts: [{ x, y, t: performance.now(), w: 1 }] }; strokes.push(live); kick(); };
-  const extend = e => { if (live) (e.getCoalescedEvents ? e.getCoalescedEvents() : [e]).forEach(c => add(c.clientX, c.clientY)); };
-  const lift = () => { live = null; document.documentElement.classList.remove('scr-drawing'); };
-
-  // Touch and pen: the button switches on a layer that takes the finger, since a plain drag has to scroll.
-  cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); start(e.clientX, e.clientY); });
-  cv.addEventListener('pointermove', extend);
-  cv.addEventListener('pointerup', lift);
-  cv.addEventListener('pointercancel', lift);
-  cv.addEventListener('wheel', e => scrollBy(e.deltaX, e.deltaY), { passive: true });
-
-  // Mouse: drag anywhere to draw, no switch needed. A click still clicks, and controls keep their own drags.
-  const SKIP = 'a, button, input, textarea, select, label, summary, video, iframe, dialog, [contenteditable], [role="button"], [role="slider"], .scr-btn';
-  if (fine.matches) {
-    document.documentElement.classList.add('scr-free');
-    let down = null;
-    addEventListener('mousedown', e => {
-      if (e.button !== 0 || e.target.closest(SKIP)) return;
-      e.preventDefault(); // keeps the drag from selecting text
-      down = { x: e.clientX, y: e.clientY };
-    });
-    addEventListener('pointermove', e => {
-      if (!down || e.pointerType !== 'mouse') return;
-      if (!live) {
-        if (Math.hypot(e.clientX - down.x, e.clientY - down.y) < 4) return; // still a click
-        document.documentElement.classList.add('scr-drawing');
-        start(down.x, down.y);
-      }
-      extend(e);
-    });
-    addEventListener('mouseup', () => { down = null; lift(); });
-    addEventListener('blur', () => { down = null; lift(); });
-    size();
-    addEventListener('resize', size);
-  }
-
-  const set = (on) => {
-    document.documentElement.classList.toggle('scribbling', on);
-    btn.setAttribute('aria-pressed', String(on));
-    btn.setAttribute('aria-label', on ? 'Stop scribbling' : 'Scribble on the page');
-    if (on) size(); else { lift(); }
-  };
-  btn.addEventListener('click', () => set(btn.getAttribute('aria-pressed') !== 'true'));
-  addEventListener('keydown', e => { if (e.key === 'Escape' && btn.getAttribute('aria-pressed') === 'true') { set(false); btn.focus(); } });
-  addEventListener('resize', () => { if (document.documentElement.classList.contains('scribbling')) size(); });
 })();
