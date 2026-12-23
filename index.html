@@ -1400,7 +1400,7 @@
   @media (max-width: 820px) { .lg ul { justify-content: center; } .lg { padding-top: 32px; } .lg li { height: 64px; padding-right: 48px; } }
 </style>
   <style id="weight-cap">/* Site rule: no font weight above 500 */ :where(b,strong,h1,h2,h3,h4,h5,h6,th,dt,legend,optgroup){font-weight:500}</style>
-  <link rel="stylesheet" href="assets/site-footer.css">
+  <link rel="stylesheet" href="assets/site-footer.css?v=4">
   <style id="nav-mobile">
     /* Phone nav, shared by index/about/play: brand + Resume on row 1, links on row 2, 40px tap rows */
     @media(max-width:820px){
@@ -1532,7 +1532,7 @@
         <article class="work-item work-item--wide" data-cat="software" data-layout="wide">
           <a href="/less" class="work-card" aria-labelledby="less-title">
             <div class="work-media work-media--wide">
-              <picture style="display:contents"><source media="(max-width: 820px)" srcset="assets/projects/less/less-banner-m.png"><img src="assets/projects/less/less-banner.png" alt="Less companion app: rewards ready to use, choosing shopping apps, and saved cards and memberships" loading="lazy" decoding="async" width="2802" height="1100"></picture>
+              <picture style="display:contents"><source media="(max-width: 820px)" srcset="assets/projects/less/less-banner-m.webp"><img src="assets/projects/less/less-banner.webp" alt="Less companion app: rewards ready to use, choosing shopping apps, and saved cards and memberships" loading="lazy" decoding="async" width="2802" height="1100"></picture>
             </div>
             <div class="work-caption">
               <div class="work-title-group">
@@ -1971,7 +1971,6 @@
 
 <script>document.querySelectorAll(".gf-play").forEach(b=>b.onclick=()=>{const f=document.createElement("iframe");f.src=b.dataset.src;f.title="GLIDE film";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;b.replaceWith(f)});</script>
 <script src="assets/scribble.js?v=4" defer></script>
-<script src="assets/aura.js?v=7" data-host=".hero-section" data-color="#6b85ff" data-pos="0.45 0.3" data-size="1" data-alpha="0.75" defer></script><!-- background glow: delete this line to remove it -->
-<script src="assets/aura.js?v=7" data-host="footer.ft" data-color="#6b85ff" data-pos="0.85 0.3" data-size="0.9" data-alpha="0.85" data-tone="dark" data-bleed="0" defer></script><!-- footer glow: delete this line to remove it -->
+<script src="assets/aura-page.js?v=2" data-page="1" data-color="#6b85ff" data-alpha="0.75" defer></script><!-- page background (frosted + glass): delete this line to remove it -->
 </body>
 </html>

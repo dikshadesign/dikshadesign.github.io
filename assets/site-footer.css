@@ -19,6 +19,16 @@
   .ft-brand { grid-column: 1 / -1; }
 }
 
+/* Lock the footer to the homepage's look on every page, whatever a page's own styles say */
+html body footer.ft:not(#_), html body footer.ft:not(#_) * { font-family: "Google Sans Flex", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important; letter-spacing: -.011em !important; }
+html body footer.ft:not(#_) { font-size: 14.5px !important; line-height: 1.68 !important; color: #fff !important; background: #000 !important; }
+html body footer.ft:not(#_) .ft-in .ft-name { font-size: 20px !important; font-weight: 500 !important; line-height: 1.68 !important; letter-spacing: -.01em !important; color: #fff !important; }
+html body footer.ft:not(#_) .ft-in .ft-desc { font-size: 15px !important; font-weight: 400 !important; line-height: 1.55 !important; color: rgba(255,255,255,.6) !important; max-width: 34ch !important; }
+html body footer.ft:not(#_) .ft-in .ft-h { font-size: 13px !important; font-weight: 400 !important; line-height: 1.68 !important; color: rgba(255,255,255,.5) !important; }
+html body footer.ft:not(#_) .ft-in ul, html body footer.ft:not(#_) .ft-in li { font-size: 15px !important; line-height: 1.68 !important; margin: 0 !important; padding: 0 !important; }
+html body footer.ft:not(#_) .ft-in ul a { font-size: 15px !important; font-weight: 400 !important; line-height: 1.68 !important; color: #fff !important; }
+html body footer.ft:not(#_) .ft-in ul a:hover { color: rgba(255,255,255,.65) !important; }
+
 /* Site headers scroll with the page; case studies keep their fixed Back and Contents (cs-nav.css) */
 html body .home-nav { position: relative !important; top: auto !important; }
 html body .vms-scroll-progress, html body .scroll-progress-bar { display: none !important; }
