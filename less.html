@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&family=Inter+Tight:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="assets/cs-nav.css">
+  <link rel="stylesheet" href="assets/cs-nav.css?v=2">
   <link rel="stylesheet" href="assets/site-footer.css?v=4">
   <link rel="stylesheet" href="assets/projects/less/companion.css">
   <style>
@@ -25,7 +25,7 @@
       --ink: #1d1d1f; --ink-2: #48484a; --muted: #6e6e73; --line: rgba(0,0,0,.08); --control: #8e8e93;
       --surface: #f5f5f7; --accent: #111; --accent-soft: #f2ffd0; --deep: #111; --lime: #d4ff3f;
       --r-control: 8px; --r-card: 12px; --r-media: 16px;
-      --wide-w: 950px; --gutter: 32px; --ease: cubic-bezier(.2,.7,.2,1);
+      --wide-w: 950px; --gutter: clamp(16px, 3vw, 60px); --ease: cubic-bezier(.2,.7,.2,1);
     }
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -240,8 +240,7 @@
 
     /* Room for the fixed Contents rail */
     @media (min-width: 1200px) {
-      :root { --wide-w: min(950px, 100% - 468px); }
-      html body .cs-toc { top: min(120px, 14vh); }
+      :root { --wide-w: min(950px, 100% - 460px); }
     }
     @media (min-width: 1200px) and (max-width: 1379px) {
       .bills { padding: 32px 32px 0; }
@@ -264,7 +263,7 @@
       .bill { padding-inline: 16px; }
     }
     @media (max-width: 640px) {
-      :root { --gutter: 20px; }
+      :root { --gutter: clamp(16px, 3vw, 60px); }
       body { font-size: 17px; }
       .hero { padding-top: 32px; }
       h1 { font-size: 34px; }
@@ -360,7 +359,7 @@
     /* Visual pass: wider canvas, readable text column, editorial labels, larger product */
     :root { --wide-w: 1120px; }
     /* Fixed Contents rail takes the right 210px: centre the content in the space left of it */
-    @media (min-width: 1200px) { :root { --wide-w: min(1120px, 100% - 340px); } .wide { margin-left: calc((100% - 210px - var(--wide-w)) / 2); margin-right: auto; } }
+    @media (min-width: 1200px) { :root { --wide-w: min(1120px, 100% - 460px); } }
     .lead, .sec > p:not(.label):not(.small), .hero-sub { max-width: 660px; }
     h1 { font-size: 60px; }
     .sec { padding-top: 128px; }
@@ -471,7 +470,7 @@
 
     /* ---- Final layout scale: 950 container, 46/30/16 type ---- */
     :root { --wide-w: 950px; }
-    @media (min-width: 1200px) { :root { --wide-w: min(950px, 100% - 340px); } }
+    @media (min-width: 1200px) { :root { --wide-w: min(950px, 100% - 460px); } }
     body { font-size: 16px; }
     h1 { font-size: 46px; line-height: 1.05; }
     .sec { padding-top: 88px; }
@@ -514,7 +513,6 @@
     :is(.ov-detail .glass, .dm.is-explore .glass:has(.screen:not(.host)), .sc[data-s="compare"]) .best-card { border: 0; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
     :is(.ov-detail .glass, .dm.is-explore .glass:has(.screen:not(.host)), .sc[data-s="compare"]) .flag { border: 0; background: rgba(255,255,255,.06); }
     .notes div { border-left: 1px solid rgba(21,26,23,.16); }
-    .cs-toc .cs-toc-h { text-transform: none; letter-spacing: 0; font-size: 13px; color: #737873; }
     .proof { align-items: center; }
     .proof img { box-shadow: 0 0 0 6px #1d1e20, 0 0 0 7px #6e6f72, 0 30px 60px -18px rgba(20,20,20,.3); }
     /* journey: four steps side by side */

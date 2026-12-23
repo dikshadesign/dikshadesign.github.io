@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&display=swap">
-  <link rel="stylesheet" href="assets/cs-nav.css">
+  <link rel="stylesheet" href="assets/cs-nav.css?v=2">
   <link rel="stylesheet" href="assets/site-footer.css?v=4">
   <style>
     /* AERA case study. Portfolio system: Google Sans Flex, ink #1d1d1f, 16px media radius,
@@ -19,7 +19,7 @@
       --ink: #1d1d1f; --ink-2: #48484a; --muted: #6e6e73; --line: rgba(0,0,0,.08);
       --surface: #f5f5f7; --accent: #0b7285; --accent-2: #12a2b8; --accent-soft: #e6f4f6;
       --good: #2f9e6e; --mid: #b8741a; --bad: #c8553d;
-      --text-w: 950px; --wide-w: 950px; --xl-w: 950px; --gutter: 32px;
+      --text-w: 950px; --wide-w: 950px; --xl-w: 950px; --gutter: clamp(16px, 3vw, 60px);
       --ease: cubic-bezier(.2,.7,.2,1);
     }
     *, *::before, *::after { box-sizing: border-box; }
@@ -503,7 +503,7 @@
       .sys-n:nth-child(2)::after, .sys-n:nth-child(2)::before { display: none; }
     }
     @media (max-width: 640px) {
-      :root { --gutter: 20px; }
+      :root { --gutter: clamp(16px, 3vw, 60px); }
       body { font-size: 16px; }
       .hero { padding-top: 88px; }
       .hero h1 { font-size: 34px; }
@@ -598,7 +598,7 @@
   <style>
     @media (min-width: 1200px) {
       html body .cs-toc { display: block !important; }
-      :root { --wide-w: min(950px, 100% - 468px); --text-w: min(950px, 100% - 468px); --xl-w: min(950px, 100% - 468px); }
+      :root { --wide-w: min(950px, 100% - 460px); --text-w: min(950px, 100% - 460px); --xl-w: min(950px, 100% - 460px); }
     }
     @media (max-width: 1199px) {
       #hero-heading, .sec[id] { scroll-margin-top: 76px; }
@@ -611,8 +611,7 @@
     .aera-links a:first-child:hover { background:var(--accent); }
     #reflection { padding-bottom:80px; }
     #sizing { scroll-margin-top:88px; }
-    @media(min-width:1200px) { html body .cs-toc { top:min(120px,14vh); max-height:80vh; overflow-y:auto; overflow-x:hidden; scrollbar-width:none; } html body .cs-toc::-webkit-scrollbar { display:none; } }
-    .cs-toc .cs-toc-h { text-transform: none; letter-spacing: 0; font-size: 13px; }
+    @media(min-width:1200px) { html body .cs-toc { top:120px; max-height:80vh; overflow-y:auto; overflow-x:hidden; scrollbar-width:none; } html body .cs-toc::-webkit-scrollbar { display:none; } }
     /* Story pass */
     main { counter-reset: sec; }
     .sec { counter-increment: sec; counter-reset: fig; }
