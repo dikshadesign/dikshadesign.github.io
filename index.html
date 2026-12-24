@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-fade-transition>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,6 +14,10 @@
 
 
   <!-- Shared Portfolio Typography -->
+  <!-- Page transition: load before any other style or script -->
+  <link rel="stylesheet" href="assets/page-transition.css?v=1">
+  <script src="assets/page-transition-host.js?v=1"></script>
+  <script src="assets/page-transition.js?v=1"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&display=swap">
@@ -837,22 +841,6 @@
       position: relative;
     }
 
-    .home-screen-viewport {
-      position: relative;
-      width: 100%;
-      overflow: hidden;
-      background: #ffffff;
-    }
-
-    .home-screen-iframe {
-      position: absolute;
-      top: 0;
-      left: 0;
-      border: 0;
-      transform-origin: top left;
-      pointer-events: none;
-    }
-
     /* Scroll Reveal */
     .reveal-item {
       opacity: 0;
@@ -1279,6 +1267,21 @@
     @media (max-width: 640px) { html body .work-card .work-caption { grid-template-columns: minmax(0,1fr) !important; row-gap: 8px; } html body .work-card .work-caption > .work-cta { grid-column: 1; grid-row: auto; margin-top: 4px; } }
     .work-cta-icon { transition: transform 0.2s var(--ease-out); }
     .work-card:hover .work-cta-icon { transform: translateX(3px); }
+
+    /* "Read case study" pill: label shrinks and an arrow circle scales in on card hover (CSS only) */
+    .work-card .work-caption > .work-cta.cta-reveal { position: relative; display: inline-flex; align-items: center; height: 48px; color: #fff; font-size: 0.9rem; font-weight: 500; }
+    .cta-reveal .inner,
+    .cta-reveal .circle { background-color: hsl(240, 14%, 7%); border-radius: 999px; height: 48px; display: flex; align-items: center; justify-content: center; text-wrap: nowrap; transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1); }
+    .cta-reveal .inner { width: 100%; padding-inline: 60px; position: relative; z-index: 1; }
+    .cta-reveal .circle { position: absolute; right: 0; width: 48px; scale: 0; transform-origin: left center; }
+    .cta-reveal .circle > span { display: grid; place-items: center; width: 100%; height: 100%; transform: translateX(-100%); transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1) 0.1s; }
+    .work-card:hover .cta-reveal .inner,
+    .work-card:focus-visible .cta-reveal .inner { width: calc(100% - 52px); }
+    .work-card:hover .cta-reveal .circle,
+    .work-card:focus-visible .cta-reveal .circle { scale: 1; }
+    .work-card:hover .cta-reveal .circle > span,
+    .work-card:focus-visible .cta-reveal .circle > span { transform: translateX(0); }
+    @media (prefers-reduced-motion: reduce) { .cta-reveal .inner, .cta-reveal .circle, .cta-reveal .circle > span { transition: none; } }
       /* Nav: name left; Work, About and Resume grouped on the right */
     .home-nav-inner { grid-template-columns: 1fr auto auto !important; gap: 28px !important; }
     .home-nav-links { justify-self: end !important; }
@@ -1344,29 +1347,13 @@
       radial-gradient(50% 70% at 100% 10%, rgba(140,185,240,.55), transparent 70%),
       radial-gradient(60% 80% at 0% 100%, rgba(150,190,230,.6), transparent 70%),
       #eef0f3; }
-    .vb3 { position: absolute; inset: 0; color: #1d1d1f; container-type: inline-size; }
-    .vb3-admin, .vb3-pass { position: absolute; overflow: hidden; background: #fff; border: 1px solid rgba(255,255,255,.7); box-shadow: 0 24px 64px rgba(30,40,60,.18); }
-    .vb3-admin { left: 4%; top: 10%; width: 62%; bottom: -4%; border-radius: 14px 14px 0 0; }
-    .vb3-pass { right: 5%; top: 50%; bottom: auto; width: 27%; height: 60%; padding: 10px; overflow: hidden; border-radius: 30px; opacity: 0;
+    .vms-still img, .vms-loop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .vms-loop { opacity: 0; pointer-events: none; }
+    .vms-loop.is-on { opacity: 1; }
       background: linear-gradient(160deg, rgba(255,255,255,.55), rgba(255,255,255,.22)); border: 1px solid rgba(255,255,255,.7);
       -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6);
       box-shadow: 0 30px 60px rgba(30,40,60,.16), inset 0 1px 0 rgba(255,255,255,.9); translate: 0 -50%; }
-    .vb3-pass.is-ready { opacity: 1; }
-        .vb3-pass .home-screen-viewport { position: relative; overflow: hidden; background: transparent; }
-    .vb3-pass .home-screen-iframe { background: transparent; color-scheme: light; }
-    .vb3 .home-screen-iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; pointer-events: none; }
-    .vb3 > .vb3-admin, .vb3 > .vb3-pass { transition: transform .9s cubic-bezier(.2,.8,.2,1), opacity .4s, height .6s cubic-bezier(.2,.8,.2,1); }
-    .vb3:not(.is-in) .vb3-admin { transform: translateX(-40px); }
-    .vb3:not(.is-in) .vb3-pass { transform: translateY(60px); }
-    .vb3-pass.is-land { animation: vb3land .6s cubic-bezier(.2,.8,.2,1); }
-    @keyframes vb3land { 0% { transform: translateY(24px); opacity: .4; } 100% { transform: none; opacity: 1; } }
-    .vb3-tap { position: absolute; left: 0; top: 0; z-index: 3; width: 26px; height: 26px; margin: -13px; border-radius: 50%; background: rgba(255,255,255,.55); border: 1px solid rgba(0,0,0,.14); box-shadow: 0 6px 18px rgba(0,0,0,.18); backdrop-filter: blur(3px); opacity: 0; transition: transform .7s cubic-bezier(.65,0,.35,1), opacity .3s; pointer-events: none; }
     /* press feedback: a ring on a pseudo-element, so the pointer itself never moves */
-    .vb3-tap::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid rgba(29,29,31,.35); opacity: 0; }
-    .vb3-tap.click::after { animation: vb3ring .5s ease-out; }
-    @keyframes vb3ring { from { opacity: 1; transform: scale(.6); } to { opacity: 0; transform: scale(1.8); } }
-    @media (max-width: 760px) { .vb3-tap { display: none; } }
-    @media (prefers-reduced-motion: reduce) { .vb3 > * { transition: none !important; transform: none !important; animation: none !important; } .vb3-tap { display: none; } }
   /* worked-with logos */
   .lg { padding: 72px var(--gutter) 8px; }
   .lg-in { max-width: var(--max-w); margin: 0 auto; }
@@ -1414,6 +1401,7 @@
 </head>
 
 <body class="home-body">
+<fade-page data-fade-page tabindex="-1">
 <script>
   (function(){
     if (sessionStorage.getItem('pl-seen') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -1435,8 +1423,8 @@
       </a>
       <nav class="home-nav-links" aria-label="Primary navigation">
         <a href="#work">Work</a>
-        <a href="/play">Playground</a>
-        <a href="/about">About</a>
+        <a data-fade-link href="/play">Playground</a>
+        <a data-fade-link href="/about">About</a>
       </nav>
       <a href="assets/Diksha-Shinde-CV.pdf?v=2" target="_blank" rel="noopener" class="home-nav-cta">Resume</a>
     </div>
@@ -1459,7 +1447,7 @@
       </div>
 
 
-      <a href="/about" class="hero-visual-x" aria-label="More about Diksha"><img src="assets/images/hero/headshot.webp?v=2" alt="Portrait of Diksha Shinde" loading="eager" decoding="async"></a>
+      <a data-fade-link href="/about" class="hero-visual-x" aria-label="More about Diksha"><img src="assets/images/hero/headshot.webp?v=2" alt="Portrait of Diksha Shinde" loading="eager" decoding="async"></a>
       </div>
   </section>
 
@@ -1484,7 +1472,7 @@
 
         <!-- 01 · Nordic ONE (Full-Width Horizontal Banner) -->
         <article class="work-item work-item--wide" data-cat="software" data-layout="wide">
-          <a href="/one" class="work-card" aria-labelledby="nordic-title">
+          <a data-fade-link href="/one" class="work-card" aria-labelledby="nordic-title">
             <div class="work-media work-media--wide">
               <img src="assets/projects/nordic/nordic-one-banner-2802.webp?v=3" srcset="assets/projects/nordic/nordic-one-banner-1900.webp?v=3 1900w, assets/projects/nordic/nordic-one-banner-2802.webp?v=3 2802w, assets/projects/nordic/nordic-one-banner-5604.webp?v=3 5604w" sizes="(min-width: 1024px) 75vw, 100vw" alt="Nordic ONE industrial computer vision ecosystem banner" loading="eager" decoding="async">
             </div>
@@ -1493,29 +1481,22 @@
                 <p class="work-proj">Nordic Vision</p>
                 <h3 class="work-tagline" id="nordic-title">Reduced industrial inspection setup time by over 80<span class="pct">%</span></h3>
               </div>
-              <span class="work-cta" aria-hidden="true">Read case study</span>
+              <span class="work-cta cta-reveal" aria-hidden="true"><span class="inner">Read case study</span><span class="circle"><span>→</span></span></span>
             </div>
           </a>
         </article>
 
         <!-- 02 · Nordic Visitor (Full-Width Horizontal Live Multi-Screen Studio Banner) -->
         <article class="work-item work-item--wide" data-cat="software" data-layout="wide">
-          <a href="/vms" class="work-card" aria-labelledby="vms-title">
+          <a data-fade-link href="/vms" class="work-card" aria-labelledby="vms-title">
             <div class="work-media work-media--vms-bento" role="img" aria-label="Nordic Visitor interfaces: room bookings, gate console and the visitor QR pass">
-              <div class="vb3" aria-hidden="true">
-                <div class="vb3-admin">
-                  <div class="home-screen-viewport" data-vw="1280" data-vh="820">
-                    <iframe class="home-screen-iframe" src="nordic-visitor-manager.html?embed=1#admin" title="Admin workspace" loading="lazy" tabindex="-1"></iframe>
-                  </div>
-                </div>
-                <div class="vb3-pass">
-                  <div class="home-screen-viewport" data-vw="390" data-vh="844">
-                    <iframe class="home-screen-iframe" src="nordic-visitor-manager.html?embed=1&phone=1&arrive=1#visitor" title="Visitor confirms the visit and gets the QR pass" loading="lazy" tabindex="-1"></iframe>
-                  </div>
-                </div>
-                <span class="vb3-tap"></span>
-                <span class="vb3-tap vb3-tap2"></span>
-              </div>
+              <!-- Recorded from the live prototype. Still image first; the video loads only when the card is on screen. -->
+              <picture class="vms-still">
+                <source media="(max-width: 760px), (prefers-reduced-motion: reduce) and (max-width: 1023px)" srcset="assets/projects/vms/home-card/phone.webp">
+                <source media="(max-width: 1023px)" srcset="assets/projects/vms/home-card/compact.webp">
+                <img src="assets/projects/vms/home-card/wide.webp" alt="" loading="lazy" decoding="async">
+              </picture>
+              <video class="vms-loop" data-wide="assets/projects/vms/home-card/wide.mp4" data-compact="assets/projects/vms/home-card/compact.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
             </div>
 
             <div class="work-caption">
@@ -1523,14 +1504,14 @@
                 <p class="work-proj">Nordic Visitor</p>
                 <h3 class="work-tagline" id="vms-title">Designed visitor management for high-security facilities</h3>
               </div>
-              <span class="work-cta" aria-hidden="true">Read case study</span>
+              <span class="work-cta cta-reveal" aria-hidden="true"><span class="inner">Read case study</span><span class="circle"><span>→</span></span></span>
             </div>
           </a>
         </article>
 
         <!-- 03 · Less (independent exploration) -->
         <article class="work-item work-item--wide" data-cat="software" data-layout="wide">
-          <a href="/less" class="work-card" aria-labelledby="less-title">
+          <a data-fade-link href="/less" class="work-card" aria-labelledby="less-title">
             <div class="work-media work-media--wide">
               <picture style="display:contents"><source media="(max-width: 820px)" srcset="assets/projects/less/less-banner-m.webp"><img src="assets/projects/less/less-banner.webp" alt="Less companion app: rewards ready to use, choosing shopping apps, and saved cards and memberships" loading="lazy" decoding="async" width="2802" height="1100"></picture>
             </div>
@@ -1539,7 +1520,7 @@
                 <p class="work-proj">Less · Independent exploration</p>
                 <h3 class="work-tagline" id="less-title">Making every purchase smarter with rewards you already have</h3>
               </div>
-              <span class="work-cta" aria-hidden="true">Read case study</span>
+              <span class="work-cta cta-reveal" aria-hidden="true"><span class="inner">Read case study</span><span class="circle"><span>→</span></span></span>
             </div>
           </a>
         </article>
@@ -1593,7 +1574,7 @@
         <p class="ft-h">Links</p>
         <ul>
           <li><a href="#work">Work</a></li>
-          <li><a href="/play">Playground</a></li>
+          <li><a data-fade-link href="/play">Playground</a></li>
           <li><a href="#about">About</a></li>
         </ul>
       </nav>
@@ -1658,152 +1639,17 @@
       window.addEventListener('scroll', onScroll, { passive: true });
       onScroll();
 
-      // 2. Live Scaled Viewports for Nordic Visitor Multi-Screen Banner
-      var screenViewports = document.querySelectorAll('.home-screen-viewport');
-      function syncScreenViewport(vp) {
-        var iframe = vp.querySelector('.home-screen-iframe');
-        if (!iframe) return;
-        var vw = parseFloat(vp.getAttribute('data-vw')) || 1280;
-        var vh = parseFloat(vp.getAttribute('data-vh')) || 780;
-        var w = vp.clientWidth;
-        if (!w) return;
-        var scale = w / vw;
-        iframe.style.width = vw + 'px';
-        iframe.style.height = vh + 'px';
-        iframe.style.transform = 'scale(' + scale.toFixed(4) + ')';
-        vp.style.height = Math.round(vh * scale) + 'px';
+      // 2. Nordic Visitor card: play the recorded loop only while it is on screen
+      var loop = document.querySelector('.vms-loop');
+      if (loop && !prefersReduced && window.innerWidth > 760 && 'IntersectionObserver' in window) {
+        loop.muted = true;
+        loop.addEventListener('playing', function () { loop.classList.add('is-on'); }, { once: true });
+        new IntersectionObserver(function (e) {
+          if (!e[e.length - 1].isIntersecting) { loop.pause(); return; }
+          if (!loop.src) loop.src = window.innerWidth > 1023 ? loop.dataset.wide : loop.dataset.compact;
+          loop.play().catch(function () {}); // autoplay blocked: the still image stays
+        }, { threshold: 0.25 }).observe(loop);
       }
-
-      var vb3 = document.querySelector('.vb3');
-      if (vb3) {
-        var tap = vb3.querySelector('.vb3-tap'), adminFrame = vb3.querySelector('.vb3-admin iframe');
-        var still = matchMedia('(prefers-reduced-motion: reduce)').matches || innerWidth < 761;
-        var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
-        // Walk the real admin sidebar: tap each page in turn
-        var run = async function () {
-          for (var i = 0; ; i++) {
-            var doc; try { doc = adminFrame.contentDocument; } catch (e) { return; }
-            var pages = ['Visitor register', 'Room bookings', 'Plants', 'Employees', 'Companies'];
-            var want = pages[i % pages.length];
-            var item = doc && [].slice.call(doc.querySelectorAll('.nav-item')).filter(function (n) { return n.offsetParent && n.textContent.indexOf(want) > -1; })[0];
-            if (!item) { await wait(800); continue; }
-            var fr = adminFrame.getBoundingClientRect(), r = item.getBoundingClientRect(), k = fr.width / adminFrame.offsetWidth, a = vb3.getBoundingClientRect();
-            tap.style.opacity = 1;
-            tap.style.transform = 'translate(' + (fr.left - a.left + (r.left + r.width * .35) * k) + 'px,' + (fr.top - a.top + (r.top + r.height / 2) * k) + 'px)';
-            await wait(800); tap.classList.remove('click'); void tap.offsetWidth; tap.classList.add('click');
-            await wait(150); item.click();
-            await wait(2400);
-          }
-        };
-        // Phone: visitor adds a vehicle, ticks the agreements, slides to confirm, gets the pass
-        var tap2 = vb3.querySelector('.vb3-tap2'), phoneFrame = vb3.querySelector('.vb3-pass iframe');
-        var tapAt = async function (t, frame, el, fx) {
-          // Work in the banner's own (unscaled) pixels so hover zoom on the card can't throw the pointer off
-          var fr = frame.getBoundingClientRect(), r = el.getBoundingClientRect(), k = fr.width / frame.offsetWidth, a = vb3.getBoundingClientRect(), z = a.width / vb3.offsetWidth;
-          var x = (fr.left - a.left + (r.left + r.width * (fx || .5)) * k) / z, y = (fr.top - a.top + (r.top + r.height / 2) * k) / z; k = k / z;
-          t.style.opacity = 1; t.style.transform = 'translate(' + x + 'px,' + y + 'px)';
-          await wait(750); t.classList.remove('click'); void t.offsetWidth; t.classList.add('click'); await wait(200);
-          return { x: x, y: y, k: k };
-        };
-        // Hide scrollbars inside the embedded screens
-        var cleanFrame = function (doc) {
-          if (!doc || doc.getElementById('vb3-clean')) return;
-          var st = doc.createElement('style'); st.id = 'vb3-clean';
-          st.textContent = '*{scrollbar-width:none!important}*::-webkit-scrollbar{display:none!important}' +
-            // phone: drop the email around it, keep only the action card / pass
-            'html:has(body.is-phone-embed),html body.is-embed.is-phone-embed,body.is-phone-embed,body.is-phone-embed .visitor-email-stage,body.is-phone-embed .mail-client-shell,body.is-phone-embed .mail-canvas{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;overflow:visible!important}' +
-            'body.is-phone-embed .ios-status-bar,body.is-phone-embed .pc-bar,body.is-phone-embed .pc-head,body.is-phone-embed .mail-nav-bar,body.is-phone-embed .mail-envelope-head,body.is-phone-embed .mail-hero,body.is-phone-embed .mail-details,body.is-phone-embed .mail-footer,body.is-phone-embed .ios-mail-toolbar,body.is-phone-embed .ios-home-bar,body.is-phone-embed #toast{display:none!important}' +
-            'body.is-phone-embed .arr-card,body.is-phone-embed .wallet-pass{margin:0!important;border-radius:22px!important;overflow:hidden!important;box-shadow:0 1px 0 rgba(255,255,255,.8) inset!important;backdrop-filter:none!important;border:0!important}' +
-            'body.is-phone-embed .arr-card{background:rgba(255,255,255,.62)!important}body.is-phone-embed .wallet-pass{background:#fff!important}body.is-phone-embed .arr-check{background:rgba(255,255,255,.7)!important}';
-          doc.head.appendChild(st);
-        };
-        // Line the card up so the element starts just under the card's top edge
-        var frameTo = function (frame, el) {
-          if (!el) return;
-          var vp = frame.parentNode, k = vp.offsetWidth / frame.offsetWidth;
-          vp.style.marginTop = -Math.max(0, (el.getBoundingClientRect().top - frame.contentDocument.documentElement.getBoundingClientRect().top - 14) * k) + 'px';
-        };
-        var cleanAdmin = function () { try { cleanFrame(adminFrame.contentDocument); } catch (e) {} };
-        adminFrame.addEventListener('load', cleanAdmin); cleanAdmin();
-        var glass = vb3.querySelector('.vb3-pass');
-        var fit = function (el) {
-          if (!el) return;
-          var k = phoneFrame.parentNode.offsetWidth / phoneFrame.offsetWidth;
-          glass.style.height = Math.ceil(el.offsetHeight * k + 20) + 'px';
-        };
-        var place = function (t, frame, el) {
-          var fr = frame.getBoundingClientRect(), r = el.getBoundingClientRect(), k = fr.width / frame.offsetWidth, a = vb3.getBoundingClientRect(), z = a.width / vb3.offsetWidth;
-          t.style.transition = 'none';
-          t.style.transform = 'translate(' + (fr.left - a.left + (r.left + r.width * .5) * k) / z + 'px,' + ((fr.top - a.top + (r.bottom + 30) * k) / z) + 'px)';
-          void t.offsetWidth; t.style.transition = '';
-        };
-        var runPhone = async function () {
-          for (;;) {
-            var doc = phoneFrame.contentDocument, w = phoneFrame.contentWindow;
-            if (doc && doc.getElementById('pc-open')) { w.openArrival(); await wait(50); }
-            var input = doc && doc.getElementById('arr-vehicle');
-            if (!input) { await wait(600); continue; }
-            cleanFrame(doc); await wait(50); fit(doc.getElementById('arr-card'));
-            glass.classList.add('is-ready');
-            await wait(900);
-            place(tap2, phoneFrame, input);
-            await tapAt(tap2, phoneFrame, input, .3);
-            input.value = '';
-            for (var c of 'MH 12 AB 4821') { input.value += c; await wait(70); }
-            await wait(300);
-            var checks = doc.querySelectorAll('.arr-check');
-            for (var j = 0; j < checks.length; j++) { await tapAt(tap2, phoneFrame, checks[j].querySelector('.arr-box')); var cb = checks[j].querySelector('input'); cb.checked = true; cb.dispatchEvent(new Event('change', { bubbles: true })); await wait(250); }
-            var sw = doc.getElementById('arr-swipe'), knob = sw.querySelector('.arr-knob');
-            var p0 = await tapAt(tap2, phoneFrame, knob);
-            var max = sw.clientWidth - knob.offsetWidth - 8;
-            sw.classList.add('is-drag');
-            for (var s = 0; s <= 24; s++) {
-              var e = s / 24, px = max * (e < .5 ? 2 * e * e : 1 - Math.pow(-2 * e + 2, 2) / 2);
-              sw.style.setProperty('--x', px + 'px'); sw.style.setProperty('--p', (px / max).toFixed(3));
-              tap2.style.transition = 'none'; tap2.style.transform = 'translate(' + (p0.x + px * p0.k) + 'px,' + p0.y + 'px)';
-              await wait(28);
-            }
-            tap2.style.transition = ''; sw.classList.remove('is-drag');
-            await wait(250); tap2.style.opacity = 0; w.completeArrival();
-            await wait(30); fit(doc.querySelector('.wallet-pass'));
-
-            await wait(4200);
-            glass.classList.remove('is-ready'); await wait(400);
-            await new Promise(function (r) { phoneFrame.addEventListener('load', r, { once: true }); w.location.reload(); });
-          }
-        };
-
-        // Still view: no walkthrough, show the finished phone state (the QR pass)
-        var passNow = function () {
-          var doc = phoneFrame.contentDocument, w = phoneFrame.contentWindow;
-          if (!doc || !w || !w.completeArrival || !(doc.getElementById('pc-open') || doc.getElementById('arr-vehicle'))) return setTimeout(passNow, 300);
-          if (doc.getElementById('pc-open')) w.openArrival();
-          var cbs = doc.querySelectorAll('.arr-check input'); cbs.forEach(function (cb) { cb.checked = true; cb.dispatchEvent(new Event('change', { bubbles: true })); });
-          w.completeArrival(); cleanFrame(doc);
-          setTimeout(function () { fit(doc.querySelector('.wallet-pass')); glass.classList.add('is-ready'); }, 50);
-        };
-        if (still) { vb3.classList.add('is-in'); passNow(); }
-        else if ('IntersectionObserver' in window) {
-          new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { vb3.classList.add('is-in'); o.disconnect(); setTimeout(runPhone, 600); } }, { threshold: 0.35 }).observe(vb3);
-        } else { vb3.classList.add('is-in'); }
-      }
-
-      function syncAllScreens() {
-        screenViewports.forEach(syncScreenViewport);
-      }
-
-      if (typeof ResizeObserver !== 'undefined') {
-        var screenRO = new ResizeObserver(function (entries) {
-          entries.forEach(function (entry) {
-            syncScreenViewport(entry.target);
-          });
-        });
-        screenViewports.forEach(function (vp) { screenRO.observe(vp); });
-      } else {
-        window.addEventListener('resize', syncAllScreens);
-      }
-      window.addEventListener('load', syncAllScreens);
-      syncAllScreens();
 
       // 3. Staggered Scroll-Reveal Choreography
       var revealTargets = [];
@@ -1893,7 +1739,6 @@
           countEl.textContent = shown + (shown === 1 ? ' project' : ' projects');
         }
 
-        window.requestAnimationFrame(syncAllScreens);
       }
 
       filterBtns.forEach(function (btn) {
@@ -1971,6 +1816,7 @@
 
 <script>document.querySelectorAll(".gf-play").forEach(b=>b.onclick=()=>{const f=document.createElement("iframe");f.src=b.dataset.src;f.title="GLIDE film";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;b.replaceWith(f)});</script>
 <script src="assets/scribble.js?v=4" defer></script>
-<script src="assets/aura-page.js?v=2" data-page="1" data-color="#6b85ff" data-alpha="0.75" defer></script><!-- page background (frosted + glass): delete this line to remove it -->
+<!-- Background glow animation, off because it slowed the site. Uncomment to bring it back: <script src="assets/aura-page.js?v=3" data-page="1" data-color="#6b85ff" data-alpha="0.75" defer></script> -->
+</fade-page>
 </body>
 </html>

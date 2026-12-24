@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-fade-transition>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,6 +12,10 @@
   <meta property="og:url" content="https://dikshadesign.github.io/less">
   <meta property="og:image" content="https://dikshadesign.github.io/assets/projects/less/less-cover.png">
   <meta name="twitter:card" content="summary_large_image">
+  <!-- Page transition: load before any other style or script -->
+  <link rel="stylesheet" href="assets/page-transition.css?v=1">
+  <script src="assets/page-transition-host.js?v=1"></script>
+  <script src="assets/page-transition.js?v=1"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&family=Inter+Tight:wght@400;500;600;700&display=swap">
@@ -820,10 +824,11 @@
   </style>
 </head>
 <body>
-  <a href="/" class="cs-back" aria-label="Back to homepage"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7M19 12H5"/></svg>Back</a>
+<fade-page data-fade-page tabindex="-1">
+  <a data-fade-link href="/" class="cs-back" aria-label="Back to homepage"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7M19 12H5"/></svg>Back</a>
   <nav class="cs-toc" aria-label="Contents"><div class="cs-toc-h">Contents</div><ol><li><a href="#hero-heading">Brief</a></li><li><a href="#overview">Problem</a></li><li><a href="#system">Why it slips</a></li><li><a href="#screens">Screens</a></li><li><a href="#overlay">Assistant</a></li><li><a href="#reflection">Reflection</a></li></ol></nav>
   <div class="cs-bar">
-    <a href="/" class="cs-bar-back" aria-label="Back to homepage"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7M19 12H5"/></svg>Back</a>
+    <a data-fade-link href="/" class="cs-bar-back" aria-label="Back to homepage"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7M19 12H5"/></svg>Back</a>
     <button type="button" class="cs-bar-toggle" aria-expanded="false" aria-controls="cs-bar-menu"><span class="cs-bar-k">Contents</span><span class="cs-bar-cur">Brief</span><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
     <nav class="cs-bar-menu" id="cs-bar-menu" aria-label="Contents" hidden><ol><li><a href="#hero-heading">Brief</a></li><li><a href="#overview">Problem</a></li><li><a href="#system">Why it slips</a></li><li><a href="#screens">Screens</a></li><li><a href="#overlay">Assistant</a></li><li><a href="#reflection">Reflection</a></li></ol></nav>
   </div>
@@ -1049,9 +1054,9 @@
       <nav class="ft-col" aria-label="Footer links">
         <p class="ft-h">Links</p>
         <ul>
-          <li><a href="/#work">Work</a></li>
-          <li><a href="/play">Playground</a></li>
-          <li><a href="/about">About</a></li>
+          <li><a data-fade-link href="/#work">Work</a></li>
+          <li><a data-fade-link href="/play">Playground</a></li>
+          <li><a data-fade-link href="/about">About</a></li>
         </ul>
       </nav>
       <div class="ft-col">
@@ -1131,5 +1136,6 @@
 })();
 </script>
 <script src="assets/scribble.js?v=4" defer></script>
+</fade-page>
 </body>
 </html>

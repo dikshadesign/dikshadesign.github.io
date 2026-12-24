@@ -1,11 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-fade-transition>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About · Diksha Shinde</title>
   <meta name="description" content="Diksha Shinde — product designer with an industrial design background (NID Madhya Pradesh), exploring the relationship between people, products and technology.">
 
+  <!-- Page transition: load before any other style or script -->
+  <link rel="stylesheet" href="assets/page-transition.css?v=1">
+  <script src="assets/page-transition-host.js?v=1"></script>
+  <script src="assets/page-transition.js?v=1"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&family=Caveat:wght@500&display=swap">
@@ -247,15 +251,16 @@
   </style>
 </head>
 <body>
+<fade-page data-fade-page tabindex="-1">
   <header class="home-nav">
     <div class="home-nav-inner">
-      <a href="/" class="home-brand">
+      <a data-fade-link href="/" class="home-brand">
         <span>Diksha Shinde</span>
       </a>
       <nav class="home-nav-links" aria-label="Primary navigation">
-        <a href="/#work">Work</a>
-        <a href="/play">Playground</a>
-        <a href="/about" aria-current="page">About</a>
+        <a data-fade-link href="/#work">Work</a>
+        <a data-fade-link href="/play">Playground</a>
+        <a data-fade-link href="/about" aria-current="page">About</a>
       </nav>
       <a href="assets/Diksha-Shinde-CV.pdf?v=2" target="_blank" rel="noopener" class="home-nav-cta">Resume</a>
     </div>
@@ -315,9 +320,9 @@
       <nav class="ft-col" aria-label="Footer links">
         <p class="ft-h">Links</p>
         <ul>
-          <li><a href="/#work">Work</a></li>
-          <li><a href="/play">Playground</a></li>
-          <li><a href="/about" aria-current="page">About</a></li>
+          <li><a data-fade-link href="/#work">Work</a></li>
+          <li><a data-fade-link href="/play">Playground</a></li>
+          <li><a data-fade-link href="/about" aria-current="page">About</a></li>
         </ul>
       </nav>
       <div class="ft-col">
@@ -345,6 +350,7 @@
     }));
   </script>
 <script src="assets/scribble.js?v=4" defer></script>
-<script src="assets/aura.js?v=7" data-host=".ab-hero" data-color="#9d7bff" data-pos="0.3 0.35" data-size="1" data-alpha="0.6" defer></script><!-- background glow: delete this line to remove it -->
+<!-- Background glow animation, off because it slowed the site. Uncomment to bring it back: <script src="assets/aura.js?v=7" data-host=".ab-hero" data-color="#9d7bff" data-pos="0.3 0.35" data-size="1" data-alpha="0.6" defer></script> -->
+</fade-page>
 </body>
 </html>

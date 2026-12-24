@@ -61,7 +61,7 @@
       // run on 1/K^2 of the pixels. Visually identical (it is soft anyway), far cheaper to animate.
       const K = 4, frost = o.frost ? 24 : 0;
       for (const [k, v] of Object.entries({ position: 'fixed', top: -frost + 'px', left: -frost + 'px', width: `calc((100vw + ${2 * frost}px) / ${K})`, height: `calc((100vh + ${2 * frost}px) / ${K})`, 'max-width': 'none', 'max-height': 'none', margin: '0', padding: '0', 'z-index': '-1', 'transform-origin': '0 0', transform: `scale(${K})`, 'will-change': 'transform', filter: frost ? `blur(${22 / K}px) saturate(1.15)` : 'none' })) cv.style.setProperty(k, v, 'important');
-      document.body.prepend(cv);
+      (document.querySelector('[data-fade-page]') || document.body).prepend(cv); // the page container is opaque, so the layer goes inside it
       // Floating elements become frosted glass, so they sit on the colour instead of looking pasted on.
       if (!document.getElementById('aura-glass')) {
         const gs = document.createElement('style');

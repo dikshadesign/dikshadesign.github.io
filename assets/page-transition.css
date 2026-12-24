@@ -1,0 +1,89 @@
+/* Fade Page Transition 2. Reference CSS first, this site's additions at the end. */
+html[data-fade-transition] {
+  height: 100%;
+  overflow: hidden;
+}
+
+html[data-fade-transition] body {
+  height: 100%;
+  overflow: hidden;
+  margin: 0;
+}
+
+[data-fade-page] {
+  position: relative;
+  height: 100dvh;
+  overflow-y: auto;
+  background: #fff;
+  view-transition-name: fade-page;
+}
+
+html[data-fade-transition] {
+  --fade-duration: 0.5s;
+  --fade-ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  view-transition-name: none;
+}
+
+html[data-fade-transition]::view-transition-group(fade-page) {
+  z-index: 1;
+  animation: none;
+}
+
+html[data-fade-transition]::view-transition-old(fade-page),
+html[data-fade-transition]::view-transition-new(fade-page) {
+  height: 100%;
+  mix-blend-mode: normal;
+}
+
+html[data-fade-transition]::view-transition-old(fade-page) {
+  z-index: 1;
+  animation: fade-page-out var(--fade-duration) var(--fade-ease) both;
+}
+
+html[data-fade-transition]::view-transition-new(fade-page) {
+  z-index: 2;
+  animation: fade-page-in var(--fade-duration) var(--fade-ease) both;
+}
+
+@keyframes fade-page-out {
+  to {
+    opacity: 0;
+    filter: blur(5px);
+  }
+}
+
+@keyframes fade-page-in {
+  from {
+    opacity: 0;
+    filter: blur(5px);
+  }
+}
+
+/* ---------- Site additions ---------- */
+/* <fade-page> is a neutral wrapper: a stray </div> in a page can't close it early. */
+[data-fade-page] {
+  display: block;
+  overflow-x: hidden;
+  isolation: isolate;
+  outline: none;
+}
+
+/* Fixed items anchored right: stay clear of the container's scrollbar (--scrollbar is set in page-transition-host.js). */
+[data-fade-page] .cs-bar { right: var(--scrollbar, 0px); }
+[data-fade-page] .cs-toc { right: calc(40px + var(--scrollbar, 0px)); }
+
+/* The custom arrow cursor is the shared UI that stays still (reference: persistent header). */
+html[data-fade-transition] .sc-cur { view-transition-name: fade-cursor; }
+html[data-fade-transition]::view-transition-group(fade-cursor) { z-index: 3; animation: none; }
+html[data-fade-transition]::view-transition-old(fade-cursor) { display: none; }
+html[data-fade-transition]::view-transition-new(fade-cursor) { animation: none; mix-blend-mode: normal; }
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-fade-transition] { --fade-duration: 1ms; }
+}
+
+@media print {
+  html[data-fade-transition],
+  html[data-fade-transition] body,
+  [data-fade-page] { height: auto; overflow: visible; }
+}
