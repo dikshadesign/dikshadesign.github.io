@@ -1,9 +1,8 @@
-/* Scribble: a hand-drawn loop that runs along the header links, a pen cursor, and a
-   the same loop around any link or button on hover. Plain JS port of the scribble-loop-nav component. */
+/* Scribble: a hand-drawn loop that runs along the header links, and a pen cursor.
+   Plain JS port of the scribble-loop-nav component. */
 (() => {
   const INK = '#C93400';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const fine = matchMedia('(pointer: fine)');
 
   /* ---------- Styles ---------- */
   const css = document.createElement('style');
@@ -14,11 +13,6 @@
     }
     .sn-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
     .sn-svg path { fill: none; stroke: ${INK}; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-    .sh-svg { position: fixed; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 2147483000; }
-    .sh-svg path { fill: none; stroke: ${INK}; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;
-      stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: opacity .2s ease-out; }
-    .sh-svg.on path { opacity: 1; stroke-dashoffset: 0; transition: stroke-dashoffset .55s cubic-bezier(.3,.7,.3,1), opacity 0s; }
-    @media (prefers-reduced-motion: reduce) { .sh-svg.on path { transition: none; } }
     .sc-cur { position: fixed; left: 0; top: 0; z-index: 2147483647; pointer-events: none; width: 26px; height: 30px; opacity: 0;
       filter: drop-shadow(0 2px 3px rgba(0,0,0,.22)); transition: opacity .15s ease-out; will-change: transform; }
     html.sc-on .sc-cur.in { opacity: 1; }
@@ -121,44 +115,6 @@
       for (let i = 0; i < n; i++) { xs[i] = all[i].x; ys[i] = all[i].y; cum[i] = i ? cum[i - 1] + Math.hypot(xs[i] - xs[i - 1], ys[i] - ys[i - 1]) : 0; }
       return { xs, ys, cum, bounds: idx.map(k => cum[k]) };
     };
-    /* ---------- The same loop around any link or button on hover ---------- */
-    const TARGETS = 'a, button, [role="button"], summary';
-    if (fine.matches) {
-      const hs = document.createElementNS(NS, 'svg');
-      hs.setAttribute('class', 'sh-svg');
-      hs.setAttribute('aria-hidden', 'true');
-      const hp = document.createElementNS(NS, 'path');
-      hp.setAttribute('pathLength', '1');
-      hs.append(hp);
-      document.body.append(hs);
-      let el = null, timer = 0;
-      const place = () => {
-        if (!el) return;
-        const r = el.getBoundingClientRect(), f = parseFloat(getComputedStyle(el).fontSize) || 14;
-        const ch = build([{ x: r.left, y: r.top, w: r.width, h: r.height }], f);
-        let d = `M${ch.xs[0].toFixed(1)} ${ch.ys[0].toFixed(1)}`;
-        for (let i = 1; i < ch.xs.length; i++) d += `L${ch.xs[i].toFixed(1)} ${ch.ys[i].toFixed(1)}`;
-        hp.setAttribute('d', d);
-      };
-      const show = (t) => {
-        clearTimeout(timer);
-        el = t; place();
-        hs.classList.remove('on'); void hp.getBoundingClientRect(); // restart the draw
-        hs.classList.add('on');
-      };
-      const off = () => { hs.classList.remove('on'); timer = setTimeout(() => { el = null; }, 250); };
-      addEventListener('pointerover', e => {
-        const t = e.target.closest && e.target.closest(TARGETS);
-        if (!t || t === el || t.closest('.home-nav-links, .scr-btn')) return;
-        const r = t.getBoundingClientRect();
-        if (r.width > 420 || r.height > 72 || t.querySelector('img, video, picture, svg:not(:only-child)')) return; // cards and media stay clean
-        show(t);
-      });
-      addEventListener('pointerout', e => { if (el && !el.contains(e.relatedTarget)) off(); });
-      addEventListener('scroll', place, { passive: true });
-      addEventListener('resize', place);
-    }
-
     if (nav) {
     const links = [...nav.querySelectorAll('a')];
     const svg = document.createElementNS(NS, 'svg');
