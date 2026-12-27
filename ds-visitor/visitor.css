@@ -1,0 +1,371 @@
+/* Nordic Visitor case study. Its own structure: the visit record is the main character. It fills in on the front
+   page, runs along the bottom of the visit sequence, and is the thread through the rest of the page.
+   Type: 44 page title, 32 section and stop titles, 18 card titles, 16 text, 14 labels. */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/24px var(--font-sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+p,h1,h2,h3,ol,ul,figure,dl,dd,time{margin:0}
+ol,ul{padding:0;list-style:none}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+
+.vz-wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+.vz-sec{padding:120px 0}
+.vz-head{max-width:760px;margin-bottom:48px}
+.vz-h1{font:var(--t-h1);letter-spacing:-.035em}
+.vz-h1 span{display:block;color:var(--ink-3)}
+.vz-h2{font:var(--t-h2);letter-spacing:-.03em}
+.vz-stop-title{font:var(--t-h2);letter-spacing:-.03em;text-wrap:balance}.vz-say{text-wrap:balance}
+.vz-h3{font:var(--text-title);letter-spacing:-.01em}
+.vz-lede{font:400 16px/24px var(--font-sans);color:var(--ink-2);max-width:52ch;margin-top:20px}
+.vz-body{font:400 16px/24px var(--font-sans);color:var(--ink-2);max-width:56ch;margin-top:16px}
+.vz-label{font:500 14px/20px var(--font-sans);color:var(--ink-3)}
+.vz-small{font:400 14px/20px var(--font-sans);color:var(--ink-3)}
+
+.vz-back{position:fixed;left:24px;top:20px;z-index:30;display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);color:var(--ink);font:500 14px/20px var(--font-sans);text-decoration:none}
+.vz-back svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- front: the record fills in ---------- */
+
+/* ---------- brief ---------- */
+
+/* ---------- the visit, stage by stage ---------- */
+
+/* the record strip, at the foot of the sequence */
+
+/* ---------- ways in ---------- */
+.vz-ways{background:var(--bg);color:var(--ink);border-top:1px solid var(--line)}
+.vz-paths{display:grid;gap:12px;margin-top:32px}
+.vz-chain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.vz-chain-walk{grid-template-columns:repeat(2,minmax(0,1fr))}
+.vz-chain-tail{grid-template-columns:repeat(2,minmax(0,1fr))}
+.vz-chain li{padding:24px;border:1px solid var(--line-strong);border-radius:12px;background:var(--surface);font:500 16px/24px var(--font-sans);min-height:96px}
+.vz-paths .vz-chain:not([hidden]){animation:vz-in .6s cubic-bezier(.22,1,.36,1) both}
+.vz-chain-tail li{background:var(--bg);border-color:var(--line)}
+.vz-gate-node{display:grid;gap:4px;justify-items:center;padding:28px;border-radius:16px;background:var(--accent-weak);border:1px solid var(--accent-line);text-align:center}
+.vz-gate-name{font:var(--t-h2);letter-spacing:-.03em}
+.vz-gate-node span:last-child{font:400 16px/24px var(--font-sans);color:var(--ink-2)}
+
+/* ---------- reflection ---------- */
+.vz-reflect{background:var(--bg);color:var(--ink)}
+.vz-reflect .vz-label{margin-bottom:24px}
+.vz-quote{font:var(--t-h2);letter-spacing:-.03em;max-width:36ch}
+.vz-reflect .vz-body{max-width:60ch}
+
+/* ---------- motion ---------- */
+@keyframes vz-in{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
+.vz-anim .vz-rise{opacity:0;translate:0 16px;transition:opacity .6s var(--ease-out),translate .6s var(--ease-out)}
+.vz-anim .vz-rise.in{opacity:1;translate:0 0}
+
+/* the record fills in, entry by entry, once it is on screen */
+
+/* pinned sequence, desktop with motion allowed */
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- phones and tablets: everything in reading order ---------- */
+@media(max-width:899px){
+  .vz-sec{padding:88px 0}
+  .vz-wrap{padding:0 20px}
+  .vz-back{left:0;right:0;top:0;border-radius:0;border:0;border-bottom:1px solid var(--line);padding:14px 20px;background:var(--surface)}
+  body{padding-top:52px}
+  .vz-chain,.vz-chain-walk,.vz-chain-tail{grid-template-columns:1fr;gap:32px}
+  .vz-head{margin-bottom:36px}
+  
+  .vz-chain li{min-height:0}
+}
+
+/* ---------- impact ---------- */
+.vz-imp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden}
+.vz-imp>div{padding:32px;border-right:1px solid var(--line)}.vz-imp>div:last-child{border-right:0}
+.vz-imp>.vz-imp-lead{background:var(--accent-weak)}.vz-imp-note{margin-top:24px;font:500 16px/24px var(--font-sans)}
+.vz-num{display:flex;align-items:baseline;gap:12px;margin-top:8px;font:600 clamp(44px,6.4vw,76px)/1.1 var(--font-sans);letter-spacing:-.04em}
+.vz-num small{font:500 18px/26px var(--font-sans);letter-spacing:-.01em;color:var(--ink-2)}
+.vz-g{display:flex;align-items:center;gap:8px;height:32px;margin-top:16px}
+.vz-g-link{gap:0}.vz-g-link i{width:12px;height:12px;border-radius:50%;background:var(--accent);flex:none}
+.vz-g-link i+i{margin-left:32px;position:relative}.vz-g-link i+i::before{content:"";position:absolute;right:12px;top:5px;width:32px;height:2px;background:var(--accent);transform-origin:left;transition:scale var(--dur-panel) var(--ease-out)}
+.vz-g-gone i{position:relative;padding:4px 12px;border:1px dashed var(--line-strong);border-radius:8px;color:var(--ink-3);font:500 14px/20px var(--font-sans)}
+.vz-g-gone i::after{content:"";position:absolute;left:8px;right:8px;top:50%;height:2px;background:var(--ink-2);transform-origin:left;transition:scale .4s .5s ease}
+.vz-anim .vz-imp:not(.draw) .vz-g-gone i::after,.vz-anim .vz-imp:not(.draw) .vz-g-link i+i::before{scale:0 1}
+.vz-anim .vz-g-link i{transition:scale .35s cubic-bezier(.34,1.4,.64,1)}.vz-anim .vz-imp:not(.draw) .vz-g-link i{scale:0}
+.vz-g-link i:nth-child(2),.vz-g-link i:nth-child(2)::before{transition-delay:.12s!important}.vz-g-link i:nth-child(3),.vz-g-link i:nth-child(3)::before{transition-delay:.24s!important}.vz-g-link i:nth-child(4),.vz-g-link i:nth-child(4)::before{transition-delay:.36s!important}.vz-g-link i:nth-child(5),.vz-g-link i:nth-child(5)::before{transition-delay:.48s!important}
+/* record rows: a mark per entry, amber while something is still open */
+
+@media(max-width:899px){.vz-imp{grid-template-columns:1fr}.vz-imp>div{border-right:0;border-bottom:1px solid var(--line);padding:24px}.vz-imp>div:last-child{border-bottom:0}}
+
+/* ---------- this project's own colour: the amber and sky of its product art, kept to two corners ---------- */
+
+/* bigger screens, less beside them */
+.vz-why{margin-top:20px;padding-top:16px;border-top:1px solid var(--line-strong);font:500 16px/24px var(--font-sans);color:var(--ink)}
+.vz-why b{display:block;margin-bottom:4px;font:500 14px/20px var(--font-sans);color:var(--accent-text)}
+
+/* ways in: one line map, a visitor travels it */
+.vz-ways{border-top:0}
+.vz-map{display:block;width:100%;height:auto;margin-top:40px;overflow:visible}
+.vz-ways>.vz-wrap>.vz-paths{display:none}
+.vz-map .ln{fill:none;stroke-width:4;stroke-linecap:round;transition:opacity .4s}
+.vz-map .planned{--c:var(--ink)}.vz-map .walk{--c:var(--ink)}.vz-map .tail{--c:var(--ink)}
+.vz-map .ln{stroke:var(--c)}.vz-map .st{fill:var(--bg);stroke:var(--c);stroke-width:4;transition:opacity .4s}
+.vz-map text{font:500 16px/1 var(--font-sans);fill:var(--ink);transition:opacity .4s}
+.vz-map .gt{fill:var(--ink)}.vz-map .gtx{fill:#fff;font-weight:600;font-size:18px}
+.vz-map .nm{font-weight:600;font-size:18px}
+@media(max-width:899px){
+  
+  .vz-map{display:none}.vz-ways>.vz-wrap>.vz-paths{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px}.vz-paths .vz-gate-node,.vz-paths .vz-chain-tail{grid-column:1/-1}.vz-paths h3{margin-bottom:12px}.vz-chain,.vz-chain-walk,.vz-chain-tail{gap:12px}.vz-chain li{padding:16px 20px}
+}
+
+@media(max-width:899px){}
+
+/* ---------- mental models ---------- */
+
+.vz-model .vz-why{max-width:64ch;text-wrap:balance}
+/* follow the visit: one day, three lanes, a shift change through the middle */
+.vz-keeps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:36px}
+.vz-keep-say{margin-top:4px;font:400 16px/24px var(--font-sans);color:var(--ink-2);text-wrap:pretty}
+.vz-keep-why{margin-top:36px;max-width:none}
+.vz-day{position:relative;overflow:clip;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:20px;padding:52px 24px 24px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.vz-anim .vz-keep:not(.play) :is(.who,.item,.lost){clip-path:inset(0 100% 0 0)}
+.vz-lane{position:relative;height:40px}
+.vz-lane .bar{position:absolute;top:0;bottom:0;display:flex;align-items:center;padding:0 14px;border-radius:8px;font:500 16px/24px var(--font-sans);white-space:nowrap;overflow:hidden}
+.g1{background:#d6e6fb}.g2{background:#ffe2b3}.who{background:var(--neutral-weak)}
+.item{width:74%;background:var(--accent);color:#fff}
+.lost{border:2px dashed var(--attention);color:var(--attention-text);background:var(--attention-weak);opacity:0}
+[data-keep="guard"] .item{width:40%}[data-keep="guard"] .lost{opacity:1}
+.vz-change{position:absolute;top:20px;bottom:20px;left:calc(24px + (100% - 48px)*.55);border-left:2px dashed var(--ink-3);pointer-events:none}
+.vz-change span{position:absolute;left:10px;top:0;font:500 14px/20px var(--font-sans);color:var(--ink-2);white-space:nowrap}
+.vz-now{position:absolute;top:52px;bottom:24px;left:24px;right:24px;opacity:0;pointer-events:none}
+.vz-now i{position:absolute;top:0;bottom:0;left:0;width:2px;background:var(--ink)}
+.vz-anim .play .vz-now{animation:vz-day 1s linear both}
+.vz-anim .play .item,.vz-anim .play .lost,.vz-anim .play .who{animation:vz-wipe var(--t) var(--w) linear both}
+.play .who,.play .item{--w:.14s;--t:.74s}.play .lost{--w:.56s;--t:.32s}.play[data-keep="guard"] .item{--t:.4s}
+@keyframes vz-wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes vz-day{0%{opacity:1;translate:0}96%{opacity:1}100%{opacity:0;translate:100%}}
+/* options: grey blocks that only show structure, all to the same scale; the built one is darker */
+.vz-opt{display:grid;grid-template-columns:264px minmax(0,1fr);gap:44px;padding:40px 0;border-top:1px solid var(--line)}
+.vz-opt:first-of-type{margin-top:36px}
+.vz-q{font:var(--text-title);letter-spacing:-.01em;text-wrap:balance}
+.vz-ow{margin-top:12px;font:400 16px/24px var(--font-sans);color:var(--ink-2);text-wrap:pretty}.vz-ow b{font-weight:500;color:var(--ink)}
+.vz-opt .o-cost{color:var(--ink-3)}
+.vz-opt ol{list-style:none;margin:0;padding:0;display:grid;gap:24px 20px}
+.vz-opt li{display:flex;flex-direction:column;min-width:0}
+.vz-opt ol{grid-template-columns:repeat(3,minmax(0,1fr))}
+.o-pic{display:grid;grid-template-columns:minmax(0,1fr);align-items:end}
+.w{box-sizing:border-box;width:100%;display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:8px;background:#f3f4f5;color:#5b626d;font:500 13px/16px var(--font-sans)}
+.w div{display:flex;gap:8px;min-width:0}.w i{display:grid;place-items:center;min-width:0;border-radius:4px;background:#e2e4e8;font-style:normal;text-align:center}
+.w .k{background:#cdd1d7}.w .e{background:none}.win .w{background:#e6e8eb}.win .w i{background:#cdd1d7}.win .w .k{background:#5b626d;color:#fff}
+.w.ph{max-width:144px;height:232px;border-radius:16px}.w.pn,.w.tb{height:160px}
+.vz-anim .vz-opt li{opacity:0;translate:0 16px}.vz-anim .vz-opt.in li{opacity:1;translate:0;transition:opacity .3s calc(var(--i)*.07s) ease,translate .5s calc(var(--i)*.07s) cubic-bezier(.22,1,.36,1)}
+@media(max-width:899px){
+  
+  .vz-keeps{grid-template-columns:1fr;gap:40px;margin-top:28px}.vz-day{padding:48px 16px 20px}.vz-lane{height:36px}.vz-lane .bar{padding:0 8px;font-size:13px}
+  .vz-change{left:calc(16px + (100% - 32px)*.55)}.vz-now{left:16px;right:16px}
+  .vz-opt,.o-gate{grid-template-columns:minmax(0,1fr);gap:24px;padding:28px 0}.vz-opt:first-of-type{margin-top:24px}
+  .vz-opt ol{grid-template-columns:1fr 1fr;grid-template-rows:none;gap:24px 12px}.vz-opt .win{grid-column:1/-1;grid-row:auto}.o-gate .vz-opt-text{display:block}.o-gate .vz-opt-text .vz-ow{margin-top:12px}
+  .o-pic{align-items:stretch}.w.ph{height:208px}.w.tb{padding:8px;font-size:12px}.w.tb div{gap:4px}
+}
+
+/* ---------- why it matters: the register stands still; only the three gaps are circled ---------- */
+.vz-reason-head{max-width:640px;margin-bottom:40px}
+.vz-reason-head .vz-h2{text-wrap:balance}
+.vz-reason-grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:48px;align-items:stretch}
+.vz-book{margin:0;display:flex;flex-direction:column;border:1px solid var(--line-strong);border-radius:12px;overflow:hidden;background:var(--surface)}
+.vz-book table{width:100%;border-collapse:collapse;table-layout:fixed}
+.vz-book caption{padding:16px 24px;text-align:left;font:500 14px/20px var(--font-sans);color:var(--ink-2)}
+.vz-book th,.vz-book td{position:relative;text-align:left;border-top:1px solid #cfd6de;border-left:1px solid #e3e7ec;padding:0 0 0 16px}
+.vz-book th:first-child,.vz-book td:first-child{border-left:0;padding-left:24px}
+.vz-book th{height:36px;font:500 14px/20px var(--font-sans);color:var(--ink-3)}
+.vz-book th:nth-child(1){width:15%}.vz-book th:nth-child(2){width:23%}.vz-book th:nth-child(4){width:22%}.vz-book th:nth-child(5){width:17%}
+.vz-book td{height:60px;font:500 26px/1 Caveat,"Segoe Print",cursive;color:#27406e;white-space:nowrap}
+.vz-book td>span{display:inline-block;padding:4px 4px 4px 0}
+.vz-spot .ring{position:absolute;z-index:1;inset:8px 6px 8px 4px;border:2.5px solid var(--attention);border-radius:50%;rotate:-2deg}
+.vz-spot.two .ring{bottom:auto;height:104px;border-radius:44%}
+.vz-spot b,.vz-asks li>b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--attention);color:#0d0d0e;font:600 14px/1 var(--font-sans)}
+.vz-spot b{position:absolute;z-index:2;right:2px;top:2px}
+.vz-takeover{margin-top:auto;padding:16px 24px;background:#0d0d0e;color:#fff;font:500 16px/24px var(--font-sans)}.vz-takeover b{margin-right:16px;font-weight:600;font-variant-numeric:tabular-nums}
+.vz-asks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.vz-asks li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px}.vz-asks li>b{margin-top:1px}
+.vz-asks p+p{margin-top:4px;font:400 16px/24px var(--font-sans);color:var(--ink-2);text-wrap:pretty}
+
+.vz-anim .vz-spot .ring{clip-path:inset(-4px 100% -4px -4px)}.vz-anim .vz-spot b{opacity:0;scale:.6}
+.vz-anim .in .vz-spot .ring{clip-path:inset(-4px);transition:clip-path .25s calc(var(--q)*.15s) ease-out}
+.vz-anim .in .vz-spot b{opacity:1;scale:1;transition:opacity .15s calc(.1s + var(--q)*.15s),scale .2s calc(.1s + var(--q)*.15s)}
+@media(max-width:899px){
+  .vz-reason-head{margin-bottom:28px}.vz-reason-grid{grid-template-columns:1fr;gap:28px}
+  .vz-book caption{padding:12px}.vz-book th,.vz-book td{padding-left:6px}.vz-book th:first-child,.vz-book td:first-child{padding-left:12px}
+  .vz-book th{font-size:13px}.vz-book td{height:52px;font-size:18px}.vz-book td>span{padding-right:0}.vz-book th:nth-child(1){width:16%}.vz-book th:nth-child(2){width:24%}.vz-book th:nth-child(4){width:23%}.vz-spot .ring{inset:8px 1px 8px 0}.vz-spot.two .ring{height:88px}
+  .vz-spot b{width:20px;height:20px;font-size:12px;top:-4px;right:0}.vz-takeover{padding:14px 12px;font-size:15px}.vz-takeover b{margin-right:10px}
+}
+
+/* ---------- where it went wrong: the tick first, then what it was hiding, then the fix ---------- */
+.vz-wrong-head{max-width:680px;margin-bottom:40px}
+.vz-ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.vz-ba article{display:grid;grid-template-rows:auto 208px auto;position:relative}
+.vz-b4{grid-template-rows:auto 112px 96px auto!important}
+.vz-tk{display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:16px;align-content:start;position:relative;z-index:1;margin-top:12px;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:0 12px 32px rgb(30 34 44/.08)}
+/* one icon set, one size, one line weight; the two states differ by shape as well as colour */
+.vz-ic{flex:none;width:24px;height:24px;fill:none;stroke:var(--ink-2);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.vz-ic.is-ok{stroke:var(--success)}.vz-ic.is-open{stroke:var(--attention)}.vz-tk>.vz-ic{margin-top:6px}.vz-tk>.vz-small{grid-column:2}
+.vz-tk-t{font:var(--text-page-title);letter-spacing:-.02em}
+.vz-left,.vz-kept{display:flex;align-items:center;gap:16px}
+.vz-left{margin:0 12px;padding:0 11px;border:2px dashed var(--attention);border-top:0;border-radius:0 0 16px 16px;background:var(--attention-weak)}
+.vz-af .vz-tk{border-color:var(--attention-line)}.vz-af .vz-tk-t{color:var(--attention-text)}
+.vz-kept{grid-column:1/-1;margin-top:24px;padding-top:24px;border-top:1px solid var(--line)}
+.vz-why2{margin-top:20px;max-width:52ch;color:var(--ink-2)}
+.vz-anim .vz-b4 .vz-tk,.vz-anim .vz-af{opacity:0;translate:0 16px;transition:opacity .7s ease,translate .8s cubic-bezier(.22,1,.36,1)}
+.vz-anim .vz-ba.in .vz-b4 .vz-tk,.vz-anim .vz-ba.in .vz-af{opacity:1;translate:0}
+.vz-anim .vz-b4 .is-ok path{stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .3s .2s ease}.vz-anim .vz-ba.in .vz-b4 .is-ok path{stroke-dashoffset:0}
+.vz-anim .vz-left{translate:0 -100%;opacity:0;transition:translate .5s .5s cubic-bezier(.22,1,.36,1),opacity .15s .5s}.vz-anim .vz-ba.in .vz-left{translate:0;opacity:1}
+.vz-anim .vz-b4 .vz-why2{opacity:0;transition:opacity .3s .8s}.vz-anim .vz-ba.in .vz-b4 .vz-why2{opacity:1}
+.vz-anim .vz-ba.in .vz-af{transition-delay:1s}
+@media(max-width:899px){
+  .vz-wrong{padding:72px 0}.vz-ba{grid-template-columns:1fr;gap:44px}
+  .vz-ba article{grid-template-rows:auto!important}.vz-left{padding:20px 11px}.vz-tk{padding:24px}.vz-tk>.vz-ic{margin-top:2px}.vz-tk-t{font:var(--text-title)}
+}
+
+/* ================= one white car, one road =================
+   White page, black road, white car. The live case study's orange marks what was picked or done, with its sky blue
+   beside it in the glow behind product screens. Sizes, components and timing come from ds-central. */
+:root,[data-theme="light"]{--bg:#fff;--surface:#fff;--surface-sunken:#f6f6f6;--neutral-weak:#efefef;--ink:#0d0d0e;--ink-2:#4a4e52;--ink-3:#63686d;--line:#e4e5e6;--line-strong:#cbcdcf;
+  --accent:#ff9500;--accent-text:#a65200;--accent-weak:#fff4e5;--accent-line:#ffc97d;--sky:#8cb9f0;--primary:#1d1d1f;
+  --t-h1:600 clamp(32px,5vw,60px)/1.08 var(--font-sans);--t-h2:600 clamp(26px,2.5vw,32px)/1.2 var(--font-sans);
+  --glow:radial-gradient(50% 60% at 60% 0%,rgb(255 149 0/.45),transparent 70%),radial-gradient(50% 70% at 100% 10%,rgb(140 185 240/.55),transparent 70%),radial-gradient(60% 80% at 0% 100%,rgb(150 190 230/.6),transparent 70%),#eef0f3;--focus:#1f5f99;
+  --attention:#e08a00;--attention-text:#8a5200;--attention-weak:#fff4dc;--attention-line:#efc264;
+  --ct:#fff;--ct-line:#8d9398;--ct-glass:#262b2f;--ct-lamp:#dfe3e6;--ct-tail:#d5341f}
+[data-theme="dark"]{--bg:#0d0d0e;--surface:#18191b;--surface-sunken:#131415;--neutral-weak:#232527;--ink:#f4f4f3;--ink-2:#bdc0c3;--ink-3:#979ba0;--line:#2a2c2f;--line-strong:#3f4246;
+  --accent:#ff9f1a;--accent-text:#ffb95c;--accent-weak:#2b2112;--accent-line:#7a5613;--focus:#8cc4f5;
+  --attention:#f5a300;--attention-text:#ffc35c;--attention-weak:#2a2110;--attention-line:#7a5613}
+.g1{background:#e3e4e6}.g2{background:#cdcfd2}.item{background:#c5dbf6;color:#1d1d1f}
+
+
+/* the drive: the page scrolls, the car moves */
+.vz-drive{position:relative;height:400svh;--strip:21.7%}
+.d-pin{position:sticky;top:0;height:100svh;overflow:clip;background:#fff}
+.d-world{position:absolute;inset:0;width:100%;height:100%}
+.d-top{position:relative;width:100%;height:calc(100% - var(--strip))}
+.d-beats{position:absolute;left:24px;top:88px;width:calc(100% - 48px)}
+.d-beat{position:absolute;left:0;top:0;width:min(520px,100%);opacity:0;visibility:hidden;translate:0 12px;transition:opacity var(--dur-panel) var(--ease-out),translate .5s cubic-bezier(.22,1,.36,1),visibility 0s .35s}
+.d-beat.on{opacity:1;visibility:visible;translate:0;transition-delay:.2s,.2s,0s}
+.d-first{width:min(840px,100%)}.d-first .vz-h1{text-wrap:balance}.d-first .vz-lede{max-width:56ch}
+/* opening: an empty road, the title word by word, the intro, the facts, and only then the car */
+.vz-h1 .d-w{display:inline-block;color:inherit;white-space:nowrap;animation:vz-in .8s calc(.25s + var(--i)*.11s) cubic-bezier(.22,1,.36,1) both}
+.d-first .vz-lede{animation:vz-in .8s 1.05s cubic-bezier(.22,1,.36,1) both}
+.d-facts>div{animation:vz-in .7s 1.45s cubic-bezier(.22,1,.36,1) both}.d-facts>div:nth-child(2){animation-delay:1.53s}.d-facts>div:nth-child(3){animation-delay:1.61s}.d-facts>div:nth-child(4){animation-delay:1.69s}
+.d-beat .vz-h2{margin-top:8px;text-wrap:balance}.d-beat .vz-body{margin-top:12px}
+.d-tab{position:absolute;right:24px;top:36px;width:300px;padding:24px;border-radius:16px;border:1px solid var(--line-strong);background:var(--surface);box-shadow:0 12px 32px rgb(30 34 44/.08);color:var(--ink);opacity:0;translate:0 32px;transition:opacity var(--dur-panel) var(--ease-out),translate .7s cubic-bezier(.22,1,.36,1)}
+.d-tab.on{opacity:1;translate:0}
+.d-pill{color:var(--ink-2)}.d-pill::before{background:var(--attention);transition:background-color var(--dur-panel)}.d-tab.ok .d-pill::before{background:var(--success)}
+.d-say{display:grid;margin-top:16px}.d-say>div{grid-area:1/1;transition:opacity var(--dur-panel) var(--ease-out)}.d-say>div+div,.d-tab.ok .d-say>div{opacity:0}.d-tab.ok .d-say>div+div{opacity:1}
+.d-say p{font:var(--text-metric);letter-spacing:-.02em;color:var(--ink)}.d-say i{display:block;height:6px;margin:18px 0 16px;background:repeating-linear-gradient(-45deg,var(--line-strong) 0 1.5px,transparent 1.5px 5px)}.d-say span{display:block;font:400 16px/24px var(--font-sans);color:var(--ink-2);text-wrap:pretty}
+.d-arm{transform-origin:1303px 500px}.d-sig{fill:#d5341f;transition:fill .3s}.d-sig.go{fill:#2fae6b}
+
+.d-strip{position:absolute;inset:auto 0 0;height:var(--strip);color:#fff;display:flex;align-items:flex-end;padding-bottom:20px}
+.d-strip .vz-wrap{width:100%;display:grid;align-items:end}.d-facts{grid-area:1/1}
+.d-facts{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:16px 32px}
+.d-facts dt{font:400 14px/20px var(--font-sans);color:#a9adb1}.d-facts dd{font:500 16px/24px var(--font-sans);margin-top:2px}
+.vz-impact .vz-imp{margin-top:32px}
+/* the product screen rises to full size as it arrives, then the brief */
+.vz-screen{margin:32px 0 0;padding:clamp(16px,3.6vw,40px) clamp(16px,3.6vw,40px) 0;border-radius:var(--radius-xl);overflow:hidden;background:var(--glow)}
+.vz-screen img{display:block;width:100%;height:auto;border-radius:var(--radius-lg) var(--radius-lg) 0 0;box-shadow:0 24px 48px -20px rgb(20 24 31/.3)}
+@supports(animation-timeline:view()){.vz-anim .vz-screen{animation:vz-grow linear both;animation-timeline:view();animation-range:entry 0% entry 70%}@keyframes vz-grow{from{transform:translateY(60px) scale(.88)}to{transform:none}}}
+
+/* the visit stays white until the shift changes */
+.vz-ways{background:var(--bg)}
+
+/* night: the car park from above */
+.vz-lot{position:relative;height:min(100svh,760px);min-height:560px;overflow:clip;background:var(--bg);color:var(--ink)}
+.vz-lot>svg{position:absolute;inset:0;width:100%;height:100%}
+.lot-dim{--ct:#1f2123;--ct-line:#33363a;--ct-glass:#101112;--ct-lamp:#2b2e31;--ct-tail:#3a2320}
+.vz-lot>.vz-wrap{position:relative;height:100%;display:flex;align-items:flex-end;padding-bottom:88px}
+.lot-text{max-width:520px}.lot-text .vz-h1{text-wrap:balance}
+.lot-car{translate:900px 88px;rotate:90deg}
+.vz-anim .vz-lot:not(.go) .lot-car{translate:0;rotate:0deg}
+.vz-anim .vz-lot.go .lot-car{animation:lot-out 4.4s .8s cubic-bezier(.5,0,.4,1) both}
+@keyframes lot-out{0%{translate:0;rotate:0deg}38%{translate:0 84px;rotate:0deg}55%{translate:30px 88px;rotate:90deg}100%{translate:900px 88px;rotate:90deg}}
+.vz-anim .lot-lap{opacity:0}.vz-anim .go .lot-lap{opacity:1;transition:opacity .5s 2.1s}
+.vz-wrong,.vz-reflect{background:var(--bg);color:var(--ink)}
+
+/* no room or no motion: the same story, standing still */
+.d-still.vz-drive{height:auto}.d-still .d-pin{position:relative;height:auto;display:flex;flex-direction:column}
+.d-still .d-world{position:relative;order:2;height:auto;aspect-ratio:1204/300}.d-still .d-top{height:auto;padding-top:80px;padding-bottom:32px}
+.d-still .d-beats{position:static;width:auto;display:grid;grid-template-columns:1fr;gap:40px}.d-still .d-beat{position:static;opacity:1;visibility:visible;translate:0;width:auto}.d-still .d-first{grid-column:1/-1}.d-still .d-tab{display:none}
+.d-still .d-strip{position:relative;order:3;height:auto;padding:24px 0;background:#0d0d0e}.d-still .d-strip .vz-wrap{gap:32px}
+@media(max-width:899px){
+  .vz-drive{height:340svh}.d-pin{top:52px;height:calc(100svh - 52px)}
+  .d-beats{left:20px;top:28px;width:calc(100% - 40px)}.d-beat .vz-body{font-size:15px;line-height:22px}.d-first .vz-lede{font-size:16px;line-height:24px}
+  .d-tab{left:20px;right:auto;top:190px;width:264px;padding:18px;border-radius:16px}.d-say{margin-top:12px}.d-say i{margin:14px 0 12px}.d-say span{font-size:15px;line-height:22px}
+  .d-strip{padding-bottom:16px}.d-facts{grid-template-columns:1fr 1fr;gap:10px 20px}.d-facts dd{font-size:14px;line-height:20px;margin:0}
+  .d-still .d-beats{grid-template-columns:1fr;gap:28px}.d-still .d-top{padding-top:32px}
+  .vz-screen{padding:0;background:var(--surface);border:1px solid var(--line-strong);margin-top:24px;aspect-ratio:350/372}.vz-screen img{width:272%;max-width:none;translate:-63.3% -29.9%}
+  .vz-lot{height:620px}.vz-lot>.vz-wrap{padding-bottom:0}.lot-text{margin:0 -20px;padding:28px 20px 40px;background:var(--bg);width:calc(100% + 40px)}
+}
+
+/* ---------- the problem sentence ---------- */
+.vz-say{max-width:21em;font:600 clamp(28px,4vw,46px)/1.1 var(--font-sans);letter-spacing:-.03em;text-wrap:pretty}
+.vz-anim .vz-fill span{opacity:.16;transition:opacity var(--dur-panel) var(--ease-out)}.vz-anim .vz-fill .lit{opacity:1}
+
+/* ---------- the visit: a camera over the real screens, above a road the car drives as the visit moves on ---------- */
+.vz-lane2{background:#0d0d0e;color:#fff}
+.vz-track{position:relative;height:60px;background:repeating-linear-gradient(90deg,#5d6266 0 36px,transparent 36px 72px) 0 50%/72px 3px repeat-x}
+.vz-track svg{position:absolute;left:calc(var(--p,0)*(100% - 84px));top:9px;width:84px;height:42px;overflow:visible}
+.vz-strip{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.vz-strip li{opacity:.4;transition:opacity .45s}.vz-strip li.on{opacity:1}
+.vz-strip b{display:block;font:500 16px/24px var(--font-sans)}.vz-strip span{display:block;font:400 14px/20px var(--font-sans);color:#a9adb1}
+.vz-strip .is-open.on b{color:#ffb930}
+@media(max-width:899px){
+
+  .vz-lane2{margin-top:64px;padding:24px 0}.vz-track{display:none}.vz-strip{grid-template-columns:1fr 1fr;gap:18px 16px}
+}
+
+/* ---------- one rhythm: the same distance between any two sections ---------- */
+:root{--half:56px}
+.vz-show,.vz-impact,.vz-eight,#why,#shift,#options,#ways{padding:var(--half) 0}
+.vz-show{padding-top:96px}#ways,.vz-wrong,.vz-reflect{padding-bottom:calc(var(--half)*2)}.vz-wrong,.vz-reflect{padding-top:calc(var(--half)*2)}
+#ways{padding-bottom:var(--half)}
+.ft-in{max-width:1052px}
+/* the back button steps aside while reading down, and returns on the way up */
+.vz-back{transition:translate .3s cubic-bezier(.22,1,.36,1)}.vz-back.away:not(:focus-visible){translate:0 -80px}
+@media(max-width:899px){
+  :root{--half:40px}.vz-show{padding-top:64px}
+  .d-facts{grid-template-columns:auto auto;gap:8px 12px}.d-facts :is(dt,dd){font-size:13px;line-height:18px;white-space:nowrap}.d-strip{padding-bottom:12px}
+  /* the two ways in are routes on a phone too, not a stack of boxes */
+  .vz-chain,.vz-chain-walk,.vz-chain-tail{gap:0!important}
+  .vz-chain li{position:relative;min-height:0;padding:0 0 20px 24px!important;border:0;border-radius:0;background:none}
+  .vz-chain li::before{content:"";position:absolute;left:0;top:6px;width:12px;height:12px;box-sizing:border-box;border:3px solid var(--ink);border-radius:50%;background:var(--bg);z-index:1}
+  .vz-chain li::after{content:"";position:absolute;left:5px;top:12px;bottom:-12px;width:2px;background:var(--ink)}
+  .vz-paths>div:not(.vz-gate-node){display:flex;flex-direction:column}.vz-paths>div>.vz-chain{flex:1;grid-auto-rows:auto;align-content:start;position:relative}
+  .vz-paths>div>.vz-chain::after{content:"";position:absolute;left:5px;top:12px;bottom:-16px;width:2px;background:var(--ink)}
+  .vz-chain-tail li:first-child::after{top:-16px}.vz-chain-tail li:last-child::after{display:none}
+  .vz-paths{gap:16px 12px!important}.vz-chain-tail{margin-top:0;padding-left:calc(50% - 6px)}
+}
+
+/* each stage of the visit brings its screen up into its panel */
+
+.vz-anim .vz-st:not(.vz-drawer) :is(.vz-st-head,.dm,.dm-card,.dm-phone){transition:translate .9s cubic-bezier(.22,1,.36,1),scale .9s cubic-bezier(.22,1,.36,1),opacity .5s ease}
+.vz-anim .vz-st:not(.vz-drawer) :is(.dm-card,.dm-phone){transition-delay:.18s}
+.vz-anim .vz-st:not(.vz-drawer,.in) .vz-st-head{opacity:0;translate:0 24px}
+.vz-anim .vz-st:not(.vz-drawer,.in) .dm{opacity:0;translate:0 48px;scale:.95}
+.vz-anim .vz-st:not(.vz-drawer,.in) :is(.dm-card,.dm-phone){translate:0 45%}
+
+/* chapters: white and grey take turns; the map's line becomes the road between the last two (scenes.js) */
+.vz-ch{background:var(--bg);color:var(--ink)}#ch-approach,#ch-arrivals{--bg:#f3f4f5}
+.vz-ch>:first-child:not(.vz-drive,.vz-visit){padding-top:96px}.vz-ch>:last-child:not(.vz-lot){padding-bottom:96px}
+@media(max-width:899px){.vz-ch>:first-child:not(.vz-drive,.vz-visit){padding-top:56px}.vz-ch>:last-child:not(.vz-lot){padding-bottom:56px}}
+.vz-road #ch-arrivals{position:sticky;top:min(0px,calc(100svh - var(--ch,100000px)));min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;overflow:clip}
+.vz-road #ch-visit{position:relative;z-index:1}#ch-lessons{position:relative;z-index:2}
+.vz-road #ways>.vz-wrap{opacity:var(--fade,1)}
+.vz-line{position:absolute;left:0;top:0;width:100%;height:72px;background:#0d0d0e;transform-origin:0 0;visibility:hidden}
+.toc p{margin:0;padding:0 12px 8px;text-align:right;color:var(--ink-3);font:500 13px/20px var(--font-sans)}
+
+/* pauses: the wrap stays put while the space below it scrolls by */
+@media(min-width:900px) and (prefers-reduced-motion:no-preference){
+  .vz-hold>.vz-wrap{position:sticky;top:min(max(24px,calc(50svh - var(--h,400px)/2)),calc(100svh - var(--h,400px) - 32px))}
+  .vz-hold::after{content:"";display:block;height:60svh}.vz-eight.vz-hold::after{height:80svh}
+  .vz-road #ch-visit{margin-top:50svh}
+  #night{position:sticky;top:0}#ch-visit::after{content:"";display:block;height:60svh;background:#0d0d0e}
+}
+
+/* the opening drive finishes before the page moves on: until the car is through, the page ends right below it */
+.vz-driving #main{height:var(--drive);overflow:clip}.vz-driving .ft{box-sizing:border-box;height:0;min-height:0;margin:0;padding:0;border:0;overflow:clip}

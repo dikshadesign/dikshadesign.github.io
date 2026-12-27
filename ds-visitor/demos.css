@@ -1,0 +1,58 @@
+/* The visit, played by the real product: invite, room booking, phone, gate, exit check. */
+.vz-visit{position:relative;background:var(--bg)}
+.vz-stages{display:flex;flex-direction:column;gap:112px;padding-top:var(--half);padding-bottom:0}
+/* every stage: what happens on the left, one zoomed-in card of the real product on the right */
+.vz-st{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:32px 48px;align-items:center}.vz-st>*{min-width:0}
+.vz-st-head{display:grid;gap:12px}
+.vz-st-head .vz-stop-title{margin-top:4px}.vz-st-head .vz-body{max-width:none;margin:0;text-wrap:pretty}
+.vz-st-head .vz-why{margin-top:16px}
+
+.dm{display:grid;place-items:center;margin:0;padding:32px;min-height:calc(min(100svh,820px) - 104px);border-radius:var(--radius-xl);overflow:hidden;background:var(--glow);box-sizing:border-box}
+/* the card always fits between the top of the window and the road */
+.dm-card{position:relative;width:min(100%,calc(var(--w)*1px),calc((100svh - 168px)*var(--w)/var(--h)));border-radius:18px;box-shadow:0 24px 48px -20px rgb(20 24 31/.28)}
+.dm-card .dm-screen{border-radius:inherit;background:#fff}
+.dm-screen{position:relative;overflow:hidden;background:#f6f8fb}
+.dm-screen iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;pointer-events:none;display:block;transition:opacity var(--dur-panel) var(--ease-out)}
+[data-pin] iframe:not(.is-pinned){visibility:hidden}
+.dm-phone{position:relative;width:min(100%,402px,calc((100svh - 168px)*.67));border-radius:28px;box-shadow:0 24px 48px -20px rgb(20 24 31/.28)}
+.dm-phone .dm-screen{border-radius:inherit;background:#fff}
+.dm-dot{position:absolute;left:0;top:0;z-index:5;width:28px;height:28px;margin:-14px;border-radius:50%;pointer-events:none;opacity:0;background:rgb(255 255 255/.6);border:1px solid rgb(0 0 0/.18);box-shadow:0 6px 18px rgb(0 0 0/.2);transition:transform .7s cubic-bezier(.22,1,.36,1),opacity var(--dur-panel) var(--ease-out);box-sizing:border-box}
+.dm-dot.on{opacity:1}.dm-dot::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid rgb(29 29 31/.4);opacity:0}
+.dm-dot.click::after{animation:dm-ring 600ms var(--ease-out)}
+@keyframes dm-ring{from{opacity:1;transform:scale(.6)}to{opacity:0;transform:scale(1.8)}}
+
+/* the exit check is a drawer: stage four holds still while this black sheet slides up over it with the scroll */
+.vz-drawer{position:relative;z-index:2;box-sizing:border-box;min-height:calc(100svh - 40px);margin-inline:calc(50% - 50vw);padding:72px calc(50vw - 50%) 104px;border-radius:32px 32px 0 0;color:var(--ink);background:#0d0d0e;box-shadow:0 -24px 56px rgb(20 24 31/.2)}
+.vz-drawer::after{content:"";position:absolute;top:16px;left:50%;width:56px;height:4px;margin-left:-28px;border-radius:2px;background:#3f4246}
+.vz-drawer .dm{background:none}
+.vz-drawer .dm-card{box-shadow:0 0 0 1px #2a2c2f}.vz-drawer .dm-screen{background:#18191b}
+@media(min-width:900px){.vz-st:has(+.vz-drawer){position:sticky;top:calc((100svh - 72px - (min(100svh,820px) - 104px))/2)}}
+
+/* her road, always along the bottom edge while the visit is on screen */
+.vz-visit .vz-lane2{position:sticky;bottom:0;z-index:6;height:72px;padding:0;margin:0}
+.vz-visit .vz-lane2 .vz-wrap{padding-top:0;padding-bottom:0}
+.vz-visit .vz-track{height:36px}.vz-visit .vz-track svg{top:4px;width:56px;height:28px;left:calc(var(--p,0)*(100% - 56px))}
+.vz-visit .vz-strip b{font:var(--text-body-strong)}.vz-visit .vz-strip span{display:none}
+@media(max-width:899px){
+  .vz-stages{gap:72px}.vz-drawer{min-height:0;padding-top:64px;padding-bottom:64px;border-radius:24px 24px 0 0}.vz-st{gap:24px;grid-template-columns:minmax(0,1fr)}
+  .dm{padding:16px;min-height:0}.dm-card{width:min(100%,calc(var(--w)*1px))}.dm-phone{width:100%}
+  .vz-visit .vz-strip{grid-template-columns:1fr}.vz-visit .vz-strip li{grid-area:1/1;opacity:0}.vz-visit .vz-strip li.now{opacity:1}
+}
+@media(prefers-reduced-motion:reduce){.dm-dot{display:none}}
+
+/* Space Ops needs every room and the guard needs the queue, so these two stages show the whole screen */
+@media(min-width:900px){
+  .vz-st-wide{grid-template-columns:minmax(0,1fr)}.vz-st-wide .vz-st-head{grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:48px;align-items:end}
+  /* held under the drawer once its whole panel is in view */
+  .vz-st-wide:has(+.vz-drawer){top:calc(100svh - 72px - 16px - (min(100svh,820px) - 104px) - 92px)}
+  .vz-st-wide .dm-card{width:min(100%,calc((100svh - 168px)*1.6))}
+}
+
+/* every stage waits in the middle of the window long enough to watch its screen work */
+@media(min-width:900px) and (prefers-reduced-motion:no-preference){
+  .vz-st{--dm:calc(min(100svh,820px) - 104px);--mid:calc((100svh - 72px - var(--dm))/2)}
+  .vz-st:not(.vz-st-wide){align-items:start;grid-template-rows:calc(var(--dm) + 60svh)}
+  .vz-st:not(.vz-st-wide)>*{position:sticky;top:var(--mid)}.vz-st:not(.vz-st-wide)>.vz-st-head{height:var(--dm);align-content:center}
+  .vz-st-wide:not(:has(+.vz-drawer)){grid-template-rows:auto calc(var(--dm) + 60svh);align-items:start}.vz-st-wide:not(:has(+.vz-drawer))>.dm{position:sticky;top:var(--mid)}
+  .vz-st-wide+.vz-drawer{margin-top:50svh}
+}
