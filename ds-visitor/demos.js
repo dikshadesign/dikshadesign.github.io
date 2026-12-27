@@ -103,8 +103,11 @@ R .inline-exit-summary{background:#2e2416!important;border-color:#5c4320!importa
     let done = false; const on = () => { if (!done) { done = true; next(); } };
     f.addEventListener('load', on, { once: true }); setTimeout(on, 4000); f.loading = 'eager';
   };
-  // start loading the screens while the reader is still in the sections above, so none arrives empty
-  new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); next(); } }).observe(document.getElementById('why'));
+  // start loading the screens once the reader leaves the opening drive or uses Contents, so none arrives empty
+  let begun = false; const begin = () => { if (!begun) { begun = true; next(); } };
+  const start = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { start.disconnect(); begin(); } });
+  $('#screen,#impact,#why,#shift,#options,#ways,#visit').forEach(e => start.observe(e));
+  document.querySelector('.toc').addEventListener('click', () => setTimeout(begin, 60));
   const ready = async (f, test) => { for (;;) { try { if (f.contentDocument.readyState === 'complete' && test(f.contentWindow)) return f.contentWindow; } catch {} await wait(200); } };
   // focusing a field inside a screen must never scroll this page
   const calm = w => w.eval('if(!window.__calm){__calm=1;const f=HTMLElement.prototype.focus;HTMLElement.prototype.focus=function(){f.call(this,{preventScroll:true})};Element.prototype.scrollIntoView=function(){}}');
