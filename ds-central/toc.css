@@ -1,0 +1,26 @@
+/* Back, top left; Contents, right. Both take their colours from the section they are over. */
+.cc-back,.toc{z-index:var(--z-sticky,20);font-family:var(--font-sans);transition:color .2s,background-color .2s,border-color .2s}
+.cc-back{position:fixed;left:24px;top:24px;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px 0 14px;border:1px solid var(--line);border-radius:var(--radius-pill);background:var(--surface);color:var(--ink);font:500 14px/20px var(--font-sans);text-decoration:none;box-shadow:var(--shadow-card)}
+.cc-back:hover{background:var(--surface-hover)}.cc-back:active{transform:scale(.98)}
+.cc-back svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.cc-back:focus-visible,.toc a:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.toc{position:fixed;right:24px;top:50%;translate:0 -50%;padding:8px;border:1px solid transparent;border-radius:var(--radius-lg)}
+html body.cc .toc p{margin:0!important;padding:0 12px 8px;text-align:right;color:var(--ink-3)!important;font:500 13px/20px var(--font-sans)!important;letter-spacing:0!important}
+.toc ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;justify-items:end}
+html body.cc .toc :is(a,a span){font:500 14px/20px var(--font-sans)!important;letter-spacing:0!important}
+.toc a{display:flex;align-items:center;min-height:32px;padding:0 12px;border-radius:var(--radius-md);color:var(--ink-2);font:500 14px/20px var(--font-sans);text-decoration:none;white-space:nowrap;transition:color .15s,background-color .15s}
+.toc a:hover{color:var(--ink)}
+.toc a[aria-current]{background:var(--accent-weak);color:var(--accent-text)}
+/* a picture or card needs the space: the list folds into marks in the margin and opens on hover or focus */
+.toc.mini:not(:hover,:focus-within){right:0;padding:8px 0}
+.toc.mini:not(:hover,:focus-within) p{display:none}
+.toc.mini:not(:hover,:focus-within) ul{gap:0}
+.toc.mini:not(:hover,:focus-within) a{justify-content:flex-end;width:24px;min-height:24px;padding:0 5px 0 0;background:none}
+.toc.mini:not(:hover,:focus-within) span{width:10px;height:2px;border-radius:1px;background:var(--ink-3);overflow:hidden;text-indent:20px}
+.toc.mini:not(:hover,:focus-within) a[aria-current] span{width:14px;background:var(--accent)}
+.toc.mini:is(:hover,:focus-within){right:8px;background:var(--surface);border-color:var(--line);box-shadow:var(--shadow-pop)}
+.toc.off{visibility:hidden}
+.cc [id]{scroll-margin-top:24px}
+@media(max-width:959px){.toc{display:none}.cc-back{position:absolute;left:16px;top:16px}.cc .hx{padding-top:88px}}
+@media(prefers-reduced-motion:reduce){.cc-back,.toc,.toc a{transition:none}}
+@media print{.cc-back,.toc{display:none}}

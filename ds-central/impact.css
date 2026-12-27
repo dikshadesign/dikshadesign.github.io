@@ -1,0 +1,4 @@
+.cc .lift{transition:translate 1s cubic-bezier(.22,1,.36,1),opacity .35s}
+.cc .lift.below{translate:0 min(45vh,360px);opacity:0}
+.hold{margin-top:-72px;position:relative;z-index:3}
+.cc .hold>.lift{margin-top:0;position:sticky}

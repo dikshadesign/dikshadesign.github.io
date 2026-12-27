@@ -1,0 +1,55 @@
+/* before | now rows */
+.pairs{display:grid;gap:20px;margin-top:28px}
+.cc .pair{display:grid;gap:28px;padding:20px}
+.pair>div{min-width:0}
+.cc .pair__was{display:flex;flex-direction:column}
+.cc .pair__was .n-card__body{order:-1;padding:0 0 16px}
+.pair__n{display:inline-block;font:600 22px/26px var(--font-sans);color:var(--attention-text);margin-right:10px;vertical-align:middle}
+.cc .pair__was .shot{border-radius:12px;overflow:hidden;border:1px solid var(--attention-line)}
+.cc .pair__now .role-panel{margin:0;padding:0}
+.cc .pair .rl-op{margin:16px 0 0}
+.cc .pair .role-name{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--success-weak);color:var(--success-text);font:500 12px/18px var(--font-sans);margin:0}
+.cc .pair .role-q,.cc .pair .pair__was h3{font:600 20px/26px var(--font-sans);letter-spacing:-.02em;margin:10px 0 0!important;color:#111318}
+.cc .pair .role-d,.cc .pair .pair__was p{font:400 14px/21px var(--font-sans);margin:6px 0 0;color:#4b5160}
+@media(min-width:960px){
+.cc .pair{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:36px;align-items:start;padding:28px}
+.cc .pair__was .n-card__body{min-height:128px;box-sizing:border-box}
+.cc .pair #role-panel-operator .rl-op{zoom:.72}}
+.pair.wait:not(.on) .pair__now{clip-path:inset(0 100% 0 0)}
+.pair.wait.on .pair__now{clip-path:inset(0 -20px 0 0);transition:clip-path .9s .25s cubic-bezier(.22,1,.36,1)}
+/* the exact spot that got people stuck: circled first, then answered beside it */
+.pair .shot{position:relative}
+.pair .shot::after{content:"";position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);border:2px solid var(--attention);border-radius:8px;box-shadow:0 0 0 999px rgb(17 19 24/.42);pointer-events:none}
+.shot--web{--x:1%;--y:17%;--w:97%;--h:62%}
+.shot--met{--x:.6%;--y:1%;--w:18.4%;--h:97.5%}
+.shot--live{--x:.3%;--y:16.8%;--w:33.2%;--h:37%}
+.pair.wait .shot::after{opacity:0;scale:1.25}
+.pair.wait.on .shot::after{opacity:1;scale:1;transition:opacity .4s .15s,scale .6s .15s cubic-bezier(.22,1,.36,1)}
+.pair.wait.on .pair__now{transition-delay:.8s}
+.cc .solo{margin-top:20px;padding:28px}
+.cc .solo .role-panel{margin:0;padding:0}
+.cc .solo .rl-op{margin:16px 0 0}
+.cc .solo .role-name{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--success-weak);color:var(--success-text);font:500 12px/18px var(--font-sans);margin:0}
+.cc .solo .role-q{font:600 20px/26px var(--font-sans);letter-spacing:-.02em;margin:10px 0 0!important;color:#111318}
+.cc .solo .role-d{font:400 14px/21px var(--font-sans);margin:6px 0 0;color:#4b5160}
+@media(max-width:600px){.cc .solo{padding:20px}}
+.shot--pipe{--x:34.5%;--y:35%;--w:22%;--h:53%}
+.cc .pair .shot img{width:100%;height:auto}
+.also{margin-top:24px;padding-top:20px;border-top:1px solid var(--line,#e3e5ea)}
+.also__t{padding-bottom:16px}
+.pair.wait.on .also .shot::after{transition-delay:.5s}
+.cc .insight{grid-template-columns:minmax(0,1fr)}
+/* text: one big line, one small line, one font. The site's own rules need the id to be beaten. */
+#problem .rl-op .dd-steps{display:none!important}
+#problem :is(.pair,.solo) :is(h3,.role-q){font:600 24px/30px var(--font-sans)!important;letter-spacing:-.025em!important;margin:8px 0 0!important;color:#111318!important;text-wrap:balance}
+#problem :is(.pair,.solo) :is(.pair__was p,.role-d){font:400 15px/22px var(--font-sans)!important;letter-spacing:0!important;margin:8px 0 0!important;color:#5b6170!important;max-width:46ch;text-wrap:pretty}
+#problem :is(.pair,.solo) :is(.n-pill,.role-name){display:inline-block;padding:0!important;border:0!important;background:none!important;font:500 13px/20px var(--font-sans)!important;letter-spacing:0!important;color:var(--attention-text)!important}
+#problem :is(.pair,.solo) .n-pill::before{display:none}
+#problem :is(.pair,.solo) .role-name{color:var(--success-text)!important}
+#problem .pair__n{font:500 13px/20px var(--font-sans);margin-right:6px;vertical-align:baseline}
+@media(max-width:600px){#problem :is(.pair,.solo) :is(h3,.role-q){font-size:21px!important;line-height:27px!important}}
+#problem :is(.qx-mk,.dd-mk){display:none!important}
+#problem :is(.pair,.solo) .role-name{display:block}
+#problem .pair__was :is(.n-card__body,.also__t){font:500 13px/20px var(--font-sans)}
+#problem .pair__was .n-pill{vertical-align:baseline}
+#problem .pair .role-q{margin-top:12px!important}

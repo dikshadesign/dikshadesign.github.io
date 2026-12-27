@@ -1,0 +1,16 @@
+.bolt .flow{margin-top:32px}
+.bolt.is-pinned .bolt__in{position:sticky}
+.flow li{transition:border-color .35s,background-color .35s}
+.flow li>*{transition:opacity .45s,translate .55s cubic-bezier(.22,1,.36,1)}
+.flow li.wait{background:none;border-style:dashed}
+.flow li.wait>*{opacity:0;translate:0 14px}
+@media(max-width:599px){
+.bolt .flow{gap:8px;margin-top:20px}
+.bolt .flow li{padding:8px 14px;gap:14px}
+.bolt .flow svg{width:46px;height:46px}}
+/* the one dark scene between the hero and the outcome: full width, fills the screen while the steps play */
+section.sec.dark{position:relative;isolation:isolate;margin-top:96px;padding:var(--edge,72px) 0;color:var(--ink)}
+section.sec.dark::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;translate:-50% 0;background:var(--bg)}
+.dark .flow li:nth-child(1).on::after{background:#fff6}
+.dark .flow svg .o{stroke:#ff7a3d}.dark .flow svg .f,.dark .flow svg .of{fill:#ff7a3d}
+html body.cc main#main-content .dark .flow li,html body.cc main#main-content .dark .flow li span{color:var(--ink)!important}

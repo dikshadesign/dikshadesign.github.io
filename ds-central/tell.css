@@ -1,0 +1,364 @@
+/* Three problems told on open stages. Without the script (or with motion turned off) they read top to bottom. */
+#problem .pb{display:block;margin-top:72px}
+#problem .ask{max-width:900px;margin:0 auto 28px;text-align:center}
+#problem .ask h3{font:600 clamp(30px,4.6vw,60px)/1.06 var(--font-sans)!important;letter-spacing:-.04em!important;margin:0!important;color:var(--ink)!important;text-align:center!important;text-wrap:balance}
+#problem .ask p{font:400 17px/26px var(--font-sans)!important;color:var(--ink-2)!important;margin:14px auto 0!important;max-width:34em!important;text-align:center!important;text-wrap:balance}
+.pb:not(.is-live) :is(.bits,.cols,.steps,.tiles,.long,.need,.ask--side){display:none!important}
+#problem .ans{text-align:center}
+#problem .ans .role-panel{margin:0 auto;padding:0}
+#problem .ans .role-name{display:block;margin:0!important;padding:0!important;border:0!important;background:none!important;font:500 14px/20px var(--font-sans)!important;letter-spacing:0!important;color:var(--success-text)!important;text-align:center!important}
+#problem .ans .role-q{font:600 clamp(24px,3vw,38px)/1.12 var(--font-sans)!important;letter-spacing:-.035em!important;margin:4px 0 0!important;color:var(--ink)!important;text-align:center!important}
+#problem .ans .role-d{font:400 15px/22px var(--font-sans)!important;margin:8px auto 0!important;color:var(--ink-2)!important;text-align:center!important}
+#problem .ans .rl-op{margin:20px 0 0;text-align:left}
+.is-live .pb__stage{position:sticky;overflow:visible}
+.is-live .ask{position:absolute;left:0;right:0;z-index:3;margin:0 auto!important;opacity:0;visibility:hidden;translate:0 14px;transition:opacity .35s,translate .6s cubic-bezier(.22,1,.36,1),visibility .35s}
+.is-live .ask.on{opacity:1;visibility:visible;translate:0 0;transition-delay:.12s}
+.is-live .ask.on.up{translate:0 var(--up,0)}
+.is-live .ans{position:absolute;inset:0;z-index:4;display:grid;align-content:center;clip-path:inset(46% 30% 46% 30% round 24px);opacity:0;visibility:hidden;transition:clip-path .45s,opacity .3s,visibility .45s}
+.is-live .ans.on{clip-path:inset(-40px -40px -40px -40px round 0px);opacity:1;visibility:visible;transition:clip-path .9s .15s cubic-bezier(.22,1,.36,1),opacity .35s .15s,visibility 0s}
+.is-live :is(.bits,.tiles){position:absolute;inset:0;pointer-events:none}
+.bit,.steps li,.tiles img{position:absolute;left:0;top:0;opacity:0;transition:transform .8s cubic-bezier(.22,1,.36,1),opacity .45s}
+/* the old controls */
+.bit{white-space:nowrap;font:500 13px/18px var(--font-sans);color:#1b1e24;background:#fff;border:1px solid #d5d8df;border-radius:8px;padding:10px 14px}
+.bit.f{padding:7px 14px;min-width:112px}
+.bit small{display:block;font:500 11px/15px var(--font-sans);color:#6b7180}
+.bit.add{background:#f0f1f4;display:flex;align-items:center;gap:12px;padding:6px 6px 6px 14px}
+.bit.add em{font:500 11px/16px var(--font-sans);background:#fff;border:1px solid #dcdfe5;border-radius:6px;padding:4px 8px}
+.bit.btn{background:#111318;border-color:#111318;color:#fff}
+.bit.sl i{display:block;position:relative;width:120px;height:4px;margin:7px 0 7px;border-radius:2px;background:#cfd3db}
+.bit.sl i::after{content:"";position:absolute;left:var(--v);top:-4px;width:12px;height:12px;border-radius:50%;background:#111318}
+.dk .bit{background:#23262d;border-color:#3a3e48;color:#f1f2f5;padding:12px 18px;font-size:14px}
+.dk .bit:nth-child(1),.dk .bit:nth-child(5){background:#1f5fbf;border-color:#1f5fbf}
+.dk .bit:nth-child(4){background:#23803a;border-color:#23803a}
+/* the same pipeline, built again for each part */
+.is-live .cols{position:absolute;left:0;right:0;display:flex;justify-content:center;gap:clamp(8px,3vw,40px);pointer-events:none}
+.col{width:min(230px,31%);min-width:0}
+.col b{display:block;font:600 15px/20px var(--font-sans);text-align:center;margin-bottom:12px;opacity:0;transition:opacity .4s calc(var(--k)*.45s)}
+.blk{display:block;padding:10px 14px;margin-bottom:3px;border-radius:7px;color:#fff;font:600 14px/20px var(--font-sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;translate:0 -26px;transition:opacity .2s,translate .3s}
+.blk.b{background:#2f74d0}.blk.v{background:#7b4be0}.blk.o{background:#a85a00}.blk.g{background:#2f7d3b}
+.col.on b{opacity:1}
+.col.on .blk{opacity:1;translate:0 0;transition:opacity .25s,translate .45s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--k)*.45s + var(--n)*70ms)}
+.blk:nth-of-type(1){--n:0}.blk:nth-of-type(2){--n:1}.blk:nth-of-type(3){--n:2}.blk:nth-of-type(4){--n:3}.blk:nth-of-type(5){--n:4}.blk:nth-of-type(6){--n:5}
+/* the five steps the tools sort into */
+.is-live .steps{position:absolute;inset:0;margin:0;padding:0;list-style:none;pointer-events:none}
+#problem .steps li{font:600 15px/20px var(--font-sans)!important;color:var(--ink)!important;border-top:2px solid var(--accent);padding:12px 0 6px;margin:0;max-width:none!important}
+.steps b{color:var(--accent-text);margin-right:8px}
+.tiles img{border-radius:8px;box-shadow:0 1px 2px rgb(17 19 24/.08),0 0 0 1px rgb(17 19 24/.08);max-width:none}
+/* the plant manager had no old tool: just the screen, in the same open style */
+#problem .solo{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;text-align:center}
+#problem .solo :is(.role-name,.role-q,.role-d){text-align:center!important;margin-left:auto!important;margin-right:auto!important}
+#problem .solo .role-q{font:600 clamp(24px,3vw,38px)/1.12 var(--font-sans)!important;letter-spacing:-.035em!important}
+#problem .solo .rl-op{text-align:left}
+@media(max-width:759px){
+.bit{font-size:12px;padding:7px 10px}.bit.f{padding:4px 10px;min-width:86px}.bit.add{padding:4px 4px 4px 10px;gap:8px}.bit.sl i{width:90px}
+.dk .bit{font-size:13px;padding:9px 13px}
+#problem .ask p{font-size:16px!important;line-height:24px!important}
+.blk{font-size:11px;padding:8px 7px;border-radius:5px;letter-spacing:-.01em}
+#problem .steps li{padding:7px 0 2px}}
+.pb--tool:not(.is-live) .ask[data-b="2"]{display:none}
+/* the real old interface: shown first, then it comes apart */
+.old{display:block;width:100%;max-width:740px;height:auto;margin:0 auto 40px;border-radius:12px;box-shadow:0 0 0 1px rgb(17 19 24/.1),0 18px 40px -18px rgb(17 19 24/.28)}
+.is-live .old{position:absolute;max-width:none;margin:0;z-index:1;opacity:0;scale:.94;transition:opacity .4s,scale .7s cubic-bezier(.22,1,.36,1)}
+.is-live .old.on{opacity:1;scale:1}
+.pb--fail .tiles{z-index:2}
+@media(min-width:960px){.is-live .cols{gap:14px;justify-content:space-between}.is-live .col{width:31.5%}}
+/* the old tool panel, lifted out at reading size: longer than any screen */
+.long{position:absolute;z-index:2;overflow:hidden;background:#16181d;color:#e9ebf0;opacity:0;visibility:hidden;translate:0 60px;transition:opacity .4s,translate .8s cubic-bezier(.22,1,.36,1),visibility .4s;pointer-events:none}
+.long.on{opacity:1;visibility:visible;translate:0 0}
+.long__in{padding:32px 34px 48px;display:grid;gap:16px}
+#problem .long :is(h4,p,label){margin:0!important;max-width:none!important;text-align:left!important;letter-spacing:0!important}
+#problem .long h4{font:600 19px/26px var(--font-sans)!important;color:#7db4ff!important;padding-top:26px}
+#problem .long h4:first-child{padding-top:0}
+#problem .long p{font:400 17px/26px var(--font-sans)!important;color:#969dab!important;transition:color .3s;text-wrap:pretty}
+#problem .long p.read{color:#fff!important}
+html body.cc main#main-content .long strong{font:inherit!important;font-weight:600!important;color:inherit!important}
+.long label{display:flex;justify-content:space-between;align-items:center;font:500 15px/22px var(--font-sans)}
+.long label i{font-style:normal;color:#8d94a3;border:1px solid #3a3e48;border-radius:8px;padding:9px 16px;width:150px;box-sizing:border-box}
+.long__in>div{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.long__in span{padding:15px 10px;border-radius:9px;background:#2a2d35;font:500 15px/20px var(--font-sans);text-align:center}
+.long__in span:only-child{grid-column:1/-1}
+.long__in .g{background:#23803a}.long__in .u{background:#1f5fbf}
+.long__in .hit{outline:3px solid #ff7a3d;outline-offset:3px}
+.long__bar{position:absolute;right:8px;top:8px;bottom:8px;width:6px;border-radius:3px;background:#2a2d35}
+.long__bar::after{content:"";position:absolute;left:0;width:6px;height:64px;border-radius:3px;background:#8d94a3;top:calc(var(--b,0)*(100% - 64px))}
+#problem .ask .need{display:inline-block;margin:28px 0 0!important;font:500 17px/24px var(--font-sans)!important;color:var(--ink-2)!important;padding:12px 18px;border-radius:12px;background:var(--surface);border:1px solid var(--line-strong);transition:border-color .25s}
+.need span{color:var(--ink);font-weight:600}.need b{color:var(--attention-text);font-weight:600}
+#problem .ask .need.found{border-color:var(--attention)}
+@media(min-width:948px){
+#problem .is-live .ask--side{right:auto;width:52%;text-align:left}
+#problem .is-live .ask--side :is(h3,p){text-align:left!important;margin-left:0!important}}
+@media(max-width:947px){#problem .ask .need{margin-top:16px!important;font-size:15px!important;padding:8px 14px}.long__in{padding:22px 22px 36px;gap:13px}.long__in span{padding:12px 8px;font-size:14px}}
+#problem .steps small{display:block;font:400 13px/18px var(--font-sans);color:var(--ink-2);margin-top:4px;text-wrap:pretty}
+@media(max-width:947px){#problem .long p{font-size:15px!important;line-height:23px!important}#problem .steps small{padding-left:22px;margin-top:0}}
+@media(min-width:948px) and (max-height:760px){.dk .bit{font-size:12px;padding:7px 11px}#problem .pb--tool .ask[data-b="2"] h3{font-size:40px!important}}
+@media(max-width:947px) and (max-height:760px){#problem .steps small{display:none}}
+/* the section opens on its own screen, so the first question arrives alone */
+#problem .intro{min-height:76vh;min-height:76svh;display:grid;align-content:center;margin-top:-40px}
+html body.cc main#main-content .intro .h2{font-size:clamp(34px,5vw,64px)!important;line-height:1.05!important;letter-spacing:-.04em!important}
+html body.cc main#main-content .intro .sub{font-size:clamp(17px,1.6vw,20px)!important;line-height:1.5!important;max-width:36em!important;margin-top:18px!important}
+:is(.intro,.intro-hold)+.tell .pb:first-child{margin-top:0}
+/* the new screens: no grey frame, as large as the window allows */
+#problem .dd-stage{min-width:0;padding:0!important;background:none!important;border-radius:0!important;overflow:visible!important}
+#problem .dd-stage>div:first-of-type{border-radius:14px;box-shadow:0 0 0 1px rgb(17 19 24/.08),0 30px 60px -28px rgb(17 19 24/.35)}
+#problem .ans .rl-op{margin-top:18px}
+#problem .ans .tight .role-d{display:none}
+.is-live .ans{left:50%;right:auto;width:calc(100vw - 48px);margin-left:calc(24px - 50vw)}
+#problem .solo{--w:min(1100px,100vw - 104px,max(320px,(100svh - 210px)*1.577));width:var(--w);max-width:none;margin-left:calc(50% - var(--w)/2);margin-right:0}
+/* the outcome picture runs edge to edge */
+.cc .out figure{width:100vw;margin-left:calc(50% - 50vw);border:0;border-radius:0}
+@media(max-width:759px){
+.is-live .ans{width:calc(100vw - 16px);margin-left:calc(8px - 50vw)}
+#problem .solo{--w:calc(100vw - 16px)}
+.cc .out figure img{aspect-ratio:3/2;object-fit:cover}}
+/* each new screen lies on a pale panel with the system's light violet in two opposite corners. They swap sides from role to role. */
+#problem :is(.ans,.solo){--x:0%;--o:100%}
+#problem :is(.pb--tool .ans,.solo){--x:100%;--o:0%}
+#problem :is(.ans,.solo)::before{content:"";position:absolute;z-index:-1;border-radius:24px;background:
+radial-gradient(var(--spread,58% 78%) at var(--x) 100%,#b9b0e6 0,rgb(185 176 230/.6) 38%,rgb(185 176 230/.18) 72%,rgb(185 176 230/0) 100%),
+radial-gradient(var(--spread,58% 78%) at var(--o) 0,#b9b0e6 0,rgb(185 176 230/.6) 38%,rgb(185 176 230/.18) 72%,rgb(185 176 230/0) 100%),
+#f3f2f8}
+#problem .ans::before{inset:8px 0}
+#problem .solo::before{top:-40px;bottom:-32px;left:calc(50% - 50vw + 24px);right:calc(50% - 50vw + 24px)}
+#problem .solo-hold .solo::before{top:calc(var(--gap)*-1);bottom:calc(var(--gap)*-1)}
+@media(max-width:947px){#problem :is(.ans,.solo){--spread:95% 42%}}
+@media(max-width:759px){#problem .solo::before{left:calc(50% - 50vw + 8px);right:calc(50% - 50vw + 8px)}}
+#problem .solo{position:relative;isolation:isolate;overflow:visible!important;margin-top:104px!important;margin-bottom:104px!important}
+#problem .pb:not(.is-live) .ans{position:relative;isolation:isolate;padding:44px 24px}
+#problem :is(.ans,.solo) .role-name{color:var(--ink)!important}
+#problem :is(.ans,.solo) .role-d{color:#3d4451!important}
+@media(max-width:759px){#problem .solo{--w:calc(100vw - 36px)}
+#problem .pb:not(.is-live) .ans{padding:32px 10px}}
+html body.cc main#main-content .solo .role-d{color:#333b49!important}
+#problem .solo-hold .solo{position:sticky;margin-top:0!important;margin-bottom:0!important}
+#problem .solo.tight .role-d{display:none}
+/* one long list, rebuilt for every part -> two short ones: what belongs to the machine, what belongs to the part */
+#problem .deal{margin-top:72px}
+#problem .deal .ask{max-width:940px}
+#problem .deal .ask h3{font-size:clamp(28px,3.7vw,48px)!important;line-height:1.1!important}
+.deal__two{--row:56px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:840px;margin:0 auto}
+.deal__side{border-radius:20px;background:var(--surface);box-shadow:0 0 0 1px rgb(17 19 24/.07),0 18px 40px -28px rgb(17 19 24/.35);padding:24px}
+#problem .deal__h{display:flex;justify-content:space-between;align-items:center;gap:12px;height:28px;margin:0 0 16px!important;max-width:none!important;font:400 14px/20px var(--font-sans)!important;color:var(--ink-2)!important}
+#problem .deal__h b{font:600 20px/28px var(--font-sans);letter-spacing:-.02em;color:var(--ink)}
+#problem .deal__h span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+#problem .deal__h em{font-style:normal;color:var(--accent-text);font-weight:600}
+.deal__h svg{width:14px;height:14px;stroke-width:2}
+.deal__side ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#problem .deal__side li{box-sizing:border-box;height:var(--row);display:flex;align-items:center;gap:14px;margin:0;padding:0 18px;max-width:none!important;border-radius:12px;background:var(--surface-sunken);box-shadow:inset 0 0 0 1px var(--line);font:500 17px/24px var(--font-sans)!important;color:var(--ink)!important}
+.deal__side li svg{width:20px;height:20px;stroke-width:1.6;color:var(--ink-2)}
+.deal__side:last-child li{background:var(--accent-weak)!important;box-shadow:none!important}
+.deal__side:last-child li svg{color:var(--accent-text)}
+.deal.is-live .deal__two{position:absolute;left:0;right:0}
+.deal.is-live .deal__side{transition:background-color .5s .15s,box-shadow .5s .15s}
+.deal.is-live .deal__h{transition:opacity .4s .35s}
+.deal.is-live li{transition:translate .9s cubic-bezier(.22,1,.36,1),rotate .9s cubic-bezier(.22,1,.36,1),background-color .5s,box-shadow .5s}
+.deal.is-live li:nth-child(2){transition-delay:.05s}.deal.is-live li:nth-child(3){transition-delay:.1s}
+.deal.one .deal__side{background:none;box-shadow:none;transition-delay:0s}
+.deal.one .deal__h{opacity:0;transition-delay:0s}
+#problem .deal.one li{translate:var(--dx,0) var(--dy,0);rotate:var(--r,0deg);background:#fff!important;box-shadow:0 0 0 1px rgb(240 78 39/.45),0 10px 24px -16px rgb(17 19 24/.4)!important}
+.deal.one li svg{color:var(--attention-text)!important}
+@media(max-width:759px){.deal__two{--row:44px;grid-template-columns:1fr;gap:12px}.deal__side{padding:16px;border-radius:16px}#problem .deal__h{margin-bottom:10px!important;font-size:13px!important}#problem .deal__h b{font-size:18px}.deal__side ul{gap:6px}#problem .deal__side li{font-size:15px!important;padding:0 14px}}
+@media(max-height:760px){.deal__two{--row:46px}}
+@media(max-width:759px) and (max-height:740px){.deal__two{--row:36px}#problem .deal .ask p{display:none}.deal__side{padding:12px 14px}}
+/* one size for every section title, one typeface for every paragraph */
+html body.cc main#main-content :is(.h2,.intro .h2),#problem .ask h3,#problem .deal .ask h3{font-size:clamp(30px,3.7vw,48px)!important;line-height:1.1!important;letter-spacing:-.035em!important}
+html body.cc main#main-content :is(.sub,.lede,.intro .sub,.mine p,.refl p,.method){font-family:var(--font-sans)!important}
+html body.cc main#main-content :is(.sub,.lede,.intro .sub,.refl p){font-size:17px!important;line-height:27px!important}
+html body.cc main#main-content .refl h3.q{font-size:20px!important;line-height:28px!important;letter-spacing:-.015em!important}
+.cc .race span{white-space:nowrap}.cc .race b{font-weight:600}
+.x-lock svg{width:14px;height:14px;margin-right:6px;vertical-align:-2px}
+
+/* sits on the monitor's top edge */
+html body.cc main#main-content .note{position:absolute;left:0;right:0;bottom:83.2%;margin:0!important;max-width:none!important;text-align:center!important;font-family:var(--font-sans)!important;font-size:11px!important;line-height:14px!important;color:var(--ink-2)!important}
+/* a crisp edge and a close shadow keep the white screen from washing into the panel */
+#problem :is(.ans,.solo) .dd-stage>div:first-of-type{box-shadow:0 0 0 1px rgb(38 34 72/.22),0 3px 8px rgb(38 34 72/.12),0 32px 56px -18px rgb(38 34 72/.42)!important}
+/* type: one typeface for everything we write. The product screens keep their own. */
+html body.cc :is(header,main#main-content,footer),html body.cc :is(main#main-content,footer) :not(svg,svg *,.rl-op,.rl-op *){font-family:var(--font-sans)!important}
+html body.cc main#main-content :is(h1,h1 *){letter-spacing:-.04em!important}
+html body.cc main#main-content :is(.mine,.race,.facts,.lede,.sub) :is(strong,b){font-weight:600!important}
+html body.cc main#main-content .kpis small{font-size:24px!important;letter-spacing:-.02em!important}
+/* tight tracking is for headlines only */
+html body.cc main#main-content#main-content#main-content :is(footer *,.explain *,.deal__two span,.princ *,.x-lock,[class^=x-]):not(h1,h2,h3,svg,svg *),html body.cc footer#contact#contact :not(svg,svg *){letter-spacing:0!important}
+/* whose screen it is: a pill to the left of the title */
+#problem .role-top{display:flex;align-items:center;justify-content:center;gap:16px}
+html body.cc main#main-content#main-content .role-top .role-name{flex:none;display:block;margin:0!important;padding:6px 14px!important;border-radius:999px!important;background:#fff!important;box-shadow:0 0 0 1px rgb(38 34 72/.12);color:#4a3bc4!important;font:500 14px/20px var(--font-sans)!important;white-space:nowrap}
+html body.cc main#main-content#main-content .role-top .role-q{margin:0!important}
+@media(max-width:759px){#problem .role-top{flex-direction:column;gap:12px}}
+/* "Where people got stuck" waits in the middle of the window before the questions start */
+#problem .intro-hold .intro{position:sticky;top:0;box-sizing:border-box;margin:0!important;padding-top:0!important;padding-bottom:0!important;min-height:0!important;display:flex;flex-direction:column;justify-content:center}
+/* widest the cards and rows get; intro text stays at 950, photos at 860, product screens use the window */
+html body.cc main#main-content :is(.lift,.flow,.mine,.refl,#principles .insight,#principles .princ){width:100%;max-width:1100px!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
+/* nothing but backgrounds is wider than 1100 */
+#problem :is(.pb,.deal){max-width:1100px;margin-left:auto;margin-right:auto}
+html body.cc main#main-content .out figure{width:auto!important;max-width:1100px!important;margin-left:auto!important;margin-right:auto!important;border-radius:16px;overflow:hidden}
+@media(min-width:1240px){.cc .who span:nth-child(n){right:auto;left:calc(50% - 550px)}.cc .who span:nth-child(2){left:auto;right:calc(50% - 550px)}}
+
+/* three old tools under the opening line; they and the contribution cards arrive one by one while the screen is held */
+#problem .old-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:100%;max-width:1100px;margin:40px auto 0}
+#problem .old-trio figure{margin:0!important}
+#problem .old-trio img{display:block;filter:grayscale(1);width:100%!important;height:auto!important;aspect-ratio:16/10;object-fit:cover;object-position:0 0;border-radius:12px!important;box-shadow:0 0 0 1px rgba(20,20,40,.1),0 8px 24px rgba(20,20,40,.1)}
+#problem .old-trio figcaption{margin-top:12px;font:500 15px/20px var(--font-sans);color:var(--text-secondary,#4a4d57);text-align:center}
+.step{opacity:0;transform:translateY(24px);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease}
+.step.here{opacity:1;transform:none}
+.step .ic svg *{stroke-dasharray:60;stroke-dashoffset:60;transition:stroke-dashoffset .9s ease .15s}
+.step.here .ic svg *{stroke-dashoffset:0}
+@media(max-width:600px){#problem .old-trio{gap:8px;margin-top:28px}#problem .old-trio img{border-radius:8px!important}#problem .old-trio figcaption{font-size:13px;margin-top:8px}}
+/* short laptop windows: smaller photos so the whole contribution block fits */
+@media(min-width:960px) and (max-height:760px){#contribution .onsite{max-width:660px!important;grid-template-rows:108px 130px!important;margin:16px auto 12px!important}#contribution .mine .n-card{padding:16px;gap:10px}}
+
+/* principles and outcome: one full screen each */
+.own{position:sticky;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding:32px 0}
+#outcome{overflow:visible!important}
+#principles:has(.own){padding:0!important}
+#outcome:has(.own){margin-top:0!important;padding-top:0!important}
+@media(min-width:760px){#principles .own .princ{margin-top:40px!important}#principles .own .princ .n-card{min-height:200px;justify-content:space-between;padding:28px!important}#principles .own .x-demo{height:auto;min-height:88px}}
+.cc #outcome .trio{position:relative;overflow:visible!important;border-radius:0!important;background:none!important}
+.cc #outcome .trio img+img{position:absolute;inset:0;height:100%}
+#outcome .joined{opacity:.12;transition:opacity .5s ease}
+#outcome .is-one .joined{opacity:1}
+
+/* One type scale for everything we write: 44 page title, 32 every title, 18 card titles, 16 text, 14 labels.
+   Left alone: the impact card, the product screens, the pieces cut from them (.bit, .blk, .long) and the tiny sample-data note. */
+html body.cc main#main-content#main-content#main-content h1{font-size:clamp(32px,3.4vw,44px)!important;line-height:1.12!important}
+html body.cc main#main-content#main-content#main-content :is(.h2,#problem .ask h3,#problem .role-q){font-size:clamp(26px,2.5vw,32px)!important;font-weight:600!important;line-height:1.2!important;letter-spacing:-.03em!important}
+html body.cc main#main-content#main-content#main-content :is(.refl h3.q,.princ .n-card,#problem .deal__h b),html body.cc footer#contact#contact#contact .ft-name{font-size:18px!important;line-height:26px!important;letter-spacing:-.01em!important}
+html body.cc main#main-content#main-content#main-content :is(.sub,.lede,.mine p,.mine p strong,.refl p,.flow li,.flow li :not(svg,svg *),.facts b,#problem .ask p,#problem .ask .need,#problem .role-d,#problem .deal__side li,#problem .steps li),html body.cc footer#contact#contact#contact :is(.ft-desc,li,a){font-size:16px!important;line-height:24px!important}
+html body.cc main#main-content#main-content#main-content :is(.facts span,.who span,.role-top .role-name,.old-trio figcaption,.col b,#problem .deal__h,#problem .deal__h :not(b,svg,svg *),#problem .steps small,.x-demo,.x-demo span),html body.cc footer#contact#contact#contact .ft-h,html body.cc :is(.cc-back,.toc p,.toc a,.toc a span){font-size:14px!important;line-height:20px!important}
+html body.cc main#main-content#main-content#main-content .facts span b{font-size:16px!important;line-height:24px!important}
+html body.cc main#main-content#main-content#main-content .role-top .role-name{padding:4px 12px!important}
+/* first line of the page title: the product's orange into the system's violet */
+@supports (background-clip:text) or (-webkit-background-clip:text){@media not (forced-colors:active){
+html body.cc main#main-content#main-content .hx h1 span:first-child{width:fit-content;margin-inline:auto;padding-bottom:.08em;margin-bottom:-.08em;background:linear-gradient(90deg,#ff7a45,#a99bff);background:linear-gradient(90deg in oklch,#ff7a45 8%,#a99bff);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent}}}
+/* the newest card (or the one under the pointer): a soft light travels round a hairline edge */
+@property --spin{syntax:"<angle>";inherits:false;initial-value:0deg}
+:is(.mine,.princ) .n-card.step{position:relative;overflow:visible}
+:is(.mine,.princ) .n-card.step::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2px;pointer-events:none;opacity:0;transition:opacity .4s ease;
+background:conic-gradient(from var(--spin),transparent 0 48%,#b3a5ff 64%,#7c68ff 80%,#ff8f5c 93%,transparent);
+-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+:is(.mine,.princ) .n-card:is(.now,.here:hover)::after{opacity:1;animation:shine 3.2s linear infinite}
+@keyframes shine{to{--spin:360deg}}
+/* Part Setup side panel: one highlight slides from step to step, finished steps get a tick */
+html body main #ps-demo .qx .qx-side .ps-live{position:relative}
+html body main #ps-demo .qx .qx-side .ps-live li{z-index:1;transition:color .3s}
+html body main #ps-demo .qx .qx-side .ps-live li.is-on{background:none;border-color:transparent;box-shadow:none}
+html body main #ps-demo .qx .qx-side .ps-live li.is-on::after{display:none}
+.ps-glide{position:absolute;z-index:0;left:16px;right:24px;top:0;box-sizing:border-box;border:1px solid rgba(0,0,0,.06);border-radius:10px;background:#fff;box-shadow:0 1px 2px rgba(17,24,39,.06),0 4px 12px rgba(17,24,39,.06);transition:transform .35s cubic-bezier(.3,.7,.2,1)}
+.ps-glide::after{content:"";position:absolute;right:-14px;top:12px;bottom:12px;width:4px;border-radius:2px;background:#f97316}
+.ps-live li i{position:relative;transition:background-color .3s,border-color .3s,color .3s}
+.ps-live li i svg{transition:opacity .25s}
+.ps-live li i .ps-ok{position:absolute;inset:0;margin:auto;opacity:0;stroke-width:2.5}
+html body main #ps-demo .qx .qx-side .ps-live li.done i{background:#8e8e93;border-color:#8e8e93;color:#fff}
+.ps-live li.done i svg:not(.ps-ok){opacity:0}
+.ps-live li.done i .ps-ok{opacity:1}
+/* the form is sharp on step 1 and softens once the panel moves on; Save and next always stays sharp */
+#ps-demo .ps-card>:not(.ps-foot){transition:filter .35s ease,opacity .35s ease}
+#ps-demo .ps-soft .ps-card>:not(.ps-foot){filter:blur(7px);opacity:.85}
+/* saving step 1 */
+html body main #ps-demo .qx .ps-btn{position:relative;transition:background-color .25s,transform .15s}
+#ps-demo .ps-btn>span{grid-area:1/1;transition:opacity .2s,transform .3s cubic-bezier(.2,.7,.2,1)}
+#ps-demo .ps-done{display:flex;align-items:center;gap:8px;opacity:0;transform:translateY(8px)}
+#ps-demo .ps-done svg{width:18px;height:18px;stroke-width:3;stroke-dasharray:24;stroke-dashoffset:24}
+#ps-demo .ps-saved .ps-btn>span:first-child{opacity:0;transform:translateY(-8px)}
+#ps-demo .ps-saved .ps-done{opacity:1;transform:none}
+#ps-demo .ps-saved .ps-done svg{stroke-dashoffset:0;transition:stroke-dashoffset .35s ease .12s}
+html body main #ps-demo .qx.ps-press:not(.ps-saved) .ps-btn{transform:scale(.95)}
+#ps-demo .ps-cur{position:absolute;right:34px;bottom:-12px;width:32px;height:32px;box-sizing:border-box;border:4px solid #fff;border-radius:50%;background:#35363b;box-shadow:0 2px 8px rgba(0,0,0,.35);opacity:0;transform:translate(-320px,-300px);pointer-events:none}
+#ps-demo .ps-go .ps-cur{opacity:1;transform:none;transition:transform .65s cubic-bezier(.4,0,.2,1),opacity .2s}
+#ps-demo .ps-press .ps-cur{transform:scale(.8);transition:transform .15s}
+#ps-demo .ps-saved .ps-cur{transform:none;opacity:0;transition:transform .2s,opacity .3s ease .35s}
+/* Machine operator: same canvas and same frame as the other three screens. Sizes are theirs x 1100/1900. */
+html body.cc main#main-content #defect-demo .dd-stage{position:relative;aspect-ratio:1900/1205}
+html body.cc main#main-content #defect-demo #dd{position:absolute;left:0;top:0;width:1100px;max-width:none;height:697.63px;display:flex;flex-direction:column;transform-origin:0 0;box-sizing:border-box}
+html body.cc main#main-content #defect-demo .nv-top{flex:none;box-sizing:border-box;height:40.53px;padding:0;align-items:stretch}
+html body.cc main#main-content #defect-demo .nv-logo{width:130.84px;height:18.53px;align-self:center;margin:0 0 0 13.89px;object-fit:contain}
+html body.cc main#main-content #defect-demo .nv-ap-k{padding:0 9.26px;font-size:6.95px;letter-spacing:.12em;color:#6e6e73}
+html body.cc main#main-content #defect-demo .nv-ap{box-sizing:border-box;width:169.05px;padding:0 4.63px 0 13.89px}
+html body.cc main#main-content #defect-demo .nv-ap b{font-size:11.58px}
+html body.cc main#main-content #defect-demo .nv-ap small{font-size:6.95px;margin-top:2.32px}
+html body.cc main#main-content #defect-demo .nv-online{gap:6.95px;padding:0 13.89px;font-size:7.53px;font-weight:700}
+html body.cc main#main-content #defect-demo .nv-online i{width:6.95px;height:6.95px}
+html body.cc main#main-content #defect-demo .nv-main{flex:1;min-height:0;grid-template-columns:171.37px 1fr;gap:9.26px;padding:13.89px 9.26px}
+html body.cc main#main-content #defect-demo .nv-left{border-radius:8.11px}
+html body.cc main#main-content #defect-demo .nv-left-h{padding:13.89px;font-size:12.74px}
+html body.cc main#main-content #defect-demo .nv-tabs{margin:9.26px 9.26px 0}
+html body.cc main#main-content #defect-demo .nv-tabs span{padding:8px 0;font-size:8.68px}
+html body.cc main#main-content #defect-demo .nv-empty{padding:20px 8px;font-size:9.26px}
+html body.cc main#main-content #defect-demo .nv-find,html body.cc main#main-content #defect-demo .nv-done{margin:9.26px}
+html body.cc main#main-content #defect-demo .nv-find{padding:6px}
+html body.cc main#main-content #defect-demo .nv-okng{gap:6px;margin-top:6px}
+html body.cc main#main-content #defect-demo .nv-okng span{height:24px;font-size:9.26px}
+html body.cc main#main-content #defect-demo .nv p.nv-hint{margin-top:7px!important;font-size:8.11px!important}
+html body.cc main#main-content #defect-demo .nv-done b{font-size:9.84px}
+html body.cc main#main-content #defect-demo .nv-done small{font-size:8.11px}
+html body.cc main#main-content #defect-demo .nv-user{gap:6.95px;padding:13.89px 9.26px 9.26px}
+html body.cc main#main-content #defect-demo .nv-av{width:25.47px;height:25.47px;border-radius:4.63px;font-size:9.26px}
+html body.cc main#main-content #defect-demo .nv-user>span:last-child{height:auto;gap:4.63px}
+html body.cc main#main-content #defect-demo .nv-user b{font-size:9.26px;font-weight:600}
+html body.cc main#main-content #defect-demo .nv-user small{font-size:7.53px;letter-spacing:.12em}
+html body.cc main#main-content #defect-demo .nv-content{gap:9.26px;min-height:0}
+html body.cc main#main-content #defect-demo .nv-kpis{gap:9.26px}
+html body.cc main#main-content #defect-demo .nv-kpis div{padding:10px 0;border-radius:10.42px}
+html body.cc main#main-content #defect-demo .nv-kpis b{font-size:18.53px}
+html body.cc main#main-content #defect-demo .nv-kpis span{margin-top:2px;font-size:7.53px}
+html body.cc main#main-content #defect-demo .nv-grid{flex:1;height:auto;min-height:0;gap:9.26px;padding:9.26px;border-radius:10.42px}
+html body.cc main#main-content #defect-demo .nv-st figcaption{margin-bottom:4px;font-size:8.11px}
+html body.cc main#main-content #defect-demo .nv-st time{font-size:7.53px}
+html body.cc main#main-content #defect-demo :is(.nv-okb,.nv-tag){font-size:7.53px}
+html body.cc main#main-content #defect-demo .nv-nav{flex:none;box-sizing:border-box;height:45.16px}
+html body.cc main#main-content #defect-demo .nv-nav span{height:auto;gap:6.95px;padding:0;font-size:9.26px;letter-spacing:.08em;border-right:1px solid #dfe2e6}
+html body.cc main#main-content #defect-demo .nv-nav svg{width:9.84px;height:9.84px}
+html body.cc main#main-content #defect-demo .nv-nav .is-on::before{height:1.74px}
+/* corners and shadow sit on the outer frame, so they keep their size when the canvas is scaled */
+html body.cc main#main-content#main-content #defect-demo .dd-stage{border-radius:14px!important;overflow:hidden!important;box-shadow:0 0 0 1px rgb(38 34 72/.22),0 3px 8px rgb(38 34 72/.12),0 32px 56px -18px rgb(38 34 72/.42)}
+html body.cc main#main-content#main-content #defect-demo #dd{border-radius:0!important;box-shadow:none!important}
+html body.cc main#main-content#main-content #problem :is(.ans,.solo) .rl-op{margin-top:18px!important}
+/* roles in the intro: hover, focus or the short opening tour lights the word and its label on the monitor */
+html body.cc main#main-content#main-content .lede .role-link{color:var(--ink)!important;font:inherit!important;text-decoration:underline!important;text-decoration-color:rgb(255 255 255/.3)!important;text-decoration-thickness:1px!important;text-underline-offset:5px!important;border:0!important;background:none!important;transition:color .3s,text-decoration-color .3s}
+html body.cc main#main-content#main-content .lede .role-link.lit{color:#b9adff!important;text-decoration-color:#b9adff!important}
+.lede .role-link:focus-visible{outline:2px solid var(--focus);outline-offset:4px;border-radius:4px}
+.who span{transition:background-color .35s,border-color .35s,color .35s,transform .35s cubic-bezier(.2,.7,.2,1)}
+html body.cc .who.has-lit span:not(.lit){color:#9a9eaa}
+html body.cc .who span.lit{background:#5b49dc;border-color:#8f80ff;color:#fff;transform:scale(1.06)}
+/* the automation decision */
+.call__box{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 0}
+.call.is-moving .call__box{position:sticky}
+.call__txt{display:grid;width:100%;max-width:720px;margin:0 auto}
+#problem .call .ask{grid-area:1/1;position:static;width:auto;max-width:none;margin:0;align-self:end;opacity:1;transition:opacity .4s ease,translate .4s ease}
+#problem .call:not(.is-chosen) .ask[data-b="1"]{opacity:0;translate:0 16px;pointer-events:none}
+#problem .call.is-chosen .ask[data-b="0"]{opacity:0;translate:0 -16px;pointer-events:none}
+.call__pic{display:block;width:100%;max-width:680px;height:auto;margin:32px auto 0;overflow:visible}
+.call__pic .body{fill:#1b1d22}
+.call__pic .axis{stroke:#c3c6d0;stroke-width:1.5;stroke-dasharray:14 6 3 6;fill:none}
+.call__pic .pt{fill:#fff;stroke:#f0692f;stroke-width:3;transform-box:fill-box;transform-origin:center;transition:opacity .35s,transform .35s;transition-delay:calc(var(--i)*22ms)}
+.call__pic .dim path{fill:none;stroke:var(--accent);stroke-width:2;opacity:0;transition:opacity .3s}
+.call__pic .dim .ext{stroke:#9a93c8;stroke-width:1.5}
+.call__pic .dim .ln{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .7s cubic-bezier(.4,0,.2,1) .75s,opacity .1s .75s}
+.call__pic .pick circle{opacity:0;transform:scale(.3);transform-box:fill-box;transform-origin:center;transition:opacity .3s,transform .45s cubic-bezier(.2,.7,.2,1)}
+.call__pic .ring{fill:rgb(110 92 240/.2);stroke:var(--accent);stroke-width:2}.call__pic .dot{fill:var(--accent)}
+.call__pic .val{opacity:0;transition:opacity .35s}
+.call__pic .val rect{fill:var(--accent)}.call__pic .val text{fill:#fff;font:600 16px/1 var(--font-sans);font-variant-numeric:tabular-nums}
+.call.is-moving:not(.is-near) .pt{opacity:0;transform:scale(.2)}
+.is-chosen .call__pic .pt{opacity:.0;transform:scale(.4)}
+.is-chosen .call__pic .pick circle{opacity:1;transform:none;transition-delay:.35s}.is-chosen .call__pic .pick circle:nth-child(n+3){transition-delay:.6s}
+.is-chosen .call__pic .dim path{opacity:1;transition-delay:.75s}.is-chosen .call__pic .dim .ln{stroke-dashoffset:0}
+.is-chosen .call__pic .dim .hd{transition-delay:1.35s}.is-chosen .call__pic .val{opacity:1;transition-delay:1.3s}
+html body.cc main#main-content#main-content .call__cap{display:grid;margin:12px 0 0!important;max-width:none!important;font:500 14px/20px var(--font-sans)!important;color:var(--ink-2)!important;text-align:center!important}
+.call__cap span{grid-area:1/1;transition:opacity .4s}
+.call:not(.is-chosen) .call__cap span:last-child,.call.is-chosen .call__cap span:first-child{opacity:0}
+/* opening: the hero text is not there at first; headline, then paragraph and facts, then the monitor slides up and its labels follow */
+@media(prefers-reduced-motion:no-preference){
+@keyframes hero-wipe{from{opacity:0;translate:0 14px;-webkit-mask:linear-gradient(90deg,#000 40%,transparent 60%) 100% 0/250% 100% no-repeat;mask:linear-gradient(90deg,#000 40%,transparent 60%) 100% 0/250% 100% no-repeat}30%{opacity:1}to{opacity:1;translate:0 0;-webkit-mask:linear-gradient(90deg,#000 40%,transparent 60%) 0 0/250% 100% no-repeat;mask:linear-gradient(90deg,#000 40%,transparent 60%) 0 0/250% 100% no-repeat}}
+@keyframes hero-rise{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+@keyframes hero-show{from{opacity:0}}
+.hx h1 span{animation:hero-wipe 1s .35s cubic-bezier(.3,.1,.2,1) backwards}
+.hx h1 span:nth-child(2){animation-delay:.8s}
+.hx .lede{animation:hero-rise .8s 1.45s cubic-bezier(.22,1,.36,1) backwards}
+.hx .facts{animation:hero-show .6s 1.85s ease backwards}
+.hx .facts span{animation:hero-rise .7s 1.9s cubic-bezier(.22,1,.36,1) backwards}
+.hx .facts span:nth-child(2){animation-delay:2s}.hx .facts span:nth-child(3){animation-delay:2.1s}.hx .facts span:nth-child(4){animation-delay:2.2s}
+}
+@media(prefers-reduced-motion:no-preference){
+@keyframes hero-screen{from{opacity:0;translate:0 110px}to{opacity:1;translate:0 0}}
+.hx .mon{animation:hero-screen 1.2s 1.9s cubic-bezier(.22,1,.36,1) backwards}
+.hx .who span{animation:hero-rise .6s 2.7s cubic-bezier(.22,1,.36,1) backwards}
+.hx .who span:nth-child(2){animation-delay:2.85s}.hx .who span:nth-child(3){animation-delay:3s}
+}

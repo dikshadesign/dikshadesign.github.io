@@ -1,0 +1,10 @@
+/* a clock with one ring per hour, in the first numbers tile */
+.kpis>div:has(>.dial){position:relative}
+.dial{position:absolute;right:28px;top:50%;translate:0 -50%;width:112px;height:112px;fill:none}
+.dial circle{stroke-width:21}
+.dial .t{stroke:var(--surface-sunken,#f1f2f5)}
+.dial .a{stroke:#ea580c;transform:rotate(-90deg);transform-origin:210px 210px;transition:stroke .45s}
+.dial.is-done .a{stroke:var(--accent)}
+@media(max-width:759px){.dial{right:14px;width:72px;height:72px}}
+/* no room beside the number: leave the number alone */
+@media(max-width:379px),(min-width:760px) and (max-width:1259px){.dial{display:none}}

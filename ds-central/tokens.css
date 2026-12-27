@@ -1,0 +1,190 @@
+/* NordicONE Central — generated from tokens.json */
+:root, [data-theme="light"] {
+  --bg: #f4f5f7; /* Page canvas behind every card. Never put body text straight on it for long runs; use surface. */
+  --surface: #ffffff; /* Cards, tables, menus, inputs. The default ground for text. */
+  --surface-sunken: #f8f9fb; /* Card header bands (the 'Results' strip), table headers, metric groups inside a card. */
+  --surface-hover: #f1f2f5; /* Row hover, ghost-button hover, the selected item in the top navigation. */
+  --surface-inverse: #15171c; /* Tooltips and the name tag on charts. Text on it: on-inverse. */
+  --line: #e6e8ec; /* Default 1px hairline: card borders, table row dividers, input borders at rest. */
+  --line-strong: #d3d7de; /* Input borders on hover, segmented-control frame, dividers that must survive a busy table. */
+  --ink: #111318; /* Headings, numbers, body text on surface, surface-sunken and bg. */
+  --ink-2: #4b5160; /* Supporting text: subtitles, metadata lines, axis labels on surface and bg. */
+  --ink-3: #646b78; /* Placeholders, captions, units and tick labels on surface (5.4:1) and bg (4.9:1). Never for sentences people must read. */
+  --on-inverse: #ffffff; /* Text on surface-inverse and on primary. */
+  --primary: #15171c; /* The one main action per view (Approve, Save, Create). Text on it: on-inverse. */
+  --primary-hover: #2e323b; /* Hover for primary. */
+  --accent: #6e5cf0; /* Selection, focus, links, active segment and data emphasis. Brand-neutral violet that carries 'this is the one you picked'. */
+  --accent-text: #5241d6; /* Links and accent words on surface, surface-sunken and bg (6.8:1 light, 8.4:1 dark). */
+  --accent-weak: #efedfe; /* Fill behind a selected row, an active filter chip, the current tab in a pill group. */
+  --accent-line: #cdc6fb; /* Border of selected items and of accent chips. */
+  --focus: #6e5cf0; /* 2px focus ring, offset 2px from the control, on every interactive element. 4.7:1 on surface. */
+  --attention: #f04e27; /* NordicONE orange. Marks things that need a person now: overdue counts, at-risk badges, the alert dot. Fills and marks only; use attention-text for words. */
+  --attention-text: #c2410c; /* Words that warn: 'Overdue 3 days', 'At risk'. 5.2:1 on surface, 4.7:1 on attention-weak. */
+  --attention-weak: #fff1ea; /* Background of attention pills, banners and the at-risk row tint. */
+  --attention-line: #f8c6b0; /* Border of attention banners and pills. */
+  --attention-hatch: #f5a882; /* Hatched fill for 'lost at step' and shortfall segments in charts. */
+  --success: #178a5a; /* Done, approved, delivered marks and icons. Always paired with a word. */
+  --success-text: #126b46; /* Words for done and approved states on surface and success-weak. */
+  --success-weak: #e7f6ee; /* Background of done and approved pills. */
+  --neutral-weak: #eef0f3; /* Background of neutral pills: Draft, Planned, Not started. */
+  --chart-1: #d9d4fc; /* Lightest bar step: the first funnel stage, background series. */
+  --chart-2: #b4aaf7; /* Second bar step. */
+  --chart-3: #8f80f2; /* Third bar step. */
+  --chart-4: #6e5cf0; /* Strongest bar step: the stage or series in focus. */
+  --chart-avg: #111318; /* The 'your usual average' marker line on bars and tiles. */
+  --chart-grid: #e9ebef; /* Gridlines and the zero line, dashed. */
+  --cat-1: #6e5cf0; /* First category in multi-series charts (labour, design). */
+  --cat-2: #12877a; /* Second category (materials, integration). */
+  --cat-3: #3b7fc4; /* Third category (overheads, procurement). */
+  --cat-4: #b9852e; /* Fourth category (travel, quality). */
+  --cat-5: #7a8394; /* Fifth category and 'other'. */
+  --shadow-card: 0 1px 2px rgba(17,19,24,0.04); /* Resting cards and tiles, with the line border. Borders do the work; the shadow only lifts. */
+  --shadow-pop: 0 8px 24px rgba(17,19,24,0.10), 0 2px 6px rgba(17,19,24,0.06); /* Menus, the Create menu, popovers, tooltips. */
+  --shadow-dialog: 0 24px 64px rgba(17,19,24,0.18); /* Dialogs and side panels only. */
+}
+[data-theme="dark"] {
+  --bg: #0e0f12;
+  --surface: #16181d;
+  --surface-sunken: #1b1e24;
+  --surface-hover: #22252c;
+  --surface-inverse: #f1f2f5;
+  --line: #2a2e36;
+  --line-strong: #3b404a;
+  --ink: #f1f2f5;
+  --ink-2: #b6bcc8;
+  --ink-3: #929aa7;
+  --on-inverse: #111318;
+  --primary: #f1f2f5;
+  --primary-hover: #d6d9df;
+  --accent: #9a8cff;
+  --accent-text: #b3a8ff;
+  --accent-weak: #262248;
+  --accent-line: #4a4290;
+  --focus: #9a8cff;
+  --attention: #ff7a4d;
+  --attention-text: #ff9a6b;
+  --attention-weak: #3a2117;
+  --attention-line: #6e3420;
+  --attention-hatch: #a8502f;
+  --success: #4cc38a;
+  --success-text: #6fd6a2;
+  --success-weak: #16301f;
+  --neutral-weak: #252830;
+  --chart-1: #3a3470;
+  --chart-2: #5a50a8;
+  --chart-3: #7c6fdc;
+  --chart-4: #9a8cff;
+  --chart-avg: #f1f2f5;
+  --chart-grid: #2a2e36;
+  --cat-1: #9a8cff;
+  --cat-2: #3cc4b0;
+  --cat-3: #6aaef0;
+  --cat-4: #e0b35c;
+  --cat-5: #9aa2b1;
+  --shadow-card: 0 1px 2px rgba(0,0,0,0.4);
+  --shadow-pop: 0 8px 24px rgba(0,0,0,0.5), 0 2px 6px rgba(0,0,0,0.4);
+  --shadow-dialog: 0 24px 64px rgba(0,0,0,0.6);
+}
+:root {
+  --space-1: 4px; /* Icon to label, pill inner gap. */
+  --space-2: 8px; /* Between buttons, chip groups, tile label to number. */
+  --space-3: 12px; /* Grid gap between tiles and cards in dense views; table cell vertical padding. */
+  --space-4: 16px; /* Card inner padding (dense), gap between cards. */
+  --space-5: 20px; /* Card inner padding (default), table cell horizontal padding at the edges. */
+  --space-6: 24px; /* Gap between page sections; page side padding on laptop. */
+  --space-8: 32px; /* Page header to first section; page side padding on desktop. */
+  --space-12: 48px; /* Empty-state padding. */
+  --radius-xs: 4px; /* Checkboxes, chart bar tops, tiny tags. */
+  --radius-sm: 6px; /* Inner segments of a segmented control, menu items. */
+  --radius-md: 8px; /* Buttons, inputs, nav pills, tiles inside a card. */
+  --radius-lg: 12px; /* Cards, tables, banners, menus. */
+  --radius-xl: 16px; /* Dialogs and side panels. */
+  --radius-pill: 999px; /* Status pills, delta chips, avatar and filter chips. */
+  --control-sm: 28px; /* Buttons and inputs inside tables and dense toolbars. */
+  --control-md: 34px; /* Default button, input, select and segmented control height. */
+  --control-lg: 40px; /* Page-header actions and touch-first forms. */
+  --header-h: 56px; /* App header height. */
+  --content-max: 1280px; /* Maximum page content width. */
+  --font-sans: "Geist", "Google Sans Flex", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --text-page-title: 600 28px/34px var(--font-sans); /* One per page: the page or record name in the page header. */
+  --text-metric-xl: 600 40px/44px var(--font-sans); /* The single headline number of a page or chart card (Orders from this send). */
+  --text-metric: 600 28px/32px var(--font-sans); /* Numbers in metric tiles. Tabular figures. */
+  --text-title: 600 18px/26px var(--font-sans); /* Card and section titles. */
+  --text-heading: 600 15px/22px var(--font-sans); /* Sub-sections inside a card, dialog titles, list group heads. */
+  --text-body: 400 14px/20px var(--font-sans); /* Default text: table cells, form values, paragraphs. */
+  --text-body-strong: 500 14px/20px var(--font-sans); /* Row titles, button labels, nav items. */
+  --text-small: 400 13px/18px var(--font-sans); /* Metadata lines, helper text, secondary table columns. */
+  --text-caption: 500 12px/16px var(--font-sans); /* Tile labels, pill text, axis and legend labels, table headers. */
+  --text-code: 500 12px/16px var(--font-mono); /* Document numbers, record IDs, week codes (2026-W52). */
+}
+.page-title {
+  font-family: var(--font-sans);
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.metric-xl {
+  font-family: var(--font-sans);
+  font-size: 40px;
+  line-height: 44px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.metric {
+  font-family: var(--font-sans);
+  font-size: 28px;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.title {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.heading {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body-strong {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.small {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.caption {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
