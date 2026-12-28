@@ -1816,6 +1816,16 @@
   </script>
 
 <script>document.querySelectorAll(".gf-play").forEach(b=>b.onclick=()=>{const f=document.createElement("iframe");f.src=b.dataset.src;f.title="GLIDE film";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;b.replaceWith(f)});</script>
+<script>
+/* Links to a section (/#work, /#about) land on it, then the address goes back to the plain site address.
+   The section is kept in the history entry, so the browser's own Back button returns to it too. */
+document.addEventListener("DOMContentLoaded", () => {
+  const id = location.hash.slice(1) || history.state?.at, el = id && document.getElementById(id);
+  if (!el) return;
+  el.scrollIntoView({ block: "start", behavior: "instant" });
+  history.replaceState({ at: id }, "", location.pathname + location.search);
+});
+</script>
 <script src="assets/scribble.js?v=4" defer></script>
 <!-- Background glow animation, off because it slowed the site. Uncomment to bring it back: <script src="assets/aura-page.js?v=3" data-page="1" data-color="#6b85ff" data-alpha="0.75" defer></script> -->
 </fade-page>
