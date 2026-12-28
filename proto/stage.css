@@ -1,0 +1,37 @@
+/* The phone both prototypes run in. On a computer it is a framed phone; on a real phone the app fills the screen. */
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{background:var(--page);color:#151a17;font:400 16px/24px "Google Sans Flex",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+.st{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:48px;height:100svh;padding:24px 48px}
+.st-text{justify-self:end;width:100%;max-width:300px}
+.st-text h1{margin:0;font-size:40px;line-height:44px;font-weight:500;letter-spacing:-.03em}
+.st-text p{margin:12px 0 0;color:#4a4f4b;text-wrap:pretty}
+.st-text .note{margin-top:24px;font-size:14px;line-height:20px;color:#666b67}
+.st-act{display:flex;gap:8px;margin-top:24px}
+.st-act button{min-height:44px;padding:0 20px;border:0;border-radius:22px;background:#151a17;color:#fff;font:500 15px/20px inherit;font-family:inherit;white-space:nowrap;cursor:pointer}
+.st-act button+button{background:rgb(21 26 23/.08);color:inherit}
+.st-act button:hover{background:#2c322e}.st-act button+button:hover{background:rgb(21 26 23/.14)}
+.st button:focus-visible,.st input:focus-visible,.st textarea:focus-visible{outline:2px solid var(--focus,#151a17);outline-offset:2px}
+.dev{position:relative;width:calc(423px*var(--k));height:calc(876px*var(--k))}
+.dev>img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 24px 32px rgb(21 26 23/.18))}
+.glass{position:absolute;left:calc(15px*var(--k));top:calc(12px*var(--k));width:393px;height:852px;transform:scale(var(--k));transform-origin:0 0;overflow:hidden;border-radius:55px;background:#fff;isolation:isolate}
+.isl{position:absolute;z-index:30;top:11px;left:50%;width:124px;height:36px;margin-left:-62px;border-radius:18px;background:#000;pointer-events:none}
+.sb{position:absolute;z-index:20;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;height:54px;padding:16px 32px 0 48px;font:600 17px/20px -apple-system,system-ui,sans-serif;color:var(--sb,#151a17);pointer-events:none;transition:color .3s}
+.sb svg{height:12px;width:auto;margin-left:6px}
+.bar-home{position:absolute;z-index:20;left:50%;bottom:8px;width:140px;height:5px;margin-left:-70px;border-radius:3px;background:var(--hb,#151a17);pointer-events:none;transition:background-color .3s}
+/* screens */
+.s{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;padding-top:var(--safe,54px);background:#fff;visibility:hidden;transform:translateX(100%);transition:transform .46s cubic-bezier(.22,1,.36,1),opacity .2s ease,visibility 0s .46s}
+.s.back{transform:translateX(-24%)}.s.out{z-index:3}
+.s.on{z-index:2;visibility:visible;transform:none;opacity:1;transition:transform .46s cubic-bezier(.22,1,.36,1),opacity .2s ease}
+.s.pop{transform:scale(.86);transform-origin:50% 62%;opacity:0}.s.pop.on{transform:none;opacity:1}
+.scroll{flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+/* the finger that shows what is being tapped while it plays by itself */
+.fing{position:absolute;z-index:40;left:0;top:0;width:44px;height:44px;margin:-22px;border-radius:50%;background:rgb(120 126 122/.42);box-shadow:0 0 0 1.5px rgb(255 255 255/.75);opacity:0;pointer-events:none;transition:translate .6s cubic-bezier(.4,0,.2,1),scale .16s,opacity .25s}
+.fing.on{opacity:1}.fing.down{scale:.72}
+.real .st{display:block;padding:0;height:100%}.real .st-text,.real .dev>img,.real .isl,.real .sb,.real .bar-home{display:none}
+.real .dev{width:100%;height:100%}.real .glass{left:0;top:0;height:var(--h);border-radius:0;--safe:12px}
+.embed,.embed body{background:none!important}.embed .st{display:block;padding:0;height:100%}.embed .st-text{display:none}.embed .dev>img{filter:none}.embed .scroll{overflow:hidden}.snap .glass *{transition:none!important}
+.st-back{display:inline-block;margin-bottom:24px;padding:10px 0;color:inherit;font-size:15px;text-decoration:underline;text-decoration-color:rgb(21 26 23/.3);text-underline-offset:4px}.st-back:hover{text-decoration-color:currentColor}.st-back:focus-visible{outline:2px solid;outline-offset:2px}
+@media(min-width:760px) and (max-width:1040px){.st{grid-template-columns:minmax(0,1fr) auto;gap:32px;padding:24px}}
+@media(prefers-reduced-motion:reduce){.st *,.st *::before,.st *::after{transition-duration:.01s!important;transition-delay:0s!important;animation-duration:.01s!important}}
