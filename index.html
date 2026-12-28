@@ -1264,7 +1264,7 @@
       .work-card .work-cta { display: inline-flex; align-items: center; gap: 4px; }
     @media (max-width: 640px) { html body .work-card .work-caption { grid-template-columns: minmax(0,1fr) !important; row-gap: 8px; } html body .work-card .work-caption > .work-cta { grid-column: 1; grid-row: auto; margin-top: 4px; } }
     /* Experiments: two squares. AERA, and the phone that is playing with the next one faded behind it; they trade places. */
-    #experiments { padding-top: 0 !important; overflow: clip; }
+    #experiments { padding-top: 0 !important; overflow-x: clip; }
     .xp { display: flex; flex-direction: column; gap: 22px; }
     html body .xp-sq { position: relative; aspect-ratio: 1; height: auto; container-type: inline-size; }
     .xp { container-type: inline-size; --ph: min(clamp(500px, 100svh - 160px, 620px), 122cqw); --step: calc(var(--ph) * -.34); }

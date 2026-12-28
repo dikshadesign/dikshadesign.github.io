@@ -24,7 +24,7 @@
   document.head.append(css);
 
   /* ---------- Smooth cursor (after 21st.dev's Smooth Cursor) ---------- */
-  if (matchMedia('(pointer: fine)').matches) {
+  if (matchMedia('(pointer: fine)').matches && !document.documentElement.hasAttribute('data-calm')) {
     const root = document.documentElement;
     const cur = document.createElement('div');
     cur.className = 'sc-cur';

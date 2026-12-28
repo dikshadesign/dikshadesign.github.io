@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-fade-transition>
+<html lang="en" data-fade-transition data-calm>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -325,6 +325,17 @@
       html body .home-nav-cta{grid-column:2;grid-row:1}
     }
   </style>
+  <style>
+    .pj > li { position: relative; container-type: inline-size; } .pj > li > .as-btn { top: 50cqw; }
+    /* A bare chevron that inverts what is behind it: light on dark renders, dark on white sketches. The 44px button stays for tapping. */
+    html body .pj > li > .as-btn { right: 8px; background: none; border: 0; box-shadow: none; color: #fff; mix-blend-mode: difference; }
+    html body .pj > li > .as-btn svg { width: 32px; height: 32px; stroke-width: 2; }
+    /* Calm page: nothing moves as pictures pass under the mouse, so scrolling stays easy. */
+    html body .rl-play img, html body .rl-pi, html body .pj-img img, html body .pj-cap i, html body .fg-frame, html body .fg-frame img { transition: none !important; }
+    html body .rl-play:hover img, html body .rl-play:hover .rl-pi, html body .pj-card:hover .pj-img img, html body .pj-card:hover .pj-cap i { transform: none !important; }
+    html body .fg-frame.is-hover img { scale: 1 !important; }
+    html body .home-nav { background: #fff !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  </style>
 </head>
 <body>
 <fade-page data-fade-page tabindex="-1">
@@ -342,7 +353,7 @@
     </div>
   </header>
   <main class="cv">
-    <header class="pg-hero"><h1 class="ab-sub">Things I make for the love of it</h1></header>
+    <h1 style="position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap">Playground</h1>
 <section class="rl"><h2 class="cv-h2">Collaborations</h2><div class="rl-grid"><figure class="rl-item rl-wide"><div class="rl-media"><button type="button" class="rl-play" data-src="https://www.youtube-nocookie.com/embed/jsDoZ07BpVE?rel=0&amp;autoplay=1&amp;start=25" aria-label="Play Samsung Irex video"><img src="assets/play/collab/irex-room.jpg" alt="Samsung Irex 3D visualization" loading="lazy"><span class="rl-pi" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M6 3.5v17l14-8.5z"/></svg></span></button></div><span class="pj-cap"><span><b>Samsung Irex</b></span></span></figure><figure class="rl-item"><div class="rl-media rl-ig"><button type="button" class="rl-play" data-src="https://www.instagram.com/reel/DV88YeVEkDa/embed/" aria-label="Play Sentiments reel"><img src="assets/play/collab/sentiments.jpg" alt="Shoe render on a floating rock for Sentiments" loading="lazy"><span class="rl-pi" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M6 3.5v17l14-8.5z"/></svg></span></button></div><span class="pj-cap"><span><b>Sentiments</b></span></span></figure></div></section>
 <h2 class="cv-h2 pj-h">Projects</h2>
 <ul class="pj"><li><button type="button" class="pj-card" data-k="0"><span class="pj-img"><img src="assets/play/decor/d-42.jpg" alt="Dwaar lamp, close-up of the carved base" loading="lazy"></span><span class="pj-cap"><span><b>Home décor</b></span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></i></span></button></li><li><button type="button" class="pj-card" data-k="1"><span class="pj-img"><img src="assets/play/bag/b-47.jpg" alt="Backpack sketches" loading="lazy" style="object-position: 38% 50%"></span><span class="pj-cap"><span><b>Backpack</b></span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></i></span></button></li><li><button type="button" class="pj-card" data-k="2"><span class="pj-img"><img src="assets/play/render/r-31.jpg" alt="Basin mixer render on stone" loading="lazy"></span><span class="pj-cap"><span><b>Blender renders</b></span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></i></span></button></li></ul>
@@ -380,9 +391,14 @@
 const P=[{"t":"Home décor","c":"Furniture & accessories","d":"Lamps, candle stands, lacquerware and trays, carved and finished by hand, with early sketches and a look behind the scenes of the stepped tray.","i":[["decor/d-42.jpg","Dwaar lamp, close-up of the carved base"],["decor/s-54.jpg","Sketches for a table candle holder"],["decor/d-43.jpg","Dwaar lamp, carved arch with a glowing globe"],["decor/s-55.jpg","Sketches for a long floor candle stand"],["decor/d-37.jpg","Carved arch candle stand"],["decor/s-56.jpg","Side table sketches with panels and storage"],["decor/d-41.jpg","Gilded arch stand styled with candles and flowers"],["decor/d-38.jpg","Lacquered bowls with brass finials"],["decor/d-39.jpg","Lacquered bowls beside a candle"],["decor/d-40.jpg","Stepped serving tray with brass studs"],["tray/t-32.jpg","Render of the stepped tray with a brass handle"],["tray/t-33.jpg","Carving test for the stepped pattern"],["tray/t-34.jpg","Stepped tray blanks stacked"],["tray/t-35.jpg","Checking the stepped edge by hand"],["tray/t-36.jpg","Setting the brass studs along the edge"]]},{"t":"Backpack","c":"Product sketches","d":"Sketch exploration for a backpack, from early thumbnails to form, compartments and how it is carried.","i":[["bag/b-47.jpg","Shaded concept sketches"],["bag/b-50.jpg","Backpack front, back and side views with carry scenarios"],["bag/b-52.jpg","Backpack family in perspective"],["bag/b-51.jpg","Backpack front sketches with logo placement"],["bag/b-48.jpg","Orthographic views of the backpack"],["bag/b-49.jpg","Compartment zoning over the orthographic views"],["bag/b-46.jpg","Early backpack thumbnails"]]},{"t":"Blender renders","c":"Product render","d":"Blender renders","i":[["render/r-31.jpg","Basin mixer render on stone"],["render/r-30.jpg","Basin mixer, close-up of the patterned lever"]]}];
 const dl=document.querySelector('.pv'),im=dl.querySelector('.pv-stage img'),th=dl.querySelector('.pv-thumbs');let k=0,j=0;
 function show(){const p=P[k];im.src='assets/play/'+p.i[j][0];im.alt=p.i[j][1];dl.querySelector('.pv-c').textContent=p.c;dl.querySelector('.pv-t').textContent=p.t;dl.querySelector('.pv-d').textContent=p.d;dl.querySelector('.pv-n').textContent=(j+1)+' / '+p.i.length;[...th.children].forEach((b,x)=>b.classList.toggle('on',x===j));}
-function open(n){k=n;j=0;th.innerHTML='';P[k].i.forEach((x,y)=>{const b=document.createElement('button');b.innerHTML='<img src="assets/play/'+x[0]+'" alt="">';b.setAttribute('aria-label','Image '+(y+1));b.onclick=()=>{j=y;show()};th.append(b)});show();dl.showModal();}
+function open(n,at=0){k=n;j=at;th.innerHTML='';P[k].i.forEach((x,y)=>{const b=document.createElement('button');b.innerHTML='<img src="assets/play/'+x[0]+'" alt="">';b.setAttribute('aria-label','Image '+(y+1));b.onclick=()=>{j=y;show()};th.append(b)});show();dl.showModal();}
 const step=d=>{j=(j+d+P[k].i.length)%P[k].i.length;show()};
-document.querySelectorAll('.pj-card').forEach(c=>c.onclick=()=>open(+c.dataset.k));
+// A forward arrow on each project card. The viewer opens on the picture being shown.
+document.querySelectorAll('.pj-card').forEach(c=>{const n=+c.dataset.k,p=P[n],m=c.querySelector('.pj-img img'),pos=m.style.objectPosition;let at=0;
+c.onclick=()=>open(n,at);
+[[1,'next','Next','m9 18 6-6-6-6']].forEach(([d,cls,word,path])=>{const b=document.createElement('button');b.type='button';b.className='as-btn as-'+cls;b.setAttribute('aria-label',word+' picture, '+p.t);
+b.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>';
+b.onclick=()=>{at=(at+d+p.i.length)%p.i.length;m.src='assets/play/'+p.i[at][0];m.alt=p.i[at][1];m.style.objectPosition=at?'':pos};c.parentElement.append(b)})});
 dl.querySelector('.pv-prev').onclick=()=>step(-1);dl.querySelector('.pv-next').onclick=()=>step(1);dl.querySelector('.pv-x').onclick=()=>dl.close();
 dl.addEventListener('click',e=>{if(e.target===dl)dl.close()});dl.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 document.querySelectorAll('.fg').forEach(g=>{
@@ -405,7 +421,7 @@ const settle=()=>{g.classList.add('fg-init');place();requestAnimationFrame(()=>r
 new ResizeObserver(settle).observe(g);label()});
 document.querySelectorAll('.rl-play').forEach(b=>b.onclick=()=>{const f=document.createElement('iframe');f.src=b.dataset.src;f.title=b.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.setAttribute('scrolling','no');b.replaceWith(f)});
 </script>
-<script src="assets/scribble.js?v=4" defer></script>
+<script src="assets/scribble.js?v=5" defer></script>
 <!-- Background glow animation, off because it slowed the site. Uncomment to bring it back: <script src="assets/aura.js?v=7" data-host=".pg-hero" data-color="#ff7a45" data-pos="0.8 0.25" data-size="1" data-alpha="0.9" defer></script> -->
 </fade-page>
 </body>
