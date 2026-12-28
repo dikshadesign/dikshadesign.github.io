@@ -50,7 +50,7 @@ function pageTransition02(scope = document, initPage = () => {}) {
 
   // Every page is fetched once and kept in memory for later visits.
   function load(url) {
-    const key = url.origin + url.pathname + url.search;
+    const key = url.origin + (url.pathname === "/work" ? "/" : url.pathname) + url.search; // site hook: /work is the homepage at its projects
     if (!cache.has(key)) {
       const pending = fetch(key, {
         credentials: "same-origin",
