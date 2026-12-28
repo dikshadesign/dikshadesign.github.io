@@ -36,7 +36,7 @@
 .mail-envelope-head{padding:4px 16px 20px!important}.mail-subject{margin:8px 0 0!important}
 .mail-canvas{padding:20px 16px 16px!important;display:flex!important;flex-direction:column!important;gap:24px!important}
 .mail-canvas>*{margin:0!important;flex:none!important}
-.pc-canvas{padding:16px!important;gap:16px!important}.pc-head{padding:0!important}
+.pc-canvas{padding:16px!important;gap:16px!important;background:#f0f1f2!important}.pc-head{padding:0!important}
 .pc-page:has(.wallet-pass) :is(.pc-bar,.pc-brand,.pc-head p){display:none!important}
 .pc-page:has(.wallet-pass) .pc-canvas{padding:28px 16px 16px!important;gap:20px!important}.pc-page:has(.wallet-pass) .pc-head h1{margin:0!important}`;
   const cardCss = { 'dm-host': inviteCss, 'dm-ops': opsCss, 'dm-gate': gateCss };
@@ -65,18 +65,30 @@ R :is(small,.cap,.profile p,legend span,.status-chip,.icon){color:#a3a7ac!import
 R :is(.crm-kv-list,.xr-opt){background:#1f2123!important;border-color:#2f3235!important}
 R .info-row,R .info-row>div{border-color:#2f3235!important}
 R .xr-opt .xr-ic{color:transparent!important}
-R .xr-opt.is-warn:has(:checked){background:#2e2416!important;border-color:#c97a12!important;box-shadow:none!important}
-R .xr-opt.is-warn:has(:checked) b{color:#ffb84d!important}
-R .xr-opt.is-warn:has(:checked) .xr-ic{background:#ffb84d!important;color:#17120a!important}
+R .xr-opt.is-warn:has(:checked){background:#2a1d0c!important;border-color:#ff9500!important;box-shadow:none!important}
+R .xr-opt.is-warn:has(:checked) b{color:#ff9500!important}
+R .xr-opt.is-warn:has(:checked) .xr-ic{background:#ff9500!important;color:#0d0d0e!important}
 R .xr-note input{background:#1f2123!important;border-color:#3f4246!important;color:#f4f4f3!important}
 R .xr-note input::placeholder{color:#8b9096!important}
 R .xr-submit{background:#f4f4f3!important;border-color:#f4f4f3!important;color:#0d0d0e!important}
-R .xr-submit.is-warn{background:#ff9500!important;border-color:#ff9500!important;color:#17120a!important}
-R .inline-exit-summary{background:#2e2416!important;border-color:#5c4320!important}`;
+R .xr-submit.is-warn{background:#ff9500!important;border-color:#ff9500!important;color:#0d0d0e!important}
+R .inline-exit-summary{background:#2a1d0c!important;border-color:#ff9500!important}`;
   const exitCss = (close + '\n' + dark).replace(/\bR(?=[ ,{:])/g, '.gate-record:not(#a):not(#b):not(#c)');
 
-  // counters, day bar and room bookings use the same status colours as the rows: blue expected, green on site or approved, grey checked out
-  const statusCss = `.ops-kpi-lbl .dot.blue.blue,.day-bar .day-bar-seg.is-exp{background:#007aff!important}.ops-kpi-lbl .dot.green.green,.day-bar .day-bar-seg.is-site,.rtl-ev.is-approved.is-approved::before,.rtl-swatch.is-approved.is-approved{background:#34c759!important}.ops-kpi-lbl .dot.slate.slate,.day-bar .day-bar-seg.is-out{background:#8e8e93!important;box-shadow:none!important}`;
+  // one orange, one blue and one green in every screen: blue expected, green on site or approved, orange waiting or picked, grey checked out
+  const statusCss = `:root:root:root,body:not(#a):not(#b){--signal:#ff9500!important;--sys-orange-ink:#1d1d1f!important;--sys-blue-ink:#1d1d1f!important;--sys-orange:#ff9500!important;--sys-blue:#007aff!important;--sys-green:#34c759!important;--sub:#4a4e52!important}
+input:not(#a):not(#b),select:not(#a):not(#b){accent-color:#1d1d1f!important}
+.nav-item:not(#a):not(#b) .icon,.nav-item:not(#a):not(#b) .icon *{color:#63686d!important;stroke:#63686d!important}
+.nav-item:is(.active,.is-active,[aria-current]):not(#a):not(#b) .icon,.nav-item:is(.active,.is-active,[aria-current]):not(#a):not(#b) .icon *{color:#1d1d1f!important;stroke:#1d1d1f!important}
+.row-time:not(#a):not(#b),.rtl-ev-label:not(#a):not(#b){color:#1d1d1f!important}
+.status-chip:not(#a):not(#b){color:#4a4e52!important}
+.status-chip:is(.st-0,.st-warn):not(#a):not(#b)::before{background:#ff9500!important}.status-chip.st-1:not(#a):not(#b)::before{background:#007aff!important}.status-chip.st-2:not(#a):not(#b)::before{background:#34c759!important}
+.initials:not(#a):not(#b){background:#8e8e93!important}
+.rtl-ev:not(#a):not(#b)::before{--signal:#1d1d1f!important}
+.crm-tl-node:not(#a):not(#b)::after{background:#ff9500!important}
+button:not(#a):not(#b),button:not(#a):not(#b) span{text-decoration-color:currentColor!important}
+:is(.crm-comp-pill,.gate-system-check,div).is-ok:not(#a):not(#b){background:#e6f8ea!important;border-color:transparent!important;color:#1d1d1f!important}
+.ops-kpi-lbl .dot.blue.blue,.day-bar .day-bar-seg.is-exp{background:#007aff!important}.ops-kpi-lbl .dot.green.green,.day-bar .day-bar-seg.is-site,.rtl-ev.is-approved.is-approved::before,.rtl-swatch.is-approved.is-approved{background:#34c759!important}.ops-kpi-lbl .dot.slate.slate,.day-bar .day-bar-seg.is-out{background:#8e8e93!important;box-shadow:none!important}`;
   const exitFrame = document.querySelector('#dm-exit iframe');
   const pin = f => {
     const { pin, card } = f.parentNode.dataset, d = f.contentDocument; 

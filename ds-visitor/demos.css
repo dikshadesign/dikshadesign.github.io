@@ -7,14 +7,14 @@
 .vz-st-head .vz-stop-title{margin-top:4px}.vz-st-head .vz-body{max-width:none;margin:0;text-wrap:pretty}
 .vz-st-head .vz-why{margin-top:16px}
 
-.dm{display:grid;place-items:center;margin:0;padding:32px;min-height:calc(min(100svh,820px) - 104px);border-radius:var(--radius-xl);overflow:hidden;background:var(--glow);box-sizing:border-box}
+.dm{display:grid;place-items:center;margin:0;padding:32px;min-height:calc(min(100svh,820px) - 104px);border-radius:var(--radius-xl);overflow:hidden;background:var(--panel);box-sizing:border-box}
 /* the card always fits between the top of the window and the road */
-.dm-card{position:relative;width:min(100%,calc(var(--w)*1px),calc((100svh - 168px)*var(--w)/var(--h)));border-radius:18px;box-shadow:0 24px 48px -20px rgb(20 24 31/.28)}
+.dm-card{position:relative;width:min(100%,calc(var(--w)*1px),calc((100svh - 168px)*var(--w)/var(--h)));border-radius:18px}
 .dm-card .dm-screen{border-radius:inherit;background:#fff}
 .dm-screen{position:relative;overflow:hidden;background:#f6f8fb}
 .dm-screen iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;pointer-events:none;display:block;transition:opacity var(--dur-panel) var(--ease-out)}
 [data-pin] iframe:not(.is-pinned){visibility:hidden}
-.dm-phone{position:relative;width:min(100%,402px,calc((100svh - 168px)*.67));border-radius:28px;box-shadow:0 24px 48px -20px rgb(20 24 31/.28)}
+.dm-phone{position:relative;width:min(100%,402px,calc((100svh - 168px)*.67));border-radius:28px}
 .dm-phone .dm-screen{border-radius:inherit;background:#fff}
 .dm-dot{position:absolute;left:0;top:0;z-index:5;width:28px;height:28px;margin:-14px;border-radius:50%;pointer-events:none;opacity:0;background:rgb(255 255 255/.6);border:1px solid rgb(0 0 0/.18);box-shadow:0 6px 18px rgb(0 0 0/.2);transition:transform .7s cubic-bezier(.22,1,.36,1),opacity var(--dur-panel) var(--ease-out);box-sizing:border-box}
 .dm-dot.on{opacity:1}.dm-dot::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid rgb(29 29 31/.4);opacity:0}
