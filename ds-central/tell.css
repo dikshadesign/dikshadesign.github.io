@@ -181,7 +181,7 @@ html body.cc main#main-content .kpis small{font-size:24px!important;letter-spaci
 html body.cc main#main-content#main-content#main-content :is(footer *,.explain *,.deal__two span,.princ *,.x-lock,[class^=x-]):not(h1,h2,h3,svg,svg *),html body.cc footer#contact#contact :not(svg,svg *){letter-spacing:0!important}
 /* whose screen it is: a pill to the left of the title */
 #problem .role-top{display:flex;align-items:center;justify-content:center;gap:16px}
-html body.cc main#main-content#main-content .role-top .role-name{flex:none;display:block;margin:0!important;padding:6px 14px!important;border-radius:999px!important;background:#fff!important;box-shadow:0 0 0 1px rgb(30 36 46/.12);color:#53575b!important;font:500 14px/20px var(--font-sans)!important;white-space:nowrap}
+html body.cc main#main-content#main-content .role-top .role-name{flex:none;display:block;margin:0!important;padding:6px 14px!important;border-radius:999px!important;background:rgb(240 78 39/.2)!important;color:#ff8a4c!important;font:500 14px/20px var(--font-sans)!important;white-space:nowrap}
 html body.cc main#main-content#main-content .role-top .role-q{margin:0!important}
 @media(max-width:759px){#problem .role-top{flex-direction:column;gap:12px}}
 /* "Where people got stuck" waits in the middle of the window before the questions start */
