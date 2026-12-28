@@ -32,14 +32,26 @@
   // scenes fade in after the scrolling has stopped, so look again once they have
   document.addEventListener('transitionend', e => { if (!toc.contains(e.target)) ask(); }, true);
   for (const n of ['pointerenter', 'pointerleave', 'focusin', 'focusout']) toc.addEventListener(n, ask);
+  // where a link lands, measured from the top of the window. Sections that build up while they hold still are entered finished,
+  // just before they let go; Decisions is a story, so it starts at its first question; Outcome ends on the reflection.
+  const built = { '#process': '.bolt', '#contribution': '.mine-hold', '#problem': '.intro-hold', '#principles': '.princ-hold' };
+  const land = (hash, sec) => {
+    const top = e => e.getBoundingClientRect().top, held = e => parseFloat(e.firstElementChild.style.top) || 0;
+    const start = top(sec) - (hash === '#overview' ? 0 : 24), hold = built[hash] && sec.querySelector(built[hash]);
+    if (hash === '#outcome') {
+      const end = sec.querySelector('.out-hold'), y = sec.querySelector('.refl').getBoundingClientRect().bottom + 40 - innerHeight;
+      return end ? Math.max(y, top(end) + end.offsetHeight - end.firstElementChild.offsetHeight) : y;
+    }
+    if (hash === '#impact' || hash === '#decisions') { const e = sec.querySelector('.hold,.pb.is-live'); return e ? top(e) - held(e) + 8 : start; }
+    if (!hold) return start;
+    const box = hold.firstElementChild, stay = hold.offsetHeight - box.offsetHeight, title = box.querySelector('h2');
+    // too tall for this window, so its end would push its own title off the screen
+    if (stay < 1 || title && held(hold) + top(title) - top(box) < 16) return start;
+    return top(hold) - held(hold) + stay * .92;
+  };
   toc.addEventListener('click', e => {
     const a = e.target.closest('a'), sec = a && document.querySelector(a.hash); if (!sec) return; e.preventDefault();
-    // sections that hold still are entered where they hold
-    const pin = { '#impact': '.hold', '#contribution': '.mine-hold', '#problem': '.intro-hold', '#decisions': '.pb', '#principles': '.princ-hold', '#outcome': '.out-hold' }[a.hash], s = pin && sec.querySelector(pin) || sec;
-    const y = s === sec ? sec.getBoundingClientRect().top - (sec.id === 'overview' ? 0 : 24) : s.getBoundingClientRect().top - (parseFloat(s.firstElementChild.style.top) || 0) + 8;
-    // near sections glide; far ones jump, so the held scenes in between don't flash past
-    const near = Math.abs(y) < innerHeight * 2 && !matchMedia('(prefers-reduced-motion:reduce)').matches;
-    scrollTo({ top: scrollY + y, behavior: near ? 'smooth' : 'instant' }); history.replaceState(null, '', a.hash);
+    glide(() => scrollY + land(a.hash, sec)); history.replaceState(null, '', a.hash);
     if (e.detail) a.blur();
   });
   read();

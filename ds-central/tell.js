@@ -266,7 +266,13 @@
   const fig = document.querySelector('#outcome figure');
   if (fig) {
     const title = document.querySelector('#outcome .h2'), [hold, box] = ph ? [] : own('out-hold', [title, fig], .7);
-    const words = title.textContent.split(', ');
+    const words = title.textContent.split(', '), after = document.querySelector('#outcome .refl');
+    // the reflection comes up into the empty space under the pictures, so nobody takes them for the end of the page
+    if (box && after) {
+      after.style.position = 'relative'; after.style.zIndex = 1;
+      const near = new ResizeObserver(() => { after.style.marginTop = Math.min(12, 24 - (box.getBoundingClientRect().bottom - fig.getBoundingClientRect().bottom)) + 'px'; });
+      near.observe(box); near.observe(fig); // the pictures get their height once they have loaded
+    }
     if (words.length === 2) title.innerHTML = `${words[0]}, <span class="joined">${words[1]}</span>`;
     const img = fig.querySelector('img'), two = [img.cloneNode(), img.cloneNode()], all = [img, ...two];
     two.forEach(e => { e.alt = ''; e.setAttribute('aria-hidden', 'true'); }); fig.append(...two); fig.classList.add('trio');

@@ -370,3 +370,11 @@ button{font:inherit;color:inherit}
 
 /* the opening drive finishes before the page moves on: until the car is through, the page ends right below it */
 .vz-driving #main{height:var(--drive);overflow:clip}.vz-driving .ft{box-sizing:border-box;height:0;min-height:0;margin:0;padding:0;border:0;overflow:clip}
+
+/* Contents: the visit is the longest part, so it lists whose screen comes when */
+.toc .sub{margin-top:-4px}
+html body.cc .toc .sub :is(a,a span),.toc .sub a{font-size:13px!important}
+.toc .sub a{min-height:26px;padding-right:12px;color:var(--ink-3)}
+.toc .sub a[aria-current],.toc a.within{color:var(--accent-text)}
+.toc.mini:not(:hover,:focus-within) .sub{margin-top:0}.toc.mini:not(:hover,:focus-within) .sub a{min-height:16px}.toc.mini:not(:hover,:focus-within) .sub a:not([aria-current]) span{width:6px}
+@media(max-height:599px){.toc .sub{display:none}}

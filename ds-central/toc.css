@@ -24,3 +24,6 @@ html body.cc .toc :is(a,a span){font:500 14px/20px var(--font-sans)!important;le
 @media(max-width:959px){.toc{display:none}.cc-back{position:absolute;left:16px;top:16px}.cc .hx{padding-top:88px}}
 @media(prefers-reduced-motion:reduce){.cc-back,.toc,.toc a{transition:none}}
 @media print{.cc-back,.toc{display:none}}
+/* while a Contents link travels through the page, scenes show at once instead of fading in after they have gone by */
+html.gliding main :is(.ask,.bit,.steps li,.tiles img,.col b,.blk,.old,.long,.deal__side,.deal__h,.deal li,.step,.call__pic *,.call__cap span,.vz-rise,.vz-opt li,.vz-spot *,.vz-st-head,.dm,.dm-card,.dm-phone,.vz-tk,.vz-af,.vz-fill span){transition-duration:.12s!important;transition-delay:0s!important}
+html.gliding main .is-live .ans{clip-path:none;transition:none!important}
