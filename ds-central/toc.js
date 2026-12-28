@@ -7,14 +7,18 @@
   const things = [...document.querySelectorAll('main .n-card,main .onsite,main .mine,main .old-trio,main .old,main .flow,main .rl-op,main .out figure,main .deal__two,main .bits,main .mon-wrap .who span,main .princ,main .refl,main .call__pic')];
   const lines = [...toc.querySelectorAll('p,li')];
   let size = null;
-  const over = y => dark.some(e => { const r = e.getBoundingClientRect(); return r.top <= y && r.bottom >= y; }) ? 'dark' : 'light';
+  // the grey panels behind the product screens count as dark while they are showing; the panel is drawn a little larger or smaller than its element
+  const plates = [...document.querySelectorAll('#problem :is(.ans,.solo)')]; let shown = [];
+  const look = () => { shown = plates.filter(seen).map(e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e, '::before'); return [r.top + (parseFloat(s.top) || 0), r.bottom - (parseFloat(s.bottom) || 0)]; }); };
+  const plate = y => shown.some(([a, b]) => a <= y && b >= y);
+  const over = y => plate(y) || dark.some(e => { const r = e.getBoundingClientRect(); return r.top <= y && r.bottom >= y; }) ? 'dark' : 'light';
   const seen = e => { for (let p = e; p && p !== document.body; p = p.parentElement) if (+getComputedStyle(p).opacity < .05 || getComputedStyle(p).visibility === 'hidden') return false; return true; };
   const read = () => {
-    const H = innerHeight;
+    const H = innerHeight; look();
     back.dataset.theme = over(back.getBoundingClientRect().top + 20); toc.dataset.theme = over(H / 2);
     // every line follows what is behind it, except when the folded list is open on its own surface
     const open = toc.classList.contains('mini') && toc.matches(':hover,:focus-within');
-    lines.forEach(l => { if (open) l.dataset.theme = toc.dataset.theme; else { const r = l.getBoundingClientRect(); l.dataset.theme = over(r.top + r.height / 2); } });
+    lines.forEach(l => { if (open) { l.dataset.theme = toc.dataset.theme; l.classList.remove('on-plate'); } else { const r = l.getBoundingClientRect(), y = r.top + r.height / 2; l.dataset.theme = over(y); l.classList.toggle('on-plate', plate(y)); } });
     let c = 0; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < H * .5) c = i; });
     links.forEach((a, i) => i === c ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
     if (!size) { toc.classList.remove('mini'); size = { w: toc.offsetWidth, h: toc.offsetHeight }; }

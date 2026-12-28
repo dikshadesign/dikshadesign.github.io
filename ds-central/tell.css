@@ -110,17 +110,18 @@ html body.cc main#main-content .intro .sub{font-size:clamp(17px,1.6vw,20px)!impo
 .is-live .ans{width:calc(100vw - 16px);margin-left:calc(8px - 50vw)}
 #problem .solo{--w:calc(100vw - 16px)}
 .cc .out figure img{aspect-ratio:3/2;object-fit:cover}}
-/* each new screen lies on a pale panel with the system's light violet in two opposite corners. They swap sides from role to role. */
-#problem :is(.ans,.solo){--x:0%;--o:100%}
-#problem :is(.pb--tool .ans,.solo){--x:100%;--o:0%}
-#problem :is(.ans,.solo)::before{content:"";position:absolute;z-index:-1;border-radius:24px;background:
-radial-gradient(var(--spread,58% 78%) at var(--x) 100%,#b9b0e6 0,rgb(185 176 230/.6) 38%,rgb(185 176 230/.18) 72%,rgb(185 176 230/0) 100%),
-radial-gradient(var(--spread,58% 78%) at var(--o) 0,#b9b0e6 0,rgb(185 176 230/.6) 38%,rgb(185 176 230/.18) 72%,rgb(185 176 230/0) 100%),
-#f3f2f8}
+/* each new screen lies on a black studio backdrop, lit like the screws in the outcome photo: black at the top, grey at the bottom left, darker again to the right */
+#problem :is(.ans,.solo){--fall:#08090a 0,#0e0f11 22%,#1a1c1f 46%,#2e3135 68%,#4a4e53 86%,#666b71 100%}
+#problem :is(.ans,.solo)::before{content:"";position:absolute;z-index:-1;border-radius:24px;background:linear-gradient(90deg,transparent 8%,rgb(12 13 16/.16) 47%,rgb(12 13 16/.42) 100%),linear-gradient(var(--fall))}
+html body.cc main#main-content#main-content .role-top .role-q{color:#fff!important}
+html body.cc main#main-content#main-content :is(.ans,.solo) .role-d{color:#eceef1!important}
+/* the contents list reads light on it */
+.toc .on-plate{--ink:#fff;--ink-2:#e6e8ec;--ink-3:#ccd0d6}
+/* on phones the text sits lower, so the light part starts lower too */
+@media(max-width:759px){#problem :is(.ans,.solo){--fall:#08090a 0,#0e0f11 30%,#1a1c1f 56%,#2e3135 76%,#4a4e53 90%,#666b71 100%}}
 #problem .ans::before{inset:8px 0}
 #problem .solo::before{top:-40px;bottom:-32px;left:calc(50% - 50vw + 24px);right:calc(50% - 50vw + 24px)}
 #problem .solo-hold .solo::before{top:calc(var(--gap)*-1);bottom:calc(var(--gap)*-1)}
-@media(max-width:947px){#problem :is(.ans,.solo){--spread:95% 42%}}
 @media(max-width:759px){#problem .solo::before{left:calc(50% - 50vw + 8px);right:calc(50% - 50vw + 8px)}}
 #problem .solo{position:relative;isolation:isolate;overflow:visible!important;margin-top:104px!important;margin-bottom:104px!important}
 #problem .pb:not(.is-live) .ans{position:relative;isolation:isolate;padding:44px 24px}
@@ -170,7 +171,7 @@ html body.cc main#main-content .refl h3.q{font-size:20px!important;line-height:2
 /* sits on the monitor's top edge */
 html body.cc main#main-content .note{position:absolute;left:0;right:0;bottom:83.2%;margin:0!important;max-width:none!important;text-align:center!important;font-family:var(--font-sans)!important;font-size:11px!important;line-height:14px!important;color:var(--ink-2)!important}
 /* a crisp edge and a close shadow keep the white screen from washing into the panel */
-#problem :is(.ans,.solo) .dd-stage>div:first-of-type{box-shadow:0 0 0 1px rgb(38 34 72/.22),0 3px 8px rgb(38 34 72/.12),0 32px 56px -18px rgb(38 34 72/.42)!important}
+#problem :is(.ans,.solo) .dd-stage>div:first-of-type{box-shadow:0 0 0 1px rgb(12 13 16/.3),0 3px 8px rgb(12 13 16/.2),0 32px 56px -18px rgb(12 13 16/.55)!important}
 /* type: one typeface for everything we write. The product screens keep their own. */
 html body.cc :is(header,main#main-content,footer),html body.cc :is(main#main-content,footer) :not(svg,svg *,.rl-op,.rl-op *){font-family:var(--font-sans)!important}
 html body.cc main#main-content :is(h1,h1 *){letter-spacing:-.04em!important}
@@ -180,7 +181,7 @@ html body.cc main#main-content .kpis small{font-size:24px!important;letter-spaci
 html body.cc main#main-content#main-content#main-content :is(footer *,.explain *,.deal__two span,.princ *,.x-lock,[class^=x-]):not(h1,h2,h3,svg,svg *),html body.cc footer#contact#contact :not(svg,svg *){letter-spacing:0!important}
 /* whose screen it is: a pill to the left of the title */
 #problem .role-top{display:flex;align-items:center;justify-content:center;gap:16px}
-html body.cc main#main-content#main-content .role-top .role-name{flex:none;display:block;margin:0!important;padding:6px 14px!important;border-radius:999px!important;background:#fff!important;box-shadow:0 0 0 1px rgb(38 34 72/.12);color:#4a3bc4!important;font:500 14px/20px var(--font-sans)!important;white-space:nowrap}
+html body.cc main#main-content#main-content .role-top .role-name{flex:none;display:block;margin:0!important;padding:6px 14px!important;border-radius:999px!important;background:#fff!important;box-shadow:0 0 0 1px rgb(30 36 46/.12);color:#53575b!important;font:500 14px/20px var(--font-sans)!important;white-space:nowrap}
 html body.cc main#main-content#main-content .role-top .role-q{margin:0!important}
 @media(max-width:759px){#problem .role-top{flex-direction:column;gap:12px}}
 /* "Where people got stuck" waits in the middle of the window before the questions start */
@@ -225,9 +226,13 @@ html body.cc main#main-content#main-content#main-content :is(.sub,.lede,.mine p,
 html body.cc main#main-content#main-content#main-content :is(.facts span,.who span,.role-top .role-name,.old-trio figcaption,.col b,#problem .deal__h,#problem .deal__h :not(b,svg,svg *),#problem .steps small,.x-demo,.x-demo span),html body.cc footer#contact#contact#contact .ft-h,html body.cc :is(.cc-back,.toc p,.toc a,.toc a span){font-size:14px!important;line-height:20px!important}
 html body.cc main#main-content#main-content#main-content .facts span b{font-size:16px!important;line-height:24px!important}
 html body.cc main#main-content#main-content#main-content .role-top .role-name{padding:4px 12px!important}
-/* first line of the page title: the product's orange into the system's violet */
+/* first line of the page title: the NordicONE orange warming to a pale glow, like heated steel */
 @supports (background-clip:text) or (-webkit-background-clip:text){@media not (forced-colors:active){
-html body.cc main#main-content#main-content .hx h1 span:first-child{width:fit-content;margin-inline:auto;padding-bottom:.08em;margin-bottom:-.08em;background:linear-gradient(90deg,#ff7a45,#a99bff);background:linear-gradient(90deg in oklch,#ff7a45 8%,#a99bff);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent}}}
+html body.cc main#main-content#main-content .hx h1 span:first-child{width:fit-content;margin-inline:auto;padding-bottom:.08em;margin-bottom:-.08em;background:linear-gradient(100deg,transparent 45%,#fff 49% 51%,transparent 55%) 100% 0/300% 100% no-repeat,linear-gradient(90deg,#f04e27 0,#ff8a4c 55%,#ffc59f 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent}
+html body.cc main#main-content#main-content .hx h1 span:last-child{color:var(--ink)!important}
+/* a glint crosses it once the title has arrived, then twice more */
+@media(prefers-reduced-motion:no-preference){html body.cc .hx h1 span:first-child{animation:hero-wipe 1s .35s cubic-bezier(.3,.1,.2,1) backwards,hero-glint 5s 2.2s cubic-bezier(.4,0,.3,1) 3}}
+@keyframes hero-glint{from{background-position:100% 0,0 0}32%,to{background-position:0 0,0 0}}}}
 /* the newest card (or the one under the pointer): a soft light travels round a hairline edge */
 @property --spin{syntax:"<angle>";inherits:false;initial-value:0deg}
 :is(.mine,.princ) .n-card.step{position:relative;overflow:visible}
@@ -308,16 +313,16 @@ html body.cc main#main-content #defect-demo .nv-nav span{height:auto;gap:6.95px;
 html body.cc main#main-content #defect-demo .nv-nav svg{width:9.84px;height:9.84px}
 html body.cc main#main-content #defect-demo .nv-nav .is-on::before{height:1.74px}
 /* corners and shadow sit on the outer frame, so they keep their size when the canvas is scaled */
-html body.cc main#main-content#main-content #defect-demo .dd-stage{border-radius:14px!important;overflow:hidden!important;box-shadow:0 0 0 1px rgb(38 34 72/.22),0 3px 8px rgb(38 34 72/.12),0 32px 56px -18px rgb(38 34 72/.42)}
+html body.cc main#main-content#main-content #defect-demo .dd-stage{border-radius:14px!important;overflow:hidden!important;box-shadow:0 0 0 1px rgb(12 13 16/.3),0 3px 8px rgb(12 13 16/.2),0 32px 56px -18px rgb(12 13 16/.55)}
 html body.cc main#main-content#main-content #defect-demo #dd{border-radius:0!important;box-shadow:none!important}
 html body.cc main#main-content#main-content #problem :is(.ans,.solo) .rl-op{margin-top:18px!important}
 /* roles in the intro: hover, focus or the short opening tour lights the word and its label on the monitor */
 html body.cc main#main-content#main-content .lede .role-link{color:var(--ink)!important;font:inherit!important;text-decoration:underline!important;text-decoration-color:rgb(255 255 255/.3)!important;text-decoration-thickness:1px!important;text-underline-offset:5px!important;border:0!important;background:none!important;transition:color .3s,text-decoration-color .3s}
-html body.cc main#main-content#main-content .lede .role-link.lit{color:#b9adff!important;text-decoration-color:#b9adff!important}
+html body.cc main#main-content#main-content .lede .role-link.lit{color:#fff!important;text-decoration-color:#fff!important}
 .lede .role-link:focus-visible{outline:2px solid var(--focus);outline-offset:4px;border-radius:4px}
 .who span{transition:background-color .35s,border-color .35s,color .35s,transform .35s cubic-bezier(.2,.7,.2,1)}
 html body.cc .who.has-lit span:not(.lit){color:#9a9eaa}
-html body.cc .who span.lit{background:#5b49dc;border-color:#8f80ff;color:#fff;transform:scale(1.06)}
+html body.cc .who span.lit{background:#a9afb5;border-color:#c3c8cd;color:#0e0f12;transition-duration:.15s;transform:scale(1.06)}
 /* the automation decision */
 .call__box{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 0}
 .call.is-moving .call__box{position:sticky}
@@ -362,3 +367,23 @@ html body.cc main#main-content#main-content .call__cap{display:grid;margin:12px 
 .hx .who span{animation:hero-rise .6s 2.7s cubic-bezier(.22,1,.36,1) backwards}
 .hx .who span:nth-child(2){animation-delay:2.85s}.hx .who span:nth-child(3){animation-delay:3s}
 }
+
+/* one orange, the NordicONE logo's, carries the story: the title, the new setup time, the step being shown, the next action.
+   Violet stays on the Part list and the small supporting details: contents, icons, the card light and the engineer's own measurement. */
+.cc :is(.kpis,.race,#process .flow,.x-next){--accent:#f04e27;--accent-line:#f04e27;--chart-4:#f04e27}
+.cc .kpis{--accent-weak:#fff1ea}
+.race .b i{background:repeating-linear-gradient(135deg,#a4abb7 0 2px,#e6e8ec 2px 8px)}
+.cc #process .flow{--accent-weak:#1d2026}
+.dark .flow svg .o{stroke:#f04e27}.dark .flow svg :is(.f,.of){fill:#f04e27}.flow li:nth-child(3).on::after{background:#f04e27}
+.x-next span:nth-child(2){color:#111318}
+@keyframes x-next{0%,30%{border-color:var(--accent);background:var(--accent);color:#111318}38%,100%{border-color:var(--line-strong);background:transparent;color:var(--ink-3)}}
+.call__pic .pt{stroke:#f04e27}.long__in .hit{outline-color:#f04e27}
+
+/* only "Where people got stuck" sits on silver, edge to edge. Every decision after it is white with a black panel, nothing in between. */
+#problem{position:relative;isolation:isolate}
+#problem>:is(.intro,.intro-hold){position:relative}
+#problem>:is(.intro,.intro-hold)::before{content:"";position:absolute;z-index:-1;top:0;bottom:-72px;left:calc(50% - 50vw);right:calc(50% - 50vw);background:linear-gradient(160deg,#eff1f4 0,#e2e5ea 52%,#cfd3da 100%)}
+#problem .old-trio img,#problem .old{box-shadow:0 0 0 1px rgb(17 19 24/.08),0 18px 36px -18px rgb(17 19 24/.32)}
+.deal__side{box-shadow:0 0 0 1px rgb(17 19 24/.05),0 24px 44px -26px rgb(17 19 24/.42)}
+/* the light round the principle cards is orange only, like the active step inside them */
+.princ .n-card.step::after{background:conic-gradient(from var(--spin),transparent 0 48%,#ffc59f 64%,#ff8a4c 78%,#f04e27 93%,transparent)}

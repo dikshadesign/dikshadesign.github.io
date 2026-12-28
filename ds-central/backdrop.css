@@ -1,8 +1,8 @@
-/* page backdrop: the same cool grey, lit softly from the top left. Stays put while the page scrolls. */
+/* page backdrop: white, so the page reads as black and white sections */
 @media screen{
-html{background:#f4f5f7}
+html{background:#fff}
 body.cc{background:none}
-body.cc::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(120% 90% at 15% 0,#fbfcfd 0,rgba(251,252,253,0) 60%),linear-gradient(165deg,#f6f7f9 0,#edeff3 50%,#d2d6de 100%)}
+body.cc::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:#fff}
 }
 /* paragraphs sitting straight on the background never run wider than 950px */
 html body.cc main#main-content .sub,html body.cc main#main-content .lede{max-width:950px!important}
