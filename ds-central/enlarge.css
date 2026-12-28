@@ -1,0 +1,8 @@
+/* phones: open a product screen sideways, as large as the phone allows */
+.xl-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 14px;border:0;border-radius:999px;background:rgb(127 131 138/.16);color:inherit;font:500 14px/20px var(--font-sans);-webkit-tap-highlight-color:transparent}
+.xl-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.xl-btn:active{transform:scale(.97)}.xl-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.xl{cursor:zoom-in}
+.xl[popover]{cursor:zoom-out;border:0;padding:0;overflow:hidden}
+.xl[popover]::backdrop{background:#08090a}
+.xl-open{overflow:hidden}

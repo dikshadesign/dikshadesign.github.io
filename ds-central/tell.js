@@ -2,6 +2,7 @@
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const bar = document.querySelector('.n-app');
+  const ph = document.documentElement.classList.contains('ph'); // phones read top to bottom; only what needs the scroll to make sense holds still
   const put = (e, x, y, r = 0, s = 1, o = 1) => { e.style.transform = `translate(${x}px,${y}px) rotate(${r}deg) scale(${s})`; e.style.opacity = o; };
   const wob = i => ((i * 7919) % 13) / 6.5 - 1; // same small scatter every time
 
@@ -23,7 +24,45 @@
     return spots;
   };
 
+  // the reader's own scroll drags the panel: down for one part, further for the next, all the way back for the third
+  const hunter = (long, need) => {
+    const inner = long.firstElementChild, ease = k => k * k * (3 - 2 * k), el = 'ABC'.split('').map(c => inner.querySelector(`[data-n="${c}"]`));
+    return p => {
+      const view = long.clientHeight, max = inner.offsetHeight - view;
+      const stop = [0, ...el.map(e => Math.max(0, Math.min(max, e.offsetTop + e.offsetHeight / 2 - view / 2)))];
+      const from = [.02, .36, .68], to = [.26, .58, .92], i = p < from[1] ? 0 : p < from[2] ? 1 : 2, k = Math.max(0, Math.min(1, (p - from[i]) / (to[i] - from[i])));
+      const y = stop[i] + (stop[i + 1] - stop[i]) * ease(k);
+      inner.style.transform = `translateY(${-y}px)`;
+      long.style.setProperty('--b', y / max);
+      // the instruction passing through the middle is the one being read
+      const eye = y + view * (y > max - 4 ? .72 : .45); inner.querySelectorAll('p').forEach(q => q.classList.toggle('read', Math.abs(q.offsetTop + q.offsetHeight / 2 - eye) < view * .24));
+      el.forEach((e, n) => e.classList.toggle('hit', n === i && k > .97));
+      need.firstElementChild.textContent = 'Part ' + 'ABC'[i]; need.lastElementChild.textContent = el[i].textContent; need.classList.toggle('found', k > .97);
+    };
+  };
+
+  // phones: question, its picture, what it cost, then the answer, one under the other
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('here', 'on'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px', threshold: .15 });
+  const flow = sc => {
+    const st = sc.firstElementChild, asks = [...st.querySelectorAll('.ask')], long = st.querySelector('.long'), fail = st.querySelector('.tiles img');
+    sc.classList.add('is-flow');
+    if (fail) { fail.className = 'fail step'; asks[1].after(fail); io.observe(fail); }
+    st.querySelectorAll('.col').forEach((c, k) => { c.style.setProperty('--k', k); io.observe(c); });
+    st.querySelectorAll('.steps li').forEach((li, k) => {
+      const box = document.createElement('span'); box.className = 'tools';
+      box.append(...st.querySelectorAll(`.bit[data-s="${k + 1}"]`)); if (box.childElementCount) li.append(box);
+      li.classList.add('step'); io.observe(li);
+    });
+    if (!long) return;
+    const HUNT = 600, hold = document.createElement('div'), box = document.createElement('div'), hunt = hunter(long, st.querySelector('.need'));
+    hold.className = 'hunt'; box.className = 'hunt__in'; asks[1].before(hold); hold.append(box); box.append(asks[1], long); long.classList.add('on');
+    hold.style.setProperty('--hunt', HUNT + 'px');
+    const read = () => { const y = hold.getBoundingClientRect(); if (y.top < innerHeight && y.bottom > 0) hunt(Math.max(0, Math.min(1, -y.top / HUNT))); };
+    addEventListener('scroll', read, { passive: true }); addEventListener('resize', read); hunt(0);
+  };
+
   document.querySelectorAll('.pb').forEach(sc => {
+    if (ph) return flow(sc);
     const st = sc.firstElementChild, asks = [...st.querySelectorAll('.ask')], ans = st.querySelector('.ans'), panel = ans.firstElementChild, demo = panel.querySelector('.rl-op');
     const bits = [...st.querySelectorAll('.bit')], cols = [...st.querySelectorAll('.col')], steps = [...st.querySelectorAll('.steps li')], tiles = [...st.querySelectorAll('.tiles img')], long = st.querySelector('.long');
     const olds = [...st.querySelectorAll('.old')], LAST = tiles.length ? 2 : 3; // screen -> pieces -> (rebuilt or sorted) -> answer
@@ -85,20 +124,7 @@
       if (tiles.length) scene.tiles(n);
       if (long) long.classList.toggle('on', n === 1);
     };
-    // the reader's own scroll drags the panel: down for one part, further for the next, all the way back for the third
-    const need = st.querySelector('.need'), inner = long && long.firstElementChild, ease = k => k * k * (3 - 2 * k);
-    const hunt = p => {
-      const el = 'ABC'.split('').map(c => inner.querySelector(`[data-n="${c}"]`)), view = long.clientHeight, max = inner.offsetHeight - view;
-      const stop = [0, ...el.map(e => Math.max(0, Math.min(max, e.offsetTop + e.offsetHeight / 2 - view / 2)))];
-      const from = [.02, .36, .68], to = [.26, .58, .92], i = p < from[1] ? 0 : p < from[2] ? 1 : 2, k = Math.max(0, Math.min(1, (p - from[i]) / (to[i] - from[i])));
-      const y = stop[i] + (stop[i + 1] - stop[i]) * ease(k);
-      inner.style.transform = `translateY(${-y}px)`;
-      long.style.setProperty('--b', y / max);
-      // the instruction passing through the middle is the one being read
-      const eye = y + view * (y > max - 4 ? .72 : .45); inner.querySelectorAll('p').forEach(q => q.classList.toggle('read', Math.abs(q.offsetTop + q.offsetHeight / 2 - eye) < view * .24));
-      el.forEach((e, n) => e.classList.toggle('hit', n === i && k > .97));
-      need.firstElementChild.textContent = 'Part ' + 'ABC'[i]; need.lastElementChild.textContent = el[i].textContent; need.classList.toggle('found', k > .97);
-    };
+    const hunt = long && hunter(long, st.querySelector('.need'));
     const read = () => {
       const y = sc.getBoundingClientRect().top, head = bar ? bar.offsetHeight : 0, d = head - y;
       if (long) hunt(Math.max(0, Math.min(1, (d - AT[1]) / HUNT)));
@@ -152,12 +178,13 @@
       if (n === now) return; now = n;
       split.classList.toggle('one', n < 1); asks.forEach((a, i) => a.classList.toggle('on', i === n));
     };
-    const read = () => { const d = (bar ? bar.offsetHeight : 0) - split.getBoundingClientRect().top; show(d >= 280 ? 1 : d >= -innerHeight * .62 ? 0 : -1); };
+    const read = () => { const d = (parseFloat(st.style.top) || 0) - split.getBoundingClientRect().top; show(d >= 280 ? 1 : d >= -innerHeight * .62 ? 0 : -1); };
     const size = () => {
-      const head = bar ? bar.offsetHeight : 0, H = Math.max(480, innerHeight - head);
-      Object.assign(st.style, { top: head + 'px', height: H + 'px' }); split.style.height = H + 280 + Math.max(450, innerHeight * .55) + 'px';
-      const h = two.offsetHeight, tall = Math.max(...asks.map(a => a.offsetHeight)), y = Math.max(16, (H - tall - 40 - h) / 2) + tall + 40;
-      two.style.top = y + 'px'; asks.forEach(a => { a.style.top = y - 40 - a.offsetHeight + 'px'; });
+      const head = bar ? bar.offsetHeight : 0, h = two.offsetHeight, tall = Math.max(...asks.map(a => a.offsetHeight)), air = ph ? 28 : 40;
+      // on phones the stage is only as tall as what is in it, and holds in the middle of the screen
+      const H = ph ? tall + air + h : Math.max(480, innerHeight - head), y = ph ? tall + air : Math.max(16, (H - tall - air - h) / 2) + tall + air;
+      Object.assign(st.style, { top: (ph ? Math.max(12, (innerHeight - H) / 2) : head) + 'px', height: H + 'px' }); split.style.height = H + 280 + (ph ? 240 : Math.max(450, innerHeight * .55)) + 'px';
+      two.style.top = y + 'px'; asks.forEach(a => { a.style.top = y - air - a.offsetHeight + 'px'; });
       // the single list stands in the middle, in this order: measurements, cameras, tolerances, lighting, defect examples
       const at = e => { let x = 0, t = 0; while (e !== two) { x += e.offsetLeft; t += e.offsetTop; e = e.offsetParent; } return [x, t]; };
       const rh = rows[0].offsetHeight, gap = Math.min(10, (h - rh * 5) / 4), y0 = Math.max(0, (h - rh * 5 - gap * 4) / 2);
@@ -184,8 +211,8 @@
   const steps = (hold, box, items) => {
     items.forEach(e => e.classList.add('step'));
     const go = () => {
-      const top = parseFloat(getComputedStyle(box).top) || 0, fits = top >= 0;
-      const p = (top - hold.getBoundingClientRect().top) / Math.max(1, hold.offsetHeight - box.offsetHeight);
+      const top = parseFloat(getComputedStyle(box).top) || 0, fits = !ph && top >= 0;
+      const p = ph ? 0 : (top - hold.getBoundingClientRect().top) / Math.max(1, hold.offsetHeight - box.offsetHeight);
       let last = -1;
       items.forEach((e, i) => { const on = fits ? p >= i * .72 / items.length - .06 : e.getBoundingClientRect().top < innerHeight * .88; e.classList.toggle('here', on); if (on) last = i; });
       items.forEach((e, i) => e.classList.toggle('now', i === last && p < .9));
@@ -195,7 +222,8 @@
 
   // my contribution: title, photos and cards stay put together, as long as the impact card does
   const mine = document.querySelector('#contribution');
-  if (mine) {
+  if (mine && ph) steps(mine, mine, [...mine.querySelectorAll('.mine .n-card')]);
+  else if (mine) {
     const hold = document.createElement('div'), box = document.createElement('div'); hold.className = 'mine-hold';
     box.append(...mine.childNodes); hold.append(box); mine.append(hold); box.style.position = 'sticky';
     const fit = () => { // centred if it fits; if taller than the window, it holds once its end has been reached
@@ -209,7 +237,8 @@
 
   // the section's opening line gets a stop of its own before the first question
   const intro = document.querySelector('#problem .intro');
-  if (intro) {
+  if (intro && ph) steps(intro, intro, [...intro.querySelectorAll('.old-trio figure')]);
+  else if (intro) {
     const hold = document.createElement('div'); hold.className = 'intro-hold'; intro.before(hold); hold.append(intro);
     let w = 0;
     const fit = () => { if (innerWidth === w && innerWidth < 760) return; w = innerWidth; const h = Math.max(480, innerHeight); intro.style.height = h + 'px'; hold.style.height = h + Math.max(320, innerHeight * .4) + 'px'; };
@@ -230,19 +259,20 @@
     return [hold, box];
   };
   const rules = document.querySelector('#principles');
-  if (rules) { const [hold, box] = own('princ-hold', [...rules.children], .55); steps(hold, box, [...box.querySelectorAll('.princ .n-card')]); }
+  if (rules && ph) steps(rules, rules, [...rules.querySelectorAll('.princ .n-card')]);
+  else if (rules) { const [hold, box] = own('princ-hold', [...rules.children], .55); steps(hold, box, [...box.querySelectorAll('.princ .n-card')]); }
 
   // outcome: the banner is three pictures; they start apart and grey, and the scroll joins them into one
   const fig = document.querySelector('#outcome figure');
   if (fig) {
-    const title = document.querySelector('#outcome .h2'), [hold, box] = own('out-hold', [title, fig], .7);
+    const title = document.querySelector('#outcome .h2'), [hold, box] = ph ? [] : own('out-hold', [title, fig], .7);
     const words = title.textContent.split(', ');
     if (words.length === 2) title.innerHTML = `${words[0]}, <span class="joined">${words[1]}</span>`;
     const img = fig.querySelector('img'), two = [img.cloneNode(), img.cloneNode()], all = [img, ...two];
     two.forEach(e => { e.alt = ''; e.setAttribute('aria-hidden', 'true'); }); fig.append(...two); fig.classList.add('trio');
     const go = () => {
       const W = fig.clientWidth, H = img.offsetHeight; if (!W || !H) return;
-      const p = -(hold.getBoundingClientRect().top - (parseFloat(box.style.top) || 0)) / Math.max(1, hold.offsetHeight - box.offsetHeight);
+      const p = ph ? (innerHeight * .92 - fig.getBoundingClientRect().top) / (innerHeight * .8) : -(hold.getBoundingClientRect().top - (parseFloat(box.style.top) || 0)) / Math.max(1, hold.offsetHeight - box.offsetHeight);
       const k = Math.min(1, Math.max(0, (p - .08) / .5)), j = k * k * (3 - 2 * k), far = 1 - j;
       // where the banner's own seams fall once it is cropped to the frame
       const seen = Math.min(1, W / H / (1900 / 746)), at = x => (x - (1 - seen) / 2) / seen, cut = [0, at(.374), at(.6218), 1];
@@ -262,7 +292,7 @@
 
   // the plant manager's screen has no problem scene, but it is a solution too: it stays put just as long
   const solo = document.querySelector('#problem .solo');
-  if (solo) {
+  if (solo && !ph) {
     const hold = document.createElement('div'); hold.className = 'solo-hold'; solo.before(hold); hold.append(solo);
     const fit = () => {
       const head = bar ? bar.offsetHeight : 0, H = innerHeight - head, wide = innerWidth >= 760, room = H - 60;
@@ -279,5 +309,11 @@
     let w = 0, vh = 0;
     const resize = () => { if (innerWidth === w && Math.abs(innerHeight - vh) < 120 && innerWidth < 760) return; w = innerWidth; vh = innerHeight; fit(); };
     resize(); addEventListener('resize', resize); addEventListener('load', fit); document.fonts && document.fonts.ready.then(fit);
+  }
+
+  // phones: every screen is shown whole, and opens sideways at twice the size
+  if (ph && window.enlarge) {
+    document.querySelectorAll('#problem :is(.ans,.solo) .dd-stage').forEach(e => enlarge(e, e.closest('.role-panel')));
+    document.querySelectorAll('#problem .old').forEach(e => enlarge(e));
   }
 })();

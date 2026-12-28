@@ -6,8 +6,8 @@
   const tomorrow = new Date(Date.now() + 864e5);
 
   // screens keep the product's own layout; a card pins one of its panels to the corner and shows only that
-  // a screen with data-full shows the whole product on wide windows, and only its card on phones
-  const roomy = matchMedia('(min-width: 900px)'), full = s => roomy.matches && s.dataset.full;
+  // a screen with data-full shows the whole product, in the same proportions on every device
+  const full = s => s.dataset.full;
   const fit = s => {
     const whole = full(s), sheet = s.querySelector('iframe').contentDocument?.getElementById('dm-pin'); if (sheet) sheet.disabled = !!whole;
     const f = s.querySelector('iframe'), [vw, vh] = (whole || s.dataset.size).split(' ').map(Number), [w, hh] = (whole || s.dataset.card || s.dataset.size).split(' ').map(Number), k = s.clientWidth / w;
@@ -246,4 +246,10 @@ button:not(#a):not(#b),button:not(#a):not(#b) span{text-decoration-color:current
     $('button', d).find(b => b.textContent.trim() === 'Checked out')?.click(); w.eval(`selected='NV-2403';render()`);
     await wait(500); h.hide(); await wait(4200);
   });
+
+  // phones: whole screens open sideways at twice the size
+  if (window.enlarge && innerWidth < 900) {
+    ['dm-ops', 'dm-gate'].forEach(id => { const e = document.getElementById(id); enlarge(e, e.parentElement); });
+    enlarge(document.querySelector('.vz-screen img'), document.querySelector('.vz-screen'));
+  }
 })();

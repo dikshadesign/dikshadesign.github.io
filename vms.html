@@ -34,6 +34,8 @@ addEventListener('pagehide', () => { try { sessionStorage.setItem('vz-y', scroll
 <link rel="stylesheet" href="ds-central/toc.css">
 <link rel="stylesheet" href="ds-visitor/visitor.css?v=2">
 <link rel="stylesheet" href="ds-visitor/demos.css?v=2">
+<link rel="stylesheet" href="ds-central/enlarge.css?v=1">
+<link rel="stylesheet" href="ds-visitor/phone.css?v=1">
 </head>
 <body>
 
@@ -238,7 +240,7 @@ addEventListener('pagehide', () => { try { sessionStorage.setItem('vz-y', scroll
       <figure class="dm"><div class="dm-card" id="dm-ops" style="--w:500;--h:524"><div class="dm-screen" data-size="1280 800" data-full="1180 738" data-card="500 524" data-pin=".split-col-right"><iframe src="nordic-visitor-manager.html?embed=1&view=ops#admin" title="Room bookings: Anika Rao’s request for the Metrology lab is approved" loading="lazy" tabindex="-1"></iframe></div></div></figure>
     </article>
     <article class="vz-st">
-      <div class="vz-st-head"><div><h3 class="vz-stop-title">The visitor gets a QR pass</h3></div><div><p class="vz-body">The invitation email holds a pre-check-in link. The visitor adds a vehicle number if driving, accepts the NDA and safety notice, and confirms.</p></div></div>
+      <div class="vz-st-head"><div><h3 class="vz-stop-title">The visitor gets a QR pass</h3></div><div><p class="vz-body">The invitation email holds a <span style="white-space:nowrap">pre-check-in</span> link. The visitor adds a vehicle number if driving, accepts the NDA and safety notice, and confirms.</p></div></div>
       <figure class="dm"><div class="dm-phone" id="dm-phone"><div class="dm-screen" data-size="402 600"><iframe src="nordic-visitor-manager.html?embed=1&phone=1&arrive=1#visitor" title="Anika opens the invitation email, pre-checks in and gets her QR pass" loading="lazy" tabindex="-1"></iframe></div></div></figure>
     </article>
     <article class="vz-st vz-st-wide">
@@ -344,8 +346,9 @@ addEventListener('pagehide', () => { try { sessionStorage.setItem('vz-y', scroll
 </footer>
 
 <script src="ds-visitor/scenes.js"></script>
-<script src="ds-visitor/visitor.js"></script>
-<script src="ds-visitor/demos.js?v=4"></script>
+<script src="ds-visitor/visitor.js?v=2"></script>
+<script src="ds-central/enlarge.js?v=1"></script>
+<script src="ds-visitor/demos.js?v=5"></script>
 <script src="ds-visitor/toc.js"></script>
 </body>
 </html>

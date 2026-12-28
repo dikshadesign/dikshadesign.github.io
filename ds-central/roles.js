@@ -16,7 +16,9 @@
     a.addEventListener('focus', () => { stop(); light(a); });
     a.addEventListener('blur', () => light(null));
     a.addEventListener('click', e => {
-      const demo = document.querySelector(a.hash), hold = demo && demo.closest('.pb.is-live,.solo-hold'); if (!hold) return;
+      const demo = document.querySelector(a.hash), flat = demo && document.documentElement.classList.contains('ph') && demo.closest('.ans,.solo');
+      if (flat) { e.preventDefault(); stop(); light(null); scrollTo({ top: flat.getBoundingClientRect().top + scrollY - 16, behavior: 'instant' }); return; }
+      const hold = demo && demo.closest('.pb.is-live,.solo-hold'); if (!hold) return;
       e.preventDefault(); stop(); light(null);
       // land where that role's screen is already on show and holding still; it is far away, so jump instead of flying past everything
       const y = hold.getBoundingClientRect().top + scrollY;

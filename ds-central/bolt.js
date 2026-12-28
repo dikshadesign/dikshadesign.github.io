@@ -16,7 +16,7 @@
   };
   const size = () => {
     const h = inner.offsetHeight, head = bar ? bar.offsetHeight : 0, room = innerHeight - head;
-    pinned = h + 24 <= room; top = head + Math.max(12, (room - h) / 2);
+    pinned = h + 24 <= room && !document.documentElement.classList.contains('ph'); top = head + Math.max(12, (room - h) / 2);
     box.classList.toggle('is-pinned', pinned);
     inner.style.top = top + 'px'; box.parentElement.style.setProperty('--edge', (pinned ? Math.max(72, top - head) : 72) + 'px'); // dark fills the screen while held
     box.style.height = pinned ? h + STEP * steps.length + 'px' : '';

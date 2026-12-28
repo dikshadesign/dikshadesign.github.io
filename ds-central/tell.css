@@ -3,7 +3,7 @@
 #problem .ask{max-width:900px;margin:0 auto 28px;text-align:center}
 #problem .ask h3{font:600 clamp(30px,4.6vw,60px)/1.06 var(--font-sans)!important;letter-spacing:-.04em!important;margin:0!important;color:var(--ink)!important;text-align:center!important;text-wrap:balance}
 #problem .ask p{font:400 17px/26px var(--font-sans)!important;color:var(--ink-2)!important;margin:14px auto 0!important;max-width:34em!important;text-align:center!important;text-wrap:balance}
-.pb:not(.is-live) :is(.bits,.cols,.steps,.tiles,.long,.need,.ask--side){display:none!important}
+.pb:not(.is-live,.is-flow) :is(.bits,.cols,.steps,.tiles,.long,.need,.ask--side){display:none!important}
 #problem .ans{text-align:center}
 #problem .ans .role-panel{margin:0 auto;padding:0}
 #problem .ans .role-name{display:block;margin:0!important;padding:0!important;border:0!important;background:none!important;font:500 14px/20px var(--font-sans)!important;letter-spacing:0!important;color:var(--success-text)!important;text-align:center!important}
@@ -55,7 +55,7 @@
 #problem .ask p{font-size:16px!important;line-height:24px!important}
 .blk{font-size:11px;padding:8px 7px;border-radius:5px;letter-spacing:-.01em}
 #problem .steps li{padding:7px 0 2px}}
-.pb--tool:not(.is-live) .ask[data-b="2"]{display:none}
+.pb--tool:not(.is-live,.is-flow) .ask[data-b="2"]{display:none}
 /* the real old interface: shown first, then it comes apart */
 .old{display:block;width:100%;max-width:740px;height:auto;margin:0 auto 40px;border-radius:12px;box-shadow:0 0 0 1px rgb(17 19 24/.1),0 18px 40px -18px rgb(17 19 24/.28)}
 .is-live .old{position:absolute;max-width:none;margin:0;z-index:1;opacity:0;scale:.94;transition:opacity .4s,scale .7s cubic-bezier(.22,1,.36,1)}
@@ -387,3 +387,10 @@ html body.cc main#main-content#main-content .call__cap{display:grid;margin:12px 
 .deal__side{box-shadow:0 0 0 1px rgb(17 19 24/.05),0 24px 44px -26px rgb(17 19 24/.42)}
 /* the light round the principle cards is orange only, like the active step inside them */
 .princ .n-card.step::after{background:conic-gradient(from var(--spin),transparent 0 48%,#ffc59f 64%,#ff8a4c 78%,#f04e27 93%,transparent)}
+/* the automation decision stands on black, edge to edge: a bright steel bolt, every possible point in orange, the engineer's two in violet */
+#problem .call{position:relative;isolation:isolate;margin-top:72px;color:var(--ink)}
+.call::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);background:var(--bg)}
+.call__pic .body{fill:url(#steel)}
+.call__pic .axis{stroke:#6d747e}
+.call__pic .pt{fill:#0e0f12}
+.call__pic .dim .ext{stroke:#7f7a9c}

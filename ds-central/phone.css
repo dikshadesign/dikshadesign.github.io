@@ -1,0 +1,75 @@
+/* Nordic ONE on a phone. The page reads top to bottom: one distance between sections, panels as tall as their content,
+   every product screen whole and in its desktop proportions. Only the long tool panel, the bolt and the parts list hold still. */
+.ph{--gap:72px;--edge-w:min(calc(100vw - 16px),calc((100svh - 40px)*1.6));--edge-x:calc(50% - var(--edge-w)/2)}
+/* impact: the lead number, then the two small ones side by side */
+.ph .cc .kpis{grid-template-columns:1fr 1fr}
+.ph .cc .kpis>div{padding:20px}
+.ph .cc .kpis>div:first-child{grid-column:1/-1}
+.ph .cc .kpis>div:nth-child(3){border-left:1px solid var(--line)}
+.ph .cc .race{padding:20px}
+.ph .cc .race i{height:22px}
+html.ph body.cc main#main-content .method{padding:16px 20px!important;font-size:14px!important;line-height:21px!important}
+/* rhythm */
+.ph section.sec{padding-top:var(--gap)}
+.ph section.sec.dark{margin-top:var(--gap);padding:64px 0}
+.ph .bolt .flow{margin-top:28px}
+/* contribution: icon beside its sentence */
+.ph .cc .mine{gap:8px}
+.ph .cc .mine .n-card{flex-direction:row;gap:16px;padding:16px}
+.ph .cc .mine .ic{flex:none;padding-top:2px}
+/* where people got stuck: three tools as a list, big enough to tell apart */
+.ph #problem{padding-top:var(--gap)}
+.ph #problem .intro{display:block;min-height:0;margin:0!important;padding:56px 0!important}
+.ph #problem>.intro::before{bottom:0}
+.ph #problem .old-trio{grid-template-columns:1fr;gap:12px;margin-top:32px}
+.ph #problem .old-trio figure{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:20px}
+html.ph body.cc main#main-content#main-content#main-content .old-trio figcaption{margin:0;text-align:left;font-size:16px!important;line-height:24px!important;color:var(--ink)}
+/* one problem: question, picture, what it cost, answer */
+.ph #problem .pb,.ph :is(.intro,.intro-hold)+.tell .pb:first-child{margin-top:var(--gap)}
+.ph #problem .pb__stage>.ask{margin-bottom:24px}
+.ph #problem .is-flow .pb__stage>.ask~.ask,.ph #problem .hunt~.ask{margin-top:56px}
+.ph #problem .is-flow .old{width:var(--edge-w);max-width:none;margin:0 0 0 var(--edge-x)}
+.ph #problem .is-flow .xl-btn{display:flex;margin:12px auto 0}
+.is-flow :is(.bits,.tiles){display:none}
+.is-flow .cols{display:flex;gap:8px;margin-top:24px}
+.is-flow .col{width:auto;flex:1}
+.is-flow .blk{padding:10px 6px;font-size:11.5px;letter-spacing:-.02em}
+.is-flow .steps{list-style:none;margin:0;padding:0}
+.ph #problem .is-flow .steps li{position:static;opacity:0;padding:12px 0 18px}
+.ph #problem .is-flow .steps li.here{opacity:1}
+.is-flow .tools{display:flex;flex-wrap:wrap;gap:8px;padding:10px 0 0 18px}
+html.ph body.cc main #problem .is-flow .steps small{padding-left:18px}
+.is-flow .tools .bit{position:static;opacity:1;padding:9px 13px;border-radius:8px;border:0;background:#23262d;color:#f1f2f5;font:500 14px/20px var(--font-sans)}
+.is-flow li:nth-child(n+3):nth-child(-n+4) .bit{background:#1f5fbf}
+.is-flow li:nth-child(5) .bit:nth-child(3){background:#23803a}
+.is-flow .fail{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 0 0 1px rgb(17 19 24/.08),0 18px 36px -18px rgb(17 19 24/.32)}
+/* the long panel is the one scene that needs the scroll: it fills the screen and is searched */
+.hunt{height:calc(100svh + var(--hunt));margin-top:32px}
+.hunt__in{position:sticky;top:0;box-sizing:border-box;height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr);gap:20px;padding:24px 0 8px}
+.ph #problem .hunt .ask{margin:0 auto}
+.ph #problem .hunt h3{display:none}
+.ph #problem .hunt .ask p:first-of-type{margin-top:0!important}
+.hunt .long{position:relative;width:var(--edge-w);margin-left:var(--edge-x);border-radius:16px}
+.hunt .long__in{padding:24px 22px 36px 18px}
+/* black panels: as tall as what is in them */
+.ph #problem .pb .ans,.ph #problem .solo{--w:var(--edge-w);box-sizing:border-box;width:var(--edge-w);margin:56px 0 0 var(--edge-x)!important;padding:36px 8px 12px!important;color:#eceef1}
+.ph #problem .solo{margin-top:var(--gap)!important}
+.ph #problem :is(.ans,.solo)::before{inset:0;border-radius:20px}
+.ph #problem :is(.ans,.solo) .role-panel{width:auto!important;text-align:center}
+.ph #problem :is(.ans,.solo) .role-d{padding:0 4px}
+.ph #problem :is(.ans,.solo) .xl-btn{display:inline-flex;margin:12px auto 0;background:rgb(255 255 255/.12);color:#fff}
+/* the bolt */
+.ph #problem .call{box-sizing:border-box;margin-top:var(--gap);padding:72px 0}
+.ph .call__box{padding:0}
+.ph .call__pic{margin-top:28px}
+.ph #problem .deal{margin-top:var(--gap)}
+/* principles and outcome */
+.ph .cc .princ{gap:8px}
+.ph .cc .princ .n-card{padding:20px;gap:12px}
+.ph .cc .princ .x-demo{height:auto;min-height:36px}
+.ph .cc #outcome{margin-top:var(--gap)}
+html.ph body.cc main#main-content .out figure{width:var(--edge-w)!important;max-width:none!important;margin:28px 0 40px var(--edge-x)!important}
+.ph .cc .out figure img{aspect-ratio:auto;object-fit:fill}
+/* the narrowest phones: the three roles stay inside the screen */
+@media(max-width:379px){.ph .who{gap:4px;margin-inline:-12px}html.ph body.cc main#main-content#main-content#main-content .who span:nth-child(n){padding:7px 8px;font-size:12px!important}}
+@media(max-width:339px){.ph .who{flex-wrap:wrap}html.ph body.cc main#main-content .note{font-size:9.5px!important}}

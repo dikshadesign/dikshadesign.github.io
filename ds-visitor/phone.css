@@ -1,0 +1,32 @@
+/* Nordic Visitor on a phone: nothing locks the page, every product screen is whole and in its desktop proportions,
+   and the car keeps driving along the bottom while the visit moves on. */
+@media(max-width:899px){
+  :root{--edge-w:min(calc(100vw - 16px),calc((100svh - 40px)*1.6));--edge-x:calc(50% - var(--edge-w)/2)}
+  .vz-drive{height:230svh}
+  /* the product: the whole screen on the same grey as every other one */
+  .vz-screen{box-sizing:border-box;width:var(--edge-w);margin:24px 0 0 var(--edge-x);padding:8px 8px 10px;aspect-ratio:auto;border:0;border-radius:20px;background:var(--panel);text-align:center}
+  .vz-screen img{width:100%;max-width:100%;translate:none;border-radius:12px}
+  .xl-btn{margin:10px auto 0;color:var(--ink);background:rgb(255 255 255/.6)}
+  /* impact: the lead across, the two others side by side */
+  .vz-imp{grid-template-columns:repeat(2,minmax(0,1fr))}.vz-imp>div{padding:20px}.vz-imp>.vz-imp-lead{grid-column:1/-1}
+  .vz-imp>div:nth-child(2){border-right:1px solid var(--line);border-bottom:0}
+  .vz-imp>div:not(.vz-imp-lead) .vz-num{display:block}.vz-imp>div:not(.vz-imp-lead) .vz-num small{display:block;margin-top:4px;font:400 16px/24px var(--font-sans);letter-spacing:0}
+  .vz-g-link i+i{margin-left:18px}.vz-g-link i+i::before{width:18px}
+  .vz-g-gone i{white-space:nowrap}
+  /* choices: picture beside its reason, the built one first and darker */
+  .vz-opt ol{grid-template-columns:1fr;gap:20px}
+  .vz-opt li{display:grid;grid-template-columns:132px minmax(0,1fr);gap:18px;align-items:center}.vz-opt li .vz-ow{margin:0}
+  .vz-opt .w{padding:8px;gap:6px;font-size:12px}.w.ph{height:148px;border-radius:14px}.w.pn,.w.tb{height:104px}.w.tb{font-size:11px;line-height:13px}
+  .w.pn>i:not(.k),.w.tb>i:not(.k){height:18px!important}.w.pn>div{height:32px!important}
+  .w.ph{max-width:104px}.w.tb i{padding:0 2px}
+  .w.tb div div>.k{flex:1.6!important}.w.tb>div>.k{flex:1 1 0!important;font-size:10px}
+  /* the visit: panels run almost edge to edge */
+  .dm{width:var(--edge-w);margin-left:var(--edge-x);padding:12px;border-radius:20px}
+  .vz-st-wide .dm{padding:8px 8px 10px}.vz-st-wide .dm-card{width:100%;border-radius:12px}.vz-st-wide .dm-dot{width:18px;height:18px;margin:-9px}
+  .vz-drawer .dm{padding:0 8px}
+  /* the road, with the car on it */
+  .vz-visit .vz-lane2{height:76px}
+  .vz-visit .vz-track{display:block}
+  .vz-visit .vz-strip{padding-top:4px}
+  @media(max-width:349px){.vz-imp>div:not(.vz-imp-lead){padding:16px 14px}.vz-g-gone i{padding:4px 6px;font-size:12px}.vz-g-link i+i{margin-left:10px}.vz-g-link i+i::before{width:10px}}
+}

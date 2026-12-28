@@ -1,7 +1,7 @@
 // Impact card: slides up from the bottom once scrolled to, then holds still for a moment before the page moves on.
 (() => {
   const card = document.querySelector('.lift'), bar = document.querySelector('.n-app');
-  if (!card || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!card || document.documentElement.classList.contains('ph') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const spot = document.createElement('div'); spot.className = 'hold';
   card.before(spot); spot.append(card);
   const size = () => {

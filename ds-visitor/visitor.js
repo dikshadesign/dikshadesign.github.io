@@ -56,9 +56,9 @@
   const world = D('.d-world'), near = D('.d-near'), roadBed = D('.d-road'), car = D('.d-carpos'), arm = D('.d-arm'), beats = $('.d-beat', drive), wheels = $('.d-wh', drive);
   const ramp = (p, a, b) => { const t = Math.min(1, Math.max(0, (p - a) / (b - a))); return t * t * (3 - 2 * t); };
   let tall = 700, wide = 1204, now = 0, goal = 0, ticking = false, entry = still ? 0 : 1;
-  // the page can't scroll past the drive until the car is through the gate; Contents links and the back button still can
+  // on wide screens the page can't scroll past the drive until the car is through the gate; Contents links and the back button still can. A phone is never held
   const page = drive.closest('main'); let limit = 0, pass = false;
-  const gate = () => { const inside = scrollY <= limit - innerHeight + 2; root.classList.toggle('vz-driving', !pass && !drive.classList.contains('d-still') && inside && (now < .578 || entry > .02)); };
+  const gate = () => { const inside = scrollY <= limit - innerHeight + 2; root.classList.toggle('vz-driving', !small.matches && !pass && !drive.classList.contains('d-still') && inside && (now < .578 || entry > .02)); };
   const letGo = () => { pass = true; gate(); setTimeout(() => { pass = false; gate(); }, 2500); };
   const paint = p => {
     const phone = wide < 700, k = phone ? .86 : 1.32, stop = 1096 - 170 * k - 24;
@@ -86,7 +86,7 @@
   // a short ease behind the scroll wheel, so the car rolls instead of jumping
   // it also has a top speed, so a quick flick of the wheel never throws it across the screen
   let before = 0;
-  const roll = t => { const dt = Math.min(50, t - before) || 16; before = t; const most = .00014 * dt; now += Math.max(-most, Math.min(most, (goal - now) * .06)); if (Math.abs(goal - now) < .0004) now = goal; paint(now); if (now !== goal) requestAnimationFrame(roll); else ticking = false; };
+  const roll = t => { const dt = Math.min(50, t - before) || 16; before = t; const most = (small.matches ? .0009 : .00014) * dt; now += Math.max(-most, Math.min(most, (goal - now) * .06)); if (Math.abs(goal - now) < .0004) now = goal; paint(now); if (now !== goal) requestAnimationFrame(roll); else ticking = false; };
   addEventListener('scroll', () => { if (drive.classList.contains('d-still')) return; goal = where(); if (!ticking && goal !== now) { ticking = true; before = performance.now(); requestAnimationFrame(roll); } }, { passive: true });
   if (location.hash || performance.getEntriesByType('navigation')[0]?.type === 'back_forward') letGo();
   document.addEventListener('click', e => { if (e.target.closest('.toc a')) letGo(); }, true);
