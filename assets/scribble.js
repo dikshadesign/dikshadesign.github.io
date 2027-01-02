@@ -1,7 +1,7 @@
 /* Scribble: a hand-drawn loop that runs along the header links, and a pen cursor.
    Plain JS port of the scribble-loop-nav component. */
 (() => {
-  const INK = '#C93400';
+  const INK = '#1d1d1f';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
   /* ---------- Styles ---------- */

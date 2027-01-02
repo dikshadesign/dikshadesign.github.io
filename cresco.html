@@ -1,28 +1,76 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-fade-transition>
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Cresco, live prototype</title>
-<meta name="description" content="A working prototype of Cresco, a budgeting app that turns your month into one number a day.">
-<meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..700&family=Google+Sans+Flex:opsz,wght@6..144,1..1000&display=swap">
-<link rel="stylesheet" href="proto/stage.css">
-<link rel="stylesheet" href="proto/cresco.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cresco: AI prototype | Diksha Shinde</title>
+  <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+  <meta name="description" content="An AI copilot for your money that turns your month into one number a day. Designed by Diksha Shinde and prototyped fully with AI.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Cresco: AI prototype | Diksha Shinde">
+  <meta property="og:description" content="An AI copilot for your money that turns your month into one number a day. Designed by Diksha Shinde and prototyped fully with AI.">
+  <meta property="og:url" content="https://dikshadesign.github.io/cresco">
+  <meta property="og:image" content="https://dikshadesign.github.io/assets/projects/cresco/cresco-share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Page transition: load before any other style or script -->
+  <link rel="stylesheet" href="assets/page-transition.css?v=1">
+  <script src="assets/page-transition-host.js?v=1"></script>
+  <script src="assets/page-transition.js?v=2"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&display=swap">
+  <link rel="stylesheet" href="assets/cs-nav.css?v=2">
+  <link rel="stylesheet" href="assets/site-footer.css?v=4">
+  <link rel="stylesheet" href="proto/page.css?v=3">
 </head>
-<body style="--page:#e6e9f2">
-<main class="st">
-  <div class="st-text">
-    <a class="st-back" href="/#experiments">Back to portfolio</a>
-    <h1>Cresco</h1>
-    <p>Budgeting in plain words. Set up your month once, then say what you spent or what is coming up, and watch what it does to the days ahead.</p>
-    <div class="st-act"><button type="button" data-play>Watch it play</button><button type="button" data-again>Start over</button></div>
-    <p class="note">A concept prototype with sample money. Put in your own numbers, or keep the ones that are there.</p>
-  </div>
-  <div class="dev"><img src="assets/projects/less/device-graphite.svg" alt=""><div class="glass cr" id="app"></div></div>
-</main>
-<script src="proto/stage.js"></script>
-<script src="proto/cresco.js"></script>
+<body style="--brand:#2440e8">
+<fade-page data-fade-page tabindex="-1">
+  <a data-fade-link href="/work" class="cs-back" aria-label="Back to work"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7M19 12H5"/></svg>Back</a>
+  <div class="cs-bar"><a data-fade-link href="/work" class="cs-bar-back" aria-label="Back to work"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7M19 12H5"/></svg>Back</a></div>
+  <main id="main-content" class="wide">
+    <header class="top">
+      <div>
+        <h1>Your month as one number a day</h1>
+        <p class="sub">Your bank balance doesn’t tell you what’s safe to spend, because rent and bills are still hiding in it. Cresco is an AI copilot that turns it into one number a day.</p>
+        <p class="how">It sets aside rent, bills and investments, then spreads the rest over the days left in the month. Say “Spent 450 on lunch”, or ask “Can I afford shoes for 3000?”. It shows what that does to the days ahead, and you decide.</p>
+        <div class="act"><button type="button" class="btn soft" data-pause>Pause</button><button type="button" class="btn soft" data-again>Start over</button><p data-hint role="status">Tap the phone to try it yourself</p></div>
+        <p class="made"><b>Designed by me, prototyped fully with AI</b>I came up with the idea and directed every step, using Claude and Antigravity to turn it into something you can try.</p>
+      </div>
+      <div class="stage"><iframe data-src="/cresco-app?embed=full" title="Cresco prototype, ready to use"></iframe></div>
+    </header>
+
+    <a data-fade-link class="next" href="/less"><span>Next prototype</span><b>Less, rewards you forgot, found in time</b></a>
+  </main>
+
+  <footer class="ft" id="contact">
+    <div class="ft-in">
+      <div class="ft-brand">
+        <p class="ft-name">Diksha Shinde</p>
+        <p class="ft-desc">Product designer working across digital experiences and physical products.</p>
+      </div>
+      <nav class="ft-col" aria-label="Footer links">
+        <p class="ft-h">Links</p>
+        <ul>
+          <li><a data-fade-link href="/work">Work</a></li>
+          <li><a data-fade-link href="/play">Playground</a></li>
+          <li><a data-fade-link href="/about">About</a></li>
+        </ul>
+      </nav>
+      <div class="ft-col">
+        <p class="ft-h">Find me elsewhere</p>
+        <ul>
+          <li><a href="assets/Diksha-Shinde-CV.pdf?v=2" target="_blank" rel="noopener">Resume</a></li>
+          <li><a href="https://www.linkedin.com/in/diksha-shinde-421a05260/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.behance.net/dikshashinde11" target="_blank" rel="noopener">Behance</a></li>
+          <li><a href="https://www.instagram.com/_line.byline/" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+<script src="proto/page.js?v=4"></script>
+</fade-page>
+  <script src="design-system/keyboard-scroll.js?v=3" defer></script>
 </body>
 </html>

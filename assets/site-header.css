@@ -1,0 +1,14 @@
+/* Site header on Home, Playground and About: stays at the top, the favicon's switch beside the name, spaced in steps of 8. */
+:root { --edge: 24px; --head: 64px; }
+@media (max-width: 640px) { :root { --edge: 16px; --head: 88px; } }
+html, fade-page { scroll-padding-top: var(--head); }
+html body .home-nav.home-nav { position: sticky !important; top: 0 !important; box-sizing: border-box; height: var(--head); background: #fff !important; }
+html body .home-nav.home-nav .home-nav-inner { max-width: calc(var(--bar, 1100px) + 2 * var(--gutter)); /* as wide as the page's content: 1100px on Playground and About, 1040px on Home */ padding-inline: var(--gutter); column-gap: 24px !important; }
+html body .home-nav.home-nav .home-nav-links { gap: 24px !important; }
+html body .home-nav.home-nav .home-brand { display: inline-flex; align-items: center; gap: 8px; }
+.home-mark { display: block; flex: none; width: 32px; height: 20px; }
+@media (max-width: 640px) {
+  html body .home-nav.home-nav { padding: 4px 0 3px; }
+  html body .home-nav.home-nav .home-nav-inner { row-gap: 0 !important; height: 80px; }
+}
+@media (min-width: 641px) { html body .home-nav.home-nav .home-nav-links { display: flex !important; } html body .home-nav.home-nav .home-nav-inner { grid-template-columns: 1fr auto auto !important; } }

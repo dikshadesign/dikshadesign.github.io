@@ -35,7 +35,7 @@
     const s = spots[links.indexOf(a)]; place();
     // a sentence that fills in word by word is entered once all of it can be read
     const hold = a.hash === '#ch-problem' ? s.ch.querySelector('.vz-eight.vz-hold') : a.hash === '#reflection' && s.e.matches('.vz-hold') ? s.e : null;
-    const read = hold && matchMedia('(min-width: 900px)').matches ? innerHeight * .62 : 0;
+    const read = hold && matchMedia('(min-width: 900px)').matches ? innerHeight * .1 : 0;
     glide(() => scrollY + vzTops()[s.i] + s.in + read);
     history.replaceState(null, '', a.hash); if (e.detail) a.blur();
   });

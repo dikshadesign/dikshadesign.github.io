@@ -51,8 +51,8 @@
 /* every stage waits in the middle of the window long enough to watch its screen work */
 @media(min-width:900px) and (prefers-reduced-motion:no-preference){
   .vz-st{--dm:calc(min(100svh,820px) - 104px);--mid:calc((100svh - 72px - var(--dm))/2)}
-  .vz-st:not(.vz-st-wide){align-items:start;grid-template-rows:calc(var(--dm) + 60svh)}
+  .vz-st:not(.vz-st-wide){align-items:start;grid-template-rows:calc(var(--dm) + 20svh)}
   .vz-st:not(.vz-st-wide)>*{position:sticky;top:var(--mid)}.vz-st:not(.vz-st-wide)>.vz-st-head{height:var(--dm);align-content:center}
-  .vz-st-wide:not(:has(+.vz-drawer)){grid-template-rows:auto calc(var(--dm) + 60svh);align-items:start}.vz-st-wide:not(:has(+.vz-drawer))>.dm{position:sticky;top:var(--mid)}
-  .vz-st-wide+.vz-drawer{margin-top:50svh}
+  .vz-st-wide:not(:has(+.vz-drawer)){grid-template-rows:auto calc(var(--dm) + 20svh);align-items:start}.vz-st-wide:not(:has(+.vz-drawer))>.dm{position:sticky;top:var(--mid)}
+  .vz-st-wide+.vz-drawer{margin-top:15svh}
 }

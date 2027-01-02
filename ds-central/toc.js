@@ -34,7 +34,7 @@
   for (const n of ['pointerenter', 'pointerleave', 'focusin', 'focusout']) toc.addEventListener(n, ask);
   // where a link lands, measured from the top of the window. Sections that build up while they hold still are entered finished,
   // just before they let go; Decisions is a story, so it starts at its first question; Outcome ends on the reflection.
-  const built = { '#process': '.bolt', '#contribution': '.mine-hold', '#problem': '.intro-hold', '#principles': '.princ-hold' };
+  const built = { '#process': '.bolt' };
   const land = (hash, sec) => {
     const top = e => e.getBoundingClientRect().top, held = e => parseFloat(e.firstElementChild.style.top) || 0;
     const start = top(sec) - (hash === '#overview' ? 0 : 24), hold = built[hash] && sec.querySelector(built[hash]);
@@ -42,7 +42,8 @@
       const end = sec.querySelector('.out-hold'), y = sec.querySelector('.refl').getBoundingClientRect().bottom + 40 - innerHeight;
       return end ? Math.max(y, top(end) + end.offsetHeight - end.firstElementChild.offsetHeight) : y;
     }
-    if (hash === '#impact' || hash === '#decisions') { const e = sec.querySelector('.hold,.pb.is-live'); return e ? top(e) - held(e) + 8 : start; }
+    if (hash === '#impact') { const e = sec.querySelector('.hold'); return e ? top(e) - Math.max(24, (innerHeight - e.offsetHeight) / 2) : start; }
+    if (hash === '#decisions') { const e = sec.querySelector('.pb.is-live'); return e ? top(e) - held(e) + 8 : start; }
     if (!hold) return start;
     const box = hold.firstElementChild, stay = hold.offsetHeight - box.offsetHeight, title = box.querySelector('h2');
     // too tall for this window, so its end would push its own title off the screen

@@ -242,7 +242,7 @@ button{font:inherit;color:inherit}
 
 
 /* the drive: the page scrolls, the car moves */
-.vz-drive{position:relative;height:400svh;--strip:21.7%}
+.vz-drive{position:relative;height:280svh;--strip:21.7%}
 .d-pin{position:sticky;top:0;height:100svh;overflow:clip;background:#fff}
 .d-world{position:absolute;inset:0;width:100%;height:100%}
 .d-top{position:relative;width:100%;height:calc(100% - var(--strip))}
@@ -258,7 +258,10 @@ button{font:inherit;color:inherit}
 .d-tab{position:absolute;right:24px;top:36px;width:300px;padding:24px;border-radius:16px;border:1px solid var(--line-strong);background:var(--surface);box-shadow:0 12px 32px rgb(30 34 44/.08);color:var(--ink);opacity:0;translate:0 32px;transition:opacity var(--dur-panel) var(--ease-out),translate .7s cubic-bezier(.22,1,.36,1)}
 .d-tab.on{opacity:1;translate:0}
 .d-pill{color:var(--ink-2)}.d-pill::before{background:var(--attention);transition:background-color var(--dur-panel)}.d-tab.ok .d-pill::before{background:var(--success)}
-.d-say{display:grid;margin-top:16px}.d-say>div{grid-area:1/1;transition:opacity var(--dur-panel) var(--ease-out)}.d-say>div+div,.d-tab.ok .d-say>div{opacity:0}.d-tab.ok .d-say>div+div{opacity:1}
+.d-say{display:grid;margin-top:16px}.d-say>div{grid-area:1/1;transition:opacity var(--dur-panel) var(--ease-out)}.d-say>div+div,.d-tab.ok .d-say>div,.d-tab.in .d-say>div:nth-child(2){opacity:0}.d-tab.ok:not(.in) .d-say>div:nth-child(2),.d-tab.in .d-say>div:nth-child(3){opacity:1}
+/* how far along she is: at the gate, let in, arrived */
+.d-top-row{display:flex;align-items:center;justify-content:space-between}.d-steps{display:flex;gap:4px}.d-steps i{width:20px;height:4px;border-radius:2px;background:var(--line-strong);transition:background-color var(--dur-panel)}
+.d-tab.on .d-steps i:first-child{background:var(--attention)}.d-tab.ok .d-steps i:nth-child(-n+2),.d-tab.in .d-steps i{background:var(--success)}
 .d-say p{font:var(--text-metric);letter-spacing:-.02em;color:var(--ink)}.d-say i{display:block;height:6px;margin:18px 0 16px;background:repeating-linear-gradient(-45deg,var(--line-strong) 0 1.5px,transparent 1.5px 5px)}.d-say span{display:block;font:400 16px/24px var(--font-sans);color:var(--ink-2);text-wrap:pretty}
 .d-arm{transform-origin:1303px 500px}.d-sig{fill:#d5341f;transition:fill .3s}.d-sig.go{fill:var(--success)}
 
@@ -283,7 +286,7 @@ button{font:inherit;color:inherit}
 .lot-text{max-width:520px}.lot-text .vz-h1{text-wrap:balance}
 .lot-car{translate:900px 88px;rotate:90deg}
 .vz-anim .vz-lot:not(.go) .lot-car{translate:0;rotate:0deg}
-.vz-anim .vz-lot.go .lot-car{animation:lot-out 4.4s .8s cubic-bezier(.5,0,.4,1) both}
+.vz-anim .vz-lot.go .lot-car{animation:lot-out 3s .3s cubic-bezier(.5,0,.4,1) both}
 @keyframes lot-out{0%{translate:0;rotate:0deg}38%{translate:0 84px;rotate:0deg}55%{translate:30px 88px;rotate:90deg}100%{translate:900px 88px;rotate:90deg}}
 .vz-anim .lot-lap{opacity:0}.vz-anim .go .lot-lap{opacity:1;transition:opacity .5s 2.1s}
 .vz-wrong,.vz-reflect{background:var(--bg);color:var(--ink)}
@@ -360,13 +363,11 @@ button{font:inherit;color:inherit}
 .vz-line{position:absolute;left:0;top:0;width:100%;height:72px;background:#0d0d0e;transform-origin:0 0;visibility:hidden}
 .toc p{margin:0;padding:0 12px 8px;text-align:right;color:var(--ink-3);font:500 13px/20px var(--font-sans)}
 
-/* pauses: the wrap stays put while the space below it scrolls by */
+/* pauses: a sentence stays put while it fills in */
 @media(min-width:900px) and (prefers-reduced-motion:no-preference){
   .vz-hold>.vz-wrap{position:sticky;top:min(max(24px,calc(50svh - var(--h,400px)/2)),calc(100svh - var(--h,400px) - 32px))}
-  .vz-hold::after{content:"";display:block;height:60svh}.vz-eight.vz-hold::after{height:80svh}
-  .vz-road #ch-visit{margin-top:50svh}
-  #night{position:sticky;top:0}#ch-visit::after{content:"";display:block;height:60svh;background:#0d0d0e}
+  .vz-hold::after{content:"";display:block;height:40svh}
+  .vz-road #ch-visit{margin-top:12svh}
+  #night{position:sticky;top:0}#ch-visit::after{content:"";display:block;height:20svh;background:#0d0d0e}
 }
 
-/* the opening drive finishes before the page moves on: until the car is through, the page ends right below it */
-.vz-driving #main{height:var(--drive);overflow:clip}.vz-driving .ft{box-sizing:border-box;height:0;min-height:0;margin:0;padding:0;border:0;overflow:clip}

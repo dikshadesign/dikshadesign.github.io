@@ -20,9 +20,9 @@
       if (flat) { e.preventDefault(); stop(); light(null); scrollTo({ top: flat.getBoundingClientRect().top + scrollY - 16, behavior: 'instant' }); return; }
       const hold = demo && demo.closest('.pb.is-live,.solo-hold'); if (!hold) return;
       e.preventDefault(); stop(); light(null);
-      // land where that role's screen is already on show and holding still; it is far away, so jump instead of flying past everything
+      // land where that role's screen is already on show; it is far away, so jump instead of flying past everything
       const y = hold.getBoundingClientRect().top + scrollY;
-      scrollTo({ top: hold.matches('.pb') ? y + +hold.dataset.answer + 120 : y + 60, behavior: 'instant' });
+      scrollTo({ top: hold.matches('.pb') ? y + +hold.dataset.answer + 120 : y - parseFloat(hold.firstElementChild.style.top), behavior: 'instant' });
       a.blur();
     });
   });

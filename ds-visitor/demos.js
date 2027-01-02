@@ -107,10 +107,13 @@ button:not(#a):not(#b),button:not(#a):not(#b) span{text-decoration-color:current
   $('.dm-screen iframe').forEach(f => { f.addEventListener('load', () => pin(f)); if (f.contentDocument?.readyState === 'complete') pin(f); });
   const ro = new ResizeObserver(es => es.forEach(e => fit(e.target)));
   $('.dm-screen').forEach(s => { fit(s); ro.observe(s); });
-  // screens load one at a time, always the one nearest to the reader first
+  // screens load one at a time, always the one nearest to the reader first; one that is still far off waits for a moment without scrolling
+  let moved = 0; addEventListener('scroll', () => { moved = performance.now(); }, { passive: true });
   const queue = $('.dm-screen iframe'), next = () => {
     const far = f => { const b = f.getBoundingClientRect(); return Math.abs((b.top + b.bottom - innerHeight) / 2); };
-    const f = queue.sort((a, b) => far(a) - far(b)).shift(); if (!f) return;
+    const f = queue.sort((a, b) => far(a) - far(b))[0]; if (!f) return;
+    if (performance.now() - moved < 200 && far(f) > innerHeight * 3) return setTimeout(next, 120);
+    queue.shift();
     if (f.contentWindow?.render) return next();
     let done = false; const on = () => { if (!done) { done = true; next(); } };
     f.addEventListener('load', on, { once: true }); setTimeout(on, 4000); f.loading = 'eager';

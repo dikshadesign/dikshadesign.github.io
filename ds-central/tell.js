@@ -66,8 +66,8 @@
     const st = sc.firstElementChild, asks = [...st.querySelectorAll('.ask')], ans = st.querySelector('.ans'), panel = ans.firstElementChild, demo = panel.querySelector('.rl-op');
     const bits = [...st.querySelectorAll('.bit')], cols = [...st.querySelectorAll('.col')], steps = [...st.querySelectorAll('.steps li')], tiles = [...st.querySelectorAll('.tiles img')], long = st.querySelector('.long');
     const olds = [...st.querySelectorAll('.old')], LAST = tiles.length ? 2 : 3; // screen -> pieces -> (rebuilt or sorted) -> answer
-    const HUNT = 600; // px of page scroll spent hunting through the long panel
-    const AT = long ? [-innerHeight * .62, 260, 260 + HUNT, 520 + HUNT] : [-innerHeight * .62, 260, 520, 780].slice(0, LAST + 1), HOLD = AT[LAST] + Math.max(650, innerHeight * .8); // the solution stays put for a few scrolls
+    const HUNT = 480; // px of page scroll spent hunting through the long panel
+    const AT = long ? [-innerHeight * .62, 180, 180 + HUNT, 380 + HUNT] : [-innerHeight * .62, 180, 380, 580].slice(0, LAST + 1), HOLD = AT[LAST] + 240; // the solution stays put just long enough to land
     let shot = { x: 0, y: 0, w: 0, h: 0 };
     let W = 0, H = 0, now = -2, spots = [];
     sc.classList.add('is-live'); sc.dataset.answer = AT[LAST]; // where the solution appears, for links that go straight to it
@@ -172,18 +172,18 @@
   const split = document.querySelector('#problem .deal');
   if (split) {
     const st = split.firstElementChild, asks = [...st.querySelectorAll('.ask')], two = st.querySelector('.deal__two'), rows = [...two.querySelectorAll('li')], name = two.querySelector('em');
-    split.classList.add('is-live');
+    split.classList.add('is-live'); split.dataset.answer = ph ? 280 : 200;
     let now = -2;
     const show = n => {
       if (n === now) return; now = n;
       split.classList.toggle('one', n < 1); asks.forEach((a, i) => a.classList.toggle('on', i === n));
     };
-    const read = () => { const d = (parseFloat(st.style.top) || 0) - split.getBoundingClientRect().top; show(d >= 280 ? 1 : d >= -innerHeight * .62 ? 0 : -1); };
+    const read = () => { const d = (parseFloat(st.style.top) || 0) - split.getBoundingClientRect().top; show(d >= (ph ? 280 : 200) ? 1 : d >= -innerHeight * .62 ? 0 : -1); };
     const size = () => {
       const head = bar ? bar.offsetHeight : 0, h = two.offsetHeight, tall = Math.max(...asks.map(a => a.offsetHeight)), air = ph ? 28 : 40;
       // on phones the stage is only as tall as what is in it, and holds in the middle of the screen
       const H = ph ? tall + air + h : Math.max(480, innerHeight - head), y = ph ? tall + air : Math.max(16, (H - tall - air - h) / 2) + tall + air;
-      Object.assign(st.style, { top: (ph ? Math.max(12, (innerHeight - H) / 2) : head) + 'px', height: H + 'px' }); split.style.height = H + 280 + (ph ? 240 : Math.max(450, innerHeight * .55)) + 'px';
+      Object.assign(st.style, { top: (ph ? Math.max(12, (innerHeight - H) / 2) : head) + 'px', height: H + 'px' }); split.style.height = H + (ph ? 520 : 420) + 'px';
       two.style.top = y + 'px'; asks.forEach(a => { a.style.top = y - air - a.offsetHeight + 'px'; });
       // the single list stands in the middle, in this order: measurements, cameras, tolerances, lighting, defect examples
       const at = e => { let x = 0, t = 0; while (e !== two) { x += e.offsetLeft; t += e.offsetTop; e = e.offsetParent; } return [x, t]; };
@@ -207,65 +207,53 @@
     }, 2400);
   }
 
-  // things that arrive one after another while their screen is held; if the screen doesn't fit, each arrives as it scrolls in
+  // things that arrive one after another while their screen is held; if it isn't held, each arrives as it scrolls in
   const steps = (hold, box, items) => {
-    items.forEach(e => e.classList.add('step'));
+    items.forEach((e, i) => { e.classList.add('step'); if (!ph) e.style.transitionDelay = `${i * 70}ms,${i * 70}ms,0s`; });
     const go = () => {
-      const top = parseFloat(getComputedStyle(box).top) || 0, fits = !ph && top >= 0;
+      const top = parseFloat(getComputedStyle(box).top) || 0, fits = !ph && top >= 0 && hold.offsetHeight > box.offsetHeight + 1;
       const p = ph ? 0 : (top - hold.getBoundingClientRect().top) / Math.max(1, hold.offsetHeight - box.offsetHeight);
       let last = -1;
       items.forEach((e, i) => { const on = fits ? p >= i * .72 / items.length - .06 : e.getBoundingClientRect().top < innerHeight * .88; e.classList.toggle('here', on); if (on) last = i; });
-      items.forEach((e, i) => e.classList.toggle('now', i === last && p < .9));
+      items.forEach((e, i) => e.classList.toggle('now', i === last && (fits ? p < .9 : ph)));
     };
     addEventListener('scroll', go, { passive: true }); addEventListener('resize', go); go();
   };
 
-  // my contribution: title, photos and cards stay put together, as long as the impact card does
   const mine = document.querySelector('#contribution');
-  if (mine && ph) steps(mine, mine, [...mine.querySelectorAll('.mine .n-card')]);
-  else if (mine) {
-    const hold = document.createElement('div'), box = document.createElement('div'); hold.className = 'mine-hold';
-    box.append(...mine.childNodes); hold.append(box); mine.append(hold); box.style.position = 'sticky';
-    const fit = () => { // centred if it fits; if taller than the window, it holds once its end has been reached
-      const h = box.offsetHeight;
-      box.style.top = Math.min((innerHeight - h) / 2, innerHeight - h - 16) + 'px';
-      hold.style.height = h + Math.max(450, innerHeight * .55) + 'px';
-    };
-    new ResizeObserver(fit).observe(box); addEventListener('resize', fit); fit();
-    steps(hold, box, [...box.querySelectorAll('.mine .n-card')]);
-  }
+  if (mine) steps(mine, mine, [...mine.querySelectorAll('.mine .n-card')]);
 
-  // the section's opening line gets a stop of its own before the first question
+  // the section's opening line gets a screen of its own before the first question
   const intro = document.querySelector('#problem .intro');
   if (intro && ph) steps(intro, intro, [...intro.querySelectorAll('.old-trio figure')]);
   else if (intro) {
     const hold = document.createElement('div'); hold.className = 'intro-hold'; intro.before(hold); hold.append(intro);
     let w = 0;
-    const fit = () => { if (innerWidth === w && innerWidth < 760) return; w = innerWidth; const h = Math.max(480, innerHeight); intro.style.height = h + 'px'; hold.style.height = h + Math.max(320, innerHeight * .4) + 'px'; };
+    const fit = () => { if (innerWidth === w && innerWidth < 760) return; w = innerWidth; const h = Math.max(480, innerHeight); intro.style.height = h + 'px'; hold.style.height = h + 'px'; };
     fit(); addEventListener('resize', fit);
     steps(hold, intro, [...intro.querySelectorAll('.old-trio figure')]);
   }
 
-  // the last two sections get a screen of their own that stays put, like the ones before
+  // the last two sections get a screen of their own
   const own = (name, parts, stay) => {
     const hold = document.createElement('div'), box = document.createElement('div'); hold.className = name + ' own-hold'; box.className = 'own';
     parts[0].before(hold); box.append(...parts); hold.append(box);
     let w = 0;
     const fit = () => {
       if (innerWidth !== w || innerWidth >= 760) { w = innerWidth; box.style.minHeight = innerHeight + 'px'; }
-      const h = box.offsetHeight; box.style.top = Math.min(0, innerHeight - h) + 'px'; hold.style.height = h + Math.max(stay * 800, innerHeight * stay) + 'px';
+      const h = box.offsetHeight; box.style.top = Math.min(0, innerHeight - h) + 'px'; hold.style.height = h + stay + 'px';
     };
     new ResizeObserver(fit).observe(box); addEventListener('resize', fit); fit();
     return [hold, box];
   };
   const rules = document.querySelector('#principles');
   if (rules && ph) steps(rules, rules, [...rules.querySelectorAll('.princ .n-card')]);
-  else if (rules) { const [hold, box] = own('princ-hold', [...rules.children], .55); steps(hold, box, [...box.querySelectorAll('.princ .n-card')]); }
+  else if (rules) { const [hold, box] = own('princ-hold', [...rules.children], 0); steps(hold, box, [...box.querySelectorAll('.princ .n-card')]); }
 
   // outcome: the banner is three pictures; they start apart and grey, and the scroll joins them into one
   const fig = document.querySelector('#outcome figure');
   if (fig) {
-    const title = document.querySelector('#outcome .h2'), [hold, box] = ph ? [] : own('out-hold', [title, fig], .7);
+    const title = document.querySelector('#outcome .h2'), [hold, box] = ph ? [] : own('out-hold', [title, fig], 360);
     const words = title.textContent.split(', '), after = document.querySelector('#outcome .refl');
     // the reflection comes up into the empty space under the pictures, so nobody takes them for the end of the page
     if (box && after) {
@@ -296,7 +284,7 @@
     addEventListener('scroll', go, { passive: true }); addEventListener('resize', go); new ResizeObserver(go).observe(fig); go();
   }
 
-  // the plant manager's screen has no problem scene, but it is a solution too: it stays put just as long
+  // the plant manager's screen has no problem scene, but it is a solution too: it gets a screen of its own
   const solo = document.querySelector('#problem .solo');
   if (solo && !ph) {
     const hold = document.createElement('div'); hold.className = 'solo-hold'; solo.before(hold); hold.append(solo);
@@ -310,7 +298,7 @@
       }
       const h = solo.offsetHeight, gap = Math.max(20, (H - h) / 2);
       solo.style.top = head + gap + 'px'; solo.style.setProperty('--gap', gap - 8 + 'px'); // the panel fills the window, 8px in from its edges
-      hold.style.margin = gap + 64 + 'px 0'; hold.style.height = h + Math.max(650, innerHeight * .8) + 'px';
+      hold.style.margin = gap + 64 + 'px 0'; hold.style.height = h + 'px';
     };
     let w = 0, vh = 0;
     const resize = () => { if (innerWidth === w && Math.abs(innerHeight - vh) < 120 && innerWidth < 760) return; w = innerWidth; vh = innerHeight; fit(); };

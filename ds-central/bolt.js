@@ -3,7 +3,7 @@
   const box = document.querySelector('.bolt'), inner = box && box.firstElementChild;
   if (!box || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const steps = [...box.querySelectorAll('.flow li')], bar = document.querySelector('.n-app');
-  const STEP = 160; // px of scrolling per step: about one flick, a couple of wheel notches
+  const STEP = 90; // px of scrolling per step: about one wheel notch
   let top = 0, pinned = false, now = -1;
   const show = n => {
     if (n === now) return; now = n;

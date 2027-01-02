@@ -1,5 +1,5 @@
 // Fits the phone to the window, moves between screens, and can play a prototype by itself (?play in the address, or the button).
-// With ?embed it is only the phone: the homepage tells it when to play one short story, hold or go back to the start.
+// With ?embed it is only the phone: the homepage tells it when to play one short story, hold or go back to the start. With ?embed=full it plays the whole demo from setup instead.
 window.Stage = (() => {
   const $ = (s, r = document) => r.querySelector(s), root = document.documentElement, glass = $('.glass');
   const wait = ms => new Promise(r => setTimeout(r, ms)), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -34,7 +34,7 @@ window.Stage = (() => {
   };
 
   // playing by itself: a real touch or key always takes over
-  let playing = false, held = false, clean = false, turn = 0, script = null, reset = () => {}, prep = () => {}; const fing = $('.fing'), btn = $('[data-play]');
+  let playing = false, mine = false, held = false, clean = false, turn = 0, script = null, reset = () => {}, prep = () => {}; const fing = $('.fing'), btn = $('[data-play]');
   const alive = id => { if (id !== turn) throw 0; };
   const stop = () => { turn++; playing = false; fing.classList.remove('on', 'down'); if (btn) btn.textContent = 'Watch it play'; };
   const fresh = () => { // back to the first picture in one soft step, without the screens in between sliding past
@@ -69,16 +69,17 @@ window.Stage = (() => {
     if (short) { try { if (!clean) fresh(); clean = false; await api.wait(900); await short(api); api.rest(); await api.wait(2400); playing = false; parent.postMessage({ proto: 'done' }, location.origin); } catch (e) { if (e) throw e; } return; }
     try { while (true) { reset(); await api.wait(1200); await script(api); api.rest(); await api.wait(2600); } } catch (e) { if (e) throw e; }
   };
-  for (const n of ['pointerdown', 'keydown']) glass.addEventListener(n, e => { if (e.isTrusted && playing) stop(); }, true);
+  for (const n of ['pointerdown', 'keydown']) glass.addEventListener(n, e => { if (!e.isTrusted) return; if (playing) stop(); if (embed && !mine) { mine = true; clean = false; root.classList.add('mine'); parent.postMessage({ proto: 'taken' }, location.origin); } }, true); // inside a page, the first touch hands the phone over
   if (btn) btn.onclick = () => playing ? stop() : play();
   const again = $('[data-again]'); if (again) again.onclick = () => { stop(); reset(); };
   const embedded = o => {
-    prep = o.prep; fresh(); if (calm) o.still();
+    const full = new URLSearchParams(location.search).get('embed') === 'full'; if (!full) prep = o.prep; else if (calm) { mine = true; root.classList.add('mine'); } fresh(); if (calm && !full) o.still();
     addEventListener('message', e => {
       if (e.source !== parent || e.origin !== location.origin) return; const m = e.data?.proto;
-      if (m === 'hold') held = true; else if (m === 'play') { held = false; if (!playing && !calm) play(o.short); } else if (m === 'stop' && !calm) { held = false; stop(); if (!clean) fresh(); }
+      if (m === 'hold') held = true; else if (m === 'play') { held = false; if (!playing && !calm && !mine) play(full ? o.script : o.short); } else if (m === 'stop' && !calm) { held = mine = false; root.classList.remove('mine'); stop(); if (!clean) fresh(); }
+      else if (m === 'again') { stop(); held = clean = false; mine = true; root.classList.add('mine'); root.classList.add('snap'); reset(); requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('snap'))); } // from setup, and in the visitor's hands
     });
     parent.postMessage({ proto: 'ready' }, location.origin);
   };
-  return { $, wait, calm, go, roll, money, glass, get now() { return now; }, get quiet() { return playing || embed; }, start(o) { script = o.script; reset = o.reset; if (embed) return embedded(o); reset(); if (new URLSearchParams(location.search).has('play')) play(); } };
+  return { $, wait, calm, go, roll, money, glass, get now() { return now; }, get quiet() { return playing || (embed && !mine); }, start(o) { script = o.script; reset = o.reset; if (embed) return embedded(o); reset(); if (new URLSearchParams(location.search).has('play')) play(); } };
 })();
