@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Early Shuttle, a redesign proposal</title>
+<meta name="description" content="A working proposal for a clearer Early Shuttle rider app.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="proto/stage.css">
+<link rel="stylesheet" href="proto/shuttle.css?v=37">
+</head>
+<body style="--page:#eef0ed;--focus:#123a2a">
+<main class="demo">
+  <aside class="side">
+    <nav class="sides" aria-label="Which app"><a href="shuttle-app" aria-current="page">Rider</a><a href="shuttle-driver">Driver</a></nav>
+    <h1><span translate="no">Early Shuttle</span>, redesign proposal</h1>
+    <p class="lead">A working rider app. Tap through it, or jump to a moment in the day.</p>
+    <div class="jump" role="group" aria-label="Jump to a moment">
+      <button type="button" data-sc="new">First time</button><button type="button" data-sc="before">Before booking</button><button type="button" data-sc="move">Change time</button><button type="button" data-sc="last">No other bus</button><button type="button" data-sc="coming">Bus on the way</button><button type="button" data-sc="late">Running late</button><button type="button" data-sc="here">Bus is here</button><button type="button" data-sc="missed">Missed the bus</button><button type="button" data-sc="board">On board</button><button type="button" data-sc="done">Arrived</button><button type="button" data-sc="empty">Pass used up</button><button type="button" data-sc="failed">Payment failed</button><button type="button" data-sc="offline">No internet</button>
+    </div>
+    <section class="why" aria-live="polite"><h2>This screen</h2><div id="why"></div></section>
+    <p class="fine">Not made for or with Early Shuttle. Stops, route, times, bus number, code and positions are sample data. “No buses on Sunday” and the refund and change rules are assumptions.</p>
+  </aside>
+  <div class="dev"><img src="assets/projects/less/device-graphite.svg" alt="">
+    <div class="glass" id="app">
+      <div id="screen"></div>
+      <div id="mapwrap" hidden><div id="map" aria-label="Map of the bus and your stops"></div></div>
+      <div id="sheet" hidden></div>
+      <div id="splash" role="status" hidden><p class="word" translate="no">Early Shuttle</p><div class="link" aria-hidden="true"><i></i></div><span class="vh">Loading your next bus</span></div>
+      <div class="isl"></div><div class="sb" aria-hidden="true"><span id="clock"></span><span class="sig"><svg viewBox="0 0 18 12" fill="currentColor"><path d="M0 8h3v4H0zM5 6h3v6H5zM10 3h3v9h-3zM15 0h3v12h-3z"/></svg><svg viewBox="0 0 16 12" fill="currentColor"><path d="M8 12 5.500 9a4 4 0 0 1 5 0zM3.500 6.500a7 7 0 0 1 9 0L11 8.300a5 5 0 0 0-6 0zM1 3.600a11 11 0 0 1 14 0L13.500 5.400a9 9 0 0 0-11 0z"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="21" height="11" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="16" height="8" rx="1.5" fill="currentColor"/></svg></span></div><div class="bar-home"></div>
+    </div>
+  </div>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="proto/shuttle-route.js?v=3"></script>
+<script src="proto/shuttle.js?v=29"></script>
+</body>
+</html>

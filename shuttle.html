@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en" data-fade-transition>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Early Shuttle: redesign proposal | Diksha Shinde</title>
+  <meta name="description" content="A proposal for a clearer Early Shuttle rider app, from a daily commuter who uses it. With a working prototype.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/page-transition.css?v=1">
+  <script src="assets/page-transition-host.js?v=1"></script>
+  <script src="assets/page-transition.js?v=2"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&display=swap">
+  <link rel="stylesheet" href="assets/cs-nav.css?v=2">
+  <link rel="stylesheet" href="assets/site-footer.css?v=4">
+  <link rel="stylesheet" href="proto/page.css?v=3">
+  <style>
+    .intro{padding-block:96px 48px;max-width:680px}.intro h1{margin:0}.intro .sub{margin-top:24px}
+    .try{display:grid;grid-template-columns:repeat(2,minmax(0,304px));justify-content:center;gap:24px 64px;padding:48px 16px;border-radius:24px;background:var(--brand)}
+    .try figure{display:flex;flex-direction:column;align-items:center}.try figcaption{margin-top:16px;font-size:14px;color:var(--ink-2)}.try .btn{grid-column:1/-1;justify-self:center}
+    .try img{display:block;width:88%;height:auto;margin-block:auto;border-radius:32px}.try iframe{display:block;width:100%;aspect-ratio:423/876;border:0}
+    .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:48px;padding-block:24px;border-block:1px solid var(--line)}.facts dt{color:var(--muted);font-weight:400}.facts dd{margin:0}
+    section{margin-top:96px}h2{font-size:28px;line-height:1.2;letter-spacing:-.02em;margin-bottom:16px;text-wrap:balance}
+    section>p{max-width:640px;color:var(--ink-2);text-wrap:pretty}section>p+p{margin-top:16px}.fine{font-size:14px;color:var(--muted)}
+    .walk{list-style:none;margin:32px 0 0;padding:0}.walk li{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:8px 24px;padding-block:16px;border-bottom:1px solid var(--line)}.walk b{font-weight:500}.walk span{color:var(--ink-2)}.walk .h span{font-size:14px;color:var(--muted)}
+    .line{margin:40px 0}.line>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative;padding:40px 24px;border-radius:24px;background:var(--brand)}.line span{position:relative;padding:40px 8px 0;text-align:center;color:var(--ink-2)}.line small{display:block;font-size:14px}
+    .line span::before{content:"";position:absolute;top:9px;left:0;right:0;height:2px;background:rgb(22 38 28/.2)}.line span:first-child::before{left:50%}.line span:last-child::before{right:50%}.line span::after{content:"";position:absolute;top:6px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#8a9a78}
+    .line .me{color:var(--ink);font-weight:500}.line .me::after{top:4px;width:12px;height:12px;margin-left:-6px;background:#16261c}.line .me+.me::after{border-radius:2px}.line .me+.me::before{background:linear-gradient(90deg,#16261c 50%,rgb(22 38 28/.2) 50%)}.line .me:has(+.me)::before{background:linear-gradient(90deg,rgb(22 38 28/.2) 50%,#16261c 50%)}
+    figcaption{margin-top:8px;font-size:14px;color:var(--muted)}figure{margin:0}
+    .pair{display:grid;grid-template-columns:minmax(0,1fr) 240px 240px;gap:24px;align-items:start;padding-block:40px;border-bottom:1px solid var(--line)}
+    .pair h3{font-size:19px;line-height:1.35;margin:0}.pair div p{margin-top:16px;color:var(--ink-2);text-wrap:pretty}.pair div b{font-weight:500;color:var(--ink)}
+    .pair img,.shots img{display:block;width:100%;height:auto;border-radius:24px;border:1px solid var(--line)}
+    .pair.three{grid-template-columns:repeat(3,minmax(0,240px))}.pair.three>div{grid-column:1/-1;max-width:640px}.pair.one figure{grid-column:3}
+    .shots{display:grid;gap:24px;margin-top:32px}.shots.four{grid-template-columns:repeat(4,minmax(0,1fr))}.shots.three-up{grid-template-columns:repeat(3,minmax(0,240px))}
+    .rows li{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:8px 24px;padding-block:16px;border-bottom:1px solid var(--line)}.rows b{font-weight:500}.rows span{color:var(--ink-2)}
+    @media(max-width:820px){.intro{padding-block:48px 32px}.facts{grid-template-columns:1fr;gap:16px}section{margin-top:64px}
+      .try{grid-template-columns:minmax(0,1fr);gap:40px;padding:32px 24px}.try figure:first-child{order:2}.try .btn{order:1}.try img{width:min(240px,72%)}.try iframe{width:min(320px,100%)}
+      .walk li,.rows li{grid-template-columns:1fr}.walk .h{display:none}
+      .line>div{grid-template-columns:1fr;gap:24px;padding:24px}.line span{padding:0 0 0 40px;text-align:left;min-height:24px}.line small{display:inline;margin-left:8px}.line span::after{left:4px;top:10px;margin:0}.line .me::after{left:2px;top:8px;margin:0}.line span::before,.line span:first-child::before,.line span:last-child::before{left:7px;right:auto;top:14px;width:2px;height:calc(100% + 24px)}.line span:last-child::before{display:none}.line .me::before,.line .me+.me::before{background:rgb(22 38 28/.2)}.line .me:has(+.me)::before{background:#16261c}
+      .pair,.pair.three{grid-template-columns:1fr 1fr;gap:16px}.pair>div{grid-column:1/-1;margin-bottom:8px}.pair.one figure{grid-column:auto}.pair img,.shots img{border-radius:16px}.shots{gap:16px}.shots.four,.shots.three-up{grid-template-columns:1fr 1fr}.next{gap:8px}}
+  </style>
+</head>
+<body style="--brand:linear-gradient(180deg,#d6f28f,#f3fadf)">
+<fade-page data-fade-page tabindex="-1">
+  <a data-fade-link href="/work" class="cs-back" aria-label="Back to work"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7M19 12H5"/></svg>Back</a>
+  <div class="cs-bar"><a data-fade-link href="/work" class="cs-bar-back" aria-label="Back to work"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7M19 12H5"/></svg>Back</a></div>
+  <main id="main-content" class="wide">
+    <header class="intro">
+      <h1>A shuttle app that knows your two stops</h1>
+      <p class="sub">I ride Early Shuttle to work and back. Same two stops, same buses, and the app still asks me where I’m going every time. This is my proposal for the rider app, and the driver screens behind it.</p>
+    </header>
+    <div class="try">
+      <figure><img src="assets/projects/shuttle/before-home.jpg?v=10" width="590" height="1279" alt="Current home screen: two empty search fields, banner ads, then past routes"><figcaption>Today</figcaption></figure>
+      <figure><iframe src="shuttle-app?embed" title="The proposed app, ready to use" loading="lazy"></iframe><figcaption>Proposed. Tap through it.</figcaption></figure>
+      <a class="btn" href="shuttle-app" target="_blank" rel="noopener">Open the full prototype</a>
+    </div>
+    <dl class="facts">
+      <div><dt>My role</dt><dd>Rider, and the designer of this proposal</dd></div>
+      <div><dt>Based on</dt><dd>My own rides and screenshots of the current app</dd></div>
+      <div><dt>Status</dt><dd>Personal proposal, not made for or with Early Shuttle</dd></div>
+    </dl>
+
+    <section>
+      <h2>One ride home, and where the app gets in the way</h2>
+      <p>I don’t explore this app. I open it with one question at a time.</p>
+      <ol class="walk">
+        <li class="h" aria-hidden="true"><span>What I want to know</span><span>What the app shows me</span></li>
+        <li><b>When is my bus home?</b><span>Two empty search fields, then promotions, then the last route I took</span></li>
+        <li><b>Am I booked, and when do I leave?</b><span>The time I made the booking, not the time the bus leaves</span></li>
+        <li><b>Which bus is mine?</b><span>A code. The bus number and the driver’s phone are on a different screen</span></li>
+        <li><b>How do I get back tomorrow?</b><span>Nothing. I start the search again</span></li>
+        <li><b>Can I renew my pass?</b><span>A list of lines to scroll through until I find the one I ride, with expired passes still in view</span></li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>The app is built around lines. Riders think in stops.</h2>
+      <p>Each of those looked like its own problem. They share one cause. A pass is named after the two ends of a line, and I don’t get on or off at either end.</p>
+      <figure class="line">
+        <div role="img" aria-label="A bus line with four stops. The app names it by the first and last stop, Dwarka Mor Metro and Vatika Chowk. The rider uses the two in the middle, Dwarka Sector 10 and Cyber Hub.">
+          <span>Dwarka Mor Metro</span><span class="me">Dwarka Sector 10<small>Home</small></span><span class="me">Cyber Hub<small>Work</small></span><span>Vatika Chowk</span>
+        </div>
+        <figcaption>The pass is called “Dwarka Mor Metro ↔ Vatika Chowk”. I ride between the two in the middle.</figcaption>
+      </figure>
+      <p>So the rider has to translate: my stop, to their line, to a pass, to a time. The proposal does that once. You save home and work, and the next bus, the way back and the pass all follow from those two stops.</p>
+    </section>
+
+    <section>
+      <h2>Seven moments, redesigned</h2>
+      <div class="pair"><div><h3>Opening the app</h3><p>The home screen starts blank, even though most of my trips are the same one.</p><p><b>What I changed.</b> One card holds my stops, the next buses and a Book button, with my usual bus already picked. Offers stay, because a running service needs them, but they sit below the ride.</p></div><figure><img src="assets/projects/shuttle/before-home.jpg?v=10" width="590" height="1279" alt="Current home screen with empty search fields, banners and past routes" loading="lazy"><figcaption>Today</figcaption></figure><figure><img src="assets/projects/shuttle/after-home.jpg?v=10" width="590" height="1279" alt="Proposed home screen with one card: two stops, three buses to pick from and a Book button" loading="lazy"><figcaption>Proposed</figcaption></figure></div>
+      <div class="pair"><div><h3>Booking</h3><p>I own one pass. I still have to select it, and the app confirms that in three places before it shows a time.</p><p><b>What I changed.</b> Time first, then one popup to check and book. The pass is already applied, and the price says ₹0.</p></div><figure><img src="assets/projects/shuttle/before-review.jpg?v=10" width="590" height="1279" alt="Current route details with the pass selection repeated above the timings" loading="lazy"><figcaption>Today</figcaption></figure><figure><img src="assets/projects/shuttle/after-review.jpg?v=10" width="590" height="1279" alt="Proposed popup with time, stops and the pass already chosen" loading="lazy"><figcaption>Proposed</figcaption></figure></div>
+      <div class="pair"><div><h3>Right after booking</h3><p>The large date and time are when I booked. What I need is when the bus leaves. Cancel is as big as Download.</p><p><b>What I changed.</b> The departure time leads, with when to be at the stop. The booking time moved into the receipt, and cancelling moved off this screen.</p></div><figure><img src="assets/projects/shuttle/before-booked.jpg?v=10" width="590" height="1279" alt="Current booking summary showing the booking time" loading="lazy"><figcaption>Today</figcaption></figure><figure><img src="assets/projects/shuttle/after-booked.jpg?v=10" width="590" height="1279" alt="Proposed confirmation with departure time, bus number and code" loading="lazy"><figcaption>Proposed</figcaption></figure></div>
+      <div class="pair"><div><h3>Changing the time</h3><p>I tapped Reschedule with no other bus left to take. Instead of saying so, the app listed one that had already gone, then offered me the bus I was booked on as a new time.</p><p><b>What I changed.</b> The list only holds buses I can move to. If there are none, it says so, and that my booking hasn’t changed.</p></div><figure><img src="assets/projects/shuttle/before-reschedule.jpg?v=10" width="590" height="1279" alt="Current reschedule popup listing a departed bus and the bus already booked" loading="lazy"><figcaption>Today. The second time is the bus already booked</figcaption></figure><figure><img src="assets/projects/shuttle/after-last.jpg?v=10" width="590" height="1279" alt="Proposed popup saying there are no other buses today and the booking has not changed" loading="lazy"><figcaption>Proposed</figcaption></figure></div>
+      <div class="pair three"><div><h3>Waiting for the bus</h3><p>Tracking shows my code, but not the bus number or a way to call. I go back, open trip details and look for them there.</p><p><b>What I changed.</b> Minutes to my stop, bus number, code and call, together under the map. The bus number is plain bold text, easy to match with the bus pulling in.</p></div><figure><img src="assets/projects/shuttle/before-tracking.jpg?v=10" width="434" height="938" alt="Current live tracking with a map and only the code in the header" loading="lazy"><figcaption>Today, from their store listing</figcaption></figure><figure><img src="assets/projects/shuttle/before-details.jpg?v=10" width="590" height="1279" alt="Current ride details where driver and vehicle number are kept" loading="lazy"><figcaption>Today, trip details</figcaption></figure><figure><img src="assets/projects/shuttle/after-track.jpg?v=10" width="590" height="1279" alt="Proposed tracking with map, minutes, bus number, code and call" loading="lazy"><figcaption>Proposed</figcaption></figure></div>
+      <div class="pair one"><div><h3>Getting back</h3><p>After a booking, the app treats the next trip as a new search. My past rides show the trip I just took, not the one I need next.</p><p><b>What I changed.</b> Booking one way offers the other. It sits under tonight’s ride, already set to my usual morning bus.</p></div><figure><img src="assets/projects/shuttle/after-return.jpg?v=10" width="590" height="1279" alt="Proposed home screen with tonight’s ride booked and the Monday morning ride offered below" loading="lazy"><figcaption>Proposed</figcaption></figure></div>
+      <div class="pair"><div><h3>Renewing the pass</h3><p>Expired passes stay in the list, carried-over rides appear as “+4 CF”, and a new pass starts with finding the line again.</p><p><b>What I changed.</b> Only the live pass shows, named by my stops, with carried-over rides written in words. It looks like a card you own, and renewing opens with those stops filled in, so it’s one payment.</p></div><figure><img src="assets/projects/shuttle/before-pass.jpg?v=10" width="590" height="1279" alt="Current pass screen with an expiring and an expired pass" loading="lazy"><figcaption>Today</figcaption></figure><figure><img src="assets/projects/shuttle/after-buy.jpg?v=10" width="590" height="1279" alt="Proposed renew popup with the two stops filled in, over the pass screen" loading="lazy"><figcaption>Proposed</figcaption></figure></div>
+    </section>
+
+    <section>
+      <h2>The first visit sets up every visit after it</h2>
+      <p>The app can only open on your ride if it knows your ride. So setup asks for three things: a phone number, two stops and your usual buses. It ends on your next bus, not on a tour.</p>
+      <div class="shots four"><figure><img src="assets/projects/shuttle/after-splash.jpg?v=10" width="590" height="1279" alt="Loading screen with the Early Shuttle name and a line filling between two stops" loading="lazy"><figcaption>Loading</figcaption></figure><figure><img src="assets/projects/shuttle/after-welcome.jpg?v=10" width="590" height="1279" alt="Welcome screen with an example ride home and a Get started button" loading="lazy"><figcaption>What you get</figcaption></figure><figure><img src="assets/projects/shuttle/after-setup.jpg?v=10" width="590" height="1279" alt="Setup screen with home and work stops filled in" loading="lazy"><figcaption>Two stops</figcaption></figure><figure><img src="assets/projects/shuttle/after-usuals.jpg?v=10" width="590" height="1279" alt="Setup screen for choosing usual morning and evening buses" loading="lazy"><figcaption>Usual buses</figcaption></figure></div>
+    </section>
+
+    <section>
+      <h2>When something goes wrong</h2>
+      <p>A commuter app gets judged on its worst day. Each of these says what happened, whether you still have a seat and what to do next. Support starts from the ride you’re on, so nobody has to ask which bus.</p>
+      <div class="shots four"><figure><img src="assets/projects/shuttle/after-late.jpg?v=10" width="590" height="1279" alt="Tracking screen with a new time and a note that the bus is 10 minutes late" loading="lazy"><figcaption>The bus is late</figcaption></figure><figure><img src="assets/projects/shuttle/after-failed.jpg?v=10" width="590" height="1279" alt="Booking popup saying the payment did not go through and nothing was charged" loading="lazy"><figcaption>A payment fails</figcaption></figure><figure><img src="assets/projects/shuttle/after-offline.jpg?v=10" width="590" height="1279" alt="Home screen offline, with the ticket, bus number and code still available" loading="lazy"><figcaption>No internet</figcaption></figure><figure><img src="assets/projects/shuttle/after-support.jpg?v=10" width="590" height="1279" alt="Support screen starting from the booked ride, with its bus number, then help topics" loading="lazy"><figcaption>I need help</figcaption></figure></div>
+    </section>
+
+    <section>
+      <h2>The driver’s side of the same trip</h2>
+      <p>The rider app makes promises only the driver can keep: the right bus number, a code that gets checked, an honest late time. So I drew the other end, with one thing to do per screen and nothing to type while the bus moves.</p>
+      <p>Then there’s the phone. When the bus is late, or someone misses it, riders call the driver. Some ask to stop at a different point. The office calls too. Those calls come while the bus is moving.</p>
+      <div class="shots four"><figure><img src="assets/projects/shuttle/driver-today.jpg?v=2" width="590" height="1279" alt="Driver home with the 5:20 PM trip, four stops, rider counts, bus number and a Start trip button" loading="lazy"><figcaption>Before the trip</figcaption></figure><figure><img src="assets/projects/shuttle/driver-call.jpg?v=1" width="590" height="1279" alt="Driving screen with a note that Arjun asked where the bus is and was told 6:00 PM, 10 min late" loading="lazy"><figcaption>A rider calls, the copilot answers</figcaption></figure><figure><img src="assets/projects/shuttle/driver-stop.jpg?v=2" width="590" height="1279" alt="Stop screen with a keypad for rider codes, 1 of 5 on board and 4 still to come" loading="lazy"><figcaption>Checking codes at a stop</figcaption></figure><figure><img src="assets/projects/shuttle/driver-ask.jpg?v=1" width="590" height="1279" alt="Driving screen asking if the driver can stop at Sector 21 Metro for Rohan, with yes and no buttons" loading="lazy"><figcaption>A rider wants a different stop</figcaption></figure></div>
+      <ul class="rows" style="margin-top:32px">
+        <li><b>The number I look for</b><span>The driver confirms the bus before starting. If it was swapped, riders get the new number.</span></li>
+        <li><b>Knowing it’s late</b><span>The driver can just say it, in Hindi or English. A voice copilot repeats it back, and nothing is sent until they say yes. The buttons still work without it.</span></li>
+        <li><b>Calling the driver</b><span>The rider app answers first: how late the bus is, or which one is next if it has left. If someone still calls while the bus is moving, the copilot gives them the same answer and the driver does nothing.</span></li>
+        <li><b>Asking for a different stop</b><span>I ask in the app. The copilot reads it to the driver, who says yes or no. Until they agree, my booked stop stands.</span></li>
+        <li><b>When the office calls</b><span>The copilot reads the message out and tells the office once the driver has heard it.</span></li>
+        <li><b>Missing the bus</b><span>Leaving someone behind asks first, by name. They’re told the bus has left and shown the next one.</span></li>
+        <li><b>Leaving a bag behind</b><span>The driver logs what they find with the bus and trip, so support can match it to the rider.</span></li>
+      </ul>
+      <p style="margin-top:32px"><a class="btn" href="shuttle-driver" target="_blank" rel="noopener">Open the driver prototype</a></p>
+    </section>
+
+    <section>
+      <h2>What Early Shuttle would need to build</h2>
+      <ul class="rows">
+        <li><b>Mostly screen changes</b><span>Stops first, pass applied by default, departure time on confirmation, bus number and call on tracking, old passes folded away. The current app already holds this information.</span></li>
+        <li><b>New work, small</b><span>Saved home and work stops, usual buses, and offering the return ride.</span></li>
+        <li><b>New work, larger</b><span>The driver screens and voice copilot, late alerts, calls that hide both numbers, support chat, share-my-ride links, tickets that work offline and a wake-up alarm near the stop. I haven’t seen their systems, so effort is unknown.</span></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>What I don’t know yet</h2>
+      <p>This rests on one rider: me. Before calling it validated, I want other commuters to try the prototype, and a driver to tell me how calls, codes and delays work from the front seat. The driver screens are my guess until then, and I don’t know if the voice copilot can hear a driver in a noisy bus. I also don’t know who is allowed to approve a different stop, the driver or the office.</p>
+      <p>I read “+4 CF” as four rides carried over, and ₹1,250 as the price of 10 rides. The refund rules, changing the time for free and the empty Sunday are assumptions too.</p>
+      <p>If it were built, I’d track taps from opening the app to a booked ride, calls to support about finding the bus, and passes renewed before they run out.</p>
+      <p class="fine">Stops, route, times, bus number and code are sample data, in the prototype and in the screenshots of the current app. Driver and booking details are covered.</p>
+    </section>
+
+    <a data-fade-link class="next" href="/work"><span>Back to</span><b>All work</b></a>
+  </main>
+  <footer class="ft" id="contact">
+    <div class="ft-in">
+      <div class="ft-brand"><p class="ft-name">Diksha Shinde</p><p class="ft-desc">Product designer working across digital experiences and physical products.</p></div>
+      <nav class="ft-col" aria-label="Footer links"><p class="ft-h">Links</p><ul><li><a data-fade-link href="/work">Work</a></li><li><a data-fade-link href="/play">Playground</a></li><li><a data-fade-link href="/about">About</a></li></ul></nav>
+      <div class="ft-col"><p class="ft-h">Find me elsewhere</p><ul><li><a href="assets/Diksha-Shinde-CV.pdf?v=2" target="_blank" rel="noopener">Resume</a></li><li><a href="https://www.linkedin.com/in/diksha-shinde-421a05260/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.behance.net/dikshashinde11" target="_blank" rel="noopener">Behance</a></li><li><a href="https://www.instagram.com/_line.byline/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+    </div>
+  </footer>
+</fade-page>
+  <script src="design-system/keyboard-scroll.js?v=3" defer></script>
+</body>
+</html>
